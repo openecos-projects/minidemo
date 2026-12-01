@@ -15,29 +15,8 @@
 #include <stdexcept>
 #include <vector>
 
-constexpr uint32_t BASE=0x80000000u;
-constexpr size_t MEM_SIZE=256*1024;
+#include "reference.hpp"
 static uint32_t random32(uint32_t &s) {s^=s<<13;s^=s>>17;s^=s<<5;return s;}
-struct Reference: simif_t {
-    cfg_t config;
-    std::vector<uint8_t> memory;
-    std::map<size_t,processor_t*> harts;
-    Reference(): memory(MEM_SIZE) {
-        config.isa="RV32I_Zicsr_Zifencei";config.priv="M";
-        config.pmpregions=0;config.hartids={0};
-        config.mem_layout={mem_cfg_t(BASE,MEM_SIZE)};
-    }
-    char* addr_to_mem(reg_t address) override {
-        if(address>=BASE && address<BASE+MEM_SIZE) return reinterpret_cast<char*>(memory.data()+address-BASE);
-        return nullptr;
-    }
-    bool mmio_load(reg_t,size_t,uint8_t*) override {return false;}
-    bool mmio_store(reg_t,size_t,const uint8_t*) override {return false;}
-    void proc_reset(unsigned) override {}
-    const cfg_t& get_cfg() const override {return config;}
-    const std::map<size_t,processor_t*>& get_harts() const override {return harts;}
-    const char* get_symbol(uint64_t) override {return nullptr;}
-};
 struct Transaction {
     uint32_t addr=0,data=0,mask=0;
     bool write=false,error=false;
@@ -55,7 +34,7 @@ int main(int argc,char**argv) {
     uint32_t expected_cause=std::stoul(argv[4]);
     bool continue_traps=std::stoi(argv[5]);
     bool irq_mode=std::stoi(argv[6]);
-    uint32_t irq_levels=0,irq_events=0;
+    uint32_t irq_levels=0,sampled_irq_levels=0,irq_events=0;
     Reference ref;
     std::ifstream input(argv[1],std::ios::binary);
     if(!input)throw std::runtime_error("missing image");
@@ -102,20 +81,20 @@ int main(int argc,char**argv) {
                 if(d.trace_order!=retired) fail("retirement order",cycle);
                 if(d.trace_pc!=(uint32_t)spike.get_state()->pc) fail("reference PC",cycle);
                 if(!d.trace_interrupt && d.trace_pc>=BASE && d.trace_pc<BASE+MEM_SIZE &&
-                   d.trace_insn!=readword(ref.memory,d.trace_pc)) fail("reference instruction",cycle);
+                   d.trace_insn!=(readword(ref.memory,d.trace_pc) & ((d.trace_insn&3)==3 ? 0xffffffffu : 0xffffu))) fail("reference instruction",cycle);
                 if(d.trace_rs1_data!=(uint32_t)spike.get_state()->XPR[d.trace_rs1] ||
                    d.trace_rs2_data!=(uint32_t)spike.get_state()->XPR[d.trace_rs2]) fail("source register",cycle);
                 if(d.trace_trap) {
                     // Compare the diagnostic trap event with Spike; machine CSR
                     // storage/return will be checked after S2 implementation.
                     if(d.trace_interrupt) {
-                        uint32_t eligible=irq_levels & uint32_t(spike.get_csr(0x304));
+                        uint32_t eligible=sampled_irq_levels & uint32_t(spike.get_csr(0x304));
                         uint32_t cause=eligible&0x800 ? 11 : eligible&8 ? 3 : 7;
                         if(!eligible || !(spike.get_csr(0x300)&8) || d.trace_cause!=(0x80000000u|cause))
                             fail("interrupt enable/priority",cycle);
                         // Deliver external events at the core's chosen precise
                         // boundary, after independently checking levels/priority.
-                        spike.get_state()->mip->backdoor_write_with_mask(0x888,irq_levels);
+                        spike.get_state()->mip->backdoor_write_with_mask(0x888,sampled_irq_levels);
                         irq_levels &= ~(1u<<cause);++irq_events;
                     }
                     spike.step(1);
@@ -156,6 +135,10 @@ int main(int argc,char**argv) {
                     unsigned f3=(d.trace_insn>>12)&7;
                     int32_t offset=int32_t((d.trace_insn&0xfe000000)|((d.trace_insn>>7&31)<<20))>>20;
                     uint32_t address=d.trace_rs1_data+offset;
+                    if((d.trace_insn&3)!=3) {
+                        insn_t c(d.trace_insn);f3=2;
+                        address=d.trace_rs1_data+((d.trace_insn&3)==2 ? c.rvc_swsp_imm() : c.rvc_lw_imm());
+                    }
                     uint32_t mask=((1u<<(1u<<f3))-1)<<(address&3);
                     if(d.trace_mem_addr!=(address&~3u) || d.trace_mem_wmask!=mask) fail("store address/mask",cycle);
                     for(unsigned byte=0;byte<4;++byte)
@@ -202,6 +185,7 @@ trace_checked:
                 dt.delay=waits ? (random32(rng)%13) : 0;
             }
         }
+        sampled_irq_levels=(d.irq_external<<11)|(d.irq_timer<<7)|(d.irq_software<<3);
         d.clk=1;d.eval();
     }
     fail("timeout",2000000);

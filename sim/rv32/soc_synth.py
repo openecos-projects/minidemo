@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Map the RV32 SoC including 32 real CX55 SRAM macros and peripherals."""
+
+# Resolve shared configuration relative to this checkout, not the working directory.
+import sys as _project_sys
+from pathlib import Path as _ProjectPath
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2] / "tools"))
+from project_env import std_lib_dir
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/'build/rv32_soc/eval'
+LIBDIR=Path(str(std_lib_dir()))
+NAME='ics55_ecos_sram_512x32_m4_vt2_ports'
+MEM=ROOT/'lib/sram'/NAME
+TT=LIBDIR/'ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib'
+MTT=MEM/(NAME+'_tt1p2v25cctyp.lib')
+
+
+def execute(args,path):
+    r=subprocess.run(list(map(str,args)),cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=900)
+    path.write_text(r.stdout)
+    if r.returncode or re.search(r'(^|\n)Error:',r.stdout):raise RuntimeError(str(path)+'\n'+r.stdout[-2000:])
+    return r.stdout
+
+
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    sources=[]
+    def read_list(path):
+        for line in path.read_text().splitlines():
+            line=line.strip()
+            if line.startswith('-f '):read_list(ROOT/line[3:])
+            elif line and not line.startswith(('+','#')):sources.append(ROOT/line)
+    read_list(ROOT/'rtl/rv32_soc.f')
+    (OUT/'abc.constr').write_text('set_driving_cell BUFX2H7R\nset_load 15\n')
+    (OUT/'synth.ys').write_text('\n'.join([
+        f'read_liberty -lib -ignore_miss_func {MTT}',
+        'read_verilog -sv -Irtl/include -Iip/uart/rtl '+' '.join(map(str,sources)),
+        'hierarchy -check -top rv32_soc','synth -top rv32_soc -flatten -noabc',
+        'check -assert','select -assert-none t:$dlatch t:$adlatch t:$_DLATCH_*',
+        f'dfflibmap -liberty {TT}',f'abc -liberty {TT} -D 10000 -constr {OUT/"abc.constr"}',
+        'clean',f'read_liberty -lib -ignore_miss_func {TT}','check -assert',
+        f'write_verilog -noattr -simple-lhs {OUT/"raw.v"}',f'write_json {OUT/"raw.json"}',
+        f'tee -o {OUT/"stats.json"} stat -json -liberty {TT} -liberty {MTT}'])+'\n')
+    execute(['yosys','-Q','-T','-s',OUT/'synth.ys'],OUT/'synth.log')
+    d=json.loads((OUT/'raw.json').read_text());m=d['modules']['rv32_soc'];cells=m['cells']
+    assert sum(c['type']==NAME for c in cells.values())==32
+    # Stable endpoints for the genuinely asynchronous IO boundary.
+    bindings={}
+    for stable,fragment in [('spi_miso_capture','flash.miso_sample'),
+                            ('uart_rx_meta','i_uart_sync_flops.flop_0'),
+                            ('uart_rx_sync','i_uart_sync_flops.sync_dat_o')]:
+        matches=[(n,v) for n,v in m['netnames'].items() if n.endswith(fragment)]
+        assert len(matches)==1,(fragment,matches)
+        name,net=matches[0]
+        owners=[n for n,c in cells.items() if c['type'].startswith('DFF') and c['connections'].get('Q')==net['bits']]
+        assert len(owners)==1,(fragment,owners)
+        cells[stable]=cells.pop(owners[0]);bindings[stable]=name
+    (OUT/'bound.json').write_text(json.dumps(d))
+    (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
+    execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')
+    manifest={'sources':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
+              'macro_count':32,'bindings':bindings,'standard_cell_library':str(TT),'macro_library':str(MTT)}
+    (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    print('SOC_SYNTH_PASS real_sram_macros=32',flush=True)
+
+
+if __name__=='__main__':main()

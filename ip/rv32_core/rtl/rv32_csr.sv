@@ -27,12 +27,12 @@ module rv32_csr (
     assign irq_cause = enabled[11] ? 32'h8000000b : enabled[3] ? 32'h80000003 : 32'h80000007;
     assign trap_vector = mtvec;
     assign return_pc = mepc;
-    wire unused_alignment = &{1'b0,trap_pc[1:0]};
+    wire unused_alignment = &{1'b0,trap_pc[0]};
     always_comb begin
         illegal=0;
         case (read_addr)
             12'h300: read_data={19'b0,2'b11,3'b0,mstatus_mpie,3'b0,mstatus_mie,3'b0};
-            12'h301: read_data=32'h40000100;
+            12'h301: read_data=32'h40001104;
             12'h304: read_data=mie;
             12'h305: read_data=mtvec;
             12'h306,12'h310: read_data=0;
@@ -67,7 +67,7 @@ module rv32_csr (
                     12'h305: mtvec<={write_data[31:2],1'b0,write_data[1:0]==1};
                     12'h320: begin inhibit_cycle<=write_data[0]; inhibit_instret<=write_data[2]; end
                     12'h340: mscratch<=write_data;
-                    12'h341: mepc<={write_data[31:2],2'b0};
+                    12'h341: mepc<={write_data[31:1],1'b0};
                     12'h342: mcause<=write_data;
                     12'h343: mtval<=write_data;
                     12'hb00: mcycle<={mcycle[63:32],write_data};
@@ -78,7 +78,7 @@ module rv32_csr (
                 endcase
             end
             if (trap_enter) begin
-                mepc<={trap_pc[31:2],2'b0}; mcause<=trap_cause; mtval<=trap_value;
+                mepc<={trap_pc[31:1],1'b0}; mcause<=trap_cause; mtval<=trap_value;
                 mstatus_mpie<=mstatus_mie; mstatus_mie<=0;
             end else if (return_enter) begin
                 mstatus_mie<=mstatus_mpie; mstatus_mpie<=1;

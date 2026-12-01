@@ -163,10 +163,10 @@ def main():
         manifest.append({"seed": seed, "image": name, "image_bytes": len(image), "expected_trap": 3})
     cases=[]
     # Trap after older writes/loads, while younger stores must never reach the bus.
-    for bad in [0xffffffff, 0x00000000, r(3,0,1,2,1), i(0x13,3,1,1,0x020)]:
+    for bad in [0xffffffff, 0x00000000, r(3,0,1,2,2), i(0x13,3,1,1,0x020)]:
         cases.append(("illegal",[bad],2))
-    cases += [("ecall",[0x00000073],11), ("jal-misaligned",[j(5,2)],0),
-              ("branch-misaligned",[b(0,0,0,2)],0),
+    cases += [("ecall",[0x00000073],11), ("jal-halfword",[j(5,2)],3),
+              ("branch-halfword",[b(0,0,0,2)],2),
               ("branch-untaken",[b(1,0,0,2),0x00100073],3),
               ("load-misaligned",[i(3,4,2,28,1)],4),
               ("half-load-misaligned",[i(3,4,1,28,1)],4),
@@ -175,7 +175,7 @@ def main():
               ("load-fault",[i(3,4,2,0,0)],5),
               ("store-fault",[s(2,0,5,0)],7),
               ("fetch-fault",[i(0x67,0,0,0,0)],1),
-              ("jalr-misaligned",[i(0x67,0,0,28,3)],0)]
+              ("jalr-halfword",[i(0x67,0,0,28,3)],2)]
     for number,(name,tail,cause) in enumerate(cases):
         code=[i(0x13,rd,0,0,0) for rd in range(1,32)]
         li(code,28,0x80030000)
@@ -196,6 +196,22 @@ def main():
         (args.out/filename).write_bytes(image)
         manifest.append({'seed':mode+300,'image':filename,'image_bytes':len(image),
                          'expected_trap':3,'continue_traps':True,'irq_mode':True})
+    for seed in range(4):
+        rng=random.Random(seed)
+        code=[i(0x13,rd,0,0,0) for rd in range(1,32)]
+        values=[0,1,2,0xffffffff,0xfffffffe,0x80000000,0x7fffffff,0x80000001,0x10000,0xffff]
+        for a in values:
+            for bval in values:
+                li(code,1,a);li(code,2,bval)
+                for f3 in range(8):
+                    code += [r(3,f3,1,2,1),i(0x13,4,0,3,17)]
+        for n in range(500):
+            li(code,1,rng.getrandbits(32));li(code,2,rng.getrandbits(32))
+            code += [r(3,rng.randrange(8),1,2,1),r(4,rng.randrange(8),3,2,1)]
+        code += [0x00100073]
+        image=b''.join(struct.pack('<I',v) for v in code)
+        filename=f'muldiv_{seed}.bin';(args.out/filename).write_bytes(image)
+        manifest.append({'seed':seed+350,'image':filename,'image_bytes':len(image),'expected_trap':3})
     source=Path(__file__).resolve().parent
     prefix=os.environ.get('CROSS_COMPILE',cross_prefix())
     crc=zlib.crc32(b'hello ecos: rv32 pipeline and sram')
@@ -204,9 +220,9 @@ def main():
         state^=(state<<13)&0xffffffff;state^=state>>17;state^=(state<<5)&0xffffffff
         values.append(state)
     signature=crc^min(values)^max(values)
-    for opt in ['O0','O2','Os']:
-        elf=args.out/f'c_{opt}.elf';image=args.out/f'c_{opt}.bin'
-        subprocess.run([prefix+'gcc','-march=rv32i','-mabi=ilp32','-'+opt,'-ffreestanding',
+    for march,opt in [(march,opt) for march in ['rv32i','rv32imc'] for opt in ['O0','O2','Os']]:
+        elf=args.out/f'c_{march}_{opt}.elf';image=args.out/f'c_{march}_{opt}.bin'
+        subprocess.run([prefix+'gcc','-march='+march,'-mabi=ilp32','-'+opt,'-ffreestanding',
                         '-fno-builtin','-msmall-data-limit=0','-nostdlib','-nostartfiles',
                         '-Wl,--no-relax,-T,'+str(source/'c_program.ld'),
                         f'-DEXPECTED_CRC={crc}u',f'-DEXPECTED_SIGNATURE={signature}u',

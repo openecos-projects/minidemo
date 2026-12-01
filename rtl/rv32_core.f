@@ -1,7 +1,15 @@
 ip/rv32_core/rtl/rv32_add32.sv
+ip/rv32_core/rtl/rv32_add36.sv
+ip/rv32_core/rtl/rv32_add64.sv
+ip/rv32_core/rtl/rv32_booth_wallace.sv
+ip/rv32_core/rtl/rv32_srt4.sv
+ip/rv32_core/rtl/rv32_srt_step.sv
 ip/rv32_core/rtl/rv32_alu.sv
 ip/rv32_core/rtl/rv32_regfile.sv
 ip/rv32_core/rtl/rv32_decode.sv
 ip/rv32_core/rtl/rv32_fetch.sv
+ip/rv32_core/rtl/rv32_decompress.sv
+ip/rv32_core/rtl/rv32_align.sv
 ip/rv32_core/rtl/rv32_csr.sv
+ip/rv32_core/rtl/rv32_muldiv.sv
 ip/rv32_core/rtl/rv32_core.sv

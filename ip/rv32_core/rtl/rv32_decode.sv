@@ -8,6 +8,7 @@ module rv32_decode (
     output logic alu_b_imm,
     output logic branch, jal, jalr,
     output logic load_op, store_op,
+    output logic muldiv,
     output logic fence, fence_i, ecall, ebreak, mret, wfi, csr,
     output logic illegal
 );
@@ -21,6 +22,7 @@ module rv32_decode (
         use_rs1=0; use_rs2=0; rd_write=0;
         immediate=0; alu_op=0; alu_a_sel=0; alu_b_imm=0;
         branch=0; jal=0; jalr=0; load_op=0; store_op=0;
+        muldiv=0;
         fence=0; fence_i=0; ecall=0; ebreak=0; mret=0; wfi=0; csr=0;
         illegal=0;
         case (opcode)
@@ -70,8 +72,10 @@ module rv32_decode (
                     6: alu_op=8;
                     7: alu_op=9;
                 endcase
-                if (!alu_b_imm)
-                    illegal=funct7!=0 && !(funct7==7'h20 && (funct3==0 || funct3==5));
+                if (!alu_b_imm) begin
+                    muldiv=funct7==1;
+                    illegal=funct7!=0 && funct7!=1 && !(funct7==7'h20 && (funct3==0 || funct3==5));
+                end
                 else if (funct3==1) illegal=funct7!=0;
                 else if (funct3==5) illegal=funct7!=0 && funct7!=7'h20;
             end

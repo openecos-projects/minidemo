@@ -1,0 +1,16 @@
+[options]
+mode prove
+depth 1
+timeout 120
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal rv32_add36.sv rv32_srt_step.sv srt_step_formal.sv
+prep -top srt_step_formal
+
+[files]
+../rtl/rv32_add36.sv
+../rtl/rv32_srt_step.sv
+srt_step_formal.sv

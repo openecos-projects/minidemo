@@ -2,8 +2,8 @@
 
 Status: implementation in progress; this is the target contract, not a compliance claim.
 SystemVerilog, rising-edge clock, synchronous active-high reset. Reset PC parameter
-defaults to `0x30000000`. First configuration: RV32I_Zicsr_Zifencei, ILP32,
-little-endian, 32 architectural registers, M-mode only. Later configuration adds M/C.
+defaults to `0x30000000`. Current configuration: RV32IMC_Zicsr_Zifencei, ILP32,
+little-endian, 32 architectural registers, M-mode only. M and C are implemented.
 The initial pipeline is IF / ID / EX / MEM / WB, single issue and in-order retirement.
 
 ## Memory interfaces
@@ -30,26 +30,26 @@ Reset cancels outstanding transactions on both sides of the SoC interface.
 
 ## Architectural behavior
 
-Full RV32I decoding, including legal encoding checks. x0 always reads zero.
-Before C: IALIGN=32. Taken branches/jumps with misaligned targets trap at the
-branch/jump; non-taken branches do not check target alignment. JALR clears bit 0.
+Full RV32IMC decoding, including legal encoding checks. x0 always reads zero.
+IALIGN=16. JALR clears bit 0. Instruction requests remain word aligned; an
+assembly queue handles halfword targets and cross-word 32-bit instructions.
+Faults on the second word report the failing halfword address in mtval.
 Misaligned halfword/word data accesses trap before issuing a bus request.
 Illegal instructions, instruction/load/store access faults, ECALL and EBREAK trap.
 FENCE orders memory accesses; FENCE.I drains/invalidates prefetched instructions
 and restarts fetch after all older memory writes have completed.
 
 M-mode CSR and interrupt behavior follows the pinned privileged specification.
-The machine CSR inventory, WARL masks and counters must be recorded with the
-implementation before S2 acceptance. MRET restores state; WFI can wake on pending
-interrupts. Interrupts are accepted at precise boundaries without partial stores.
+The machine CSR inventory and WARL masks are recorded in README.md. MRET restores
+state; WFI is implemented as a legal NOP. Interrupts are accepted at precise boundaries without partial stores.
 M-extension divide-by-zero and signed overflow use architectural results.
-C-extension fetch later adds halfword alignment and cross-word instruction handling.
+C instructions retire with their original zero-extended 16-bit encoding.
 
 ## Trace and verification
 
 Expose ordered retirement events: instruction, PC before/after, source register
 numbers/values, destination number/value, memory address/masks/data, trap and CSR
-changes. Formal builds expose RVFI. Trap events are separately identifiable from
+changes. Full RVFI binding remains pending. Trap events are separately identifiable from
 normal instruction completion; interrupts carry boundary PC and cause.
 Architectural counters and MMIO input values require explicit reference-model
 synchronization. Verification must not silently skip instructions or device effects.

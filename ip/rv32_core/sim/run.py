@@ -3,10 +3,12 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+from build_manifest import validate
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "build/rv32_core"
 results = []
+build = validate()
 for item in json.loads((OUT / "programs/manifest.json").read_text()):
     image = OUT / "programs" / item["image"]
     for waits in [0, 1]:
@@ -23,7 +25,8 @@ for item in json.loads((OUT / "programs/manifest.json").read_text()):
                         "image_sha256": hashlib.sha256(image.read_bytes()).hexdigest(),
                         "result": log.strip()})
         print(log.strip(), flush=True)
-sources = sorted((ROOT / "ip/rv32_core/rtl").glob("*.sv"))
+assert validate()==build
 (OUT / "results.json").write_text(json.dumps({
-    "sources": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
+    "build": build,
+    "sources": build['sources'],
     "tests": results}, indent=2) + "\n")

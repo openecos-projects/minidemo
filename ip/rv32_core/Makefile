@@ -11,10 +11,12 @@ SPIKE_LIBS := -Wl,--start-group $(SPIKE_BUILD)/libriscv.a $(SPIKE_BUILD)/libdisa
 
 core-build:
 	mkdir -p $(OUT)
+	python3 sim/build_manifest.py capture
 	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_core \
 	    -MAKEFLAGS 'CXX=/usr/bin/g++ LINK=/usr/bin/g++' \
 	    -GRESET_PC=2147483648 --Mdir $(OUT)/core -CFLAGS '-std=c++20 $(SPIKE_INCLUDES)' \
 	    -LDFLAGS '$(SPIKE_LIBS)' rtl/*.sv $(CURDIR)/sim/core_test.cpp > $(OUT)/core_build.log 2>&1
+	python3 sim/build_manifest.py finish
 
 core-test: core-build
 	cd $(ROOT) && python3 ip/rv32_core/sim/programs.py
@@ -25,6 +27,29 @@ fetch-test:
 	    --Mdir $(OUT)/fetch -CFLAGS '-std=c++17' rtl/rv32_fetch.sv \
 	    $(CURDIR)/sim/fetch_test.cpp > $(OUT)/fetch_build.log 2>&1
 	$(OUT)/fetch/Vrv32_fetch
+
+decompress-test:
+	mkdir -p $(OUT)
+	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_decompress \
+	    -MAKEFLAGS 'CXX=/usr/bin/g++ LINK=/usr/bin/g++' \
+	    --Mdir $(OUT)/decompress -CFLAGS '-std=c++20 $(SPIKE_INCLUDES)' \
+	    -LDFLAGS '$(SPIKE_LIBS)' rtl/rv32_decompress.sv $(CURDIR)/sim/decompress_test.cpp > $(OUT)/decompress_build.log 2>&1
+	$(OUT)/decompress/Vrv32_decompress
+
+align-test:
+	mkdir -p $(OUT)
+	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_align \
+	    --Mdir $(OUT)/align -CFLAGS '-std=c++17' rtl/rv32_align.sv rtl/rv32_decompress.sv \
+	    $(CURDIR)/sim/align_test.cpp > $(OUT)/align_build.log 2>&1
+	$(OUT)/align/Vrv32_align
+
+muldiv-test:
+	mkdir -p $(OUT)
+	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_muldiv \
+	    --Mdir $(OUT)/muldiv -CFLAGS '-std=c++17' rtl/rv32_muldiv.sv rtl/rv32_booth_wallace.sv \
+	    rtl/rv32_srt4.sv rtl/rv32_srt_step.sv rtl/rv32_add32.sv rtl/rv32_add36.sv rtl/rv32_add64.sv \
+	    $(CURDIR)/sim/muldiv_test.cpp > $(OUT)/muldiv_build.log 2>&1
+	$(OUT)/muldiv/Vrv32_muldiv
 
 lint:
 	$(VERILATOR) --lint-only --assert -Wall --top-module rv32_core rtl/*.sv

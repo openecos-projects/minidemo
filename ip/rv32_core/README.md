@@ -4,9 +4,9 @@
 
 ## 当前实现
 
-- 五级单发射顺序流水线，32 个通用寄存器；RV32I + Zicsr + Zifencei。
+- 五级单发射顺序流水线，32 个通用寄存器；RV32IMC + Zicsr + Zifencei。
 - M 特权级、直接/向量异常入口、精确异常、MRET、三种机器中断。
-- WFI 实现为允许的空操作，不停钟；无 U/S 模式、MMU、PMP、M/C 扩展。
+- WFI 实现为允许的空操作，不停钟；无 U/S 模式、MMU、PMP。
 - 两个独立 valid/ready 请求响应端口，各最多一个未响应请求；load-use 停顿，
   ALU 结果旁路，分支冲刷，FENCE.I 清除预取。
 - 提交事件用于 Spike 差分；中断事件单独标记。RVFI 完整绑定仍待加入。
@@ -20,13 +20,13 @@
 
 ```sh
 bash tools/build_spike.sh
-make -C ip/rv32_core fetch-test core-test lint
+make -C ip/rv32_core fetch-test align-test decompress-test muldiv-test core-test lint
 python3 ip/rv32_core/eval/evaluate.py
 ```
 
 Spike 固定于 `7df94dc089650d157b48cfb2f6bf935166fc6124`，软件位于
 `build/tools-src`，产物位于 `build/spike-build`。本机使用 GCC 11 构建参考模型，
-RISC-V GCC 8.3 编译 RV32I/ILP32 固件。参考模型配置 M-only，无 PMP。
+RISC-V GCC 8.3 编译 RV32I 与 RV32IMC/ILP32 固件。参考模型配置 M-only，无 PMP。
 `mcountinhibit` 的 CY/IR 可写掩码通过 Spike 自身 masked CSR 类型配置为 5；
 此实现参数在参考模型默认未启用 Zicntr 时为 0。没有修改指令语义或绕过比较。
 运行中的 mcycle 不与参考模型的“一条指令一周期”假设混淆；当前程序冻结后检查写入值。
@@ -52,10 +52,10 @@ sequence 任务做 12 步有界指令顺序/数据检查。它们不是整颗 CP
 | CSR | 行为 |
 |---|---|
 | mstatus | MIE/MPIE 可写，MPP 固定 M，其余未实现字段为 0 |
-| misa | 固定 RV32I；CSR/FENCE.I 由 ISA 配置声明 |
+| misa | 固定 RV32IMC；CSR/FENCE.I 由 ISA 配置声明 |
 | mie/mip | MEIP、MTIP、MSIP；mie 可写掩码 0x888，mip 由外部同步电平驱动 |
 | mtvec | BASE 四字节对齐，支持 Direct/Vectored，保留 MODE 值映射为 Direct |
-| mepc | 四字节对齐 |
+| mepc | 两字节对齐 |
 | mcause/mtval/mscratch | 32 位 |
 | mcycle/minstret、高半部 | 64 位；显式写入优先；异常不增加 minstret |
 | mcountinhibit | CY/IR 可写，其他字段为 0 |
@@ -66,6 +66,20 @@ sequence 任务做 12 步有界指令顺序/数据检查。它们不是整颗 CP
 未列出的 CSR 非法；写只读 CSR 非法；CSRRS/CSRRC 源寄存器编码为 x0、
 或立即数形式 uimm=0 时不写 CSR。
 
+## M/C 验证范围
+
+压缩指令解码穷举全部 49,152 种 16 位编码，四组寄存器状态下对照 Spike
+执行原编码和展开编码，核对合法性、寄存器、内存、异常和控制转移。
+跨字组装独立随机测试 160 万周期，覆盖背压、错误、重定向与复位。
+核级差分包括 RV32I/RV32IMC 的 O0/O2/Os C 程序和乘除边界值。
+
+乘法器采用 Radix-4 Booth + Wallace 3:2 压缩树，最终快速进位加法。
+除法器采用归一化 Radix-4 SRT，商位集合 {-2,-1,0,1,2}，全精度商位选择，
+正负商流转换与最终余数/符号修正。独立运算测试覆盖 810,816 次操作，
+包括 8 位输入域穷举、32 位边界与随机输入、输出背压及 797 次复位中断。
+单元接受请求到结果 ready 的周期含接受沿：乘法 4，除法 1–22；
+处理器发射/退休和数据依赖另有开销。时序和单元测试不是完整 ISA 认证。
+
 ## 性能报告边界
 
 `eval/core_synth.sv` 只保留功能端口，去除提交跟踪的仿真开销。
@@ -74,3 +88,7 @@ Yosys 与 OpenSTA 使用 CX55 标准单元及固定 0.50/0.10 ns IO 延迟、
 报告包含全部七个可用标准单元角、setup/hold、转换时间违例和常量端点提示。
 setup 推导周期只用于开发比较；有违例时不能称为可达签核频率。
 CPU 与实际 SRAM 联合路径、IO、CTS、SPEF、OCV、DFT/物理签核仍须完成。
+
+SRT 单步 `formal/srt_step.sby` 使用 Z3 证明：对全部归一化除数、满足
+`|2R| <= D` 的余数和全部两位输入，商位属于合法集合、递推等式成立且
+下一轮余数保持范围。证明通过不等于整个除法器/CPU 的完整形式证明。

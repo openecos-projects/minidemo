@@ -1,0 +1,14 @@
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal rv32_add64.sv add64_formal.sv
+prep -top add64_formal
+
+[files]
+../rtl/rv32_add64.sv
+add64_formal.sv

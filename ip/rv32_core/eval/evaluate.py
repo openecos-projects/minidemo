@@ -9,6 +9,7 @@ from project_env import std_lib_dir, tool
 
 import hashlib
 import json
+import copy
 from pathlib import Path
 import re
 import subprocess
@@ -31,6 +32,7 @@ def run(cmd, log):
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     sources=sorted((ROOT/'ip/rv32_core/rtl').glob('*.sv'))+[ROOT/'ip/rv32_core/eval/core_synth.sv']
+    source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     (OUT/'abc.constr').write_text('set_driving_cell BUFX2H7R\nset_load 15\n')
     (OUT/'synth.ys').write_text('\n'.join([
         'read_verilog -sv '+' '.join(map(str,sources)),
@@ -41,6 +43,32 @@ def main():
         f'write_verilog -noattr -simple-lhs {OUT/"netlist.v"}',f'write_json {OUT/"netlist.json"}',
         f'tee -o {OUT/"stats.json"} stat -json -liberty {TT}'])+'\n')
     run(['yosys','-Q','-T','-s',OUT/'synth.ys'],OUT/'synth.log')
+    original=json.loads((OUT/'netlist.json').read_text())
+    repaired=copy.deepcopy(original)
+    sizes={'NOR4X0P7H7R':'NOR4X1P4H7R'}
+    changed=[]
+    for name,cell in repaired['modules']['core_synth']['cells'].items():
+        if cell['type'] in sizes:
+            old=cell['type'];cell['type']=sizes[old]
+            changed.append({'cell':name,'from':old,'to':cell['type']})
+    for name,old in original['modules']['core_synth']['cells'].items():
+        new=repaired['modules']['core_synth']['cells'][name]
+        assert old['connections']==new['connections'] and old['parameters']==new['parameters']
+        assert new['type']==sizes.get(old['type'],old['type'])
+    assert original['modules']['core_synth']['ports']==repaired['modules']['core_synth']['ports']
+    (OUT/'resize_cells.v').write_text('''module resize_cells(input A,B,C,D,output ok);
+wire a,b;
+NOR4X0P7H7R old_gate(.A(A),.B(B),.C(C),.D(D),.Y(a));
+NOR4X1P4H7R new_gate(.A(A),.B(B),.C(C),.D(D),.Y(b));
+assign ok=a==b;
+endmodule
+''')
+    proof=run(['yosys','-Q','-T','-p',f'read_liberty -ignore_miss_func {TT}; read_verilog {OUT/"resize_cells.v"}; hierarchy -top resize_cells; proc; flatten; opt; sat -verify -prove ok 1'],OUT/'resize_proof.log')
+    assert 'SUCCESS' in proof
+    (OUT/'repaired.json').write_text(json.dumps(repaired))
+    (OUT/'resize_audit.json').write_text(json.dumps({'pin_connections_unchanged':True,'cell_functions_proven':True,'resized':changed},indent=2)+'\n')
+    (OUT/'resize.ys').write_text(f'read_json {OUT/"repaired.json"}\nhierarchy -check -top core_synth\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"netlist.v"}\ntee -o {OUT/"repaired_stats.json"} stat -json -liberty {TT}\n')
+    run(['yosys','-Q','-T','-s',OUT/'resize.ys'],OUT/'resize.log')
     results=[]
     for lib in sorted(LIBDIR.glob('*nldm.lib')):
         corner=lib.stem.removeprefix('ics55_LLSC_H7CR_').removesuffix('_nldm')
@@ -77,7 +105,8 @@ def main():
         row['setup_only_period_ns']=10-row['setup_ns']
         results.append(row)
         print('CORE_STA',row,flush=True)
-    (OUT/'results.json').write_text(json.dumps({'sources':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},'views':results},indent=2)+'\n')
+    assert source_hashes=={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}, 'RTL changed during evaluation'
+    (OUT/'results.json').write_text(json.dumps({'sources':source_hashes,'views':results},indent=2)+'\n')
 
 
 if __name__=='__main__':main()
