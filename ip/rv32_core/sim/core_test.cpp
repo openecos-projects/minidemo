@@ -80,8 +80,12 @@ int main(int argc,char**argv) {
             if(d.trace_valid) {
                 if(d.trace_order!=retired) fail("retirement order",cycle);
                 if(d.trace_pc!=(uint32_t)spike.get_state()->pc) fail("reference PC",cycle);
-                if(!d.trace_interrupt && d.trace_pc>=BASE && d.trace_pc<BASE+MEM_SIZE &&
-                   d.trace_insn!=(readword(ref.memory,d.trace_pc) & ((d.trace_insn&3)==3 ? 0xffffffffu : 0xffffu))) fail("reference instruction",cycle);
+                if(!d.trace_interrupt && !(d.trace_trap && d.trace_cause==1) && d.trace_pc>=BASE && d.trace_pc<BASE+MEM_SIZE) {
+                    uint32_t raw=0;
+                    std::memcpy(&raw,ref.memory.data()+d.trace_pc-BASE,std::min<size_t>(4,BASE+MEM_SIZE-d.trace_pc));
+                    raw &= (raw&3)==3 ? 0xffffffffu : 0xffffu;
+                    if(d.trace_insn!=raw)fail("reference instruction",cycle);
+                }
                 if(d.trace_rs1_data!=(uint32_t)spike.get_state()->XPR[d.trace_rs1] ||
                    d.trace_rs2_data!=(uint32_t)spike.get_state()->XPR[d.trace_rs2]) fail("source register",cycle);
                 if(d.trace_trap) {

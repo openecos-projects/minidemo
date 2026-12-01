@@ -4,3 +4,6 @@ lint_off -rule PINCONNECTEMPTY -file "*rtl/rv32_soc.sv"
 // Reset is synchronously released by the chip wrapper; legacy peripheral flops
 // use asynchronous assertion while the CPU/SRAM bus state uses synchronous reset.
 lint_off -rule SYNCASYNCNET -file "*rtl/rv32_soc.sv" -match "*reset*"
+// Fixed output pad receivers are unused; internal reset is synchronously released.
+lint_off -rule PINCONNECTEMPTY -file "*rtl/rv32_asic_top.sv"
+lint_off -rule SYNCASYNCNET -file "*ip/uart/rtl/uart_regs.v" -match "*wb_rst_i*"

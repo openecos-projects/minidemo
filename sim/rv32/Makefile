@@ -31,3 +31,27 @@ rv32-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/obj/Vrv32_soc
 
 rv32-lint:
 	$(VERILATOR) --lint-only $(RV32_FLAGS) "-GSRAM_SIM_MODEL=1'b1" -f rtl/rv32_soc.f ip/sram/sim/cx55_sram_model.sv
+
+RV32_VENDOR_SRAM := lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports.v
+$(RV32_OUT)/vendor/Vrv32_soc: $(RV32_RTL) $(RV32_VENDOR_SRAM) sim/rv32/main.cpp sim/rv32/sram_vendor.vlt | $(RV32_OUT)
+	$(VERILATOR) --cc --exe --build -j $(JOBS) \
+	    $(filter-out --no-timing --timescale-override 1ns/1ps,$(RV32_FLAGS)) \
+	    --timing --timescale 1ns/1ps -DTX_TIMING_UNIT sim/rv32/sram_vendor.vlt \
+	    -MAKEFLAGS 'CXX=/usr/bin/g++ LINK=/usr/bin/g++' \
+	    --Mdir $(RV32_OUT)/vendor -CFLAGS '-std=c++20 -DECOS_TIMED_SRAM' \
+	    -f rtl/rv32_soc.f $(RV32_VENDOR_SRAM) $(abspath sim/rv32/main.cpp) > $(RV32_OUT)/vendor_build.log 2>&1
+
+rv32-vendor-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/vendor/Vrv32_soc
+	$(RV32_OUT)/vendor/Vrv32_soc $(RV32_OUT)/firmware.bin 6000 > $(RV32_OUT)/vendor_test.log 2>&1
+	python3 -c "from pathlib import Path; s=Path('$(RV32_OUT)/vendor_test.log').read_text(); assert 'SOC_RV32_PASS' in s and 'Error_Message' not in s and 'Warning_Message' not in s; print(s)"
+
+$(RV32_OUT)/chip/Vrv32_asic_top: $(RV32_RTL) rtl/rv32_asic_top.sv rtl/rv32_chip.f lib/tc_io.sv \
+        sim/asic/pbmux_functional.v sim/asic/lint.vlt sim/rv32/main.cpp | $(RV32_OUT)
+	$(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) --top-module rv32_asic_top \
+	    "-GSRAM_SIM_MODEL=1'b1" sim/asic/lint.vlt \
+	    --Mdir $(RV32_OUT)/chip -CFLAGS '-std=c++17 -DECOS_CHIP' \
+	    -f rtl/rv32_chip.f sim/asic/pbmux_functional.v ip/sram/sim/cx55_sram_model.sv \
+	    $(abspath sim/rv32/main.cpp) > $(RV32_OUT)/chip_build.log 2>&1
+
+rv32-chip-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/chip/Vrv32_asic_top
+	$(RV32_OUT)/chip/Vrv32_asic_top $(RV32_OUT)/firmware.bin 7000

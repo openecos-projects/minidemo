@@ -126,6 +126,7 @@ module rv32_core #(
     assign d_rsp_ready = !reset && m_valid && m_memory && m_sent;
 
     logic [31:0] x_src1, x_src2;
+    logic x_mem_hit1,x_mem_hit2,x_wb_hit1,x_wb_hit2;
     wire [31:0] csr_operand = x_insn[14] ? {27'b0,x_insn[19:15]} : x_src1;
     wire csr_write = x_insn[13:12]==1 || x_insn[19:15]!=0;
     logic [31:0] csr_read;
@@ -148,12 +149,12 @@ module rv32_core #(
         x_src1=x_rs1==0 ? 32'b0 : x_r1;
         x_src2=x_rs2==0 ? 32'b0 : x_r2;
         if (wb_forward && w_rd!=0) begin
-            if (x_rs1==w_rd) x_src1=w_result;
-            if (x_rs2==w_rd) x_src2=w_result;
+            if (x_wb_hit1) x_src1=w_result;
+            if (x_wb_hit2) x_src2=w_result;
         end
         if (m_valid && m_write && m_rd!=0 && !m_load && !m_trap) begin
-            if (x_rs1==m_rd) x_src1=m_result;
-            if (x_rs2==m_rd) x_src2=m_result;
+            if (x_mem_hit1) x_src1=m_result;
+            if (x_mem_hit2) x_src2=m_result;
         end
     end
     wire [31:0] alu_a = x_asel==2 ? 32'b0 : x_asel==1 ? x_pc : x_src1;
@@ -197,7 +198,7 @@ module rv32_core #(
         else x_trap=0;
     end
     wire load_hazard = m_valid && m_load && m_write && m_rd!=0 &&
-                       (x_rs1==m_rd || x_rs2==m_rd);
+                       (x_mem_hit1 || x_mem_hit2);
     wire serial_wait = ((x_csr || x_mret || x_muldiv) && (m_valid || w_valid)) || (x_muldiv && !md_ready);
     wire x_ready = !x_valid || (m_ready && !load_hazard && !serial_wait);
     wire x_fire = x_valid && m_ready && !load_hazard && !serial_wait && !trap_fire;
@@ -274,6 +275,8 @@ module rv32_core #(
                     x_pc<=f_pc; x_insn<=f_insn; x_raw<=f_raw; x_short<=f_short;
                     x_ifault<=f_error; x_fault_addr<=f_fault_addr;
                     x_rs1<=dec_rs1; x_rs2<=dec_rs2; x_rd<=dec_rd;
+                    x_mem_hit1<=dec_rs1==x_rd; x_mem_hit2<=dec_rs2==x_rd;
+                    x_wb_hit1<=dec_rs1==m_rd; x_wb_hit2<=dec_rs2==m_rd;
                     x_r1<=wb_forward && w_rd!=0 && dec_rs1==w_rd ? w_result : rf_r1;
                     x_r2<=wb_forward && w_rd!=0 && dec_rs2==w_rd ? w_result : rf_r2;
                     x_imm<=dec_imm; x_aluop<=dec_alu; x_asel<=dec_asel; x_bimm<=dec_bimm;
@@ -286,6 +289,7 @@ module rv32_core #(
             end else if (x_valid) begin
                 // Retain bypassed values when their producer leaves WB during a stall.
                 x_r1<=x_src1; x_r2<=x_src2;
+                x_wb_hit1<=x_mem_hit1; x_wb_hit2<=x_mem_hit2;
             end
         end
     end

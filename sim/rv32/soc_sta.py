@@ -7,6 +7,8 @@ from pathlib import Path as _ProjectPath
 _project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2] / "tools"))
 from project_env import tool
 
+import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -24,9 +26,24 @@ STA=tool('sta', 'OPENSTA')
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--periods',type=float,nargs='+',default=[10.,8.,6.666667])
+    args=parser.parse_args()
+    manifest=json.loads((OUT/'manifest.json').read_text())
+    assert all(hashlib.sha256((ROOT/n).read_bytes()).hexdigest()==v for n,v in manifest['sources'].items())
+    netlist_hash=hashlib.sha256((OUT/'soc.v').read_bytes()).hexdigest()
+    model=json.loads((OUT/'repaired.json').read_text())['modules']['rv32_soc']
+    approved={'spi_sck':'generated clock output','uart_rx_meta/D':'first asynchronous RX synchronizer input'}
+    assert model['cells']['uart_rx_meta']['connections']['D']==model['ports']['uart_rx']['bits']
+    for name,cell in model['cells'].items():
+        if cell['type'].startswith('DFF') and cell['connections']['D'] in [['0'],['1']]:
+            approved[name+'/D']='constant flip-flop input'
+        if cell['type']==NAME:
+            assert cell['connections']['MARE']==['0'] and cell['connections']['MAR']==['0','0','0','1']
+            for pin in ['MARE',*[f'MAR[{i}]' for i in range(4)]]:approved[name+'/'+pin]='constant SRAM margin control'
     rows=[]
     for corner,memcorner in PAIRS.items():
-        for period in [10.,8.,6.666667]:
+        for period in args.periods:
             tag=f'{corner}_{period:g}';tcl=OUT/(tag+'.tcl')
             text=[f'read_liberty {{{LIBDIR/("ics55_LLSC_H7CR_"+corner+"_nldm.lib")}}}',
                   f'read_liberty {{{MEM/(NAME+"_"+memcorner+".lib")}}}',
@@ -37,7 +54,8 @@ def main():
                   'puts "HOLD"','report_checks -path_delay min -group_count 8 -digits 4',
                   'puts "PERIOD"','report_check_types -min_period -verbose -digits 4',
                   'puts "RULES"','report_check_types -all_violators -digits 4',
-                  'puts "UNCONSTRAINED"','report_checks -unconstrained -group_count 5','exit']
+                  'puts "UNCONSTRAINED"','report_checks -unconstrained -group_count 5',
+                  'puts "HOLD_CANDIDATES"','report_checks -path_delay min -slack_max 0.04 -group_count 10000 -endpoint_count 1 -digits 4','exit']
             tcl.write_text('\n'.join(text)+'\n')
             r=subprocess.run([STA,'-exit',str(tcl)],cwd=ROOT,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=240)
             log=r.stdout;(OUT/(tag+'.log')).write_text(log)
@@ -50,8 +68,29 @@ def main():
                 row[key.lower()+'_ns']=min(vals)
             row['rule_violations']=log.split('RULES\n')[-1].split('UNCONSTRAINED\n')[0].count('(VIOLATED)')
             row['warnings']=[s for s in log.splitlines() if 'Warning:' in s]
-            rows.append(row);print('SOC_STA',row,flush=True)
+            block=log.split('CHECK_SETUP\n')[-1].split('SETUP\n')[0]
+            endpoints=block.split('unconstrained endpoints.\n')[-1].strip().splitlines()
+            endpoints=[s.strip() for s in endpoints]
+            assert set(endpoints)==set(approved),(set(endpoints)-set(approved),set(approved)-set(endpoints))
+            assert set(row['warnings'])=={'Warning: There is 1 output port missing set_output_delay.',
+                                         f'Warning: There are {len(approved)} unconstrained endpoints.'}
+            row['unconstrained_audited']=True
+            candidates={}
+            for path in log.split('HOLD_CANDIDATES\n')[-1].split('Startpoint:')[1:]:
+                endpoint=re.search(r'Endpoint: (\S+)',path)[1]
+                slack=float(re.search(r'(-?\d+\.\d+)\s+slack \(',path)[1])
+                if slack<0.025:
+                    assert endpoint in model['cells'] and model['cells'][endpoint]['type'].startswith('DFF'),path
+                    candidates[endpoint]=slack
+            row['hold_repair_candidates']=candidates
+            rows.append(row)
+            print('SOC_STA',{**row,'hold_repair_candidates':len(candidates)},flush=True)
     (OUT/'sta_results.json').write_text(json.dumps(rows,indent=2)+'\n')
+    assert netlist_hash==hashlib.sha256((OUT/'soc.v').read_bytes()).hexdigest()
+    assert all(hashlib.sha256((ROOT/n).read_bytes()).hexdigest()==v for n,v in manifest['sources'].items())
+    (OUT/'sta_manifest.json').write_text(json.dumps({'synthesis':manifest,'netlist_sha256':netlist_hash,
+        'constraints_sha256':hashlib.sha256((ROOT/'backend/rv32/sta.sdc').read_bytes()).hexdigest(),
+        'unconstrained_endpoint_audit':approved},indent=2)+'\n')
 
 
 if __name__=='__main__':main()

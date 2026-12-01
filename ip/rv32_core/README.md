@@ -1,6 +1,6 @@
 # RV32 core
 
-开发中的独立 RV32 处理器。完整 SoC 接入及流片验收尚未完成。
+独立 RV32 处理器，已接入 SRAM、Flash、UART 和机器中断。物理签核尚未完成。
 
 ## 当前实现
 
@@ -22,6 +22,9 @@
 bash tools/build_spike.sh
 make -C ip/rv32_core fetch-test align-test decompress-test muldiv-test core-test lint
 python3 ip/rv32_core/eval/evaluate.py
+python3 tools/bootstrap_archtest.py
+bash tools/build_archtest.sh
+make -C ip/rv32_core arch-test
 ```
 
 Spike 固定于 `7df94dc089650d157b48cfb2f6bf935166fc6124`，软件位于
@@ -59,12 +62,28 @@ sequence 任务做 12 步有界指令顺序/数据检查。它们不是整颗 CP
 | mcause/mtval/mscratch | 32 位 |
 | mcycle/minstret、高半部 | 64 位；显式写入优先；异常不增加 minstret |
 | mcountinhibit | CY/IR 可写，其他字段为 0 |
+| mhpmevent3..31、mhpmcounter3..31 及计数器高半部 | 固定 0，写入忽略 |
 | mcounteren/mstatush | 固定 0 |
 | mvendorid/marchid/mhartid/mconfigptr | 固定 0 |
 | mimpid | 固定 1 |
 
 未列出的 CSR 非法；写只读 CSR 非法；CSRRS/CSRRC 源寄存器编码为 x0、
 或立即数形式 uimm=0 时不写 CSR。
+不声明 Zicntr/Zihpm，用户级 cycle/time/instret/hpmcounter 别名访问非法。
+机器 CSR 定向测试覆盖全部 87 个未实现 HPM CSR 的六种更新操作及非法用户别名。
+
+## 架构测试
+
+固定 ACT4 提交 `ecaf47bdbbd0b68589e688b4e180f36169158798` 与 Sail 0.16。
+80 个未修改的官方测试：I 39、M 8、Zca 26、Zicsr 6、Zifencei 1。
+Sail 生成自检预期数据，在本核上运行无等待/随机等待两种配置，共 160 次通过。
+独立 Spike 差分另有 100 项，包含机器异常、中断与 HPM CSR 检查。
+测试结果绑定 RTL、验证平台和仿真二进制 SHA256；测试 ELF 逐个记录 SHA256。
+
+`archtest/` 描述的是独立 CPU 测试平台，使用 16 MiB RAM、标准 CLINT 地址及
+测试专用 tohost/console。它不代表实际 SoC 地址映射；实际 SoC 另有外设回归。
+本次 ACT4 选集不构成完整机器特权级认证，完整 RVFI/ISA 形式验证仍待完成。
+二进制工具下载及依赖固定在 `tools/archtest_tools.json`；启动脚本只写入 `build/`。
 
 ## M/C 验证范围
 

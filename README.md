@@ -10,6 +10,29 @@ CPU 从 `0x30000000` 取指，程序和字符串通过 SPI 引脚读取。默认
 运行 `make asic-console` 使用带IO控制台，`make asic-test` 执行IO集成验收。
 接口、原厂模型及物理交接范围见 [芯片顶层说明](rtl/ASIC.md)。
 
+## RV32 开发目标
+
+新增处理器和 SoC 使用独立目标，默认控制台目标仍对应上面的基础 SoC。
+处理器为 RV32IMC_Zicsr_Zifencei、M 模式、Booth-Wallace 乘法和 Radix-4 SRT 除法。
+包含 64 KiB CX55 SRAM、优化 UART、spi_fast、机器定时器和中断。
+
+```sh
+make rv32-test rv32-vendor-test rv32-chip-test
+make -C ip/rv32_core core-test arch-test
+python3 sim/rv32/soc_synth.py
+python3 sim/rv32/soc_close.py
+python3 sim/rv32/soc_gate.py
+python3 sim/rv32/chip_synth.py
+python3 sim/rv32/chip_close.py
+```
+
+逻辑 filelist 为 `rtl/rv32_soc.f`，九个 N55 IO Cell 的芯片 filelist 为
+`rtl/rv32_chip.f`，综合顶层分别是 `rv32_soc` / `rv32_asic_top`。
+SRAM/IO 仿真模型需单独加载，不能作为综合 RTL。
+参考模型与官方架构测试的首次工具安装见 [核说明](ip/rv32_core/README.md)，
+地址映射、验证范围及流片阶段见 [实施计划](docs/RV32_PLAN.md)。
+当前后端输入和签核边界见 [RV32 后端交接](backend/rv32/README.md)。
+
 ## 运行
 
 需要 Verilator、C++17 编译器、GNU Make、Python 3 和支持 RV32E 的 RISC-V

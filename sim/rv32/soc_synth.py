@@ -38,6 +38,7 @@ def main():
             if line.startswith('-f '):read_list(ROOT/line[3:])
             elif line and not line.startswith(('+','#')):sources.append(ROOT/line)
     read_list(ROOT/'rtl/rv32_soc.f')
+    source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     (OUT/'abc.constr').write_text('set_driving_cell BUFX2H7R\nset_load 15\n')
     (OUT/'synth.ys').write_text('\n'.join([
         f'read_liberty -lib -ignore_miss_func {MTT}',
@@ -65,7 +66,8 @@ def main():
     (OUT/'bound.json').write_text(json.dumps(d))
     (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
     execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')
-    manifest={'sources':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
+    assert source_hashes=={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}, 'source changed during synthesis'
+    manifest={'sources':source_hashes,
               'macro_count':32,'bindings':bindings,'standard_cell_library':str(TT),'macro_library':str(MTT)}
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('SOC_SYNTH_PASS real_sram_macros=32',flush=True)

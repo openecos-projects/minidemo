@@ -1,4 +1,10 @@
+#ifdef ECOS_CHIP
+#include "Vrv32_asic_top.h"
+using Dut=Vrv32_asic_top;
+#else
 #include "Vrv32_soc.h"
+using Dut=Vrv32_soc;
+#endif
 #include "verilated.h"
 #include "../../sim/spi_flash_model.h"
 #include <cstdio>
@@ -30,7 +36,7 @@ int main(int argc,char**argv) {
         uint64_t tclqv=argc==3 ? std::stoull(argv[2]) : 6000;
         VerilatedContext context;
         context.commandArgs(argc,argv);
-        Vrv32_soc dut{&context};
+        Dut dut{&context};
         SpiFlash flash(argv[1]);
         Uart uart;
         std::string expected="hello ecos rv32\nSRAM and C PASS\nFlash PASS\nTimer and software IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
@@ -58,7 +64,20 @@ int main(int argc,char**argv) {
                 if(primed)dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();primed=true;
                 dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
-                dut.eval();context.timeInc(5000);
+                dut.eval();
+#ifdef ECOS_TIMED_SRAM
+                const uint64_t next_edge=context.time()+5000;
+                while(dut.eventsPending() && dut.nextTimeSlot()<next_edge) {
+                    context.time(dut.nextTimeSlot());
+                    dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
+                    dut.eval();
+                    dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
+                    dut.eval();
+                }
+                context.time(next_edge);
+#else
+                context.timeInc(5000);
+#endif
             }
             if(dut.reset)continue;
             if(dut.fault)throw std::runtime_error("CPU exception fault");

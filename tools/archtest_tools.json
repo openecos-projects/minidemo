@@ -1,0 +1,57 @@
+{
+  "act_revision": "ecaf47bdbbd0b68589e688b4e180f36169158798",
+  "ruby": "3.4.13",
+  "bundler": "4.1.0",
+  "downloads": [
+    {
+      "name": "sail",
+      "file": "build/sail/sail.tar.gz",
+      "url": "https://github.com/riscv/sail-riscv/releases/download/0.16/sail-riscv-Linux-x86_64.tar.gz",
+      "destination": "build/sail",
+      "strip_components": 1,
+      "sha256": "f9bb8a32b8f3eddbdf69b3a29d96dff4ba1e77f45877165e0478418367da6bee"
+    },
+    {
+      "name": "gcc",
+      "file": "build/tools-debs/xpack-riscv-none-elf-gcc-15.2.0-1-linux-x64.tar.gz",
+      "url": "https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v15.2.0-1/xpack-riscv-none-elf-gcc-15.2.0-1-linux-x64.tar.gz",
+      "destination": "build/gcc15",
+      "strip_components": 1,
+      "sha256": "aaaa8060c914851a3e5ee1ba82cc3d6f80972f90638a05c6e823a37557a33758"
+    },
+    {
+      "name": "mise",
+      "file": "build/tools-debs/mise.tar.gz",
+      "url": "https://github.com/jdx/mise/releases/download/v2026.11.0/mise-v2026.11.0-linux-x64.tar.gz",
+      "destination": "build/mise-tools",
+      "strip_components": 1,
+      "sha256": "cf48795ee2cb3f8822ba0ed4b45d729b791fe0c984baf6080ebb7b0c1ba23119"
+    },
+    {
+      "name": "uv",
+      "file": "build/tools-debs/uv.tar.gz",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz",
+      "destination": "build/act-tools/bin",
+      "strip_components": 1,
+      "sha256": "bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
+    }
+  ],
+  "udb_tools": {
+    "espresso": {
+      "version": "espresso-18f59c7",
+      "sha256": "26add5bb65251efd6c7a06e7b24aee03a78b73d0241f59241614067d70ec04a5"
+    },
+    "eqntott": {
+      "version": "eqntott-392759e",
+      "sha256": "27ae742d4899f30f208029be9f002218bffecea5392f457eda0c9a9871af3c84"
+    },
+    "must": {
+      "version": "must-17fa9f9",
+      "sha256": "48d7acabc49b73e9250412b1ce2e5b660fb136e43829a6d0729014fc3effcc1b"
+    },
+    "z3": {
+      "version": "z3-5.1.0",
+      "sha256": "af5dc9bf8b58fd9d4f870356759c2a8681fa2791ad3896a90367401988027c53"
+    }
+  }
+}

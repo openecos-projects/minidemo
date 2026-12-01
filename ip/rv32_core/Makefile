@@ -51,6 +51,15 @@ muldiv-test:
 	    $(CURDIR)/sim/muldiv_test.cpp > $(OUT)/muldiv_build.log 2>&1
 	$(OUT)/muldiv/Vrv32_muldiv
 
+arch-test:
+	mkdir -p $(OUT)/arch
+	python3 sim/build_manifest.py capture arch
+	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_core \
+	    -GRESET_PC=2147483648 --Mdir $(OUT)/arch -CFLAGS '-std=c++17' \
+	    rtl/*.sv $(CURDIR)/sim/arch_test.cpp > $(OUT)/arch_build.log 2>&1
+	python3 sim/build_manifest.py finish arch
+	cd $(ROOT) && python3 ip/rv32_core/sim/run_arch.py
+
 lint:
 	$(VERILATOR) --lint-only --assert -Wall --top-module rv32_core rtl/*.sv
 	$(VERILATOR) --lint-only -Wall --top-module rv32_decode rtl/rv32_decode.sv

@@ -48,7 +48,14 @@ module rv32_csr (
             12'hb82: read_data=minstret[63:32];
             12'hf11,12'hf12,12'hf14,12'hf15: read_data=0;
             12'hf13: read_data=1;
-            default: begin read_data=0; illegal=1; end
+            default: begin
+                read_data=0;
+                // Unimplemented machine HPM counters/event selectors are legal
+                // read-as-zero, write-ignored CSRs. User aliases are not exposed.
+                illegal=!((read_addr>=12'h323 && read_addr<=12'h33f) ||
+                          (read_addr>=12'hb03 && read_addr<=12'hb1f) ||
+                          (read_addr>=12'hb83 && read_addr<=12'hb9f));
+            end
         endcase
         if (read_addr[11:10]==2'b11 && access_write) illegal=1;
     end

@@ -73,9 +73,19 @@ def machine_program(seed):
             li(code,1,value)
             code += [csr(1,2,1,address),csr(2,3,0,address)]
     code += [csr(5,0,0,0x320)]
+    # All unimplemented machine HPM event/counter CSRs are legal RAZ/WI.
+    # Exercise both halves and all CSR update forms against independent Spike.
+    li(code,1,0xffffffff)
+    for address in [*range(0x323,0x340),*range(0xb03,0xb20),*range(0xb83,0xba0)]:
+        code += [csr(f3,2,1,address) for f3 in [1,2,3,5,6,7]]
+        code.append(csr(2,3,0,address))
     # Architectural exception handler advances mepc and counts recoveries in x26.
     code += [0x00000073,0xffffffff,i(3,4,2,28,1),s(2,28,5,2),i(3,4,2,0,0),
-             s(2,0,5,0),csr(1,0,1,0xf14),csr(2,1,0,0x777),0x00100073]
+             s(2,0,5,0),csr(1,0,1,0xf14),csr(2,1,0,0x777)]
+    # Neither Zicntr nor Zihpm is advertised: user aliases must trap.
+    code += [csr(2,1,0,address) for address in [0xc00,0xc01,0xc02,0xc80,0xc81,0xc82,
+              *range(0xc03,0xc20),*range(0xc83,0xca0)]]
+    code += [0x00100073]
     assert len(code)*4 < 0x2000
     code += [0]*(0x2000//4-len(code))
     code += [csr(2,20,0,0x342),csr(2,21,0,0x343),csr(2,22,0,0x341),
@@ -185,6 +195,16 @@ def main():
         filename=f'trap_{number}_{name}.bin'
         (args.out/filename).write_bytes(image)
         manifest.append({'seed':number+100,'image':filename,'image_bytes':len(image),'expected_trap':cause})
+    # Last halfword: a compressed breakpoint needs no following word; a 32-bit
+    # instruction must fault at the next halfword with the original mepc.
+    for low_half,cause in [(0x9002,3),(0x0013,1)]:
+        code=[i(0x13,rd,0,0,0) for rd in range(1,32)]
+        li(code,5,0x8003fffe);code += [i(0x67,0,0,5,0)]
+        image=bytearray(256*1024)
+        image[:len(code)*4]=b''.join(struct.pack('<I',v) for v in code)
+        image[-2:]=struct.pack('<H',low_half)
+        filename=f'fetch_end_{low_half:04x}.bin';(args.out/filename).write_bytes(image)
+        manifest.append({'seed':180+cause,'image':filename,'image_bytes':len(image),'expected_trap':cause})
     for seed in range(4):
         image=machine_program(seed)
         filename=f'machine_{seed}.bin'
