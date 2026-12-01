@@ -1,0 +1,74 @@
+{
+  "candidates": [
+    {
+      "tool": "sram",
+      "config": {
+        "words": 8192,
+        "bits": 32,
+        "mux": 8,
+        "vt": 2,
+        "lowPower": 0,
+        "redundancy": 0,
+        "wordWrite": 0,
+        "busFormat": 1,
+        "ring": "port"
+      }
+    },
+    {
+      "tool": "sram",
+      "config": {
+        "words": 4096,
+        "bits": 32,
+        "mux": 4,
+        "vt": 2,
+        "lowPower": 0,
+        "redundancy": 0,
+        "wordWrite": 0,
+        "busFormat": 1,
+        "ring": "port"
+      }
+    },
+    {
+      "tool": "sram",
+      "config": {
+        "words": 2048,
+        "bits": 32,
+        "mux": 8,
+        "vt": 2,
+        "lowPower": 0,
+        "redundancy": 0,
+        "wordWrite": 0,
+        "busFormat": 1,
+        "ring": "port"
+      }
+    },
+    {
+      "tool": "sram",
+      "config": {
+        "words": 1024,
+        "bits": 32,
+        "mux": 4,
+        "vt": 2,
+        "lowPower": 0,
+        "redundancy": 0,
+        "wordWrite": 0,
+        "busFormat": 1,
+        "ring": "port"
+      }
+    },
+    {
+      "tool": "sram",
+      "config": {
+        "words": 512,
+        "bits": 32,
+        "mux": 4,
+        "vt": 2,
+        "lowPower": 0,
+        "redundancy": 0,
+        "wordWrite": 0,
+        "busFormat": 1,
+        "ring": "port"
+      }
+    }
+  ]
+}

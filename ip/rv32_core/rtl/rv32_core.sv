@@ -1,0 +1,232 @@
+// S1 integer pipeline. Machine CSRs/interrupts and M/C are added in later stages.
+module rv32_core #(
+    parameter logic [31:0] RESET_PC = 32'h30000000,
+    parameter logic [31:0] TRAP_PC = 32'h00000000
+) (
+    input logic clk, reset,
+    output logic i_req_valid,
+    input logic i_req_ready,
+    output logic [31:0] i_req_addr,
+    input logic i_rsp_valid,
+    output logic i_rsp_ready,
+    input logic [31:0] i_rsp_data,
+    input logic i_rsp_error,
+    output logic d_req_valid,
+    input logic d_req_ready,
+    output logic [31:0] d_req_addr, d_req_wdata,
+    output logic d_req_write,
+    output logic [3:0] d_req_wstrb,
+    input logic d_rsp_valid,
+    output logic d_rsp_ready,
+    input logic [31:0] d_rsp_data,
+    input logic d_rsp_error,
+    output logic trace_valid,
+    output logic [63:0] trace_order,
+    output logic [31:0] trace_pc, trace_next_pc, trace_insn,
+    output logic [4:0] trace_rs1, trace_rs2, trace_rd,
+    output logic [31:0] trace_rs1_data, trace_rs2_data, trace_rd_data,
+    output logic trace_trap,
+    output logic [31:0] trace_cause, trace_tval,
+    output logic [31:0] trace_mem_addr, trace_mem_rdata, trace_mem_wdata,
+    output logic [3:0] trace_mem_rmask, trace_mem_wmask
+);
+    logic f_valid, f_ready, f_error, redirect;
+    logic [31:0] f_pc, f_insn, redirect_pc;
+    rv32_fetch #(.RESET_PC(RESET_PC)) fetch (
+        .clk(clk), .reset(reset), .redirect(redirect), .redirect_pc(redirect_pc),
+        .req_valid(i_req_valid), .req_ready(i_req_ready), .req_addr(i_req_addr),
+        .rsp_valid(i_rsp_valid), .rsp_ready(i_rsp_ready), .rsp_data(i_rsp_data), .rsp_error(i_rsp_error),
+        .inst_valid(f_valid), .inst_ready(f_ready), .inst_pc(f_pc), .inst_data(f_insn), .inst_error(f_error)
+    );
+
+    logic [4:0] dec_rs1, dec_rs2, dec_rd;
+    logic dec_use1, dec_use2, dec_write, dec_bimm;
+    logic [31:0] dec_imm;
+    logic [3:0] dec_alu;
+    logic [1:0] dec_asel;
+    logic dec_branch, dec_jal, dec_jalr, dec_load, dec_store;
+    logic dec_fence, dec_fencei, dec_ecall, dec_ebreak, dec_mret, dec_wfi, dec_csr, dec_illegal;
+    rv32_decode decode (
+        .insn(f_insn), .rs1(dec_rs1), .rs2(dec_rs2), .rd(dec_rd),
+        .use_rs1(dec_use1), .use_rs2(dec_use2), .rd_write(dec_write),
+        .immediate(dec_imm), .alu_op(dec_alu), .alu_a_sel(dec_asel), .alu_b_imm(dec_bimm),
+        .branch(dec_branch), .jal(dec_jal), .jalr(dec_jalr), .load_op(dec_load), .store_op(dec_store),
+        .fence(dec_fence), .fence_i(dec_fencei), .ecall(dec_ecall), .ebreak(dec_ebreak),
+        .mret(dec_mret), .wfi(dec_wfi), .csr(dec_csr), .illegal(dec_illegal)
+    );
+
+    logic x_valid, m_valid, w_valid;
+    logic [31:0] x_pc, x_insn, x_imm, x_r1, x_r2;
+    logic [4:0] x_rs1, x_rs2, x_rd;
+    logic x_write, x_bimm, x_branch, x_jal, x_jalr, x_load, x_store;
+    logic x_fencei, x_ecall, x_ebreak, x_illegal, x_ifault;
+    logic [3:0] x_aluop;
+    logic [1:0] x_asel;
+    logic [31:0] m_pc, m_insn, m_nextpc, m_result, m_r1, m_r2;
+    logic [4:0] m_rs1, m_rs2, m_rd;
+    logic m_write, m_load, m_store, m_trap, m_sent;
+    logic [31:0] m_cause, m_tval, m_wdata;
+    logic [3:0] m_mask;
+    logic [31:0] w_result;
+    logic [4:0] w_rd;
+    logic w_write, w_trap;
+    logic [31:0] rf_r1, rf_r2;
+    wire wb_enable = w_valid && w_write && !w_trap && !reset;
+    rv32_regfile regfile (
+        .clk(clk), .write_enable(wb_enable), .write_addr(w_rd), .write_data(w_result),
+        .read_addr1(dec_rs1), .read_addr2(dec_rs2), .read_data1(rf_r1), .read_data2(rf_r2)
+    );
+
+    wire m_memory = (m_load || m_store) && !m_trap;
+    wire m_response = m_sent && d_rsp_valid;
+    wire m_done = !m_memory || m_response;
+    wire m_fire = m_valid && m_done;
+    wire m_ready = !m_valid || m_done;
+    wire m_access_fault = m_memory && m_response && d_rsp_error;
+    wire m_exception = m_trap || m_access_fault;
+    wire trap_fire = m_fire && m_exception;
+    wire [31:0] m_final_cause = m_access_fault ? (m_store ? 32'd7 : 32'd5) : m_cause;
+    wire [31:0] m_final_tval = m_access_fault ? m_result : m_tval;
+    wire [15:0] shifted_load = 16'(d_rsp_data >> {m_result[1:0],3'b0});
+    logic [31:0] load_value;
+    always_comb begin
+        case (m_insn[14:12])
+            3'b000: load_value={{24{shifted_load[7]}},shifted_load[7:0]};
+            3'b001: load_value={{16{shifted_load[15]}},shifted_load[15:0]};
+            3'b100: load_value={24'b0,shifted_load[7:0]};
+            3'b101: load_value={16'b0,shifted_load[15:0]};
+            default: load_value=d_rsp_data;
+        endcase
+    end
+    wire [31:0] m_value = m_load ? load_value : m_result;
+    assign d_req_valid = !reset && m_valid && m_memory && !m_sent;
+    assign d_req_addr = {m_result[31:2],2'b0};
+    assign d_req_write = m_store;
+    assign d_req_wdata = m_wdata;
+    assign d_req_wstrb = m_store ? m_mask : 4'b0;
+    assign d_rsp_ready = !reset && m_valid && m_memory && m_sent;
+
+    logic [31:0] x_src1, x_src2;
+    always_comb begin
+        x_src1=x_rs1==0 ? 32'b0 : x_r1;
+        x_src2=x_rs2==0 ? 32'b0 : x_r2;
+        if (wb_enable && w_rd!=0) begin
+            if (x_rs1==w_rd) x_src1=w_result;
+            if (x_rs2==w_rd) x_src2=w_result;
+        end
+        if (m_valid && m_write && m_rd!=0 && m_done && !m_exception) begin
+            if (x_rs1==m_rd) x_src1=m_value;
+            if (x_rs2==m_rd) x_src2=m_value;
+        end
+    end
+    wire [31:0] alu_a = x_asel==2 ? 32'b0 : x_asel==1 ? x_pc : x_src1;
+    wire [31:0] alu_b = x_bimm ? x_imm : x_src2;
+    logic [31:0] alu_result;
+    rv32_alu alu (.a(alu_a), .b(alu_b), .op(x_aluop), .result(alu_result));
+    logic branch_taken;
+    always_comb begin
+        case (x_insn[14:12])
+            0: branch_taken=x_src1==x_src2;
+            1: branch_taken=x_src1!=x_src2;
+            4: branch_taken=$signed(x_src1)<$signed(x_src2);
+            5: branch_taken=$signed(x_src1)>=$signed(x_src2);
+            6: branch_taken=x_src1<x_src2;
+            7: branch_taken=x_src1>=x_src2;
+            default: branch_taken=0;
+        endcase
+    end
+    wire taken = x_jal || x_jalr || (x_branch && branch_taken);
+    wire [31:0] target_sum = (x_jalr ? x_src1 : x_pc) + x_imm;
+    wire [31:0] target = x_jalr ? {target_sum[31:1],1'b0} : target_sum;
+    wire [31:0] sequential_pc = x_pc+4;
+    wire [31:0] x_result = x_jal || x_jalr ? sequential_pc : alu_result;
+    wire [31:0] x_nextpc = taken ? target : sequential_pc;
+    wire mem_misaligned = (x_load || x_store) &&
+        ((x_insn[13:12]==1 && alu_result[0]) || (x_insn[13:12]==2 && alu_result[1:0]!=0));
+    logic x_trap;
+    logic [31:0] x_cause, x_tval;
+    always_comb begin
+        x_trap=1; x_cause=0; x_tval=0;
+        if (x_ifault) begin x_cause=1; x_tval=x_pc; end
+        else if (x_illegal) begin x_cause=2; x_tval=x_insn; end
+        else if (x_ebreak) begin x_cause=3; x_tval=x_pc; end
+        else if (x_ecall) begin x_cause=11; end
+        else if (taken && target[1:0]!=0) begin x_cause=0; x_tval=target; end
+        else if (mem_misaligned) begin x_cause=x_store ? 32'd6 : 32'd4; x_tval=alu_result; end
+        else x_trap=0;
+    end
+    wire x_ready = !x_valid || m_ready;
+    wire x_fire = x_valid && m_ready && !trap_fire;
+    wire x_redirect = x_fire && !x_trap && (taken || x_fencei);
+    assign redirect = trap_fire || x_redirect;
+    assign redirect_pc = trap_fire ? TRAP_PC : x_nextpc;
+    assign f_ready = x_ready && !redirect && !reset;
+    logic [3:0] access_mask;
+    always_comb begin
+        case (x_insn[13:12])
+            0: access_mask=4'b0001 << alu_result[1:0];
+            1: access_mask=4'b0011 << alu_result[1:0];
+            default: access_mask=4'b1111;
+        endcase
+    end
+
+    assign trace_valid = w_valid && !reset;
+    assign trace_rd = w_write && !w_trap ? w_rd : 5'b0;
+    assign trace_rd_data = trace_rd==0 ? 32'b0 : w_result;
+    assign trace_trap = w_trap;
+    always_ff @(posedge clk) begin
+        if (reset) begin
+            x_valid<=0; m_valid<=0; w_valid<=0; m_sent<=0;
+            trace_order<=0;
+        end else begin
+            if (w_valid) trace_order<=trace_order+1;
+            w_valid<=m_fire;
+            if (m_fire) begin
+                w_result<=m_value; w_rd<=m_rd; w_write<=m_write; w_trap<=m_exception;
+                trace_pc<=m_pc; trace_insn<=m_insn;
+                trace_next_pc<=m_exception ? TRAP_PC : m_nextpc;
+                trace_rs1<=m_rs1; trace_rs2<=m_rs2;
+                trace_rs1_data<=m_r1; trace_rs2_data<=m_r2;
+                trace_cause<=m_exception ? m_final_cause : 32'b0;
+                trace_tval<=m_exception ? m_final_tval : 32'b0;
+                trace_mem_addr<={m_result[31:2],2'b0};
+                trace_mem_rdata<=d_rsp_data; trace_mem_wdata<=m_wdata;
+                trace_mem_rmask<=m_load && !m_exception ? m_mask : 4'b0;
+                trace_mem_wmask<=m_store && !m_exception ? m_mask : 4'b0;
+            end
+            if (m_ready) begin
+                m_valid<=x_valid && !trap_fire;
+                m_sent<=0;
+                if (x_fire) begin
+                    m_pc<=x_pc; m_insn<=x_insn; m_nextpc<=x_nextpc; m_result<=x_result;
+                    m_rs1<=x_rs1; m_rs2<=x_rs2; m_rd<=x_rd; m_write<=x_write;
+                    m_r1<=x_src1; m_r2<=x_src2;
+                    m_load<=x_load; m_store<=x_store; m_trap<=x_trap;
+                    m_cause<=x_cause; m_tval<=x_tval;
+                    m_wdata<=x_src2 << {alu_result[1:0],3'b0}; m_mask<=access_mask;
+                end
+            end else if (d_req_valid && d_req_ready) m_sent<=1;
+            if (redirect) x_valid<=0;
+            else if (x_ready) begin
+                x_valid<=f_valid;
+                if (f_valid) begin
+                    x_pc<=f_pc; x_insn<=f_insn; x_ifault<=f_error;
+                    x_rs1<=dec_rs1; x_rs2<=dec_rs2; x_rd<=dec_rd;
+                    x_r1<=wb_enable && w_rd!=0 && dec_rs1==w_rd ? w_result : rf_r1;
+                    x_r2<=wb_enable && w_rd!=0 && dec_rs2==w_rd ? w_result : rf_r2;
+                    x_imm<=dec_imm; x_aluop<=dec_alu; x_asel<=dec_asel; x_bimm<=dec_bimm;
+                    x_write<=dec_write; x_branch<=dec_branch; x_jal<=dec_jal; x_jalr<=dec_jalr;
+                    x_load<=dec_load; x_store<=dec_store; x_fencei<=dec_fencei;
+                    x_ecall<=dec_ecall; x_ebreak<=dec_ebreak;
+                    x_illegal<=dec_illegal || dec_csr || dec_mret || dec_wfi;
+                end
+            end else if (x_valid) begin
+                // Retain bypassed values when their producer leaves WB during a stall.
+                x_r1<=x_src1; x_r2<=x_src2;
+            end
+        end
+    end
+    // Decoder source-use flags determine zero register indices; FENCE needs no
+    // additional action because all memory operations complete in program order.
+    wire unused_decode = &{1'b0,dec_use1,dec_use2,dec_fence};
+endmodule
