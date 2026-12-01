@@ -1,0 +1,10 @@
++incdir+rtl
+rtl/raminfr.v
+rtl/uart_apb.v
+rtl/uart_ip.sv
+rtl/uart_receiver.v
+rtl/uart_regs.v
+rtl/uart_rfifo.v
+rtl/uart_sync_flops.v
+rtl/uart_tfifo.v
+rtl/uart_transmitter.v

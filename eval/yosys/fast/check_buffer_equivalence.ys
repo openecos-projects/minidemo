@@ -1,0 +1,13 @@
+read_verilog build/vendor_flash/cx55_functional.v
+read_verilog eval/yosys/out/fast_read_final/mapped_netlist.v
+rename spi_flash gold
+read_verilog eval/yosys/out/fast_read_io/mapped_netlist.v
+rename spi_flash gate
+proc
+flatten gold gate
+clk2fflogic
+opt_clean
+equiv_make gold gate equiv
+hierarchy -top equiv
+equiv_simple
+equiv_status -assert

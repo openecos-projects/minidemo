@@ -1,0 +1,10 @@
+port,direction,macro_instance,cell,OE,IE,CS,PU,PD,DS0,DS1
+clk,input,u_clk_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,0,1,1,0,0,0,1
+reset,input,u_reset_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,0,1,0,0,0,0,1
+uart_rx,input,u_uart_rx_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,0,1,1,0,0,0,1
+spi_miso,input,u_spi_miso_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,0,1,1,0,0,0,1
+uart_tx,output,u_uart_tx_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,1,0,1,0,0,0,1
+spi_cs_n,output,u_spi_cs_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,1,0,1,0,0,0,1
+spi_sck,output,u_spi_sck_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,1,0,1,0,0,0,1
+spi_mosi,output,u_spi_mosi_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,1,0,1,0,0,0,1
+fault,output,u_fault_pad/u_P65_1233_PBMUX,P65_1233_PBMUX,1,0,1,0,0,0,1

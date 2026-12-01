@@ -1,0 +1,3 @@
+`verilator_config
+// Retained UART casex behavior is covered by the standalone UART regression.
+lint_off -rule CASEX -file "*ip/uart/rtl/uart_transmitter.v"

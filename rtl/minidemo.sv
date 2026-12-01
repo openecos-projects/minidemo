@@ -1,5 +1,5 @@
 // Native CPU pulse requests -> APB setup/access cycles. No MemBridge or AXI.
-// Unmodified ECOS_SoC1 old_ip UART and SPI Flash controller.
+// Optimized reusable UART and the local spi_fast flash reader.
 module minidemo (
     input  logic clk,
     input  logic reset,
@@ -50,7 +50,7 @@ module minidemo (
     wire [31:0] prdata = target_uart ? uart_rdata : flash_rdata;
     assign spi_cs_n = flash_cs[0];
 
-    uart_apb uart (
+    uart_opt_uart_apb uart (
         .resetn(!reset), .clk(clk),
         .in_psel(uart_psel), .in_penable(penable), .in_pprot(3'b0),
         .in_pready(uart_ready), .in_pslverr(uart_error),

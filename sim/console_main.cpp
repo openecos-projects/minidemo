@@ -1,7 +1,7 @@
 #include "Vminidemo.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
-#include "spi_flash_model.h"
+#include "../eval/soc_compare/sim/spi_flash_model.h"
 #include <csignal>
 #include <cctype>
 #include <fcntl.h>

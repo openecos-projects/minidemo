@@ -1,0 +1,5 @@
+`verilator_config
+// Legacy casex behavior retained and covered by standalone UART regression.
+lint_off -rule CASEX -file "*ip/uart/rtl/uart_transmitter.v"
+// CPU sync reset and peripheral async reset share the explicit top reset.
+lint_off -rule SYNCASYNCNET -file "*soc_compare/rtl/*"

@@ -1,67 +1,93 @@
-# minidemo — 初始 old_ip 版本
+# minidemo
 
-可独立运行的最小 Flash 启动 SoC：`ysyx_25010028` CPU、原版 `old_ip/uart`
-和原版 `old_ip/spi`。CPU 和两个 IP 均逐字节保留 ECOS_SoC1 的内容。
-顶层使用简单请求接口连接 APB，无 MemBridge、cache、片上 RAM 或 Boot ROM。
+可综合的最小 Flash 启动 SoC。默认集成为 `ysyx_25010028` CPU、`ip/uart` 中的
+`uart_opt_uart_apb` 和 `spi_fast` 只读控制器，无 MemBridge、AXI、cache、片上 RAM 或 Boot ROM。
+CPU 从 `0x30000000` 取指，程序和字符串通过 SPI 引脚读取。默认运行串口控制台，
+支持帮助、系统信息、回显、Flash页查看和自检；另保留hello示例。
 
-本目录包含 RTL、软件和 Verilator 仿真；不包含后端流程和约束。
-所有工程文件均在本目录内，构建不依赖其他工程 的源码或构建产物。
+芯片信号顶层为 [rtl/asic_top.sv](rtl/asic_top.sv)，包含9个CX55 N55 IO cell及外部复位同步释放。
+芯片filelist为 [rtl/filelist.f](rtl/filelist.f)，内部逻辑核filelist为 `rtl/core.f`。
+运行 `make asic-console` 使用带IO控制台，`make asic-test` 执行IO集成验收。
+接口、原厂模型及物理交接范围见 [芯片顶层说明](rtl/ASIC.md)。
 
 ## 运行
 
-需要 Verilator、C++17 编译器、GNU Make、Python 3，以及支持 RV32E 的
-RISC-V GCC/binutils。可用 `CROSS_COMPILE` 指定交叉编译器前缀。
-在本目录执行：
+需要 Verilator、C++17 编译器、GNU Make、Python 3 和支持 RV32E 的 RISC-V
+GCC/binutils。交叉编译器可通过 `CROSS_COMPILE` 指定。
 
 ```sh
-make run             # 交互式控制台，q/Q 退出
-make console-demo    # 自动演示
-make hello           # 输出 hello ecos
+make run
+make console UART_DIV=864 CONSOLE_HALF_PS=5000
+make console-demo
+make console-test
+make hello
+make hello SPI_VARIANT=legacy
 make lint
-make test            # 原文件哈希及 hello 集成回归
-make soc-test        # CPU/MMIO、收发、复位和失败路径
-make console-test    # 完整控制台回归
-make trace           # hello 的 VCD 波形
+make test
+make soc-test
+make trace
 ```
 
-默认仿真 SYS=50 MHz、SPI=25 MHz，UART 为 8N1、DLL=27、DLM=0，约115741 baud。
-`UART_DIV=432` 表示每位系统周期数，须为16的正整数倍。
-控制台镜像是 `build/console.bin`，hello 镜像是 `build/hello.bin`；均从 Flash 偏移0加载。
-`make clean` 只删除本目录的 `build/`。
+`make run` 默认启动交互终端，主提示符输入q/Q退出，Ctrl-]可强制退出。默认SYS50MHz/SPI25MHz，UART每位432个SYS周期，
+DLL=27、DLM=0，约115741 baud。第二条命令使用推荐的SYS100MHz/SPI50MHz，DLL=54。
+控制台命令、输入节奏及固件说明见 [控制台说明](sw/CONSOLE.md)。
+`UART_DIV` 表示每位系统周期数，必须是16的正整数倍，最大1048560。
+`SPI_VARIANT=legacy` 选择原old_ip SPI/Flash，UART仍为优化版；保守推荐SYS50MHz/SPI25MHz。
 
-## 文件与接口
+控制台镜像为 `build/console.bin`，仿真器为 `build/console_obj_fast/Vminidemo`。
+hello仿真器位于 `build/obj_dir_fast/Vminidemo` 或 `build/obj_dir_legacy/Vminidemo`。
+`--flash` 指定镜像，`--trace` 指定VCD，`--expect` 指定不含换行的期望字符串，
+`--max-cycles` 设置超时。成功返回0，协议、数据、停止位、总线或超时错误返回非零。
+完整输出后继续观察12个位周期，以检测额外字符。
 
-- [rtl/filelist.f](rtl/filelist.f)：项目文件列表，路径相对此目录，按 SystemVerilog 读取。
-- [rtl/minidemo.sv](rtl/minidemo.sv)：顶层 `minidemo`，端口为时钟、复位、UART、SPI和fault。
-- [rtl/vendor](rtl/vendor/README.md)：CPU和原版IP，附SHA-256清单。
-- [sw](sw/CONSOLE.md)：hello与控制台源码、链接脚本、常量生成器和指令检查脚本。
-- `sim/`：引脚级Flash模型、UART驱动与解码、交互终端和回归脚本。
+## 接口与地址
 
-原版 `uart_apb.v` 已通过 include 引入其内部模块，filelist 不重复列入这些模块。
-Flash接口只连接CS0，IRQ未接入CPU；UART modem输入在原版封装内固定。
+内部逻辑顶层为 [rtl/minidemo.sv](rtl/minidemo.sv)，端口包括clk、reset、UART RX/TX、
+SPI CS/SCK/MOSI/MISO和fault。只连接CS0，外设IRQ未接入CPU。
 
-| 地址 | 功能 | CPU访问 |
+| 地址 | 用途 | 访问 |
 |---|---|---|
-| 0x30000000..0x30ffffff | Flash映射读 | 取指、LBU、对齐LW |
-| 0x10000000..0x10000007 | UART寄存器 | LBU、SB |
+| 0x30000000..0x30ffffff | Flash映射读 | IFU取指；LSU LBU或对齐LW；禁止写入 |
+| 0x10000000..0x10000007 | UART字节寄存器 | LBU/SB |
 
-Flash映射读使用Mode0、MSB first、`0x03`、24位地址，每次读取一个32位字，
-SCK为SYS/2。本SoC没有开放通用SPI命令CSR或Flash写入窗口。
-顶层锁存CPU请求，执行APB SETUP/ACCESS，等待PREADY后返回响应；非法访问置位fault。
+CPU使用单周期请求脉冲。顶层锁存地址和数据，执行APB SETUP/ACCESS，等待PREADY，
+再返回单周期响应；最多一个事务在途。非法地址、宽度、对齐或请求置位fault。
 
-CPU只有16个通用寄存器，支持ADDI、JALR、LW、SW、ADD、LUI、SB、LBU、CSRRS、CSRRW，
-并非完整RV32E实现。软件仅使用支持的指令，无栈和可写全局变量，不使用指令转换层。
+`spi_fast` 使用Mode0、MSB first、0x0B、24位地址、8个dummy clocks，SCK=PCLK/2。
+连续+4地址保持CS，每个字仍实际接收32个串行数据位。Flash必须已上电可读，
+器件dummy配置须匹配，HOLD/WP保持非激活；控制器不执行Flash配置初始化。
+`legacy` 使用0x03逐字读取。两个集成配置均不开放通用SPI命令CSR。
 
-## 验证
+UART寄存器按字节偏移0..7访问。DLAB选择DLL/DLM；其余为RBR/THR、IER、IIR/FCR、
+LCR、MCR、LSR、MSR、SCR。MCR读回为0。TX/RX FIFO各16字节；控制台轮询状态发送。
+THR写完成不代表串行发送完成。
 
-`make lint` 直接读取交付的filelist。`make test` 检查原文件哈希、启动输出、
-修改Flash数据、输出不匹配、非法地址、超时和缺失镜像。
-`make soc-test` 另检查UART寄存器、外部接收、内部回环、传输中复位，
-以及Flash模型对超频的拒绝；结果位于 `build/soc_tests/rtl/results.json`。
-`make console-test` 检查全部命令、16个数据页、自检、异常输入及退出后复位重启；
-结果位于 `build/console_tests/rtl_432_10000/results.json`。
+CPU有16个通用寄存器，支持ADDI、JALR、LW、SW、ADD、LUI、SB、LBU、CSRRS、CSRRW，
+不支持完整RV32E指令集。固件仅使用支持的子集，无栈、无可写全局变量、无指令转换层。
+[sw/hello.S](sw/hello.S)和[sw/link.ld](sw/link.ld)分别定义程序与Flash布局。
 
-仿真通过SPI和UART引脚交互。Flash模型检查命令、地址、数据、CS/SCK/MOSI时序及完整传输，
-并按命令限制读取频率；只在外部reset有效时允许取消当前读。
-Verilator使用 `--no-timing`，忽略原IP的赋值延迟；经审核的原版告警见 `sim/vendor.vlt`。
-这些检查属于RTL功能集成验证。
+## 独立IP与实现配置
+
+- [通用单线SPI Flash IP](ip/spi_flash/README.md)：可配置映射读、全双工命令和软件驱动。
+- [UART IP](ip/uart/README.md)：APB UART、IRQ和可选modem接口。
+- [SoC配置](eval/soc_compare/README.md)：可复现的外设集成配置及各配置适用条件。
+- [整机约束](backend/REPORT.md)：默认SoC的综合、STA约束和验证结果。
+- [导入RTL来源](rtl/vendor/README.md)：源文件与SHA-256清单。
+
+## 验证范围
+
+`make test` 检查导入文件哈希、启动输出、Flash数据变化和失败路径；它是集成回归。
+`make soc-test` 使用默认顶层运行UART寄存器、外部接收、回环及传输中复位等整机回归。
+运行 `python3 backend/evaluate.py` 后，`make soc-gate-test` 对当前CX55网表执行相同检查。
+`make acceptance-test` 运行spi_fast的严格引脚模型、N25Q模型、复位、映射等价、
+SDF包络、STA及默认控制台RTL/门级回归，范围见[spi_fast验收说明](sim/acceptance/REPORT.md)
+和[控制台说明](sw/CONSOLE.md)。
+独立IP的完整回归和结果分别见其VALIDATION.md。
+
+Verilator使用 `--no-timing`，不模拟原IP的赋值延迟；已审核告警按文件列在
+[sim/vendor.vlt](sim/vendor.vlt)。厂商模型来源及其时序封装见
+[N25Q模型说明](sim/vendor/n25q/README.md)。门级功能检查、STA及SDF实验的覆盖范围
+分别记录，均不等同于CTS、布局布线寄生或实板签核。
+
+默认SoC的reset须由外部提供干净、相对SYS同步的信号，并满足SDC约定。
+spi_fast在复位期间要求PCLK持续运行，按时钟边沿停止串行输出并执行恢复等待。

@@ -22,13 +22,6 @@ static_assert(UART_CLKS_PER_BIT >= 16 && UART_CLKS_PER_BIT <= 16 * 65535 &&
 
 #include "spi_flash_model.h"
 
-static std::string unhex(const std::string& s) {
-    if(s.size()%2) throw std::runtime_error("odd hex length");
-    std::string r;
-    for(size_t i=0;i<s.size();i+=2) r+=char(std::stoul(s.substr(i,2),nullptr,16));
-    return r;
-}
-
 // Sample UART at each bit's midpoint, including start and stop bits.
 class UartReceiver {
     int stage = -1;
@@ -64,8 +57,7 @@ public:
 
 int main(int argc, char** argv) {
     try {
-        std::string flash_path = "build/hello.bin", trace_path, rx_bytes;
-        uint64_t rx_at=15000, reset_at=0;
+        std::string flash_path = "build/hello.bin", trace_path;
         std::string expected = "hello ecos\n";
         uint64_t max_cycles = 1000000;
         uint64_t half_period_ps = 10000;
@@ -81,10 +73,6 @@ int main(int argc, char** argv) {
             if (i + 1 == argc) throw std::runtime_error("missing value for " + arg);
             const std::string value = argv[++i];
             if (arg == "--flash") flash_path = value;
-            else if (arg == "--expect-hex") expected = unhex(value);
-            else if (arg == "--rx-hex") rx_bytes = unhex(value);
-            else if (arg == "--rx-at") rx_at = std::stoull(value);
-            else if (arg == "--reset-at") reset_at = std::stoull(value);
             else if (arg == "--trace") trace_path = value;
             else if (arg == "--expect") expected = value + "\n";
             else if (arg == "--max-cycles") max_cycles = std::stoull(value);
@@ -115,18 +103,7 @@ int main(int argc, char** argv) {
         uint64_t cycle = 0;
         bool design_primed = false;
         for (; cycle < max_cycles && !context.gotFinish(); ++cycle) {
-            dut.reset = cycle < 8 || (reset_at && cycle>=reset_at && cycle<reset_at+8);
-            if(dut.reset) {uart=UartReceiver{};complete_cycle=0;}
-            flash.allow_reset_abort=dut.reset;
-            dut.uart_rx=1;
-            if(cycle>=rx_at) {
-                uint64_t offset=cycle-rx_at, frame=offset/(12*UART_CLKS_PER_BIT);
-                unsigned bit=(offset%(12*UART_CLKS_PER_BIT))/UART_CLKS_PER_BIT;
-                if(frame<rx_bytes.size()) {
-                    if(bit==0) dut.uart_rx=0;
-                    else if(bit<=8) dut.uart_rx=(uint8_t(rx_bytes[frame])>>(bit-1))&1;
-                }
-            }
+            dut.reset = cycle < 8;
             for (unsigned phase = 0; phase < 2; ++phase) {
                 dut.clk = phase;
                 if (design_primed)
@@ -166,7 +143,7 @@ int main(int argc, char** argv) {
         std::cerr << "PASS: UART matched; " << flash.reads << " SPI words in "
                   << flash.commands << " commands, "
                   << sequential_commands << " adjacent sequential commands, "
-                  << cycle + 1 << " cycles; UART complete=" << complete_cycle+1 << "; first flash address = 0x0\n";
+                  << cycle + 1 << " cycles; first flash address = 0x0\n";
         return 0;
     } catch (const std::exception& error) {
         std::cerr << "\nFAIL: " << error.what() << '\n';

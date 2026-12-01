@@ -1,0 +1,257 @@
+module tc_io_xtl_pad (
+    input  logic xi_pad,
+    output logic xo_pad,
+    input  logic en,
+    output logic clk
+);
+`ifdef PDK_BEHAV
+  assign clk    = en ? xi_pad : 1'b0;
+  assign xo_pad = xi_pad;
+
+`elsif PDK_IHP130
+  wire s_xi_pad;
+  assign s_xi_pad = xi_pad;
+  (* keep *) (* dont_touch = "true" *)
+  sg13g2_IOPadIn u_sg13g2_IOPadIn (
+      .pad(s_xi_pad),
+      .p2c(clk)
+  );
+  assign xo_pad = xi_pad;
+
+`elsif PDK_S110
+  (* keep *) (* dont_touch = "true" *)
+  PXWE1W u_PXWE1W (
+      .E   (en),
+      .XIN (xi_pad),
+      .XOUT(xo_pad),
+      .XC  (clk)
+  );
+
+`elsif PDK_S55
+  (* keep *) (* dont_touch = "true" *)
+  P65_1233_PWE u_P65_1233_PWE (
+      .E   (en),
+      .XIN (xi_pad),
+      .XOUT(xo_pad),
+      .XC  (clk)
+  );
+
+`elsif PDK_CX55
+  (* keep *) (* dont_touch = "true" *)
+  P65_1233_PWE u_P65_1233_PWE (
+      .E   (en),
+      .XIN (xi_pad),
+      .XOUT(xo_pad),
+      .XC  (clk)
+  );
+
+`elsif PDK_CX55_CDG
+  (* keep *) (* dont_touch = "true" *)
+  POSCXFR u_POSCXFR (
+      .E   (en),
+      .XIN (xi_pad),
+      .XOUT(xo_pad),
+      .XC  (clk)
+  );
+`endif
+
+endmodule
+
+module tc_io_in_pad (
+    inout  logic pad,
+    output logic p2c
+);
+
+`ifdef PDK_BEHAV
+  assign p2c = pad;
+
+`elsif PDK_IHP130
+  (* keep *) (* dont_touch = "true" *)
+  sg13g2_IOPadIn u_sg13g2_IOPadIn (
+      .pad(pad),
+      .p2c(p2c)
+  );
+`endif
+endmodule
+
+module tc_io_out_pad (
+    inout wire  pad,
+    input logic c2p
+);
+
+`ifdef PDK_BEHAV
+  assign pad = c2p;
+
+`elsif PDK_IHP130
+  (* keep *) (* dont_touch = "true" *)
+  sg13g2_IOPadOut4mA u_sg13g2_IOPadOut4mA (
+      .pad(pad),
+      .c2p(c2p)
+  );
+`endif
+endmodule
+
+module tc_io_tri_pad (
+    inout  wire  pad,
+    input  logic c2p,
+    input  logic c2p_en,
+    output logic p2c
+);
+
+`ifdef PDK_BEHAV
+  assign pad = c2p_en ? c2p : 1'bz;
+  assign p2c = pad;
+
+`elsif PDK_IHP130
+  (* keep *) (* dont_touch = "true" *)
+  sg13g2_IOPadInOut4mA u_sg13g2_IOPadInOut4mA (
+      .pad   (pad),
+      .c2p   (c2p),
+      .c2p_en(c2p_en),
+      .p2c   (p2c)
+  );
+
+`elsif PDK_S110
+  (* keep *) (* dont_touch = "true" *)
+  PB4W u_PB4W (
+      .OEN(~c2p_en),
+      .I  (c2p),
+      .PAD(pad),
+      .C  (p2c)
+  );
+
+`elsif PDK_S55
+  (* keep *) (* dont_touch = "true" *)
+  P65_1233_PBMUX u_P65_1233_PBMUX (
+      .C  (p2c),
+      .A  (),
+      .PAD(pad),
+      .IE (~c2p_en),
+      .CS (1'b1), // 1: CMOS 0: SCHMI
+      .I  (c2p),
+      .OE (c2p_en),
+      .OD (1'b0),
+      .PU (1'b0),
+      .PD (1'b0),
+      .DS0(1'b0),
+      .DS1(1'b1) // 8mA
+  );
+
+`elsif PDK_CX55
+  (* keep *) (* dont_touch = "true" *)
+  P65_1233_PBMUX u_P65_1233_PBMUX (
+      .C  (p2c),
+      .A  (),
+      .PAD(pad),
+      .IE (~c2p_en),
+      .CS (1'b1), // 1: CMOS 0: SCHMI
+      .I  (c2p),
+      .OE (c2p_en),
+      .OD (1'b0),
+      .PU (1'b0),
+      .PD (1'b0),
+      .DS0(1'b0),
+      .DS1(1'b1) // 8mA
+  );
+
+`elsif PDK_CX55_CDG
+  (* keep *) (* dont_touch = "true" *)
+  PDBSDU u_PDBSDU (
+      .PAD(pad),
+      .OE (c2p_en),
+      .PU (1'b0),
+      .PD (1'b0),
+      .A  (c2p),
+      .S0 (1'b1),
+      .S1 (1'b1),
+      .S2 (1'b0),  // S2:S1:S0 = 3'b011, 8mA drive setting
+      .C  (p2c),
+      .IE (~c2p_en),
+      .ST (1'b0)
+  );
+`endif
+
+endmodule
+
+
+module tc_io_tri_schmitt_pad (
+    inout  wire  pad,
+    input  logic c2p,
+    input  logic c2p_en,
+    output logic p2c
+);
+
+`ifdef PDK_BEHAV
+  assign pad = c2p_en ? c2p : 1'bz;
+  assign p2c = pad;
+
+`elsif PDK_IHP130
+  (* keep *) (* dont_touch = "true" *)
+  sg13g2_IOPadInOut4mA u_sg13g2_IOPadInOut4mA (
+      .pad   (pad),
+      .c2p   (c2p),
+      .c2p_en(c2p_en),
+      .p2c   (p2c)
+  );
+
+`elsif PDK_S110
+  (* keep *) (* dont_touch = "true" *)
+  PBS4W u_PBS4W (
+      .OEN(~c2p_en),
+      .I  (c2p),
+      .PAD(pad),
+      .C  (p2c)
+  );
+
+`elsif PDK_S55
+  (* keep *) (* dont_touch = "true" *)
+  P65_1233_PBMUX u_P65_1233_PBMUX (
+      .C  (p2c),
+      .A  (),
+      .PAD(pad),
+      .IE (~c2p_en),
+      .CS (1'b0), // 1: CMOS 0: SCHMI
+      .I  (c2p),
+      .OE (c2p_en),
+      .OD (1'b0),
+      .PU (1'b0),
+      .PD (1'b0),
+      .DS0(1'b0),
+      .DS1(1'b1) // 8mA
+  );
+
+`elsif PDK_CX55
+  (* keep *) (* dont_touch = "true" *)
+  P65_1233_PBMUX u_P65_1233_PBMUX (
+      .C  (p2c),
+      .A  (),
+      .PAD(pad),
+      .IE (~c2p_en),
+      .CS (1'b0), // 1: CMOS 0: SCHMI
+      .I  (c2p),
+      .OE (c2p_en),
+      .OD (1'b0),
+      .PU (1'b0),
+      .PD (1'b0),
+      .DS0(1'b0),
+      .DS1(1'b1) // 8mA
+  );
+
+`elsif PDK_CX55_CDG
+  (* keep *) (* dont_touch = "true" *)
+  PDBSDU u_PDBSDU (
+      .PAD(pad),
+      .OE (c2p_en),
+      .PU (1'b0),
+      .PD (1'b0),
+      .A  (c2p),
+      .S0 (1'b1),
+      .S1 (1'b1),
+      .S2 (1'b0),  // S2:S1:S0 = 3'b011, 8mA drive setting
+      .C  (p2c),
+      .IE (~c2p_en),
+      .ST (1'b1)
+  );
+`endif
+
+endmodule

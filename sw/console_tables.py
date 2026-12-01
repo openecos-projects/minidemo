@@ -24,8 +24,8 @@ text('help_text', 'h  Help\r\ni  System information\r\ne  Echo mode (ESC to retu
      'd  Dump Flash page 0-F\r\nt  Run self-test\r\nq  Quit\r\n')
 text('prompt_text', '> ')
 text('info_text', 'CPU: ysyx_25010028, 16 registers, no RAM\r\n'
-     'UART: old_ip, 8N1, DIV=' + str(a.uart_div // 16) + '\r\n'
-     'Flash: old_ip, 0x03 read-only, 16 MiB window\r\n'
+     'UART: optimized, 8N1, DIV=' + str(a.uart_div // 16) + '\r\n'
+     'Flash: spi_fast, 0x0B read-only, 16 MiB window\r\n'
      'Demo pages: 0x30010000-0x30010FFF (256 bytes/page)\r\n')
 text('unknown_text', '? Unknown command; h for help.\r\n')
 text('echo_text', 'Echo mode; ESC returns.\r\n')

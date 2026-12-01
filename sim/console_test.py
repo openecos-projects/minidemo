@@ -12,21 +12,30 @@ p = argparse.ArgumentParser()
 p.add_argument('--sim', type=Path, required=True)
 p.add_argument('--uart-div', type=int, required=True)
 p.add_argument('--half-ps', type=int, required=True)
+p.add_argument('--gate', action='store_true')
+p.add_argument('--asic', action='store_true', help='Pad-wrapped asic_top with functional IO adapter')
 p.add_argument('--demo', action='store_true')
 a = p.parse_args()
 sim = a.sim.resolve()
 image = ROOT / 'build/console.bin'
-kind = 'rtl'
+assert not (a.gate and a.asic)
+kind = 'asic' if a.asic else 'gate' if a.gate else 'rtl'
 out = ROOT / f'build/console_tests/{kind}_{a.uart_div}_{a.half_ps}'
 out.mkdir(parents=True, exist_ok=True)
 sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
+if a.gate:
+    manifest = json.loads((ROOT/'backend/out/synth/manifest.json').read_text())
+    for name, digest in manifest['sources'].items():
+        assert sha(ROOT/name) == digest, ('Stale gate source', name)
+    proof = json.loads((ROOT/'backend/out/repaired/repair_check.json').read_text())
+    assert sha(ROOT/'backend/out/repaired/minidemo.v') == proof['repaired_netlist_sha256']
 
 HELP = (b'h  Help\r\ni  System information\r\ne  Echo mode (ESC to return)\r\n'
         b'd  Dump Flash page 0-F\r\nt  Run self-test\r\nq  Quit\r\n')
 BOOT = b'\r\nECOS mini console\r\n' + HELP + b'> '
 INFO = (b'CPU: ysyx_25010028, 16 registers, no RAM\r\n'
-        + f'UART: old_ip, 8N1, DIV={a.uart_div//16}\r\n'.encode()
-        + b'Flash: old_ip, 0x03 read-only, 16 MiB window\r\n'
+        + f'UART: optimized, 8N1, DIV={a.uart_div//16}\r\n'.encode()
+        + b'Flash: spi_fast, 0x0B read-only, 16 MiB window\r\n'
           b'Demo pages: 0x30010000-0x30010FFF (256 bytes/page)\r\n> ')
 PASS = b'Self-test\r\nUART PASS (SCR + loopback)\r\nFLASH PASS (256 checks)\r\nSELFTEST PASS\r\n> '
 
@@ -45,8 +54,15 @@ def dump(page, contents):
 files = [sim, image, ROOT/'build/console.elf', ROOT/'build/console.isa.json',
          ROOT/'sw/console.S', ROOT/'sw/console.ld', ROOT/'sw/console_tables.py',
          ROOT/'sw/check_console.py', ROOT/'sim/console_main.cpp', Path(__file__),
-         ROOT/'sim/spi_flash_model.h', ROOT/'Makefile',
-         *sorted((ROOT/'rtl').rglob('*.v')), *sorted((ROOT/'rtl').rglob('*.sv')), ROOT/'rtl/filelist.f', ROOT/'sim/vendor.vlt']
+         ROOT/'eval/soc_compare/sim/spi_flash_model.h', ROOT/'Makefile',
+         ROOT/'rtl/minidemo.sv', ROOT/'rtl/spi_fast/spi_flash.v',
+         ROOT/'rtl/vendor/ysyx_25010028.v', *sorted((ROOT/'ip/uart/rtl').glob('*.v'))]
+if a.gate: files += [ROOT/'backend/out/repaired/minidemo.v', ROOT/'build/vendor_flash/cx55_functional.v']
+if a.asic: files += [ROOT/'rtl/asic_top.sv', ROOT/'lib/tc_io.sv', ROOT/'rtl/filelist.f',
+                    ROOT/'rtl/core.f', ROOT/'rtl/pad_map.csv',
+                    ROOT/'lib/vendor/icsIOA_N55_3P3.v', ROOT/'sim/asic/filelist.f',
+                    ROOT/'sim/asic/verilator.f', ROOT/'sim/asic/lint.vlt',
+                    ROOT/'sim/asic/pbmux_functional.v', ROOT/'sim/asic/run.py']
 snapshot = {str(f): sha(f) for f in files}
 results = []
 def run(name, actions, img=image, reject=None, cycles=300000000):
@@ -89,10 +105,11 @@ if not a.demo:
                send(b'\x1b'), expect(b'\r\n> '), send(b'HI'), expect(HELP+b'> '+INFO),
                send(b'T'), expect(PASS), send(b't'), expect(PASS)]
     run('input-and-repeat', actions)
-    actions = [expect(BOOT)]
-    for page in range(16):
-        actions += [send(b'd'), expect(b'Page [0-F]: '), send(f'{page:X}'.encode()), expect(dump(page, contents))]
-    run('all-pages', actions)
+    if not a.gate:
+        actions = [expect(BOOT)]
+        for page in range(16):
+            actions += [send(b'd'), expect(b'Page [0-F]: '), send(f'{page:X}'.encode()), expect(dump(page, contents))]
+        run('all-pages', actions)
     changed = bytearray(contents)
     changed[0x103ff] ^= 1
     bad = out/'damaged-data.bin'; bad.write_bytes(changed)
@@ -110,7 +127,7 @@ if not a.demo:
     run('detector-output', [expect(b'bad banner')], reject='UART mismatch')
     run('detector-timeout', [expect(BOOT)], reject='console timeout', cycles=100)
 assert all(sha(Path(f)) == digest for f, digest in snapshot.items()), 'Inputs changed during testing'
-(out/'results.json').write_text(json.dumps({'configuration': 'core + old_ip UART + old_ip SPI Flash', 'kind': kind,
+(out/'results.json').write_text(json.dumps({'configuration': 'asic_top + uart_opt + spi_fast' if a.asic else 'uart_opt + spi_fast', 'kind': kind,
     'uart_clocks_per_bit': a.uart_div, 'half_period_ps': a.half_ps,
     'files': snapshot, 'results': results}, indent=2)+'\n')
 print('CONSOLE_SUITE_PASS', out/'results.json', flush=True)

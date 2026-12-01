@@ -27,9 +27,6 @@ class SpiFlash {
     uint64_t active_max_sck_mhz = 108;
     std::deque<std::pair<uint64_t, bool>> pending_miso;
 public:
-    // Only an externally requested controller reset may abort a partial read.
-    // All SCK, CS, MOSI and normal-transfer completeness checks remain active.
-    bool allow_reset_abort = false;
     uint64_t reads = 0;
     uint64_t commands = 0;
     uint32_t first_address = 0;
@@ -70,7 +67,7 @@ public:
         if (!old_cs && cs) {
             if (have_rise && now_ps - last_rise_ps < 4000)
                 throw std::runtime_error("SPI CS hold violates N25Q tCHSH=4 ns");
-            if (!allow_reset_abort && (edges < data_start + 32 || ((edges - data_start) % 32) != 0))
+            if (edges < data_start + 32 || ((edges - data_start) % 32) != 0)
                 throw std::runtime_error("incomplete SPI flash read: edges=" +
                     std::to_string(edges) + " data_start=" + std::to_string(data_start));
             miso = true;

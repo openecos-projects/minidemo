@@ -5,7 +5,7 @@ import subprocess
 
 root = pathlib.Path(__file__).resolve().parents[1]
 build = root / "build"
-sim = pathlib.Path(os.environ.get("MINIDEMO_SIM", build / "obj_dir/Vminidemo"))
+sim = pathlib.Path(os.environ.get("MINIDEMO_SIM", build / "obj_dir_fast/Vminidemo"))
 
 
 def run(name, image, *, expect="hello ecos", cycles=1000000, success=True, reason=None):
