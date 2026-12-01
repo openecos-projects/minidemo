@@ -29,6 +29,6 @@ fetch-test:
 lint:
 	$(VERILATOR) --lint-only --assert -Wall --top-module rv32_core rtl/*.sv
 	$(VERILATOR) --lint-only -Wall --top-module rv32_decode rtl/rv32_decode.sv
-	$(VERILATOR) --lint-only -Wall --top-module rv32_alu rtl/rv32_alu.sv
+	$(VERILATOR) --lint-only -Wall --top-module rv32_alu rtl/rv32_alu.sv rtl/rv32_add32.sv
 	$(VERILATOR) --lint-only -Wall --top-module rv32_regfile rtl/rv32_regfile.sv
 	$(VERILATOR) --lint-only -Wall --top-module rv32_fetch rtl/rv32_fetch.sv

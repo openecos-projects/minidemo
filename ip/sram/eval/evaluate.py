@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from buffer import buffer_macros
 
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "build/sram_eval"
@@ -79,6 +80,28 @@ def main():
         script = out / "synth.ys"
         script.write_text("\n".join(ys) + "\n")
         run(["yosys", "-Q", "-T", "-s", script], out / "synth.log")
+        original=json.loads((out / 'netlist.json').read_text())
+        buffered,audit=buffer_macros(original,name)
+        (out/'raw.v').write_bytes((out/'netlist.v').read_bytes())
+        (out/'buffered.json').write_text(json.dumps(buffered))
+        (out/'buffer_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
+        # Validate buffer truth functions in the actual mapping library.
+        libtext=stdtt.read_text()
+        for kind in ['BUFX0P5H7R','BUFX2H7R','BUFX3H7R']:
+            celltext=libtext.split('cell ('+kind+')',1)[1].split('\n  cell (',1)[0]
+            if not re.search(r'function\s*:\s*"A"',celltext):
+                raise RuntimeError('Unexpected buffer function: '+kind)
+        for change in audit['resized']:
+            def functions(kind):
+                block=libtext.split('cell ('+kind+')',1)[1].split('\n  cell (',1)[0]
+                return re.findall(r'function\s*:\s*"([^"]+)"',block)
+            if not functions(change['from']) or functions(change['from'])!=functions(change['to']):
+                raise RuntimeError('Resize function mismatch')
+        (out/'buffer.ys').write_text('\n'.join([
+            f'read_json {out/"buffered.json"}', 'hierarchy -check -top cx55_sram', 'check -assert',
+            f'write_verilog -noattr -simple-lhs {out/"netlist.v"}',
+            f'tee -o {out/"buffered_stats.json"} stat -json -liberty {stdtt} -liberty {memtt}'])+'\n')
+        run(['yosys','-Q','-T','-s',out/'buffer.ys'],out/'buffer.log')
         net = json.loads((out / "netlist.json").read_text())["modules"]["cx55_sram"]
         count = sum(c["type"] == name for c in net["cells"].values())
         if count != 8192 // words:
@@ -104,6 +127,10 @@ def main():
                          "set_output_delay -clock SYS -max 0.50 [all_outputs]",
                          "set_output_delay -clock SYS -min 0.10 [all_outputs]",
                          "set_load 0.015 [all_outputs]",
+                         # These are hard-wired macro margin controls in RTL.
+                         "set_case_analysis 0 [get_pins -hierarchical */MARE]",
+                         "set_case_analysis 0 [get_pins -hierarchical {*/MAR[0] */MAR[1] */MAR[2]}]",
+                         "set_case_analysis 1 [get_pins -hierarchical {*/MAR[3]}]",
                          'puts "CHECK_SETUP"', "check_setup -verbose",
                          'puts "SETUP"', "report_checks -path_delay max -group_count 5 -digits 4",
                          'puts "HOLD"', "report_checks -path_delay min -group_count 5 -digits 4",

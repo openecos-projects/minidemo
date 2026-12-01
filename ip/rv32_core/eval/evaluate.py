@@ -53,7 +53,7 @@ def main():
             'set_clock_transition 0.05 [get_clocks SYS]',
             'set_clock_uncertainty -setup 0.10 [get_clocks SYS]',
             'set_clock_uncertainty -hold 0.05 [get_clocks SYS]',
-            'set ins [get_ports {reset i_req_ready i_rsp_valid i_rsp_data* i_rsp_error d_req_ready d_rsp_valid d_rsp_data* d_rsp_error}]',
+            'set ins [get_ports {reset irq_external irq_timer irq_software i_req_ready i_rsp_valid i_rsp_data* i_rsp_error d_req_ready d_rsp_valid d_rsp_data* d_rsp_error}]',
             'set_driving_cell -lib_cell BUFX2H7R $ins',
             'set_input_delay -clock SYS -max 0.50 $ins',
             'set_input_delay -clock SYS -min 0.10 $ins',

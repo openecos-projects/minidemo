@@ -1,0 +1,72 @@
+#include <stdint.h>
+
+#ifndef UART_DLL
+#define UART_DLL 54
+#endif
+#define UART ((volatile uint8_t *)0x10000000u)
+#define TIMER ((volatile uint32_t *)0x02000000u)
+static volatile uint32_t timer_count,software_count,rx_count;
+static volatile uint8_t rx_byte;
+static volatile uint32_t initialized=0x12345678;
+static uint32_t buffer[2048];
+
+static void putchar_uart(uint8_t ch) {
+    while(!(UART[5]&0x20)) {}
+    UART[0]=ch;
+}
+static void puts_uart(const char *text) {while(*text)putchar_uart((uint8_t)*text++);}
+static void fail(void) {puts_uart("FAIL\n");for(;;){} }
+
+void trap_handler(uint32_t cause) {
+    if(cause==0x80000007u) {TIMER[2]=0xffffffff;TIMER[3]=0xffffffff;++timer_count;}
+    else if(cause==0x80000003u) {TIMER[4]=0;++software_count;}
+    else if(cause==0x8000000bu) {
+        while(UART[5]&1) {rx_byte=UART[0];++rx_count;}
+    } else fail();
+}
+
+static uint32_t crc32(const uint8_t *data,unsigned count) {
+    uint32_t crc=0xffffffff;
+    for(unsigned i=0;i<count;++i) {
+        crc^=data[i];
+        for(unsigned b=0;b<8;++b)crc=(crc>>1)^(0xedb88320u&(0u-(crc&1u)));
+    }
+    return ~crc;
+}
+
+int main(void) {
+    UART[3]=0x80;UART[0]=UART_DLL;UART[1]=0;UART[3]=3;UART[2]=7;
+    puts_uart("hello ecos rv32\n");
+    if(initialized!=0x12345678 || timer_count || software_count || rx_count)fail();
+    for(unsigned i=0;i<2048;++i)buffer[i]=i^0xa5a55a5a;
+    for(unsigned i=0;i<2048;++i)if(buffer[i]!=(i^0xa5a55a5a))fail();
+    // Exercise every byte lane and halfword lane through the actual SRAM bus.
+    volatile uint8_t *bytes=(volatile uint8_t *)buffer;
+    for(unsigned i=0;i<8192;++i)bytes[i]=(uint8_t)(i^(i>>8));
+    for(unsigned i=0;i<8192;++i)if(bytes[i]!=(uint8_t)(i^(i>>8)))fail();
+    if(crc32((const uint8_t *)"123456789",9)!=0xcbf43926)fail();
+    puts_uart("SRAM and C PASS\n");
+    // Flash remains available as data after the executable image was copied.
+    if(*(volatile uint32_t *)0x30000000u!=0x00000297u)fail();
+    puts_uart("Flash PASS\n");
+    __asm__ volatile("csrw mie,%0\ncsrs mstatus,%1"::"r"(0x888),"r"(8):"memory");
+    TIMER[4]=1;
+    while(!software_count){}
+    uint32_t now=TIMER[0];TIMER[3]=0;TIMER[2]=now+2000;
+    while(!timer_count){}
+    if(software_count!=1 || timer_count!=1)fail();
+    puts_uart("Timer and software IRQ PASS\n");
+    UART[1]=1;
+    puts_uart("UART IRQ ready: q to quit\n");
+    for(;;) {
+        if(rx_count) {
+            uint8_t ch=rx_byte;rx_count=0;
+            if(ch=='q' || ch=='Q')break;
+            putchar_uart(ch);
+        }
+    }
+    UART[1]=0;
+    puts_uart("UART IRQ PASS\nbye ecos\n");
+    while(!(UART[5]&0x40)){}
+    return 0;
+}

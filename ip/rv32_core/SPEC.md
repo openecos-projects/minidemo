@@ -16,8 +16,10 @@ Reset cancels outstanding transactions on both sides of the SoC interface.
 
 - Instruction: 32-bit byte address (word aligned), 32-bit response data, error.
 - Data: 32-bit byte address (word aligned bus address), write, 32-bit lane-aligned
-  write data, four byte strobes, 32-bit response data, error. CPU computes offsets
-  and sign extension. Loads retain their byte mask in the retirement trace.
+  write data, four write byte strobes and four read byte enables, 32-bit response data, error. CPU computes offsets
+  and sign extension. Read enables preserve the selected MMIO register lane;
+  a bridge must not issue a wider device read with extra side effects.
+  Loads retain their byte mask in the retirement trace.
 - Every accepted store receives a completion response; it becomes architectural
   only after a successful response. Error responses must not apply write side effects.
 - No MMIO request may originate from a killed instruction. No speculative data

@@ -1,0 +1,23 @@
+[tasks]
+protocol
+sequence
+
+[options]
+protocol: mode prove
+protocol: depth 12
+sequence: mode bmc
+sequence: depth 12
+timeout 120
+
+[engines]
+protocol: abc pdr
+sequence: abc bmc3
+
+[script]
+protocol: read -formal rv32_fetch.sv fetch_formal.sv
+sequence: read -formal -DSEQUENCE_CHECK rv32_fetch.sv fetch_formal.sv
+prep -top fetch_formal
+
+[files]
+../rtl/rv32_fetch.sv
+fetch_formal.sv

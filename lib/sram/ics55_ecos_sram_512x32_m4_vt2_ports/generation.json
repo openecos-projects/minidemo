@@ -1,0 +1,179 @@
+{
+  "name": "ics55_ecos_sram_512x32_m4_vt2_ports",
+  "tool": "sram",
+  "config": {
+    "words": 512,
+    "bits": 32,
+    "mux": 4,
+    "vt": 2,
+    "lowPower": 0,
+    "redundancy": 0,
+    "wordWrite": 0,
+    "busFormat": 1,
+    "ring": "port",
+    "corner": "TT1P2V25CCTYP"
+  },
+  "views": [
+    "gds",
+    "lef",
+    "siz",
+    "lib",
+    "ver",
+    "ds",
+    "cpf",
+    "bitmap",
+    "fscan",
+    "tmax",
+    "tessent"
+  ],
+  "runtime": "sha256:930255dd3605ed5c46cd12cdf329a974700b12727edc1f75a00966653a5deb66",
+  "cacheSchema": "v1",
+  "cacheKey": "0d01070f1f8147957b4ec6d1225345612269840c74428b2b9a3e136d302a9235",
+  "versions": {
+    "sram": "TMHDSPZ055ABA 0.1.0 · 2026-06-09",
+    "rom": "TMVROMZ055AAA 0.1.0 · 2026-07-27",
+    "compiler": "Meminder 202202.1.1"
+  },
+  "files": [
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.gds",
+      "bytes": 1292562,
+      "sha256": "6484eb8153a7292caa9778e9981364bb9a8c6a7bb721faf224a2da51d3556c71"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+      "bytes": 468845,
+      "sha256": "e733a4364d47667ce1e1d6560983e5073212bac55504d2c2cd5751da71682ba4"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.siz",
+      "bytes": 165697,
+      "sha256": "3a7934911a28be7b9e134120261f154e092ec39420e4f69b00a29dbbf75d1ec7"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_tt1p2v25cctyp.lib",
+      "bytes": 476288,
+      "sha256": "599a19f4bd243ec840d4238a763e1a708bd003880f3293281cd879c53d1bf82e"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_tt1p2v85cctyp.lib",
+      "bytes": 476288,
+      "sha256": "ae2e79425b9909a6c3f1bf3a698023f9b3a108dfeaca72cba253f5f702347d64"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ff1p32vm40ccmin.lib",
+      "bytes": 476298,
+      "sha256": "bbbb2a2a0b2c1fa1e4d8ab4d05df0662d1fc72e7cd80b07fcc815dc185800154"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ff1p32v0ccmin.lib",
+      "bytes": 476290,
+      "sha256": "f7c233c83c32ea66c5d7587e024e0cd69bc9bae17504e8d2ea43d39776af4c8e"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ff1p32v125ccmin.lib",
+      "bytes": 476306,
+      "sha256": "1cd08b6258bea8522ffd37790606db55433c350ac58d98b22755107ca6cd590a"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ss1p08vm40ccmax.lib",
+      "bytes": 476288,
+      "sha256": "32e8d929af55ccd2cd20cb173fdacb6c716690b27acff45b68eee8ab05ddf42e"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ss1p08v0ccmax.lib",
+      "bytes": 476278,
+      "sha256": "de2077b458b3fd4c861248cc1977e8215dc9bc9f0eed1c160e812ca7844623cd"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ss1p08v125ccmax.lib",
+      "bytes": 476300,
+      "sha256": "92ca4da961a9393f3ad22c38096a0fd0eae37aefd92f6a5ed7e664d7a0759f84"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.v",
+      "bytes": 61618,
+      "sha256": "3599b60ca06d2e4da4aea024e4ec88342d6258bd9a390628638c7907c0ba8d29"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_core.v",
+      "bytes": 10130,
+      "sha256": "24137044761226ba99a212e46d0cdce5cd829b4d0adc0de32731b1f6a9ec1177"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_stub.v",
+      "bytes": 2284,
+      "sha256": "8b7088cf8179777534b889f94ad9c819c5b5d6a81bcd41479c4bacfc2cc613c3"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.ds",
+      "bytes": 38526,
+      "sha256": "96dec6295bb63578aa54fb7a49c79c762413b1540b793f712c26fc3e8aa752f4"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.cpf",
+      "bytes": 2711,
+      "sha256": "1a861c8196fc187cfe35f34a8a93ab436d4139ebdfd3b165b3d27168cb9231dd"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.bitmap",
+      "bytes": 1738637,
+      "sha256": "3ff8ef3ba23393bfd7ccc1501f192f13ca2535502870734cf911660985fe9bf0"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.tbitmap",
+      "bytes": 635035,
+      "sha256": "0e446baa810ad014d55cfbf42259ef026b766fd5b32efc5b68ee09b1c40fa42c"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.fastscan",
+      "bytes": 19845,
+      "sha256": "a06df00862607fb1457e6b5ef28f1fd8268c48ec5da8523d64dd856072cf4468"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports.tmax",
+      "bytes": 23267,
+      "sha256": "41cf2590a7de027b3c16e3700d2eba9fc8743cffd572a6f67cb6df24b544a9b4"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_tt1p2v25cctyp.memlib",
+      "bytes": 4281,
+      "sha256": "d4ffd0cdb12120d8ee205fbf8ad67f669449d2dbc0282e962178350f2d61273d"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_tt1p2v85cctyp.memlib",
+      "bytes": 4281,
+      "sha256": "b5f4341ae36aff0df5b29e81a446e3ec2063243a1649f0630d753f967062b71f"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ff1p32vm40ccmin.memlib",
+      "bytes": 4281,
+      "sha256": "37ea42a99e82d2b639aa6e944fcd165efaafd577d10971a747be153fda6972df"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ff1p32v0ccmin.memlib",
+      "bytes": 4281,
+      "sha256": "3d9bb243d39ba0b3ff6abda2a8864406eebd90b3ef287c771560ab886d27300d"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ff1p32v125ccmin.memlib",
+      "bytes": 4281,
+      "sha256": "f6720e0923b8639b65b32ad7a8a035fecf447c13c690a00159cef93bde50de64"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ss1p08vm40ccmax.memlib",
+      "bytes": 4281,
+      "sha256": "f8ad2d3d43bd3ead9fc0eed2fc11c383388805b2d95862eb55abb1c585ce34be"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ss1p08v0ccmax.memlib",
+      "bytes": 4281,
+      "sha256": "9e14ddbbbc6921f532ac3914842aa80b93d81866104cb3ebabfadbffaa8df175"
+    },
+    {
+      "name": "ics55_ecos_sram_512x32_m4_vt2_ports_ss1p08v125ccmax.memlib",
+      "bytes": 4281,
+      "sha256": "56a6bfc9f16966fefb669d07585f38d93c0d7137c853d8eb0a6a57ade67ed83d"
+    }
+  ]
+}

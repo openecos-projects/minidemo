@@ -1,0 +1,141 @@
+///////////////////////////////////////////////////////////////////////////////////
+// ==============================================================
+// 
+// 
+//             Synchronous High-Density Single-Port SRAM Compiler
+// 
+//                ZJCX 55nm Logic Low Leakage Process
+// 
+// --------------------------------------------------------------
+// 
+// --------------------------------------------------------------
+// 
+//        Meminder Path       :  /opt/meminder         
+//        Meminder Version    :  202202.1.1            
+//        Date                :  2026/12/01 08:33:08   
+//        IP Status           :  active                
+//        IP Name             :  TMHDSPZ055ABA         
+//        IP Version          :  0.1.0                 
+//        PID                 :  AAAAAA                
+//        Word                :  512                   
+//        Bits Number         :  32                    
+//        Write Mode          :  Bit Write             
+//        Mux                 :  4                     
+//        VT Type             :  LVT                   
+//        Bank Number         :  1                     
+//        Write Through Type  :  write through on      
+//        Repair Type         :  w/o red               
+//        Center Decode       :  center decoder on     
+//        Power Gating        :  Without Power Gating  
+//        Output Loading      :  0.005                 
+//        Clock Input Slew    :  0.008                 
+//        Data Input Slew     :  0.008                 
+//        Power Ring Type     :  port                  
+//        Bus Format          :  1                     
+//        Width               :  165.03 um             
+//        Height              :  91.055 um             
+//        Area                :  15026.80665 um^2      
+// ==============================================================
+// 
+///////////////////////////////////////////////////////////////////////////////////
+
+MemoryTemplate (ics55_ecos_sram_512x32_m4_vt2_ports) {
+
+    Algorithm               : SMarchCHKBvcd;
+    BitGrouping             : 1;    
+    CellName                : ics55_ecos_sram_512x32_m4_vt2_ports;
+    LogicalPorts            : 1RW;
+    MemoryType              : SRAM;
+    MinHold                 : 0.5;
+    NumberOfBits            : 32;
+    NumberOfWords           : 512;
+    OperationSet            : SyncWR;
+    TransparentMode         : SyncMux;
+    MilliWattsPerMegaHertz  : 0.0089;
+
+    Port (A[8:0]) {
+          Function      : address;
+          Direction     : input;
+    }
+
+    Port (CLK) {
+          Function      : clock;
+          Direction     : input;
+    }
+    
+    Port (CEB) {
+          Function      : select;
+          Direction     : input;
+          Polarity      : ActiveLow;
+    }
+    
+    Port (D[31:0]) {
+          Function      : data;
+          Direction     : input;
+    }    
+
+    Port (Q[31:0]) {
+          Function      : data;
+          Direction     : output;
+    }
+
+
+    Port (GWEB) {
+          Function      : WriteEnable;
+          Direction     : input;
+          Polarity      : ActiveLow;
+    }
+    Port (WEB[31:0]) {
+          Function      : GroupWriteEnable;
+          Direction     : input;
+          Polarity      : ActiveLow;
+    }    
+
+
+    Port (MAR[3:0]) {
+          Function      : None;
+          Direction     : input;
+          SafeValue     : 0;
+    }
+    Port (MARE) {
+          Function      : None;
+          Direction     : input;
+          Polarity      : ActiveHigh;
+          SafeValue     : 0;
+    }
+
+
+
+
+
+    AddressCounter {
+       Function (Address) {
+          LogicalAddressMap {
+             ColumnAddress[1:0] : Address[1:0];
+             RowAddress[6:0] : Address[8:2];
+          }
+       }
+       Function (ColumnAddress) {
+          CountRange [0:3];
+       }
+       Function (RowAddress) {
+          CountRange [0:127];
+       }
+    }
+
+    PhysicalAddressMap {
+                ColumnAddress[0] : c[0];
+                ColumnAddress[1] : c[1];
+                RowAddress[0] : r[0];
+                RowAddress[1] : r[1];
+                RowAddress[2] : r[2];
+                RowAddress[3] : r[3];
+                RowAddress[4] : r[4];
+                RowAddress[5] : r[5];
+                RowAddress[6] : r[6];
+    }
+
+
+
+
+}

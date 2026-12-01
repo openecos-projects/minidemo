@@ -1,0 +1,587 @@
+///////////////////////////////////////////////////////////////////////////////////
+// ==============================================================
+// 
+// 
+//             Synchronous High-Density Single-Port SRAM Compiler
+// 
+//                ZJCX 55nm Logic Low Leakage Process
+// 
+// --------------------------------------------------------------
+// 
+// --------------------------------------------------------------
+// 
+//        Meminder Path       :  /opt/meminder         
+//        Meminder Version    :  202202.1.1            
+//        Date                :  2026/12/01 08:33:08   
+//        IP Status           :  active                
+//        IP Name             :  TMHDSPZ055ABA         
+//        IP Version          :  0.1.0                 
+//        PID                 :  AAAAAA                
+//        Word                :  512                   
+//        Bits Number         :  32                    
+//        Write Mode          :  Bit Write             
+//        Mux                 :  4                     
+//        VT Type             :  LVT                   
+//        Bank Number         :  1                     
+//        Write Through Type  :  write through on      
+//        Repair Type         :  w/o red               
+//        Center Decode       :  center decoder on     
+//        Power Gating        :  Without Power Gating  
+//        Output Loading      :  0.005                 
+//        Clock Input Slew    :  0.008                 
+//        Data Input Slew     :  0.008                 
+//        Power Ring Type     :  port                  
+//        Bus Format          :  1                     
+//        Width               :  165.03 um             
+//        Height              :  91.055 um             
+//        Area                :  15026.80665 um^2      
+// ==============================================================
+// 
+///////////////////////////////////////////////////////////////////////////////////
+model ics55_ecos_sram_512x32_m4_vt2_ports (
+    A, D, Q,
+    GWEB,
+    WEB,
+    MAR, MARE,
+    CLK, CEB) (
+
+    input (CLK) (clock=rise_edge;)
+    input (CEB) ()
+    input (A) (array = 8 : 0;)
+    input (GWEB) ()
+    input (WEB) (array = 31 : 0;)
+    input (D) (array = 31 : 0;)
+    input (MARE) ()
+    input (MAR) (array = 3 : 0;)
+
+
+
+
+    intern (DI_0) (primitive = _buf(D<0>,DI_0);)   
+    intern (DI_1) (primitive = _buf(D<1>,DI_1);)   
+    intern (DI_2) (primitive = _buf(D<2>,DI_2);)   
+    intern (DI_3) (primitive = _buf(D<3>,DI_3);)   
+    intern (DI_4) (primitive = _buf(D<4>,DI_4);)   
+    intern (DI_5) (primitive = _buf(D<5>,DI_5);)   
+    intern (DI_6) (primitive = _buf(D<6>,DI_6);)   
+    intern (DI_7) (primitive = _buf(D<7>,DI_7);)   
+    intern (DI_8) (primitive = _buf(D<8>,DI_8);)   
+    intern (DI_9) (primitive = _buf(D<9>,DI_9);)   
+    intern (DI_10) (primitive = _buf(D<10>,DI_10);)   
+    intern (DI_11) (primitive = _buf(D<11>,DI_11);)   
+    intern (DI_12) (primitive = _buf(D<12>,DI_12);)   
+    intern (DI_13) (primitive = _buf(D<13>,DI_13);)   
+    intern (DI_14) (primitive = _buf(D<14>,DI_14);)   
+    intern (DI_15) (primitive = _buf(D<15>,DI_15);)   
+    intern (DI_16) (primitive = _buf(D<16>,DI_16);)   
+    intern (DI_17) (primitive = _buf(D<17>,DI_17);)   
+    intern (DI_18) (primitive = _buf(D<18>,DI_18);)   
+    intern (DI_19) (primitive = _buf(D<19>,DI_19);)   
+    intern (DI_20) (primitive = _buf(D<20>,DI_20);)   
+    intern (DI_21) (primitive = _buf(D<21>,DI_21);)   
+    intern (DI_22) (primitive = _buf(D<22>,DI_22);)   
+    intern (DI_23) (primitive = _buf(D<23>,DI_23);)   
+    intern (DI_24) (primitive = _buf(D<24>,DI_24);)   
+    intern (DI_25) (primitive = _buf(D<25>,DI_25);)   
+    intern (DI_26) (primitive = _buf(D<26>,DI_26);)   
+    intern (DI_27) (primitive = _buf(D<27>,DI_27);)   
+    intern (DI_28) (primitive = _buf(D<28>,DI_28);)   
+    intern (DI_29) (primitive = _buf(D<29>,DI_29);)   
+    intern (DI_30) (primitive = _buf(D<30>,DI_30);)   
+    intern (DI_31) (primitive = _buf(D<31>,DI_31);)   
+
+
+
+    intern(CE)(primitive = _inv (CEB, CE);)
+    intern(GWE)(primitive = _inv (GWEB, GWE);)
+    intern(WE0)(primitive = _inv (WEB<0>, WE0);)
+    intern(WEN0)(primitive = _and (WE0, GWE, CE, WEN0);)
+    intern(WE1)(primitive = _inv (WEB<1>, WE1);)
+    intern(WEN1)(primitive = _and (WE1, GWE, CE, WEN1);)
+    intern(WE2)(primitive = _inv (WEB<2>, WE2);)
+    intern(WEN2)(primitive = _and (WE2, GWE, CE, WEN2);)
+    intern(WE3)(primitive = _inv (WEB<3>, WE3);)
+    intern(WEN3)(primitive = _and (WE3, GWE, CE, WEN3);)
+    intern(WE4)(primitive = _inv (WEB<4>, WE4);)
+    intern(WEN4)(primitive = _and (WE4, GWE, CE, WEN4);)
+    intern(WE5)(primitive = _inv (WEB<5>, WE5);)
+    intern(WEN5)(primitive = _and (WE5, GWE, CE, WEN5);)
+    intern(WE6)(primitive = _inv (WEB<6>, WE6);)
+    intern(WEN6)(primitive = _and (WE6, GWE, CE, WEN6);)
+    intern(WE7)(primitive = _inv (WEB<7>, WE7);)
+    intern(WEN7)(primitive = _and (WE7, GWE, CE, WEN7);)
+    intern(WE8)(primitive = _inv (WEB<8>, WE8);)
+    intern(WEN8)(primitive = _and (WE8, GWE, CE, WEN8);)
+    intern(WE9)(primitive = _inv (WEB<9>, WE9);)
+    intern(WEN9)(primitive = _and (WE9, GWE, CE, WEN9);)
+    intern(WE10)(primitive = _inv (WEB<10>, WE10);)
+    intern(WEN10)(primitive = _and (WE10, GWE, CE, WEN10);)
+    intern(WE11)(primitive = _inv (WEB<11>, WE11);)
+    intern(WEN11)(primitive = _and (WE11, GWE, CE, WEN11);)
+    intern(WE12)(primitive = _inv (WEB<12>, WE12);)
+    intern(WEN12)(primitive = _and (WE12, GWE, CE, WEN12);)
+    intern(WE13)(primitive = _inv (WEB<13>, WE13);)
+    intern(WEN13)(primitive = _and (WE13, GWE, CE, WEN13);)
+    intern(WE14)(primitive = _inv (WEB<14>, WE14);)
+    intern(WEN14)(primitive = _and (WE14, GWE, CE, WEN14);)
+    intern(WE15)(primitive = _inv (WEB<15>, WE15);)
+    intern(WEN15)(primitive = _and (WE15, GWE, CE, WEN15);)
+    intern(WE16)(primitive = _inv (WEB<16>, WE16);)
+    intern(WEN16)(primitive = _and (WE16, GWE, CE, WEN16);)
+    intern(WE17)(primitive = _inv (WEB<17>, WE17);)
+    intern(WEN17)(primitive = _and (WE17, GWE, CE, WEN17);)
+    intern(WE18)(primitive = _inv (WEB<18>, WE18);)
+    intern(WEN18)(primitive = _and (WE18, GWE, CE, WEN18);)
+    intern(WE19)(primitive = _inv (WEB<19>, WE19);)
+    intern(WEN19)(primitive = _and (WE19, GWE, CE, WEN19);)
+    intern(WE20)(primitive = _inv (WEB<20>, WE20);)
+    intern(WEN20)(primitive = _and (WE20, GWE, CE, WEN20);)
+    intern(WE21)(primitive = _inv (WEB<21>, WE21);)
+    intern(WEN21)(primitive = _and (WE21, GWE, CE, WEN21);)
+    intern(WE22)(primitive = _inv (WEB<22>, WE22);)
+    intern(WEN22)(primitive = _and (WE22, GWE, CE, WEN22);)
+    intern(WE23)(primitive = _inv (WEB<23>, WE23);)
+    intern(WEN23)(primitive = _and (WE23, GWE, CE, WEN23);)
+    intern(WE24)(primitive = _inv (WEB<24>, WE24);)
+    intern(WEN24)(primitive = _and (WE24, GWE, CE, WEN24);)
+    intern(WE25)(primitive = _inv (WEB<25>, WE25);)
+    intern(WEN25)(primitive = _and (WE25, GWE, CE, WEN25);)
+    intern(WE26)(primitive = _inv (WEB<26>, WE26);)
+    intern(WEN26)(primitive = _and (WE26, GWE, CE, WEN26);)
+    intern(WE27)(primitive = _inv (WEB<27>, WE27);)
+    intern(WEN27)(primitive = _and (WE27, GWE, CE, WEN27);)
+    intern(WE28)(primitive = _inv (WEB<28>, WE28);)
+    intern(WEN28)(primitive = _and (WE28, GWE, CE, WEN28);)
+    intern(WE29)(primitive = _inv (WEB<29>, WE29);)
+    intern(WEN29)(primitive = _and (WE29, GWE, CE, WEN29);)
+    intern(WE30)(primitive = _inv (WEB<30>, WE30);)
+    intern(WEN30)(primitive = _and (WE30, GWE, CE, WEN30);)
+    intern(WE31)(primitive = _inv (WEB<31>, WE31);)
+    intern(WEN31)(primitive = _and (WE31, GWE, CE, WEN31);)
+
+    intern(REN)(primitive = _and (GWEB, CE, REN);)   
+    intern(OE) (primitive = _tie1 (OE);)
+
+
+    intern (DO_0) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_0),
+               _write{h,h,h} (CLK,WEN0,A,DI_0));
+    )
+    intern (DO_1) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_1),
+               _write{h,h,h} (CLK,WEN1,A,DI_1));
+    )
+    intern (DO_2) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_2),
+               _write{h,h,h} (CLK,WEN2,A,DI_2));
+    )
+    intern (DO_3) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_3),
+               _write{h,h,h} (CLK,WEN3,A,DI_3));
+    )
+    intern (DO_4) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_4),
+               _write{h,h,h} (CLK,WEN4,A,DI_4));
+    )
+    intern (DO_5) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_5),
+               _write{h,h,h} (CLK,WEN5,A,DI_5));
+    )
+    intern (DO_6) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_6),
+               _write{h,h,h} (CLK,WEN6,A,DI_6));
+    )
+    intern (DO_7) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_7),
+               _write{h,h,h} (CLK,WEN7,A,DI_7));
+    )
+    intern (DO_8) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_8),
+               _write{h,h,h} (CLK,WEN8,A,DI_8));
+    )
+    intern (DO_9) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_9),
+               _write{h,h,h} (CLK,WEN9,A,DI_9));
+    )
+    intern (DO_10) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_10),
+               _write{h,h,h} (CLK,WEN10,A,DI_10));
+    )
+    intern (DO_11) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_11),
+               _write{h,h,h} (CLK,WEN11,A,DI_11));
+    )
+    intern (DO_12) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_12),
+               _write{h,h,h} (CLK,WEN12,A,DI_12));
+    )
+    intern (DO_13) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_13),
+               _write{h,h,h} (CLK,WEN13,A,DI_13));
+    )
+    intern (DO_14) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_14),
+               _write{h,h,h} (CLK,WEN14,A,DI_14));
+    )
+    intern (DO_15) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_15),
+               _write{h,h,h} (CLK,WEN15,A,DI_15));
+    )
+    intern (DO_16) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_16),
+               _write{h,h,h} (CLK,WEN16,A,DI_16));
+    )
+    intern (DO_17) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_17),
+               _write{h,h,h} (CLK,WEN17,A,DI_17));
+    )
+    intern (DO_18) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_18),
+               _write{h,h,h} (CLK,WEN18,A,DI_18));
+    )
+    intern (DO_19) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_19),
+               _write{h,h,h} (CLK,WEN19,A,DI_19));
+    )
+    intern (DO_20) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_20),
+               _write{h,h,h} (CLK,WEN20,A,DI_20));
+    )
+    intern (DO_21) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_21),
+               _write{h,h,h} (CLK,WEN21,A,DI_21));
+    )
+    intern (DO_22) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_22),
+               _write{h,h,h} (CLK,WEN22,A,DI_22));
+    )
+    intern (DO_23) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_23),
+               _write{h,h,h} (CLK,WEN23,A,DI_23));
+    )
+    intern (DO_24) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_24),
+               _write{h,h,h} (CLK,WEN24,A,DI_24));
+    )
+    intern (DO_25) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_25),
+               _write{h,h,h} (CLK,WEN25,A,DI_25));
+    )
+    intern (DO_26) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_26),
+               _write{h,h,h} (CLK,WEN26,A,DI_26));
+    )
+    intern (DO_27) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_27),
+               _write{h,h,h} (CLK,WEN27,A,DI_27));
+    )
+    intern (DO_28) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_28),
+               _write{h,h,h} (CLK,WEN28,A,DI_28));
+    )
+    intern (DO_29) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_29),
+               _write{h,h,h} (CLK,WEN29,A,DI_29));
+    )
+    intern (DO_30) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_30),
+               _write{h,h,h} (CLK,WEN30,A,DI_30));
+    )
+    intern (DO_31) (
+      data_size = 1;
+      address_size = 9;
+      min_address = 0;
+      max_address = 511;
+      edge_trigger = rw;
+      read_write_conflict = XX;
+      read_read_conflict = r;
+      primitive = _cram ( , ,
+               _read {1,h,h,h} (OE,CLK,REN,A,DO_31),
+               _write{h,h,h} (CLK,WEN31,A,DI_31));
+    )
+    output (Q) (
+      array = 31:0;
+      primitive = _buf(DO_0,Q<0>);
+      primitive = _buf(DO_1,Q<1>);
+      primitive = _buf(DO_2,Q<2>);
+      primitive = _buf(DO_3,Q<3>);
+      primitive = _buf(DO_4,Q<4>);
+      primitive = _buf(DO_5,Q<5>);
+      primitive = _buf(DO_6,Q<6>);
+      primitive = _buf(DO_7,Q<7>);
+      primitive = _buf(DO_8,Q<8>);
+      primitive = _buf(DO_9,Q<9>);
+      primitive = _buf(DO_10,Q<10>);
+      primitive = _buf(DO_11,Q<11>);
+      primitive = _buf(DO_12,Q<12>);
+      primitive = _buf(DO_13,Q<13>);
+      primitive = _buf(DO_14,Q<14>);
+      primitive = _buf(DO_15,Q<15>);
+      primitive = _buf(DO_16,Q<16>);
+      primitive = _buf(DO_17,Q<17>);
+      primitive = _buf(DO_18,Q<18>);
+      primitive = _buf(DO_19,Q<19>);
+      primitive = _buf(DO_20,Q<20>);
+      primitive = _buf(DO_21,Q<21>);
+      primitive = _buf(DO_22,Q<22>);
+      primitive = _buf(DO_23,Q<23>);
+      primitive = _buf(DO_24,Q<24>);
+      primitive = _buf(DO_25,Q<25>);
+      primitive = _buf(DO_26,Q<26>);
+      primitive = _buf(DO_27,Q<27>);
+      primitive = _buf(DO_28,Q<28>);
+      primitive = _buf(DO_29,Q<29>);
+      primitive = _buf(DO_30,Q<30>);
+      primitive = _buf(DO_31,Q<31>);
+    )
+
+
+)

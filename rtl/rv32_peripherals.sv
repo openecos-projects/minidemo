@@ -1,0 +1,100 @@
+module rv32_peripherals (
+    input logic clk, reset,
+    input logic req_valid,
+    output logic req_ready,
+    input logic [31:0] req_addr,req_wdata,
+    input logic req_write,req_fetch,
+    input logic [3:0] req_wstrb,req_rmask,
+    output logic rsp_valid,
+    input logic rsp_ready,
+    output logic [31:0] rsp_rdata,
+    output logic rsp_error,
+    input logic uart_rx,
+    output logic uart_tx,uart_irq,timer_irq,software_irq,
+    output logic spi_cs_n,spi_sck,spi_mosi,
+    input logic spi_miso
+);
+    typedef enum logic [1:0] {IDLE,SETUP,ACCESS,RESPONSE} state_t;
+    state_t state;
+    logic [31:0] address,write_data;
+    logic [3:0] strobes;
+    logic write_access,uart_select,flash_select,timer_select;
+    logic [63:0] mtime,mtimecmp;
+    logic msip;
+    wire [3:0] enables=req_write ? req_wstrb : req_rmask;
+    logic [1:0] lane;
+    always_comb begin
+        case(enables)
+            4'b0010:lane=1;
+            4'b0100:lane=2;
+            4'b1000:lane=3;
+            default:lane=0;
+        endcase
+    end
+    wire byte_access=enables==1 || enables==2 || enables==4 || enables==8;
+    wire uart_request=!req_fetch && req_addr[31:3]==29'h02000000 && byte_access;
+    wire flash_request=req_addr[31:24]==8'h30 && !req_write;
+    wire timer_request=!req_fetch && req_addr[31:12]==20'h02000 && enables==4'hf &&
+                       (req_addr[11:0]==0 || req_addr[11:0]==4 || req_addr[11:0]==8 ||
+                        req_addr[11:0]==12 || req_addr[11:0]==16);
+    wire active=state==SETUP || state==ACCESS;
+    wire penable=state==ACCESS;
+    wire uart_ready,flash_ready,flash_error,unused_flash_irq;
+    wire [31:0] uart_data,flash_data;
+    wire [1:0] flash_cs;
+    wire unused_cs=flash_cs[1];
+    assign spi_cs_n=flash_cs[0];
+    assign req_ready=!reset && state==IDLE;
+    assign rsp_valid=!reset && state==RESPONSE;
+    assign timer_irq=mtime>=mtimecmp;
+    assign software_irq=msip;
+    uart_opt_uart_apb_irq uart (
+        .clk(clk),.resetn(!reset),.psel(active && uart_select),.penable(penable),
+        .pwrite(write_access),.paddr(address),.pwdata(write_data),.pready(uart_ready),
+        .prdata(uart_data),.uart_rx(uart_rx),.uart_tx(uart_tx),.irq(uart_irq)
+    );
+    spi_flash #(.flash_addr_start(32'h30000000),.flash_addr_end(32'h30ffffff),.spi_cs_num(2)) flash (
+        .pclk(clk),.presetn(!reset),.paddr(address),.psel(active && flash_select),
+        .penable(penable),.pwrite(write_access),.pwdata(write_data),.pwstrb(strobes),
+        .pready(flash_ready),.prdata(flash_data),.pslverr(flash_error),
+        .spi_clk(spi_sck),.spi_cs(flash_cs),.spi_mosi(spi_mosi),.spi_miso(spi_miso),
+        .spi_irq_out(unused_flash_irq)
+    );
+    always_ff @(posedge clk) begin
+        if(reset) begin
+            state<=IDLE;address<=0;write_data<=0;strobes<=0;write_access<=0;
+            uart_select<=0;flash_select<=0;timer_select<=0;rsp_rdata<=0;rsp_error<=0;
+            mtime<=0;mtimecmp<=64'hffffffffffffffff;msip<=0;
+        end else begin
+            mtime<=mtime+1;
+            case(state)
+                IDLE:if(req_valid)begin
+                    address<=uart_request ? {req_addr[31:2],lane} : req_addr;
+                    write_data<=req_wdata;write_access<=req_write;strobes<=req_wstrb;
+                    uart_select<=uart_request;flash_select<=flash_request;timer_select<=timer_request;
+                    rsp_error<=0;
+                    if(uart_request || flash_request || timer_request)state<=SETUP;
+                    else begin state<=RESPONSE;rsp_error<=1;rsp_rdata<=0;end
+                end
+                SETUP:state<=ACCESS;
+                ACCESS:if((uart_select && uart_ready) || (flash_select && flash_ready) || timer_select)begin
+                    state<=RESPONSE;
+                    rsp_rdata<=uart_select ? uart_data : flash_data;
+                    rsp_error<=flash_select && flash_error;
+                    if(timer_select)begin
+                        case(address[4:2])
+                            0:begin rsp_rdata<=mtime[31:0];if(write_access)mtime[31:0]<=write_data;end
+                            1:begin rsp_rdata<=mtime[63:32];if(write_access)mtime[63:32]<=write_data;end
+                            2:begin rsp_rdata<=mtimecmp[31:0];if(write_access)mtimecmp[31:0]<=write_data;end
+                            3:begin rsp_rdata<=mtimecmp[63:32];if(write_access)mtimecmp[63:32]<=write_data;end
+                            4:begin rsp_rdata<={31'b0,msip};if(write_access)msip<=write_data[0];end
+                            default:rsp_rdata<=0;
+                        endcase
+                    end
+                end
+                RESPONSE:if(rsp_ready)state<=IDLE;
+                default:state<=IDLE;
+            endcase
+        end
+    end
+endmodule

@@ -151,3 +151,4 @@ clean:
 	rm -rf $(BUILD)
 
 include sim/asic/Makefile
+include sim/rv32/Makefile

@@ -12,16 +12,16 @@ module cx55_sram_model #(
     input wire [31:0] WEB,
     output reg [31:0] Q
 );
-    reg [31:0] memory [0:WORDS-1];
+    reg [31:0] storage [0:WORDS-1];
     always @(posedge CLK) begin
         if (!CEB) begin
             if (!GWEB) begin
                 for (integer bitnum=0; bitnum<32; bitnum=bitnum+1)
                     if (!WEB[bitnum]) begin
-                        memory[A][bitnum] <= D[bitnum];
+                        storage[A][bitnum] <= D[bitnum];
                         Q[bitnum] <= D[bitnum];
                     end
-            end else Q <= memory[A];
+            end else Q <= storage[A];
         end
     end
 endmodule

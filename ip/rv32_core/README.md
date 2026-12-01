@@ -1,0 +1,76 @@
+# RV32 core
+
+开发中的独立 RV32 处理器。完整 SoC 接入及流片验收尚未完成。
+
+## 当前实现
+
+- 五级单发射顺序流水线，32 个通用寄存器；RV32I + Zicsr + Zifencei。
+- M 特权级、直接/向量异常入口、精确异常、MRET、三种机器中断。
+- WFI 实现为允许的空操作，不停钟；无 U/S 模式、MMU、PMP、M/C 扩展。
+- 两个独立 valid/ready 请求响应端口，各最多一个未响应请求；load-use 停顿，
+  ALU 结果旁路，分支冲刷，FENCE.I 清除预取。
+- 提交事件用于 Spike 差分；中断事件单独标记。RVFI 完整绑定仍待加入。
+
+接口、异常和存储语义见 [SPEC.md](SPEC.md)。项目阶段见
+[RV32_PLAN.md](../../docs/RV32_PLAN.md)。
+
+## 复现
+
+从项目根目录执行：
+
+```sh
+bash tools/build_spike.sh
+make -C ip/rv32_core fetch-test core-test lint
+python3 ip/rv32_core/eval/evaluate.py
+```
+
+Spike 固定于 `7df94dc089650d157b48cfb2f6bf935166fc6124`，软件位于
+`build/tools-src`，产物位于 `build/spike-build`。本机使用 GCC 11 构建参考模型，
+RISC-V GCC 8.3 编译 RV32I/ILP32 固件。参考模型配置 M-only，无 PMP。
+`mcountinhibit` 的 CY/IR 可写掩码通过 Spike 自身 masked CSR 类型配置为 5；
+此实现参数在参考模型默认未启用 Zicntr 时为 0。没有修改指令语义或绕过比较。
+运行中的 mcycle 不与参考模型的“一条指令一周期”假设混淆；当前程序冻结后检查写入值。
+
+测试包括随机指令/访存延迟、全部 RV32I 运算、控制转移、宽度与对齐、
+总线错误、精确异常、六种 CSR 操作、trap handler/MRET、机器中断优先级、
+直接/向量入口及带栈和全局数据的 C 程序。C 程序 CRC/签名由 Python 独立生成。
+差分比较提交 PC、源寄存器、目的寄存器、访存副作用、异常原因/地址与下一 PC。
+中断在核选择的精确边界注入参考模型，同时独立检查请求电平、使能和优先级。
+
+形式验证从 `ip/rv32_core/formal` 执行，使用本机 OSS CAD Suite：
+
+```sh
+PATH=${OSS_CAD_SUITE_BIN}:$PATH sby -f -d ../../../build/rv32_core/formal_add32 add32.sby
+PATH=${OSS_CAD_SUITE_BIN}:$PATH sby -f --prefix ../../../build/rv32_core/formal_fetch fetch.sby
+```
+
+加法器证明所有输入的数学等价性；取指 protocol 任务使用 PDR 证明协议性质，
+sequence 任务做 12 步有界指令顺序/数据检查。它们不是整颗 CPU 的形式证明。
+
+## 机器 CSR 配置
+
+| CSR | 行为 |
+|---|---|
+| mstatus | MIE/MPIE 可写，MPP 固定 M，其余未实现字段为 0 |
+| misa | 固定 RV32I；CSR/FENCE.I 由 ISA 配置声明 |
+| mie/mip | MEIP、MTIP、MSIP；mie 可写掩码 0x888，mip 由外部同步电平驱动 |
+| mtvec | BASE 四字节对齐，支持 Direct/Vectored，保留 MODE 值映射为 Direct |
+| mepc | 四字节对齐 |
+| mcause/mtval/mscratch | 32 位 |
+| mcycle/minstret、高半部 | 64 位；显式写入优先；异常不增加 minstret |
+| mcountinhibit | CY/IR 可写，其他字段为 0 |
+| mcounteren/mstatush | 固定 0 |
+| mvendorid/marchid/mhartid/mconfigptr | 固定 0 |
+| mimpid | 固定 1 |
+
+未列出的 CSR 非法；写只读 CSR 非法；CSRRS/CSRRC 源寄存器编码为 x0、
+或立即数形式 uimm=0 时不写 CSR。
+
+## 性能报告边界
+
+`eval/core_synth.sv` 只保留功能端口，去除提交跟踪的仿真开销。
+Yosys 与 OpenSTA 使用 CX55 标准单元及固定 0.50/0.10 ns IO 延迟、
+0.10/0.05 ns setup/hold uncertainty 和 15 fF 输出负载。
+报告包含全部七个可用标准单元角、setup/hold、转换时间违例和常量端点提示。
+setup 推导周期只用于开发比较；有违例时不能称为可达签核频率。
+CPU 与实际 SRAM 联合路径、IO、CTS、SPEF、OCV、DFT/物理签核仍须完成。

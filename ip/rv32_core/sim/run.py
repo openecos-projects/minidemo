@@ -11,7 +11,9 @@ for item in json.loads((OUT / "programs/manifest.json").read_text()):
     image = OUT / "programs" / item["image"]
     for waits in [0, 1]:
         seed = item["seed"] * 193
-        run = subprocess.run([str(OUT / "core/Vrv32_core"), str(image), str(seed), str(waits)],
+        run = subprocess.run([str(OUT / "core/Vrv32_core"), str(image), str(seed), str(waits),
+                              str(item['expected_trap']), str(int(item.get('continue_traps',False))),
+                              str(int(item.get('irq_mode',False)))],
                              cwd=ROOT, text=True, capture_output=True, timeout=60)
         log = run.stdout + run.stderr
         (OUT / f"test_{item['seed']}_{waits}.log").write_text(log)

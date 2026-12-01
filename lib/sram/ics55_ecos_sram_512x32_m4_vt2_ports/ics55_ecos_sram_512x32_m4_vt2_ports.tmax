@@ -1,0 +1,521 @@
+///////////////////////////////////////////////////////////////////////////////////
+// ==============================================================
+// 
+// 
+//             Synchronous High-Density Single-Port SRAM Compiler
+// 
+//                ZJCX 55nm Logic Low Leakage Process
+// 
+// --------------------------------------------------------------
+// 
+// --------------------------------------------------------------
+// 
+//        Meminder Path       :  /opt/meminder         
+//        Meminder Version    :  202202.1.1            
+//        Date                :  2026/12/01 08:33:08   
+//        IP Status           :  active                
+//        IP Name             :  TMHDSPZ055ABA         
+//        IP Version          :  0.1.0                 
+//        PID                 :  AAAAAA                
+//        Word                :  512                   
+//        Bits Number         :  32                    
+//        Write Mode          :  Bit Write             
+//        Mux                 :  4                     
+//        VT Type             :  LVT                   
+//        Bank Number         :  1                     
+//        Write Through Type  :  write through on      
+//        Repair Type         :  w/o red               
+//        Center Decode       :  center decoder on     
+//        Power Gating        :  Without Power Gating  
+//        Output Loading      :  0.005                 
+//        Clock Input Slew    :  0.008                 
+//        Data Input Slew     :  0.008                 
+//        Power Ring Type     :  port                  
+//        Bus Format          :  1                     
+//        Width               :  165.03 um             
+//        Height              :  91.055 um             
+//        Area                :  15026.80665 um^2      
+// ==============================================================
+// 
+///////////////////////////////////////////////////////////////////////////////////
+`celldefine
+module sram (q, s1, s2, s3, d2, d3, d4, clk);
+    output q;
+    input s1,s2,s3,d2,d3,d4,clk;
+
+    _MUX m3 (s3, d3, d4, mm);
+    _MUX m2 (s2, mm, d2, n2);
+    _MUX m1 (s1, n2, q, n1);
+    _DFF r1 (1'b0, 1'b0, clk, n1, q);
+endmodule
+`endcelldefine
+
+primitive virl_ffr (Q, D, G);
+    output Q; reg Q;
+    input D, G;
+    
+    table 
+        // D  G :  Q-  : Q+
+           ?  0 :  ?   : - ;
+
+           0  1 :  ?   : 0 ;
+           1  1 :  ?   : 1 ;
+
+           0  x :  0   : 0 ;
+           1  x :  1   : 1 ;
+    endtable
+
+endprimitive 
+
+`celldefine 
+module VIRL_SDN_MSDPRB_1 (Q, CK, D, SI, SE, RD);
+    output Q;
+    input  CK;
+    input  D;
+    input  SI;
+    input  SE;
+    input  RD;
+   
+    buf(SE_delayed, SE);
+    buf(D_delayed, D);
+    buf(CK_delayed, CK);
+    buf(SI_delayed, SI);
+  
+    not _i0 (_n3, SE_delayed);   
+    and _i1 (_n2, _n3, D_delayed);
+    and _i2 (_n4, SE_delayed, SI_delayed);
+    or  _i3 (_n1, _n2, _n4);
+    xor _i5 (SE_XOR, SE_delayed, _n3);
+    xor _i6 (_n6, _n1, !SE_XOR);
+
+    not _i10 (INV_CK, CK_delayed);
+    and _i11 (_n12, INV_CK, RD);
+    
+    virl_ffr _i7 (QN, _n6, _n12);
+    virl_ffr _i9 (QB, QN, CK_delayed);
+   
+    buf _i8 (Q, QB);
+endmodule
+`endcelldefine
+
+
+`celldefine
+module ics55_ecos_sram_512x32_m4_vt2_ports ( 
+                     A, Q, D,
+                     GWEB, WEB,
+                     MAR, MARE,
+
+                     CLK, CEB);
+
+    parameter 		   bits  = 32 ;
+    parameter 		   words = 512  ;
+    parameter 		   addr  = 9 ;
+    input [8 : 0] A;
+    input [31 : 0] D ;
+    input CLK;
+    input CEB;
+    input MARE;
+    input [3: 0] MAR;
+    input [31 : 0] WEB;
+    input GWEB;
+
+
+
+
+    output [31 : 0] Q;
+   
+    wire [addr-1:0] BUS_A;
+    assign BUS_A = A;
+    wire CLK_buf;
+    wire [bits-1:0] BUS_D;
+    assign BUS_D = D;
+
+    wire [addr-1:0] XBUF_A;
+    wire [bits-1:0] XBUF_D;
+    wire XBUF_CEB;
+    wire XBUF_GWEB;
+    wire XBUF_WEB0;
+    wire XBUF_WEB1;
+    wire XBUF_WEB2;
+    wire XBUF_WEB3;
+    wire XBUF_WEB4;
+    wire XBUF_WEB5;
+    wire XBUF_WEB6;
+    wire XBUF_WEB7;
+    wire XBUF_WEB8;
+    wire XBUF_WEB9;
+    wire XBUF_WEB10;
+    wire XBUF_WEB11;
+    wire XBUF_WEB12;
+    wire XBUF_WEB13;
+    wire XBUF_WEB14;
+    wire XBUF_WEB15;
+    wire XBUF_WEB16;
+    wire XBUF_WEB17;
+    wire XBUF_WEB18;
+    wire XBUF_WEB19;
+    wire XBUF_WEB20;
+    wire XBUF_WEB21;
+    wire XBUF_WEB22;
+    wire XBUF_WEB23;
+    wire XBUF_WEB24;
+    wire XBUF_WEB25;
+    wire XBUF_WEB26;
+    wire XBUF_WEB27;
+    wire XBUF_WEB28;
+    wire XBUF_WEB29;
+    wire XBUF_WEB30;
+    wire XBUF_WEB31;
+
+
+    buf bufck (CLK_buf, CLK);
+    buf bufaa0  (XBUF_A[0],   BUS_A[0]);
+    buf bufaa1  (XBUF_A[1],   BUS_A[1]);
+    buf bufaa2  (XBUF_A[2],   BUS_A[2]);
+    buf bufaa3  (XBUF_A[3],   BUS_A[3]);
+    buf bufaa4  (XBUF_A[4],   BUS_A[4]);
+    buf bufaa5  (XBUF_A[5],   BUS_A[5]);
+    buf bufaa6  (XBUF_A[6],   BUS_A[6]);
+    buf bufaa7  (XBUF_A[7],   BUS_A[7]);
+    buf bufaa8  (XBUF_A[8],   BUS_A[8]);
+    buf bufdia0  (XBUF_D[0],    BUS_D[0]);
+    buf bufdia1  (XBUF_D[1],    BUS_D[1]);
+    buf bufdia2  (XBUF_D[2],    BUS_D[2]);
+    buf bufdia3  (XBUF_D[3],    BUS_D[3]);
+    buf bufdia4  (XBUF_D[4],    BUS_D[4]);
+    buf bufdia5  (XBUF_D[5],    BUS_D[5]);
+    buf bufdia6  (XBUF_D[6],    BUS_D[6]);
+    buf bufdia7  (XBUF_D[7],    BUS_D[7]);
+    buf bufdia8  (XBUF_D[8],    BUS_D[8]);
+    buf bufdia9  (XBUF_D[9],    BUS_D[9]);
+    buf bufdia10  (XBUF_D[10],    BUS_D[10]);
+    buf bufdia11  (XBUF_D[11],    BUS_D[11]);
+    buf bufdia12  (XBUF_D[12],    BUS_D[12]);
+    buf bufdia13  (XBUF_D[13],    BUS_D[13]);
+    buf bufdia14  (XBUF_D[14],    BUS_D[14]);
+    buf bufdia15  (XBUF_D[15],    BUS_D[15]);
+    buf bufdia16  (XBUF_D[16],    BUS_D[16]);
+    buf bufdia17  (XBUF_D[17],    BUS_D[17]);
+    buf bufdia18  (XBUF_D[18],    BUS_D[18]);
+    buf bufdia19  (XBUF_D[19],    BUS_D[19]);
+    buf bufdia20  (XBUF_D[20],    BUS_D[20]);
+    buf bufdia21  (XBUF_D[21],    BUS_D[21]);
+    buf bufdia22  (XBUF_D[22],    BUS_D[22]);
+    buf bufdia23  (XBUF_D[23],    BUS_D[23]);
+    buf bufdia24  (XBUF_D[24],    BUS_D[24]);
+    buf bufdia25  (XBUF_D[25],    BUS_D[25]);
+    buf bufdia26  (XBUF_D[26],    BUS_D[26]);
+    buf bufdia27  (XBUF_D[27],    BUS_D[27]);
+    buf bufdia28  (XBUF_D[28],    BUS_D[28]);
+    buf bufdia29  (XBUF_D[29],    BUS_D[29]);
+    buf bufdia30  (XBUF_D[30],    BUS_D[30]);
+    buf bufdia31  (XBUF_D[31],    BUS_D[31]);
+    buf bufwena (XBUF_GWEB, GWEB);
+    buf bufwena0 (XBUF_WEB0, WEB[0]);
+    buf bufwena1 (XBUF_WEB1, WEB[1]);
+    buf bufwena2 (XBUF_WEB2, WEB[2]);
+    buf bufwena3 (XBUF_WEB3, WEB[3]);
+    buf bufwena4 (XBUF_WEB4, WEB[4]);
+    buf bufwena5 (XBUF_WEB5, WEB[5]);
+    buf bufwena6 (XBUF_WEB6, WEB[6]);
+    buf bufwena7 (XBUF_WEB7, WEB[7]);
+    buf bufwena8 (XBUF_WEB8, WEB[8]);
+    buf bufwena9 (XBUF_WEB9, WEB[9]);
+    buf bufwena10 (XBUF_WEB10, WEB[10]);
+    buf bufwena11 (XBUF_WEB11, WEB[11]);
+    buf bufwena12 (XBUF_WEB12, WEB[12]);
+    buf bufwena13 (XBUF_WEB13, WEB[13]);
+    buf bufwena14 (XBUF_WEB14, WEB[14]);
+    buf bufwena15 (XBUF_WEB15, WEB[15]);
+    buf bufwena16 (XBUF_WEB16, WEB[16]);
+    buf bufwena17 (XBUF_WEB17, WEB[17]);
+    buf bufwena18 (XBUF_WEB18, WEB[18]);
+    buf bufwena19 (XBUF_WEB19, WEB[19]);
+    buf bufwena20 (XBUF_WEB20, WEB[20]);
+    buf bufwena21 (XBUF_WEB21, WEB[21]);
+    buf bufwena22 (XBUF_WEB22, WEB[22]);
+    buf bufwena23 (XBUF_WEB23, WEB[23]);
+    buf bufwena24 (XBUF_WEB24, WEB[24]);
+    buf bufwena25 (XBUF_WEB25, WEB[25]);
+    buf bufwena26 (XBUF_WEB26, WEB[26]);
+    buf bufwena27 (XBUF_WEB27, WEB[27]);
+    buf bufwena28 (XBUF_WEB28, WEB[28]);
+    buf bufwena29 (XBUF_WEB29, WEB[29]);
+    buf bufwena30 (XBUF_WEB30, WEB[30]);
+    buf bufwena31 (XBUF_WEB31, WEB[31]);
+    buf bufcena (XBUF_CEB, CEB);
+
+
+    reg   mem0 [words-1:0];
+    reg   mem1 [words-1:0];
+    reg   mem2 [words-1:0];
+    reg   mem3 [words-1:0];
+    reg   mem4 [words-1:0];
+    reg   mem5 [words-1:0];
+    reg   mem6 [words-1:0];
+    reg   mem7 [words-1:0];
+    reg   mem8 [words-1:0];
+    reg   mem9 [words-1:0];
+    reg   mem10 [words-1:0];
+    reg   mem11 [words-1:0];
+    reg   mem12 [words-1:0];
+    reg   mem13 [words-1:0];
+    reg   mem14 [words-1:0];
+    reg   mem15 [words-1:0];
+    reg   mem16 [words-1:0];
+    reg   mem17 [words-1:0];
+    reg   mem18 [words-1:0];
+    reg   mem19 [words-1:0];
+    reg   mem20 [words-1:0];
+    reg   mem21 [words-1:0];
+    reg   mem22 [words-1:0];
+    reg   mem23 [words-1:0];
+    reg   mem24 [words-1:0];
+    reg   mem25 [words-1:0];
+    reg   mem26 [words-1:0];
+    reg   mem27 [words-1:0];
+    reg   mem28 [words-1:0];
+    reg   mem29 [words-1:0];
+    reg   mem30 [words-1:0];
+    reg   mem31 [words-1:0];
+    reg  [bits-1:0] INT_Q;
+    wire [bits-1:0] XBUF_Q;
+    not (NOT_CEB, XBUF_CEB);
+    not (NOT_GWEB, XBUF_GWEB);
+    not (NOT_WEB0, XBUF_WEB0);
+    not (NOT_WEB1, XBUF_WEB1);
+    not (NOT_WEB2, XBUF_WEB2);
+    not (NOT_WEB3, XBUF_WEB3);
+    not (NOT_WEB4, XBUF_WEB4);
+    not (NOT_WEB5, XBUF_WEB5);
+    not (NOT_WEB6, XBUF_WEB6);
+    not (NOT_WEB7, XBUF_WEB7);
+    not (NOT_WEB8, XBUF_WEB8);
+    not (NOT_WEB9, XBUF_WEB9);
+    not (NOT_WEB10, XBUF_WEB10);
+    not (NOT_WEB11, XBUF_WEB11);
+    not (NOT_WEB12, XBUF_WEB12);
+    not (NOT_WEB13, XBUF_WEB13);
+    not (NOT_WEB14, XBUF_WEB14);
+    not (NOT_WEB15, XBUF_WEB15);
+    not (NOT_WEB16, XBUF_WEB16);
+    not (NOT_WEB17, XBUF_WEB17);
+    not (NOT_WEB18, XBUF_WEB18);
+    not (NOT_WEB19, XBUF_WEB19);
+    not (NOT_WEB20, XBUF_WEB20);
+    not (NOT_WEB21, XBUF_WEB21);
+    not (NOT_WEB22, XBUF_WEB22);
+    not (NOT_WEB23, XBUF_WEB23);
+    not (NOT_WEB24, XBUF_WEB24);
+    not (NOT_WEB25, XBUF_WEB25);
+    not (NOT_WEB26, XBUF_WEB26);
+    not (NOT_WEB27, XBUF_WEB27);
+    not (NOT_WEB28, XBUF_WEB28);
+    not (NOT_WEB29, XBUF_WEB29);
+    not (NOT_WEB30, XBUF_WEB30);
+    not (NOT_WEB31, XBUF_WEB31);
+    wire WRITE0;
+    wire WRITE1;
+    wire WRITE2;
+    wire WRITE3;
+    wire WRITE4;
+    wire WRITE5;
+    wire WRITE6;
+    wire WRITE7;
+    wire WRITE8;
+    wire WRITE9;
+    wire WRITE10;
+    wire WRITE11;
+    wire WRITE12;
+    wire WRITE13;
+    wire WRITE14;
+    wire WRITE15;
+    wire WRITE16;
+    wire WRITE17;
+    wire WRITE18;
+    wire WRITE19;
+    wire WRITE20;
+    wire WRITE21;
+    wire WRITE22;
+    wire WRITE23;
+    wire WRITE24;
+    wire WRITE25;
+    wire WRITE26;
+    wire WRITE27;
+    wire WRITE28;
+    wire WRITE29;
+    wire WRITE30;
+    wire WRITE31;
+    and (WRITE0, NOT_GWEB, NOT_WEB0, NOT_CEB);
+    and (WRITE1, NOT_GWEB, NOT_WEB1, NOT_CEB);
+    and (WRITE2, NOT_GWEB, NOT_WEB2, NOT_CEB);
+    and (WRITE3, NOT_GWEB, NOT_WEB3, NOT_CEB);
+    and (WRITE4, NOT_GWEB, NOT_WEB4, NOT_CEB);
+    and (WRITE5, NOT_GWEB, NOT_WEB5, NOT_CEB);
+    and (WRITE6, NOT_GWEB, NOT_WEB6, NOT_CEB);
+    and (WRITE7, NOT_GWEB, NOT_WEB7, NOT_CEB);
+    and (WRITE8, NOT_GWEB, NOT_WEB8, NOT_CEB);
+    and (WRITE9, NOT_GWEB, NOT_WEB9, NOT_CEB);
+    and (WRITE10, NOT_GWEB, NOT_WEB10, NOT_CEB);
+    and (WRITE11, NOT_GWEB, NOT_WEB11, NOT_CEB);
+    and (WRITE12, NOT_GWEB, NOT_WEB12, NOT_CEB);
+    and (WRITE13, NOT_GWEB, NOT_WEB13, NOT_CEB);
+    and (WRITE14, NOT_GWEB, NOT_WEB14, NOT_CEB);
+    and (WRITE15, NOT_GWEB, NOT_WEB15, NOT_CEB);
+    and (WRITE16, NOT_GWEB, NOT_WEB16, NOT_CEB);
+    and (WRITE17, NOT_GWEB, NOT_WEB17, NOT_CEB);
+    and (WRITE18, NOT_GWEB, NOT_WEB18, NOT_CEB);
+    and (WRITE19, NOT_GWEB, NOT_WEB19, NOT_CEB);
+    and (WRITE20, NOT_GWEB, NOT_WEB20, NOT_CEB);
+    and (WRITE21, NOT_GWEB, NOT_WEB21, NOT_CEB);
+    and (WRITE22, NOT_GWEB, NOT_WEB22, NOT_CEB);
+    and (WRITE23, NOT_GWEB, NOT_WEB23, NOT_CEB);
+    and (WRITE24, NOT_GWEB, NOT_WEB24, NOT_CEB);
+    and (WRITE25, NOT_GWEB, NOT_WEB25, NOT_CEB);
+    and (WRITE26, NOT_GWEB, NOT_WEB26, NOT_CEB);
+    and (WRITE27, NOT_GWEB, NOT_WEB27, NOT_CEB);
+    and (WRITE28, NOT_GWEB, NOT_WEB28, NOT_CEB);
+    and (WRITE29, NOT_GWEB, NOT_WEB29, NOT_CEB);
+    and (WRITE30, NOT_GWEB, NOT_WEB30, NOT_CEB);
+    and (WRITE31, NOT_GWEB, NOT_WEB31, NOT_CEB);
+
+
+
+    wire [addr-1:0] EXP_A;
+    assign EXP_A = XBUF_A;
+    event write_event;
+    supply1 vdd;
+    always @ ( posedge CLK_buf ) if ( WRITE0 ) begin mem0[EXP_A]=XBUF_D[0]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[0]=mem0[EXP_A];
+    sram (.q(XBUF_Q[0]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB0), .d2(INT_Q[0]), .d3(XBUF_D[0]), .d4(mem0[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE1 ) begin mem1[EXP_A]=XBUF_D[1]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[1]=mem1[EXP_A];
+    sram (.q(XBUF_Q[1]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB1), .d2(INT_Q[1]), .d3(XBUF_D[1]), .d4(mem1[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE2 ) begin mem2[EXP_A]=XBUF_D[2]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[2]=mem2[EXP_A];
+    sram (.q(XBUF_Q[2]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB2), .d2(INT_Q[2]), .d3(XBUF_D[2]), .d4(mem2[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE3 ) begin mem3[EXP_A]=XBUF_D[3]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[3]=mem3[EXP_A];
+    sram (.q(XBUF_Q[3]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB3), .d2(INT_Q[3]), .d3(XBUF_D[3]), .d4(mem3[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE4 ) begin mem4[EXP_A]=XBUF_D[4]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[4]=mem4[EXP_A];
+    sram (.q(XBUF_Q[4]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB4), .d2(INT_Q[4]), .d3(XBUF_D[4]), .d4(mem4[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE5 ) begin mem5[EXP_A]=XBUF_D[5]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[5]=mem5[EXP_A];
+    sram (.q(XBUF_Q[5]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB5), .d2(INT_Q[5]), .d3(XBUF_D[5]), .d4(mem5[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE6 ) begin mem6[EXP_A]=XBUF_D[6]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[6]=mem6[EXP_A];
+    sram (.q(XBUF_Q[6]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB6), .d2(INT_Q[6]), .d3(XBUF_D[6]), .d4(mem6[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE7 ) begin mem7[EXP_A]=XBUF_D[7]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[7]=mem7[EXP_A];
+    sram (.q(XBUF_Q[7]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB7), .d2(INT_Q[7]), .d3(XBUF_D[7]), .d4(mem7[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE8 ) begin mem8[EXP_A]=XBUF_D[8]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[8]=mem8[EXP_A];
+    sram (.q(XBUF_Q[8]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB8), .d2(INT_Q[8]), .d3(XBUF_D[8]), .d4(mem8[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE9 ) begin mem9[EXP_A]=XBUF_D[9]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[9]=mem9[EXP_A];
+    sram (.q(XBUF_Q[9]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB9), .d2(INT_Q[9]), .d3(XBUF_D[9]), .d4(mem9[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE10 ) begin mem10[EXP_A]=XBUF_D[10]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[10]=mem10[EXP_A];
+    sram (.q(XBUF_Q[10]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB10), .d2(INT_Q[10]), .d3(XBUF_D[10]), .d4(mem10[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE11 ) begin mem11[EXP_A]=XBUF_D[11]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[11]=mem11[EXP_A];
+    sram (.q(XBUF_Q[11]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB11), .d2(INT_Q[11]), .d3(XBUF_D[11]), .d4(mem11[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE12 ) begin mem12[EXP_A]=XBUF_D[12]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[12]=mem12[EXP_A];
+    sram (.q(XBUF_Q[12]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB12), .d2(INT_Q[12]), .d3(XBUF_D[12]), .d4(mem12[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE13 ) begin mem13[EXP_A]=XBUF_D[13]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[13]=mem13[EXP_A];
+    sram (.q(XBUF_Q[13]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB13), .d2(INT_Q[13]), .d3(XBUF_D[13]), .d4(mem13[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE14 ) begin mem14[EXP_A]=XBUF_D[14]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[14]=mem14[EXP_A];
+    sram (.q(XBUF_Q[14]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB14), .d2(INT_Q[14]), .d3(XBUF_D[14]), .d4(mem14[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE15 ) begin mem15[EXP_A]=XBUF_D[15]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[15]=mem15[EXP_A];
+    sram (.q(XBUF_Q[15]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB15), .d2(INT_Q[15]), .d3(XBUF_D[15]), .d4(mem15[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE16 ) begin mem16[EXP_A]=XBUF_D[16]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[16]=mem16[EXP_A];
+    sram (.q(XBUF_Q[16]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB16), .d2(INT_Q[16]), .d3(XBUF_D[16]), .d4(mem16[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE17 ) begin mem17[EXP_A]=XBUF_D[17]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[17]=mem17[EXP_A];
+    sram (.q(XBUF_Q[17]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB17), .d2(INT_Q[17]), .d3(XBUF_D[17]), .d4(mem17[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE18 ) begin mem18[EXP_A]=XBUF_D[18]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[18]=mem18[EXP_A];
+    sram (.q(XBUF_Q[18]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB18), .d2(INT_Q[18]), .d3(XBUF_D[18]), .d4(mem18[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE19 ) begin mem19[EXP_A]=XBUF_D[19]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[19]=mem19[EXP_A];
+    sram (.q(XBUF_Q[19]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB19), .d2(INT_Q[19]), .d3(XBUF_D[19]), .d4(mem19[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE20 ) begin mem20[EXP_A]=XBUF_D[20]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[20]=mem20[EXP_A];
+    sram (.q(XBUF_Q[20]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB20), .d2(INT_Q[20]), .d3(XBUF_D[20]), .d4(mem20[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE21 ) begin mem21[EXP_A]=XBUF_D[21]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[21]=mem21[EXP_A];
+    sram (.q(XBUF_Q[21]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB21), .d2(INT_Q[21]), .d3(XBUF_D[21]), .d4(mem21[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE22 ) begin mem22[EXP_A]=XBUF_D[22]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[22]=mem22[EXP_A];
+    sram (.q(XBUF_Q[22]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB22), .d2(INT_Q[22]), .d3(XBUF_D[22]), .d4(mem22[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE23 ) begin mem23[EXP_A]=XBUF_D[23]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[23]=mem23[EXP_A];
+    sram (.q(XBUF_Q[23]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB23), .d2(INT_Q[23]), .d3(XBUF_D[23]), .d4(mem23[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE24 ) begin mem24[EXP_A]=XBUF_D[24]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[24]=mem24[EXP_A];
+    sram (.q(XBUF_Q[24]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB24), .d2(INT_Q[24]), .d3(XBUF_D[24]), .d4(mem24[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE25 ) begin mem25[EXP_A]=XBUF_D[25]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[25]=mem25[EXP_A];
+    sram (.q(XBUF_Q[25]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB25), .d2(INT_Q[25]), .d3(XBUF_D[25]), .d4(mem25[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE26 ) begin mem26[EXP_A]=XBUF_D[26]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[26]=mem26[EXP_A];
+    sram (.q(XBUF_Q[26]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB26), .d2(INT_Q[26]), .d3(XBUF_D[26]), .d4(mem26[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE27 ) begin mem27[EXP_A]=XBUF_D[27]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[27]=mem27[EXP_A];
+    sram (.q(XBUF_Q[27]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB27), .d2(INT_Q[27]), .d3(XBUF_D[27]), .d4(mem27[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE28 ) begin mem28[EXP_A]=XBUF_D[28]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[28]=mem28[EXP_A];
+    sram (.q(XBUF_Q[28]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB28), .d2(INT_Q[28]), .d3(XBUF_D[28]), .d4(mem28[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE29 ) begin mem29[EXP_A]=XBUF_D[29]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[29]=mem29[EXP_A];
+    sram (.q(XBUF_Q[29]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB29), .d2(INT_Q[29]), .d3(XBUF_D[29]), .d4(mem29[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE30 ) begin mem30[EXP_A]=XBUF_D[30]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[30]=mem30[EXP_A];
+    sram (.q(XBUF_Q[30]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB30), .d2(INT_Q[30]), .d3(XBUF_D[30]), .d4(mem30[EXP_A]), .clk(CLK_buf));
+    always @ ( posedge CLK_buf ) if ( WRITE31 ) begin mem31[EXP_A]=XBUF_D[31]; #0; ->write_event;  end
+    always @ (vdd or EXP_A or write_event ) INT_Q[31]=mem31[EXP_A];
+    sram (.q(XBUF_Q[31]), .s1(XBUF_CEB), .s2(XBUF_GWEB), .s3(XBUF_WEB31), .d2(INT_Q[31]), .d3(XBUF_D[31]), .d4(mem31[EXP_A]), .clk(CLK_buf));
+
+    buf bufdoa0   (Q[0],   XBUF_Q[0]);
+    buf bufdoa1   (Q[1],   XBUF_Q[1]);
+    buf bufdoa2   (Q[2],   XBUF_Q[2]);
+    buf bufdoa3   (Q[3],   XBUF_Q[3]);
+    buf bufdoa4   (Q[4],   XBUF_Q[4]);
+    buf bufdoa5   (Q[5],   XBUF_Q[5]);
+    buf bufdoa6   (Q[6],   XBUF_Q[6]);
+    buf bufdoa7   (Q[7],   XBUF_Q[7]);
+    buf bufdoa8   (Q[8],   XBUF_Q[8]);
+    buf bufdoa9   (Q[9],   XBUF_Q[9]);
+    buf bufdoa10   (Q[10],   XBUF_Q[10]);
+    buf bufdoa11   (Q[11],   XBUF_Q[11]);
+    buf bufdoa12   (Q[12],   XBUF_Q[12]);
+    buf bufdoa13   (Q[13],   XBUF_Q[13]);
+    buf bufdoa14   (Q[14],   XBUF_Q[14]);
+    buf bufdoa15   (Q[15],   XBUF_Q[15]);
+    buf bufdoa16   (Q[16],   XBUF_Q[16]);
+    buf bufdoa17   (Q[17],   XBUF_Q[17]);
+    buf bufdoa18   (Q[18],   XBUF_Q[18]);
+    buf bufdoa19   (Q[19],   XBUF_Q[19]);
+    buf bufdoa20   (Q[20],   XBUF_Q[20]);
+    buf bufdoa21   (Q[21],   XBUF_Q[21]);
+    buf bufdoa22   (Q[22],   XBUF_Q[22]);
+    buf bufdoa23   (Q[23],   XBUF_Q[23]);
+    buf bufdoa24   (Q[24],   XBUF_Q[24]);
+    buf bufdoa25   (Q[25],   XBUF_Q[25]);
+    buf bufdoa26   (Q[26],   XBUF_Q[26]);
+    buf bufdoa27   (Q[27],   XBUF_Q[27]);
+    buf bufdoa28   (Q[28],   XBUF_Q[28]);
+    buf bufdoa29   (Q[29],   XBUF_Q[29]);
+    buf bufdoa30   (Q[30],   XBUF_Q[30]);
+    buf bufdoa31   (Q[31],   XBUF_Q[31]);
+
+
+endmodule
+`endcelldefine
+

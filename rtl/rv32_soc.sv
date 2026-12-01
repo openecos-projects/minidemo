@@ -1,0 +1,93 @@
+// Development integration. SRAM executable at 0x80000000..0x8000ffff.
+module rv32_soc #(
+    parameter bit SRAM_SIM_MODEL=0
+) (
+    input wire clk,reset,
+    input wire uart_rx,
+    output wire uart_tx,
+    output wire spi_cs_n,spi_sck,spi_mosi,
+    input wire spi_miso,
+    output logic fault
+);
+    wire i_req_valid,i_req_ready,i_rsp_valid,i_rsp_ready,i_rsp_error;
+    wire [31:0] i_req_addr,i_rsp_data;
+    wire d_req_valid,d_req_ready,d_rsp_valid,d_rsp_ready,d_rsp_error,d_req_write;
+    wire [31:0] d_req_addr,d_req_wdata,d_rsp_data;
+    wire [3:0] d_req_wstrb,d_req_rmask;
+    wire uart_irq,timer_irq,software_irq;
+    wire trace_valid,trace_trap,trace_interrupt;
+    wire [31:0] trace_cause;
+    rv32_core cpu (
+        .clk(clk),.reset(reset),.irq_external(uart_irq),.irq_timer(timer_irq),.irq_software(software_irq),
+        .i_req_valid(i_req_valid),.i_req_ready(i_req_ready),.i_req_addr(i_req_addr),
+        .i_rsp_valid(i_rsp_valid),.i_rsp_ready(i_rsp_ready),.i_rsp_data(i_rsp_data),.i_rsp_error(i_rsp_error),
+        .d_req_valid(d_req_valid),.d_req_ready(d_req_ready),.d_req_addr(d_req_addr),
+        .d_req_wdata(d_req_wdata),.d_req_write(d_req_write),.d_req_wstrb(d_req_wstrb),.d_req_rmask(d_req_rmask),
+        .d_rsp_valid(d_rsp_valid),.d_rsp_ready(d_rsp_ready),.d_rsp_data(d_rsp_data),.d_rsp_error(d_rsp_error),
+        .trace_valid(trace_valid),.trace_order(),.trace_pc(),.trace_next_pc(),.trace_insn(),
+        .trace_rs1(),.trace_rs2(),.trace_rd(),.trace_rs1_data(),.trace_rs2_data(),.trace_rd_data(),
+        .trace_trap(trace_trap),.trace_interrupt(trace_interrupt),.trace_cause(trace_cause),.trace_tval(),
+        .trace_mem_addr(),.trace_mem_rdata(),.trace_mem_wdata(),.trace_mem_rmask(),.trace_mem_wmask()
+    );
+    always @(posedge clk)
+        if(reset)fault<=0;
+        else if(trace_valid && trace_trap && !trace_interrupt && trace_cause!=11 && trace_cause!=3)fault<=1;
+
+    wire [1:0] i_target=i_req_addr[31:15]==17'h10000 ? 2'd0 :
+                        i_req_addr[31:15]==17'h10001 ? 2'd1 : 2'd2;
+    wire [1:0] d_target=d_req_addr[31:15]==17'h10000 ? 2'd0 :
+                        d_req_addr[31:15]==17'h10001 ? 2'd1 : 2'd2;
+    logic [1:0] i_response_target,d_response_target;
+    wire [2:0] i_ready,d_ready,i_valid,d_valid,i_error,d_error;
+    wire [31:0] i_data[3],d_data[3];
+    assign i_req_ready=i_ready[i_target];
+    assign d_req_ready=d_ready[d_target];
+    assign i_rsp_valid=i_valid[i_response_target];
+    assign d_rsp_valid=d_valid[d_response_target];
+    assign i_rsp_data=i_data[i_response_target];
+    assign d_rsp_data=d_data[d_response_target];
+    assign i_rsp_error=i_error[i_response_target];
+    assign d_rsp_error=d_error[d_response_target];
+    always @(posedge clk) begin
+        if(reset)begin i_response_target<=0;d_response_target<=0;end
+        else begin
+            if(i_req_valid && i_req_ready)i_response_target<=i_target;
+            if(d_req_valid && d_req_ready)d_response_target<=d_target;
+        end
+    end
+    for(genvar target=0;target<3;target=target+1)begin: targets
+        wire request,ready,write_access,fetch_access,response,response_ready,error;
+        wire [31:0] address,write_data,read_data;
+        wire [3:0] write_strobes,read_mask;
+        rv32_bus_arb arbiter (
+            .clk(clk),.reset(reset),
+            .i_valid(i_req_valid && i_target==2'(target)),.i_ready(i_ready[target]),.i_addr(i_req_addr),
+            .i_rsp_valid(i_valid[target]),.i_rsp_ready(i_rsp_ready && i_response_target==2'(target)),
+            .i_rdata(i_data[target]),.i_error(i_error[target]),
+            .d_valid(d_req_valid && d_target==2'(target)),.d_ready(d_ready[target]),
+            .d_addr(d_req_addr),.d_wdata(d_req_wdata),.d_write(d_req_write),.d_wstrb(d_req_wstrb),.d_rmask(d_req_rmask),
+            .d_rsp_valid(d_valid[target]),.d_rsp_ready(d_rsp_ready && d_response_target==2'(target)),
+            .d_rdata(d_data[target]),.d_error(d_error[target]),
+            .req_valid(request),.req_ready(ready),.req_addr(address),.req_wdata(write_data),
+            .req_write(write_access),.req_fetch(fetch_access),.req_wstrb(write_strobes),.req_rmask(read_mask),
+            .rsp_valid(response),.rsp_ready(response_ready),.rsp_rdata(read_data),.rsp_error(error)
+        );
+        if(target<2)begin: ram
+            cx55_sram #(.BASE_ADDR(32'h80000000+32'(target)*32'h8000),.SIM_MODEL(SRAM_SIM_MODEL)) memory (
+                .clk(clk),.reset(reset),.req_valid(request),.req_ready(ready),
+                .req_addr(address),.req_wdata(write_data),.req_write(write_access),.req_wstrb(write_strobes),
+                .rsp_valid(response),.rsp_ready(response_ready),.rsp_rdata(read_data),.rsp_error(error)
+            );
+            wire unused_ram=&{1'b0,fetch_access,read_mask};
+        end else begin: apb
+            rv32_peripherals peripherals (
+                .clk(clk),.reset(reset),.req_valid(request),.req_ready(ready),
+                .req_addr(address),.req_wdata(write_data),.req_write(write_access),.req_fetch(fetch_access),
+                .req_wstrb(write_strobes),.req_rmask(read_mask),
+                .rsp_valid(response),.rsp_ready(response_ready),.rsp_rdata(read_data),.rsp_error(error),
+                .uart_rx(uart_rx),.uart_tx(uart_tx),.uart_irq(uart_irq),.timer_irq(timer_irq),.software_irq(software_irq),
+                .spi_cs_n(spi_cs_n),.spi_sck(spi_sck),.spi_mosi(spi_mosi),.spi_miso(spi_miso)
+            );
+        end
+    end
+endmodule
