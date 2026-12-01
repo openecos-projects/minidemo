@@ -66,3 +66,19 @@ lint:
 	$(VERILATOR) --lint-only -Wall --top-module rv32_alu rtl/rv32_alu.sv rtl/rv32_add32.sv
 	$(VERILATOR) --lint-only -Wall --top-module rv32_regfile rtl/rv32_regfile.sv
 	$(VERILATOR) --lint-only -Wall --top-module rv32_fetch rtl/rv32_fetch.sv
+
+csr-test:
+	mkdir -p $(OUT)
+	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_csr \
+	    --Mdir $(OUT)/csr -CFLAGS '-std=c++17' rtl/rv32_csr.sv \
+	    $(CURDIR)/sim/csr_test.cpp > $(OUT)/csr_build.log 2>&1
+	$(OUT)/csr/Vrv32_csr
+
+muldiv-gate-test:
+	python3 sim/gate_muldiv.py
+
+arch-gate-test:
+	python3 sim/gate_arch.py
+
+core-gate-test: arch-gate-test
+	python3 sim/gate_core.py

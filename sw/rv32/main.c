@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include "muldiv_vectors.h"
 
 #ifndef UART_DLL
 #define UART_DLL 54
@@ -16,6 +17,19 @@ static void putchar_uart(uint8_t ch) {
 }
 static void puts_uart(const char *text) {while(*text)putchar_uart((uint8_t)*text++);}
 static void fail(void) {puts_uart("FAIL\n");for(;;){} }
+
+static void check_muldiv(void) {
+    for(unsigned i=0;i<sizeof(m_vectors)/sizeof(m_vectors[0]);++i) {
+        uint32_t a=m_vectors[i][0],b=m_vectors[i][1],actual[8];
+        // Inline assembly keeps all eight instructions, including divide by
+        // zero and signed overflow whose C-language behavior is unsuitable.
+#define M_OP(index,insn) __asm__ volatile(insn " %0,%1,%2":"=r"(actual[index]):"r"(a),"r"(b))
+        M_OP(0,"mul");M_OP(1,"mulh");M_OP(2,"mulhsu");M_OP(3,"mulhu");
+        M_OP(4,"div");M_OP(5,"divu");M_OP(6,"rem");M_OP(7,"remu");
+#undef M_OP
+        for(unsigned op=0;op<8;++op)if(actual[op]!=m_vectors[i][2+op])fail();
+    }
+}
 
 void trap_handler(uint32_t cause) {
     if(cause==0x80000007u) {TIMER[2]=0xffffffff;TIMER[3]=0xffffffff;++timer_count;}
@@ -46,6 +60,8 @@ int main(void) {
     for(unsigned i=0;i<8192;++i)if(bytes[i]!=(uint8_t)(i^(i>>8)))fail();
     if(crc32((const uint8_t *)"123456789",9)!=0xcbf43926)fail();
     puts_uart("SRAM and C PASS\n");
+    check_muldiv();
+    puts_uart("RV32IMC PASS\n");
     // Flash remains available as data after the executable image was copied.
     if(*(volatile uint32_t *)0x30000000u!=0x00000297u)fail();
     puts_uart("Flash PASS\n");

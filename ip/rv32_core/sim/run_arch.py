@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run unmodified ACT4 self-checking ELFs with Sail-produced expected data."""
+import argparse
 import concurrent.futures
 import hashlib
 import json
@@ -42,7 +43,12 @@ def execute(item):
 
 
 def main():
-    build=validate('arch')
+    global OUT
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--profile',choices=['arch','arch_gate'],default='arch')
+    args=parser.parse_args()
+    OUT=ROOT/'build/rv32_core'/args.profile
+    build=validate(args.profile)
     sources=sorted((ROOT/'ip/rv32_core/rtl').glob('*.sv'))
     initial={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     jobs=[(p,waits) for p in sorted(ELFS.rglob('*.elf')) for waits in [0,1]]
@@ -51,8 +57,8 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for row in pool.map(execute,jobs):rows.append(row);print(row['result'],flush=True)
     assert initial=={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
-    assert validate('arch')==build
-    result={'build':build,'sources':initial,'sail_version':'0.16','act_revision':subprocess.check_output(
+    assert validate(args.profile)==build
+    result={'simulation_profile':args.profile,'build':build,'sources':initial,'sail_version':'0.16','act_revision':subprocess.check_output(
         ['git','rev-parse','HEAD'],cwd=ROOT/'build/tools-src/riscv-arch-test',text=True).strip(),'tests':rows}
     (OUT/'results.json').write_text(json.dumps(result,indent=2)+'\n')
 

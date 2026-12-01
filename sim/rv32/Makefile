@@ -10,8 +10,11 @@ RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
 $(RV32_OUT):
 	mkdir -p $@
 
-$(RV32_OUT)/firmware.elf: sw/rv32/start.S sw/rv32/main.c sw/rv32/link.ld | $(RV32_OUT)
-	$(CROSS_COMPILE)gcc -march=rv32i -mabi=ilp32 -O2 -ffreestanding -fno-builtin \
+$(RV32_OUT)/muldiv_vectors.h: sim/rv32/muldiv_vectors.py | $(RV32_OUT)
+	python3 $< $@
+
+$(RV32_OUT)/firmware.elf: sw/rv32/start.S sw/rv32/main.c sw/rv32/link.ld $(RV32_OUT)/muldiv_vectors.h sim/rv32/Makefile | $(RV32_OUT)
+	$(CROSS_COMPILE)gcc -march=rv32imc -mabi=ilp32 -O2 -ffreestanding -fno-builtin -I$(RV32_OUT) \
 	    -msmall-data-limit=0 -nostdlib -nostartfiles -Wl,--no-relax,-T,sw/rv32/link.ld,-Map,$(RV32_OUT)/firmware.map \
 	    sw/rv32/start.S sw/rv32/main.c -lgcc -o $@
 	$(CROSS_COMPILE)objdump -d -M no-aliases $@ > $(RV32_OUT)/firmware.dis

@@ -39,7 +39,7 @@ int main(int argc,char**argv) {
         Dut dut{&context};
         SpiFlash flash(argv[1]);
         Uart uart;
-        std::string expected="hello ecos rv32\nSRAM and C PASS\nFlash PASS\nTimer and software IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
+        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
         uint64_t send_start=0,done=0;
         unsigned send_index=0;

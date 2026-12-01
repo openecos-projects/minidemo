@@ -19,6 +19,7 @@ CPU 从 `0x30000000` 取指，程序和字符串通过 SPI 引脚读取。默认
 ```sh
 make rv32-test rv32-vendor-test rv32-chip-test
 make -C ip/rv32_core core-test arch-test
+make -C ip/rv32_core core-gate-test muldiv-gate-test
 python3 sim/rv32/soc_synth.py
 python3 sim/rv32/soc_close.py
 python3 sim/rv32/soc_gate.py
@@ -32,6 +33,8 @@ SRAM/IO 仿真模型需单独加载，不能作为综合 RTL。
 参考模型与官方架构测试的首次工具安装见 [核说明](ip/rv32_core/README.md)，
 地址映射、验证范围及流片阶段见 [实施计划](docs/RV32_PLAN.md)。
 当前后端输入和签核边界见 [RV32 后端交接](backend/rv32/README.md)。
+RV32 整机固件以 `-march=rv32imc` 编译，在 SRAM 中执行，包含八条 M 指令的
+独立预期值检查、除零/溢出边界、CRC、外设和中断；RTL 与网表使用同一镜像。
 
 ## 运行
 

@@ -76,6 +76,7 @@ module rv32_core #(
     logic [31:0] m_pc, m_insn, m_raw, m_nextpc, m_result, m_r1, m_r2;
     logic [4:0] m_rs1, m_rs2, m_rd;
     logic m_write, m_load, m_store, m_trap, m_sent, m_csr, m_mret, m_csr_write;
+    logic m_forward;
     logic [31:0] m_csr_data;
     logic [31:0] m_cause, m_tval, m_wdata;
     logic [3:0] m_mask;
@@ -83,7 +84,7 @@ module rv32_core #(
     logic [4:0] w_rd;
     logic w_write, w_trap;
     logic [31:0] rf_r1, rf_r2;
-    wire wb_forward = w_valid && w_write && !w_trap;
+    wire wb_forward = w_write;
     wire wb_enable = wb_forward && !reset;
     rv32_regfile regfile (
         .clk(clk), .write_enable(wb_enable), .write_addr(w_rd), .write_data(w_result),
@@ -148,11 +149,11 @@ module rv32_core #(
     always_comb begin
         x_src1=x_rs1==0 ? 32'b0 : x_r1;
         x_src2=x_rs2==0 ? 32'b0 : x_r2;
-        if (wb_forward && w_rd!=0) begin
+        if (wb_forward) begin
             if (x_wb_hit1) x_src1=w_result;
             if (x_wb_hit2) x_src2=w_result;
         end
-        if (m_valid && m_write && m_rd!=0 && !m_load && !m_trap) begin
+        if (m_forward) begin
             if (x_mem_hit1) x_src1=m_result;
             if (x_mem_hit2) x_src2=m_result;
         end
@@ -197,7 +198,7 @@ module rv32_core #(
         else if (mem_misaligned) begin x_cause=x_store ? 32'd6 : 32'd4; x_tval=alu_result; end
         else x_trap=0;
     end
-    wire load_hazard = m_valid && m_load && m_write && m_rd!=0 &&
+    wire load_hazard = m_valid && m_load && m_write &&
                        (x_mem_hit1 || x_mem_hit2);
     wire serial_wait = ((x_csr || x_mret || x_muldiv) && (m_valid || w_valid)) || (x_muldiv && !md_ready);
     wire x_ready = !x_valid || (m_ready && !load_hazard && !serial_wait);
@@ -228,13 +229,15 @@ module rv32_core #(
     always_ff @(posedge clk) begin
         if (reset) begin
             x_valid<=0; m_valid<=0; w_valid<=0; m_sent<=0;
+            m_forward<=0; w_write<=0;
             trace_order<=0;
             architectural_pc<=RESET_PC;
         end else begin
             if (w_valid) trace_order<=trace_order+1;
             w_valid<=m_fire || irq_fire;
+            w_write<=0;
             if (m_fire) begin
-                w_result<=m_value; w_rd<=m_rd; w_write<=m_write; w_trap<=m_exception;
+                w_result<=m_value; w_rd<=m_rd; w_write<=m_write && !m_exception; w_trap<=m_exception;
                 trace_pc<=m_pc; trace_insn<=m_raw;
                 trace_next_pc<=m_exception ? vector_base : m_nextpc;
                 architectural_pc<=m_exception ? vector_base : m_nextpc;
@@ -257,10 +260,12 @@ module rv32_core #(
             end
             if (m_ready) begin
                 m_valid<=x_fire;
+                m_forward<=0;
                 m_sent<=0;
                 if (x_fire) begin
                     m_pc<=x_pc; m_insn<=x_insn; m_raw<=x_raw; m_nextpc<=x_nextpc; m_result<=x_result;
-                    m_rs1<=x_rs1; m_rs2<=x_rs2; m_rd<=x_rd; m_write<=x_write;
+                    m_rs1<=x_rs1; m_rs2<=x_rs2; m_rd<=x_rd; m_write<=x_write && !x_trap;
+                    m_forward<=x_write && !x_trap && !x_load;
                     m_r1<=x_src1; m_r2<=x_src2;
                     m_load<=x_load; m_store<=x_store; m_trap<=x_trap;
                     m_cause<=x_cause; m_tval<=x_tval;
@@ -277,10 +282,12 @@ module rv32_core #(
                     x_rs1<=dec_rs1; x_rs2<=dec_rs2; x_rd<=dec_rd;
                     x_mem_hit1<=dec_rs1==x_rd; x_mem_hit2<=dec_rs2==x_rd;
                     x_wb_hit1<=dec_rs1==m_rd; x_wb_hit2<=dec_rs2==m_rd;
-                    x_r1<=wb_forward && w_rd!=0 && dec_rs1==w_rd ? w_result : rf_r1;
-                    x_r2<=wb_forward && w_rd!=0 && dec_rs2==w_rd ? w_result : rf_r2;
+                    x_r1<=wb_forward && dec_rs1==w_rd ? w_result : rf_r1;
+                    x_r2<=wb_forward && dec_rs2==w_rd ? w_result : rf_r2;
                     x_imm<=dec_imm; x_aluop<=dec_alu; x_asel<=dec_asel; x_bimm<=dec_bimm;
-                    x_write<=dec_write; x_branch<=dec_branch; x_jal<=dec_jal; x_jalr<=dec_jalr;
+                    // Carry the architectural write qualification through the
+                    // pipeline so bypass control never waits on an rd!=0 tree.
+                    x_write<=dec_write && dec_rd!=0; x_branch<=dec_branch; x_jal<=dec_jal; x_jalr<=dec_jalr;
                     x_load<=dec_load; x_store<=dec_store; x_fencei<=dec_fencei;
                     x_ecall<=dec_ecall; x_ebreak<=dec_ebreak;
                     x_illegal<=dec_illegal || f_illegal;

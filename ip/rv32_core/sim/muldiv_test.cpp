@@ -42,6 +42,9 @@ int main(int argc,char** argv) {
         if(d.ready){std::fprintf(stderr,"MULDIV_FAIL consume\n");std::exit(1);}
         ++checks;
     };
+    // Repeated negative SRT quotient digits exercise both two-bit streams.
+    // This also detects a synthesis frontend widening a concatenated digit.
+    for(unsigned op=4;op<8;++op)test(op,0xffffffffu,5);
     std::vector<uint32_t> edges={0,1,2,3,~0u,~1u,0x80000000,0x7fffffff};
     for(unsigned bit=0;bit<32;++bit)for(int delta=-1;delta<=1;++delta)edges.push_back((1u<<bit)+delta);
     for(auto a:edges)for(auto b:edges)for(unsigned op=0;op<8;++op)test(op,a,b);

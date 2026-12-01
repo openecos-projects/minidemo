@@ -40,6 +40,9 @@ module rv32_srt4 (
     wire [35:0] initial_difference={4'b0,dividend_high}-divisor_ext;
     wire initial_negative={3'b0,dividend_high,1'b0}>=divisor_ext;
     wire signed [2:0] digit;
+    // Keep the truncated magnitude explicit: a sized unary-minus cast inside
+    // this concatenation is mis-sized by the Yosys 0.60 Verilog frontend.
+    wire [2:0] negative_digit=-digit;
     wire [35:0] next_partial;
     rv32_srt_step step_unit(
         .partial(partial),.next_bits(dividend_low[31:30]),.divisor(divisor),
@@ -85,7 +88,7 @@ module rv32_srt4 (
             DIVIDE:begin
                 partial<=next_partial;dividend_low<=dividend_low<<2;
                 q_positive<={q_positive[29:0],digit>0 ? digit[1:0] : 2'b0};
-                q_negative<={q_negative[29:0],digit<0 ? 2'(-digit) : 2'b0};
+                q_negative<={q_negative[29:0],digit<0 ? negative_digit[1:0] : 2'b0};
                 iteration<=iteration+1'b1;
                 if(iteration==15)state<=CORRECT;
             end
@@ -98,7 +101,7 @@ module rv32_srt4 (
             default:state<=IDLE;
         endcase
     end
-    wire unused_correction=&{1'b0,corrected_remainder[35:32],partial[35:34]};
+    wire unused_correction=&{1'b0,corrected_remainder[35:32],partial[35:34],negative_digit[2]};
 `ifndef SYNTHESIS
     always @(posedge clk)if(!reset && state==DIVIDE)begin
         assert(divisor[31]);

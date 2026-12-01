@@ -27,7 +27,9 @@ module rv32_fetch #(
     wire pop = inst_valid && inst_ready;
     wire receive = rsp_valid && rsp_ready;
     wire push = receive && !pending_killed;
-    wire room = (count + {1'b0,pending} - {1'b0,pop}) < 2;
+    // At most two reserved entries: queued words plus one outstanding fetch.
+    // Use the four legal states directly, avoiding arithmetic on ready control.
+    wire room = count==0 || (count==1 && (!pending || pop)) || (count==2 && pop);
     wire new_request = (!pending || receive) && room && !redirect;
     wire accept = req_valid && req_ready;
 

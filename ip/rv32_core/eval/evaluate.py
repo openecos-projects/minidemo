@@ -44,8 +44,11 @@ def main():
         f'tee -o {OUT/"stats.json"} stat -json -liberty {TT}'])+'\n')
     run(['yosys','-Q','-T','-s',OUT/'synth.ys'],OUT/'synth.log')
     original=json.loads((OUT/'netlist.json').read_text())
+    for port in ['d_req_addr']:
+        assert original['modules']['core_synth']['ports'][port]['bits'][:2]==['0','0']
     repaired=copy.deepcopy(original)
-    sizes={'NOR4X0P7H7R':'NOR4X1P4H7R'}
+    sizes={'NOR4X0P5H7R':'NOR4X1P4H7R','NOR4X0P7H7R':'NOR4X1P4H7R',
+           'NOR4BX0P5H7R':'NOR4BX1H7R'}
     changed=[]
     for name,cell in repaired['modules']['core_synth']['cells'].items():
         if cell['type'] in sizes:
@@ -57,10 +60,13 @@ def main():
         assert new['type']==sizes.get(old['type'],old['type'])
     assert original['modules']['core_synth']['ports']==repaired['modules']['core_synth']['ports']
     (OUT/'resize_cells.v').write_text('''module resize_cells(input A,B,C,D,output ok);
-wire a,b;
+wire a,b,c,d,e;
 NOR4X0P7H7R old_gate(.A(A),.B(B),.C(C),.D(D),.Y(a));
 NOR4X1P4H7R new_gate(.A(A),.B(B),.C(C),.D(D),.Y(b));
-assign ok=a==b;
+NOR4X0P5H7R old_small(.A(A),.B(B),.C(C),.D(D),.Y(c));
+NOR4BX0P5H7R old_b(.AN(A),.B(B),.C(C),.D(D),.Y(d));
+NOR4BX1H7R new_b(.AN(A),.B(B),.C(C),.D(D),.Y(e));
+assign ok=(a==b)&&(b==c)&&(d==e);
 endmodule
 ''')
     proof=run(['yosys','-Q','-T','-p',f'read_liberty -ignore_miss_func {TT}; read_verilog {OUT/"resize_cells.v"}; hierarchy -top resize_cells; proc; flatten; opt; sat -verify -prove ok 1'],OUT/'resize_proof.log')
@@ -102,11 +108,16 @@ endmodule
             row[key.lower()+'_ns']=min(slacks)
         row['rule_violations']=log.split('RULES\n')[-1].split('UNCONSTRAINED\n')[0].count('(VIOLATED)')
         row['warnings']=[s for s in log.splitlines() if 'Warning:' in s]
+        endpoints=log.split('CHECK_SETUP\n')[-1].split('SETUP\n')[0].split('unconstrained endpoints.\n')[-1].strip().splitlines()
+        assert {s.strip() for s in endpoints}=={'d_req_addr[0]','d_req_addr[1]'}
+        assert row['warnings']==['Warning: There are 2 unconstrained endpoints.']
+        row['unconstrained_audited']=True
         row['setup_only_period_ns']=10-row['setup_ns']
         results.append(row)
         print('CORE_STA',row,flush=True)
     assert source_hashes=={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}, 'RTL changed during evaluation'
     (OUT/'results.json').write_text(json.dumps({'sources':source_hashes,'views':results},indent=2)+'\n')
+    assert all(r['setup_ns']>=0 and r['hold_ns']>=0 and r['rule_violations']==0 for r in results)
 
 
 if __name__=='__main__':main()
