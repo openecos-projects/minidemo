@@ -23,6 +23,7 @@
 bash tools/build_spike.sh
 make -C ip/rv32_core fetch-test align-test decompress-test muldiv-test csr-test core-test lint
 python3 ip/rv32_core/eval/evaluate.py
+python3 ip/rv32_core/eval/tune.py
 python3 tools/bootstrap_archtest.py
 bash tools/build_archtest.sh
 make -C ip/rv32_core arch-test
@@ -113,6 +114,11 @@ Sail 生成自检预期数据，在本核上运行无等待/随机等待两种�
 单元接受请求到结果 ready 的周期含接受沿：乘法 4，除法 1–22；
 处理器发射/退休和数据依赖另有开销。时序和单元测试不是完整 ISA 认证。
 
+[算术形式检查](formal/README.md) 另以 PDR 和 k-induction 证明乘法器恰好 4 沿响应、
+除法器精确 1/4/22 沿响应，包含复位中止、除零结果和任意输出背压。
+11 份原始 cover 见证经过实际 BTOR 模型回放，另有三类延迟的定向见证与负向检查。
+这些协议证明不等同于一般乘积/商/余数等价证明。
+
 ## 性能报告边界
 
 `eval/core_synth.sv` 只保留功能端口，去除提交跟踪的仿真开销。
@@ -120,8 +126,14 @@ Yosys 与 OpenSTA 使用 CX55 标准单元及固定 0.50/0.10 ns IO 延迟、
 0.10/0.05 ns setup/hold uncertainty 和 15 fF 输出负载。
 报告包含全部七个可用标准单元角、setup/hold、转换时间违例和常量端点提示。
 setup 推导周期只用于开发比较；有违例时不能称为可达签核频率。
-当前七角最差推导周期 5.6727 ns（约 176.3 MHz）、最小 hold slack +0.0258 ns，
-转换时间违例为零。逻辑面积 60,984.28 µm²，28,277 个标准单元；不含 SRAM/IO。
+`eval/tune.py` 对独立核映射的关键门进行驱动选择，要求引脚兼容、保持所有连接，
+并使用实际 Liberty 证明所有变更门的布尔等价。最终网表位于
+`build/rv32_core/tuned/accepted/netlist.v`，来源、库与结果摘要位于同目录上级 `results.json`。
+当前该网表七角最差推导周期 5.2313 ns（约 191.2 MHz）、最小 hold slack +0.0258 ns，
+转换时间违例为零。逻辑面积 60,986.24 µm²，28,277 个标准单元；不含 SRAM/IO。
+该流程不改变 RTL、流水线延迟或程序周期数；原始映射仍在 `eval` 目录。
+搜索在候选关键门中已没有超过 5 ps 且满足约束的改善，这是本次局部搜索的终点，
+不代表架构、布局和整个驱动组合空间已经达到全局极限。
 关键路径经过写回旁路和控制转移到取指 PC；继续提频须同时衡量分支代价与程序周期数。
 CPU/SRAM 联合 STA 和 IO 电气负载评估见项目后端说明；
 实际 CTS、SPEF、OCV、DFT/物理签核仍须完成。
