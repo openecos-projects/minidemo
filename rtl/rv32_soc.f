@@ -2,7 +2,7 @@
 +incdir+ip/uart/rtl
 -f rtl/rv32_core.f
 ip/sram/rtl/cx55_sram.sv
-rtl/spi_fast/spi_flash.v
+ip/spi_fast/rtl/spi_flash.v
 ip/uart/rtl/raminfr.v
 ip/uart/rtl/uart_receiver.v
 ip/uart/rtl/uart_regs.v

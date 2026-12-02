@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cross-check frequency regressions and package STA without accepting timing failures."""
-import hashlib,json,re
+import hashlib,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'build/rv32_soc/frequency'
@@ -14,12 +14,15 @@ def current(mapping):
 
 
 def main():
-    reports={};tests={}
+    subprocess.run([sys.executable,ROOT/'ip/spi_fast/sim/audit.py'],cwd=ROOT,check=True)
+    flash=ROOT/'build/spi_fast/acceptance.json'
+    assert json.loads(flash.read_text())['status']=='PASS'
+    reports={str(flash):sha(flash)};tests={}
     for profile in ['rtl','vendor','chip','gate']:
         path=BASE/profile/'results.json';record=json.loads(path.read_text());current(record['sources'])
         assert record['profile']==profile and record['status']=='PASS'
         reports[str(path)]=sha(path);tests[profile]={}
-        expected={(h,d) for h in [5000,4167,4000,3333] for d in [7000,8100]} if profile!='gate' else {(4167,8100)}
+        expected={(h,d) for h in [5000,4167,4000,3333] for d in [7000,8100]} if profile!='gate' else {(4000,8100),(3333,8100)}
         for row in record['tests']:
             config=row['configuration'];half=config['half_period_ps'];delay=row['flash_input_delay_ps'];key=(half,delay)
             assert key not in tests[profile] and key in expected
@@ -46,6 +49,8 @@ def main():
             for row in record['negative_controls']:
                 log=BASE/profile/(row['name']+'.log');assert sha(log)==row['log_sha256']
                 assert 'SOC_RV32_FAIL' in log.read_text() and re.search(row['detector'],log.read_text())
+                if row['name']=='late_flash':
+                    delay,half,_=map(int,row['command'][-3:]);assert delay>4*half
     for profile,rows in tests.items():
         for key,row in rows.items():
             reference=tests['rtl'][key]
@@ -71,14 +76,14 @@ def main():
         summary.append({'sys_mhz':mhz,'spi_mhz':mhz/2,'setup_ns':min(r['setup_ns'] for r in views),
                         'hold_ns':min(r['hold_ns'] for r in views),'rule_violations':sum(r['rule_violations'] for r in views),
                         'prelayout_closed':all(r['closed'] for r in views)})
-    assert [r['prelayout_closed'] for r in summary]==[True,True,False,False], 'frequency classification changed; review recommendation'
-    record={'status':'PASS','reports':reports,'functional_tests':25,'negative_controls':3,
+    assert [r['prelayout_closed'] for r in summary]==[True,True,True,True], 'frequency classification changed; review recommendation'
+    record={'status':'PASS','reports':reports,'functional_tests':26,'negative_controls':3,
             'rtl_vendor_gate_equal':True,'chip_two_reset_cycles_only':True,'package_timing':summary,
-            'recommended_sys_mhz':100,'exploration_sys_mhz':120,
+            'recommended_sys_mhz':125,'exploration_sys_mhz':150,
             'validator_sha256':sha(Path(__file__)),
-            'scope':'Acceptance of measured evidence including timing failures; 125/150 MHz fail package STA; 120 MHz has limited pre-layout margin; no physical signoff'}
+            'scope':'Matched function and package timing evidence; 125 MHz development target; 150 MHz has limited pre-layout margin; no physical signoff'}
     (BASE/'acceptance.json').write_text(json.dumps(record,indent=2)+'\n')
-    print('FREQUENCY_ACCEPTANCE_PASS functional=25 negative=3 package_closed=100,120 package_fail=125,150 recommended=100')
+    print('FREQUENCY_ACCEPTANCE_PASS functional=26 negative=3 package_closed=100,120,125,150 recommended=125')
 
 
 if __name__=='__main__':main()

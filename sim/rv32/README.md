@@ -6,6 +6,7 @@
 make rv32-test rv32-lint rv32-vendor-test rv32-chip-test
 make rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal
 make rv32-peripheral-audit
+make rv32-flash-test rv32-flash-formal rv32-flash-audit
 python3 sim/rv32/soc_synth.py
 python3 sim/rv32/soc_close.py
 python3 sim/rv32/soc_gate.py
@@ -13,7 +14,7 @@ python3 sim/rv32/chip_synth.py
 python3 sim/rv32/chip_close.py
 python3 sim/rv32/chip_sweep.py
 python3 sim/rv32/frequency.py
-python3 sim/rv32/frequency.py --profiles gate --half-periods 4167 --delays 8100 --jobs 1
+python3 sim/rv32/frequency.py --profiles gate --half-periods 4000 3333 --delays 8100 --jobs 2
 python3 sim/rv32/frequency_audit.py
 ```
 
@@ -42,7 +43,7 @@ UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv3
 RTL、原厂 SRAM 和 IO 功能包装各验证四个频率、两种外部响应延迟，共 24 项。
 SYS 半周期分别为 5000/4167/4000/3333 ps（约 100/120/125/150 MHz），
 SPI 为 SYS/2；外部 Flash 延迟为 7 ns 和 8.1 ns。使用原厂 SRAM 的映射网表
-另在约 120 MHz、8.1 ns 下回归。IO 适配器和标准单元不包含 pad/互连的传播延迟，
+另在约 125/150 MHz、8.1 ns 下回归，合计 26 项正向配置。IO 适配器和标准单元不包含 pad/互连的传播延迟，
 因此 8.1 ns 只代表外部响应预算，pad 延迟必须由芯片 STA 单独检查。
 全部程序仍执行启动搬运、SRAM、M 指令、中断和 UART 收发/退出自检。
 
@@ -50,7 +51,22 @@ SPI 为 SYS/2；外部 Flash 延迟为 7 ns 和 8.1 ns。使用原厂 SRAM 的�
 均被检测。`frequency_audit.py` 核对源、镜像、日志、网表和配置摘要，比较 RTL/
 原厂模型/网表的逐项周期和事务统计；芯片包装仅多两拍复位释放延迟。
 结果位于 `build/rv32_soc/frequency`；包外五角扫描独立位于 `build/rv32_chip/frequency`。
-100 MHz 是推荐开发配置，120 MHz 仅为低裕量探索配置，125/150 MHz 的带 IO STA 失败。
+125 MHz 是开发目标，150 MHz 是低裕量探索配置；两者均须在物理实现后重新签核。
+默认仿真仍为 100 MHz；实际运行其他主频时，必须同时选择相应固件 UART 除数。
+超过采样窗口的负向 Flash 延迟为 25 ns（100 MHz 下有效窗口为 20 ns）。
+
+## Flash 采样与验收
+
+RV32 filelist 使用 `ip/spi_fast/rtl/spi_flash.v`，协议为只读 `0x0b` 连续读取。
+有效 MISO 样本在前一 SCK 下降沿之后两个 SYS 周期的下降沿取得，随后上升沿组装；
+中间无效样本不会进入数据路径。有效边沿间隔和无效样本不影响输出已通过归纳证明。
+SDC 以此为依据设置采样例外，外部响应预算固定为 8.1 ns。
+
+独立原厂 N25Q 回归有 37 组配置，含真实 CX55 映射网表、逐状态/相位/宽度复位扫查
+以及 6 组负向检测对照；共完成 118,991 次读取和 31,488 次复位注入。
+另有 8 组独立引脚模型配置，覆盖早/晚数据的 4,160 次读取。
+验收脚本重新核对实际 gate 编译输入和全部证据摘要，回放两个覆盖见证及错误相位反例。
+详细范围见 [Flash IP](../../ip/spi_fast/README.md)。频率矩阵总验收同时要求此项验收通过。
 
 ## 机器定时器
 

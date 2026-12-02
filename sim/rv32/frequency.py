@@ -110,9 +110,10 @@ def main():
         for name,delay,half,bits,detector in [
                 ('overclock',7000,2200,864,'SCK exceeds N25Q'),
                 ('wrong_uart_clock',7000,4000,1085,'bad UART|unexpected UART'),
-                ('late_flash',20000,5000,868,'CPU exception fault|unexpected UART|timeout')]:
-            log=OUT/'rtl'/(name+'.log');text=run([binaries['rtl'],image,delay,half,bits],log,detector)
-            negative.append({'name':name,'log_sha256':sha(log),'detector':detector,'diagnostic':text[-500:]})
+                ('late_flash',25000,5000,868,'CPU exception fault|unexpected UART|timeout')]:
+            command=[binaries['rtl'],image,delay,half,bits]
+            log=OUT/'rtl'/(name+'.log');text=run(command,log,detector)
+            negative.append({'name':name,'command':list(map(str,command)),'log_sha256':sha(log),'detector':detector,'diagnostic':text[-500:]})
             print('FREQUENCY_NEGATIVE_PASS',name,flush=True)
     assert snapshots=={str(p):sha(p) for p in inputs}, 'simulation inputs changed'
     for config in firmware.values():assert sha(Path(config['image']))==config['image_sha256']

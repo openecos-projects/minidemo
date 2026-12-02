@@ -3,7 +3,7 @@ RV32_FLAGS := --top-module rv32_soc --timescale-override 1ns/1ps --no-timing --a
     -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-EOFNEWLINE \
     sim/vendor.vlt sim/local.vlt sim/rv32/local.vlt
 RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
-    $(wildcard ip/uart/rtl/*.v) rtl/spi_fast/spi_flash.v \
+    $(wildcard ip/uart/rtl/*.v) ip/spi_fast/rtl/spi_flash.v \
     rtl/rv32_bus_arb.sv rtl/rv32_mtime.sv rtl/rv32_peripherals.sv rtl/rv32_soc.sv
 
 .PHONY: rv32-test rv32-lint
@@ -72,3 +72,12 @@ $(RV32_OUT)/chip/Vrv32_asic_top: $(RV32_RTL) rtl/rv32_asic_top.sv rtl/rv32_chip.
 
 rv32-chip-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/chip/Vrv32_asic_top
 	$(RV32_OUT)/chip/Vrv32_asic_top $(RV32_OUT)/firmware.bin 7000
+
+.PHONY: rv32-flash-test rv32-flash-formal rv32-flash-audit
+rv32-flash-test:
+	python3 ip/spi_fast/sim/run.py
+	python3 ip/spi_fast/sim/unit.py
+rv32-flash-formal:
+	python3 ip/spi_fast/formal/run.py
+rv32-flash-audit:
+	python3 ip/spi_fast/sim/audit.py

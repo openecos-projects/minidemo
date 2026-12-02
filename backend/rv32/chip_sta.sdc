@@ -41,9 +41,9 @@ set_input_delay  0.00 -min -clock SYS [get_ports uart_rx]
 set_output_delay 0.50 -max -clock SYS [get_ports {uart_tx fault}]
 set_output_delay 0.00 -min -clock SYS [get_ports {uart_tx fault}]
 
-set spi_period [expr {2.0*$SYS_PERIOD_NS}]
-# N25Q tCLQV >=5 ns + ECOS 1.1 ns extra input budget; retain old IO hold/setup.
-set spi_max_input_delay [expr {max(5.0,0.35*$spi_period)+1.1}]
+# Fixed device/board budget: Flash tCLQV <=7 ns plus 1.1 ns board allowance.
+# Do not reduce this budget when increasing SYS/SPI frequency.
+set spi_max_input_delay 8.1
 set_input_delay $spi_max_input_delay -max -clock SPI_SCK -clock_fall [get_ports spi_miso]
 set_input_delay -0.10 -min -clock SPI_SCK -clock_fall [get_ports spi_miso]
 set_output_delay  5.10 -max -clock SPI_SCK [get_ports {spi_mosi spi_cs_n}]
@@ -64,8 +64,10 @@ set_max_fanout 16 [current_design]
 # uart_rx reaches only the first synchronizer D; FF boundaries stop this
 # exception. The first-Q -> second-D path and all RX logic remain timed.
 set_false_path -from [get_ports uart_rx]
-# spi_miso reaches only spi_miso_capture. It is sampled 1.5 SYS
-# periods after SCK falling; the intervening SYS capture edge is disabled.
+# spi_miso reaches only the falling-edge spi_miso_capture flop. Consumed
+# samples are taken 2 SYS periods after SCK falling; the intervening sample
+# cannot affect control/data outputs (ip/spi_fast/formal/run.py).
+# Setup checks the consumed edge; hold retains the next SCK-fall launch.
 set_multicycle_path -setup 2 -end -from [get_ports spi_miso]
 set_multicycle_path -hold  1 -end -from [get_ports spi_miso]
 # MOSI updates only at SCK falling, not at the coincident rising-edge launch.

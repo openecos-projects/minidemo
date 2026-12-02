@@ -102,13 +102,17 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   九个 IO Cell 包装、复位同步释放及整 SoC 功能，IO 采用已与原厂四态模型对照的适配器。
 - SRAM：512x32 银行包装在 5 ns、五个匹配 PVT 角经过评估网表缓冲修复后，
   最差 setup +0.9320 ns、hold +0.0456 ns、无转换时间违例。不能替代整 SoC 的修复。
+- RV32 Flash：独立 `ip/spi_fast` 保持只读连续映射协议，MISO 有效采样在前一 SCK
+  下降沿后两个 SYS 周期，连续读每字 66 SYS 周期。原厂 N25Q/实际 CX55 映射回归
+  共 118,991 次读取、31,488 次复位注入和 6 组负向检测；独立引脚模型另有 4,160 次读取。
+  有效边沿间隔及无效样本非干扰性质经过归纳证明，两个覆盖和相位错误反例均原始模型重放。
+  验收入口：`make rv32-flash-audit`。
 - 核级 PPA 与整 SoC 联合 STA 已建立。整 SoC 在 100 MHz、五个匹配 SRAM/标准
-  单元 PVT 角经过数据/复位缓冲与驱动修复后，最差 setup +3.7198 ns、hold
+  单元 PVT 角经过数据/复位缓冲与驱动修复后，最差 setup +3.5903 ns、hold
   +0.0250 ns，无转换时间/扇出违例；固定配置脚等 164 个端点逐项审计。
-  125 MHz 最差 setup +1.7476 ns，150 MHz 为 +0.4143 ns；推荐开发配置
-  仍为 SYS 100 MHz/SPI 50 MHz。预布局结果不代表布线后收敛或外部器件认证。
-  150 MHz 另以固定 Flash 7 ns + 板级 1.1 ns 输入预算通过五角检查，MISO 输入
-  路径最差 setup +0.6704 ns；整体 setup/hold 最小裕量不变。入口：`sim/rv32/flash_budget.py`。
+  125 MHz 最差 setup +1.5903 ns，150 MHz 为 +0.2569 ns。
+  SDC 外部 Flash 预算固定为 8.1 ns；150 MHz 的内部 MISO 输入路径最差 setup
+  +4.2333 ns，独立核对入口为 `sim/rv32/flash_budget.py`。
   修复只增加缓冲或调整等功能驱动单元，每个原始单元引脚连接经过剥离缓冲核对，
   门函数对照实际 Liberty。脚本：`sim/rv32/soc_synth.py`、`soc_close.py`。
   报告在 `build/rv32_core/eval` 和 `build/rv32_soc/eval`，绑定 RTL/网表/约束摘要。
@@ -124,17 +128,18 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   与 RTL 的输入、等待种子和结果逐项一致。不是完整特权认证或整核形式证明。
 - 网表：`python3 sim/rv32/soc_gate.py` 使用修复后的映射网表、同一 Liberty 导出的
   标准单元逻辑模型和原厂 SRAM 内部时序模型，在 Flash 6/7 ns 两种配置通过。
-  每次 2,522,875 周期，11,712 次 Flash 字读取、3,546 个 SPI 命令，与 RTL 一致。
+  每次 2,534,586 周期，11,712 次 Flash 字读取、3,546 个 SPI 命令，与 RTL 一致。
   标准单元和连线未回标 SDF；这项检查是网表功能回归，时序依靠独立 STA。
 - 芯片：`chip_synth.py` / `chip_close.py` 链接九个真实 N55 IO 宏，逐脚核对配置。
   匹配五组标准单元/SRAM/IO PVT，外部负载假设 5 pF、SYS 100 MHz。
-  电气缓冲树和 hold 修复后，最差 setup +2.6568 ns、hold +0.0250 ns，
+  电气缓冲树和 hold 修复后，最差 setup +2.7345 ns、hold +0.0252 ns，
   无转换时间/扇出违例，165 个未约束端点逐项审计。该树只有负载和级数规划，
   未包含布局/线长/寄生/物理 CTS；结果不能用于签核。交接范围见
   [后端说明](../backend/rv32/README.md)。
 - 频率矩阵：RTL/原厂 SRAM/IO 功能包装各通过约 100/120/125/150 MHz、Flash
   7/8.1 ns 的八项回归；115200 baud 主机位时长独立于固件除数，三个负向用例均被捕获。
-  固定外部预算的带 IO STA 在 120 MHz 只有 +0.1568 ns setup；125/150 MHz 分别为
-  −0.3432/−2.3432 ns，限制路径为 Flash 返回及 IO 延迟。推荐仍为 SYS 100 MHz/SPI 50 MHz。
-  网表的约 120 MHz 功能回归与证据审计入口见 `sim/rv32/README.md`，不能将功能通过
-  写成不满足 STA 配置的时序通过。
+  固定 8.1 ns 外部预算及 5 pF IO 负载的带 IO 五角 STA：125 MHz setup +1.5295 ns，
+  150 MHz +0.1697 ns，最差 hold +0.0252 ns，无电气违例。
+  开发目标为 SYS 125 MHz/SPI 62.5 MHz，150 MHz 为低裕量探索配置。
+  映射网表另通过约 125/150 MHz 功能回归，合计 26 项频率/模型配置；
+  证据审计入口见 `sim/rv32/README.md`。这些预布局结果不能替代物理签核。

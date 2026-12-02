@@ -14,11 +14,13 @@ CPU 从 `0x30000000` 取指，程序和字符串通过 SPI 引脚读取。默认
 
 新增处理器和 SoC 使用独立目标，默认控制台目标仍对应上面的基础 SoC。
 处理器为 RV32IMC_Zicsr_Zifencei、M 模式、Booth-Wallace 乘法和 Radix-4 SRT 除法。
-包含 64 KiB CX55 SRAM、优化 UART、spi_fast、机器定时器和中断。
+包含 64 KiB CX55 SRAM、优化 UART、`ip/spi_fast` 读取器、机器定时器和中断。
+Flash 采用经过独立原厂模型回归与采样边沿形式检查的实现，见 [IP 说明](ip/spi_fast/README.md)。
 
 ```sh
 make rv32-test rv32-vendor-test rv32-chip-test
 make rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal
+make rv32-flash-test rv32-flash-formal rv32-flash-audit
 make -C ip/rv32_core core-test arch-test
 make -C ip/rv32_core core-gate-test muldiv-gate-test
 python3 sim/rv32/soc_synth.py
