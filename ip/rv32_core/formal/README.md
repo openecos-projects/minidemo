@@ -9,6 +9,7 @@ SBY、ABC、Bitwuzla 和 BTORMC；产物只写入项目 `build/rv32_core`。
 | 任务 | 范围 | 方法 |
 |---|---|---|
 | add32 / add36 / add64 | 全输入加法等价 | 组合数学证明 |
+| booth_math | 重编码、部分积、压缩、加法及流水数据传递，共十项分层性质 | 无界 k-induction |
 | srt_step | 归一化除数下的商位范围、递推等式与余数范围保持 | Z3 |
 | fetch protocol | 请求/响应、背压、重定向与复位协议 | 无界 PDR |
 | fetch sequence | 指令顺序和数据 | 12 步有界检查 |
@@ -61,6 +62,8 @@ CSR 读数据、非法访问、IRQ、异常向量和返回 PC。除初始复位�
 ```sh
 python3 ip/rv32_core/formal/datapath.py
 python3 ip/rv32_core/formal/datapath_audit.py
+python3 ip/rv32_core/formal/booth_math.py
+python3 ip/rv32_core/formal/booth_audit.py
 python3 ip/rv32_core/formal/protocol.py
 python3 ip/rv32_core/formal/deadline.py
 python3 ip/rv32_core/formal/audit.py
@@ -85,6 +88,26 @@ RTL/映射网表的 160 万周期测试结果；汇总为 `build/rv32_core/fetch
 五份覆盖要求商位 -2/-1/0/1/2 均可达。故意断开 32 位加法器低段进位的副本必须
 产生可回放反例。审计核对实际模型的断言/假设数量、源文件副本及全部证据摘要。
 这些组合数学证明不包含整个多周期乘法器或除法器的一般结果证明。
+
+Booth-Wallace 分层验收汇总在 `build/rv32_core/booth_math_acceptance.json`。
+`booth_math.py` 在实际乘法器源文件的副本内追加 `booth_math.svh` 观察性质；
+不替换功能语句、不切断数据通路。十项证明包括 64 位 Booth 重编码、17 个部分积
+及补偿行、六层压缩的求和不变性、最终加法，以及全部流水寄存器的数据传递。
+所有任务均通过基例和归纳步骤。组合性质没有操作数或状态假设；传递性质只要求
+初始复位，后续复位、请求、背压及输入变化均任意。SBY 生成的单时钟采样约定
+单独审计，确认其只约束 `clk`，没有引入数据假设。
+
+分层关系在模 2⁶⁴ 下成立。设扩展后的操作数为 A、B，第 n 个 Booth 重编码数字为 dₙ，
+取值 −2/−1/0/1/2；重编码性质给出 B = Σdₙ·4ⁿ。每个实际部分积 Rₙ 和补偿位 cₙ
+满足 Rₙ+cₙ·4ⁿ = A·dₙ·4ⁿ，实际补偿行等于 Σcₙ·4ⁿ。因此全部输入行之和为 A·B。
+各压缩组保持输入行之和，旁路行也逐项检查；流水传递性质保证同一笔请求的操作数
+和各级计算结果正确保存，最终加法保持该和。这里建立的是可审查的分层数学论证，
+没有把它标成单一求解器直接证明的 `result == a*b`，也不替代整核 M 指令 BMC。
+
+七份覆盖见证包含四种符号配置、最小负数边界、输出背压和复位中断后的新请求。
+故意破坏符号扩展、补偿位、压缩移位、流水接线的四个副本均必须产生反例。
+审计重建精确输入副本与配置，核对模型的断言/假设数量、基例/归纳记录及源摘要，
+并对七份覆盖和四份反例执行原始 BTOR 模型回放。
 
 CSR 汇总在 `build/rv32_core/csr_acceptance.json`：四项无界证明、20 份覆盖、两个
 可达错误对照和 RTL/映射网表各 253,641 周期的独立计分板均验收通过。

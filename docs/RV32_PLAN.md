@@ -83,6 +83,9 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   不包含在这些协议证明中，范围及复现见核内 `formal/README.md`。
 - 数学：`formal/datapath.py` 和 `datapath_audit.py` 验收全部输入的 32/36/64 位
   加法，以及归一化 SRT 单步递推；五个商位覆盖和进位错误反例均原始模型回放。
+- 乘法分层：实际 Booth-Wallace RTL 的十项重编码/部分积/压缩/加法/流水传递
+  证明通过，七份覆盖和四个错误副本反例均原始模型回放。模 2⁶⁴ 的分层论证及
+  精确范围见 `formal/README.md`；整核 M 指令结果 BMC 仍独立记录。
 - 形式：fetch 协议 PDR 证明通过；
   取指顺序另由独立环形队列和 k-induction 无界验证，覆盖任意逐次响应数据/错误，
   五份原始覆盖见证与故意接收作废响应的反例均经回放。RVFI 基础/MEM_FAULT/BUS 包装已建立，
