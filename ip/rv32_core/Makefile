@@ -82,3 +82,6 @@ arch-gate-test:
 
 core-gate-test: arch-gate-test
 	python3 sim/gate_core.py
+
+fetch-gate-test:
+	python3 sim/gate_fetch.py

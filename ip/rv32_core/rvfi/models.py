@@ -26,10 +26,12 @@ def generate_models():
             marker='`else\n  wire [`RISCV_FORMAL_XLEN-1:0] result ='
             assert text.count(marker)==1
             text=text.replace(marker, f'`else\n  wire signed [`RISCV_FORMAL_XLEN-1:0] signed_arithmetic = {expression};\n  wire [`RISCV_FORMAL_XLEN-1:0] result =')
-        (models/name).write_text(text)
+        target=models/name
+        if not target.exists() or target.read_text()!=text:target.write_text(text)
         records[name]={'upstream_sha256':hashlib.sha256(original.encode()).hexdigest(),
                        'derived_sha256':hashlib.sha256(text.encode()).hexdigest(),'modified':text!=original}
-    (models/'manifest.json').write_text(json.dumps({'revision':REVISION,'files':records},indent=2)+'\n')
+    target=models/'manifest.json';text=json.dumps({'revision':REVISION,'files':records},indent=2)+'\n'
+    if not target.exists() or target.read_text()!=text:target.write_text(text)
     return models
 
 

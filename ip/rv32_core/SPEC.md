@@ -26,6 +26,10 @@ Reset cancels outstanding transactions on both sides of the SoC interface.
   accesses. Device regions cannot be used for instruction fetch.
 - Accepted instruction fetches drain after redirects; stale responses are discarded.
   A request already presented under backpressure cannot be withdrawn on redirect.
+  Fetch has three word credits shared by queued responses and the outstanding or
+  held request. New request validity uses registered occupancy, independently of
+  consumer readiness and redirect. An old-path request can first appear on a
+  redirect cycle; it is marked stale and drained without delivery to the decoder.
 - SoC arbitration handles simultaneous I/D requests without loss or duplication.
 
 ## Architectural behavior

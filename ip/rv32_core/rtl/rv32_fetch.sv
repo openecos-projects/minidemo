@@ -1,4 +1,4 @@
-// Two fetch credits, at most one accepted unanswered bus request.
+// Three fetch credits, at most one accepted unanswered bus request.
 // A request blocked by the bus remains asserted even across redirects.
 module rv32_fetch #(
     parameter logic [31:0] RESET_PC=32'h30000000
@@ -21,16 +21,16 @@ module rv32_fetch #(
     logic [31:0] next_pc, pending_pc, held_pc;
     logic pending, pending_killed, held, held_killed;
     logic [1:0] count;
-    logic [31:0] queue_pc [2];
-    logic [31:0] queue_data [2];
-    logic queue_error [2];
+    logic [31:0] queue_pc [3];
+    logic [31:0] queue_data [3];
+    logic queue_error [3];
     wire pop = inst_valid && inst_ready;
     wire receive = rsp_valid && rsp_ready;
     wire push = receive && !pending_killed;
-    // At most two reserved entries: queued words plus one outstanding fetch.
-    // Use the four legal states directly, avoiding arithmetic on ready control.
-    wire room = count==0 || (count==1 && (!pending || pop)) || (count==2 && pop);
-    wire new_request = (!pending || receive) && room && !redirect;
+    // Reserve from registered occupancy; request validity has no consumer or
+    // redirect combinational path. Redirected requests are drained and killed.
+    wire room = count<2 || (count==2 && !pending);
+    wire new_request = (!pending || receive) && room;
     wire accept = req_valid && req_ready;
 
     assign req_valid = !reset && (held || new_request);
@@ -58,7 +58,7 @@ module rv32_fetch #(
             end else if (req_valid && !held) begin
                 held <= 1;
                 held_pc <= req_addr;
-                held_killed <= 0;
+                held_killed <= redirect;
             end
             if (redirect) begin
                 next_pc <= redirect_pc;
@@ -71,25 +71,32 @@ module rv32_fetch #(
                     2'b01: count <= count-1'b1;
                     default: ;
                 endcase
-                if (pop) begin
-                    queue_pc[0] <= queue_pc[1];
-                    queue_data[0] <= queue_data[1];
-                    queue_error[0] <= queue_error[1];
-                end
-                if (push) begin
-                    queue_pc[1'(count-{1'b0,pop})] <= pending_pc;
-                    queue_data[1'(count-{1'b0,pop})] <= rsp_data;
-                    queue_error[1'(count-{1'b0,pop})] <= rsp_error;
+
+            end
+        end
+    end
+    wire [1:0] write_index=count-{1'b0,pop};
+    for(genvar entry=0;entry<3;entry=entry+1)begin: queue_entry
+        always_ff @(posedge clk)if(!reset && !redirect)begin
+            if(push && write_index==2'(entry))begin
+                queue_pc[entry]<=pending_pc;
+                queue_data[entry]<=rsp_data;
+                queue_error[entry]<=rsp_error;
+            end else if(entry<2)begin
+                if(pop)begin
+                    queue_pc[entry]<=queue_pc[entry+1];
+                    queue_data[entry]<=queue_data[entry+1];
+                    queue_error[entry]<=queue_error[entry+1];
                 end
             end
         end
     end
 `ifndef SYNTHESIS
     always @(posedge clk) if (!reset) begin
-        assert(count <= 2);
+        assert(count <= 3);
         assert(!(pending && held));
         assert(!(accept && pending && !receive));
-        assert(!(push && count==2 && !pop && !redirect));
+        assert(!(push && count==3 && !pop && !redirect));
     end
 `endif
 endmodule

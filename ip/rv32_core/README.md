@@ -9,6 +9,8 @@
 - WFI 实现为允许的空操作，不停钟；无 U/S 模式、MMU、PMP。
 - 两个独立 valid/ready 请求响应端口，各最多一个未响应请求；load-use 停顿，
   ALU 结果旁路，分支冲刷，FENCE.I 清除预取。
+- 取指具有三个字的缓冲额度；请求 valid 根据寄存后的占用量生成，
+  不经过消费端 ready 或重定向的组合逻辑。旧路径请求及响应在重定向后排空并丢弃。
 - 提交事件用于 Spike 差分；中断事件单独标记。独立 RVFI 包装已提供基础提交、
   动态访问错误和总线接口；逐 CSR 的 RVFI 四元组尚未加入。
 
@@ -27,7 +29,9 @@ python3 ip/rv32_core/eval/tune.py
 python3 tools/bootstrap_archtest.py
 bash tools/build_archtest.sh
 make -C ip/rv32_core arch-test
-make -C ip/rv32_core core-gate-test muldiv-gate-test
+make -C ip/rv32_core core-gate-test muldiv-gate-test fetch-gate-test
+python3 ip/rv32_core/formal/fetch_order.py
+python3 ip/rv32_core/formal/fetch_audit.py
 ```
 
 Spike 固定于 `7df94dc089650d157b48cfb2f6bf935166fc6124`，软件位于
@@ -53,7 +57,10 @@ PATH=${OSS_CAD_SUITE_BIN}:$PATH sby -f --prefix ../../../build/rv32_core/formal_
 ```
 
 加法器证明所有输入的数学等价性；取指 protocol 任务使用 PDR 证明协议性质，
-sequence 任务做 12 步有界指令顺序/数据检查。它们不是整颗 CPU 的形式证明。
+sequence 任务做 12 步有界指令顺序/数据检查。独立 `fetch_order.py` 用环形参考
+队列和 k-induction 无界证明 PC 顺序、任意响应数据/错误、背压、重定向与复位。
+取指专项 RTL/映射网表各通过 160 万周期，含理想响应下每周期一个字的吞吐检查。
+这些单元检查不是整颗 CPU 的形式证明。
 
 [RVFI 验证接口](rvfi/README.md) 在实际核上叠加独立指令模型断言，
 100 项 Spike 和 160 次 ACT4 均通过，结果及执行周期与原生接口逐项一致。
@@ -129,12 +136,13 @@ setup 推导周期只用于开发比较；有违例时不能称为可达签核�
 `eval/tune.py` 对独立核映射的关键门进行驱动选择，要求引脚兼容、保持所有连接，
 并使用实际 Liberty 证明所有变更门的布尔等价。最终网表位于
 `build/rv32_core/tuned/accepted/netlist.v`，来源、库与结果摘要位于同目录上级 `results.json`。
-当前该网表七角最差推导周期 5.2313 ns（约 191.2 MHz）、最小 hold slack +0.0258 ns，
-转换时间违例为零。逻辑面积 60,986.24 µm²，28,277 个标准单元；不含 SRAM/IO。
+当前该网表七角最差推导周期 5.3077 ns（约 188.4 MHz）、最小 hold slack +0.0284 ns，
+转换时间违例为零。逻辑面积 61,548.48 µm²，28,560 个标准单元；不含 SRAM/IO。
 该流程不改变 RTL、流水线延迟或程序周期数；原始映射仍在 `eval` 目录。
 搜索在候选关键门中已没有超过 5 ps 且满足约束的改善，这是本次局部搜索的终点，
 不代表架构、布局和整个驱动组合空间已经达到全局极限。
-关键路径经过写回旁路和控制转移到取指 PC；继续提频须同时衡量分支代价与程序周期数。
+当前独立核最慢路径经过 SRT 最终余数修正；SoC 的复位分发、流水线旁路和取指
+数据选择也需要单独评估。继续提频须同时衡量新增流水级与真实程序周期数。
 CPU/SRAM 联合 STA 和 IO 电气负载评估见项目后端说明；
 实际 CTS、SPEF、OCV、DFT/物理签核仍须完成。
 

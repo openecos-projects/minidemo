@@ -12,6 +12,7 @@ SBY、ABC、Bitwuzla 和 BTORMC；产物只写入项目 `build/rv32_core`。
 | srt_step | 归一化除数下的商位范围、递推等式与余数范围保持 | Z3 |
 | fetch protocol | 请求/响应、背压、重定向与复位协议 | 无界 PDR |
 | fetch sequence | 指令顺序和数据 | 12 步有界检查 |
+| fetch_order | PC 顺序、任意逐次响应数据/错误、背压、重定向与复位 | 无界 k-induction |
 | muldiv_protocol / mul_prove | 乘法恰好 4 个时钟沿后 ready，复位及背压保持 | 无界 PDR |
 | muldiv_protocol / div_prove | 除零 1 沿、绝对值较小的被除数 4 沿、其余 22 沿；复位、背压及除零结果 | k-induction |
 | div_deadline / prove | 除法最迟 22 个时钟沿后 ready；除零 1 个沿及对应结果；复位及背压保持 | 无界 PDR |
@@ -30,6 +31,14 @@ consume；busy 时的 start 被忽略，consume 可以任意出现。初始周�
 验证的性质。一般结果仍由专项 RTL/网表整数模型回归、Spike 和 ACT4 检查，
 SRT 单步证明也不能直接替代整个多周期除法器的结果证明。
 
+`fetch_order` 以独立四项环形队列记录每次响应的数据和错误，不根据 PC 构造
+固定数据；同一地址再次返回不同内容也在证明范围内。仅假设初始复位和响应必须
+对应一笔已接受的请求，没有等待时限或消费公平性假设。实际 RTL 只增加只读观察端口，
+删除这些声明和连接后必须逐字节恢复原源文件。参考队列与内部状态的辅助关系均为
+待证断言。六步基例和归纳步均通过，所以结论不限于六周期。
+五份原始 BTOR 覆盖见证回放检查满队列、重定向恢复、背压请求作废、同时收发及错误响应。
+负向检查只在 build 副本中故意接收已作废响应，必须找到并回放可达反例。
+
 ## 复现与证据
 
 从项目根目录执行：
@@ -38,12 +47,19 @@ SRT 单步证明也不能直接替代整个多周期除法器的结果证明。
 python3 ip/rv32_core/formal/protocol.py
 python3 ip/rv32_core/formal/deadline.py
 python3 ip/rv32_core/formal/audit.py
+python3 ip/rv32_core/formal/fetch_order.py
+make -C ip/rv32_core fetch-gate-test
+python3 ip/rv32_core/formal/fetch_audit.py
 ```
 
 任一任务非 PASS 时运行器退出非零。`audit.py` 默认同样拒绝未完成项；
 `--allow-incomplete` 只用于导出明确列出待完成项目的部分报告，不改变证明条件。
-当前三个无界证明和三个 cover 任务全部通过。输出为
+算术协议的三个无界证明和三个 cover 任务全部通过。输出为
 `build/rv32_core/arithmetic_protocol_acceptance.json`。
+取指独立报告在 `build/rv32_core/formal_fetch_order/results.json`，记录源、配置、
+实际模型和覆盖/反例见证摘要；任一正向任务失败或负向任务未捕获错误均退出非零。
+`fetch_audit.py` 再次核对实际求解器副本、模型和原始见证，并审计同一输入下
+RTL/映射网表的 160 万周期测试结果；汇总为 `build/rv32_core/fetch_acceptance.json`。
 
 审计核对源文件、SBY 配置、实际送入求解器的 RTL 副本，以及证明模型的 SHA256。
 除法辅助观察信号接入前后，逐项核对原有单元类型、参数和连接，确认只有六个原本

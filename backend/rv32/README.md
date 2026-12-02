@@ -16,6 +16,7 @@
 ```sh
 python3 sim/rv32/soc_synth.py
 python3 sim/rv32/soc_close.py
+python3 sim/rv32/flash_budget.py
 python3 sim/rv32/soc_gate.py
 python3 sim/rv32/chip_synth.py
 python3 sim/rv32/chip_close.py
@@ -40,16 +41,22 @@ IO 电压随角为 3.3/2.97/3.63 V，包外负载假设为 5 pF。
 
 | 边界 | 最差 setup | 最差 hold | 转换时间/扇出违例 |
 |---|---:|---:|---:|
-| 内部 SoC，10 ns | +3.0978 ns | +0.0250 ns | 0 |
-| 内部 SoC，8 ns | +1.0978 ns | +0.0250 ns | 0 |
-| 带 N55 IO，10 ns | +2.6530 ns | +0.0251 ns | 0 |
+| 内部 SoC，10 ns | +3.7198 ns | +0.0250 ns | 0 |
+| 内部 SoC，8 ns | +1.7476 ns | +0.0250 ns | 0 |
+| 内部 SoC，6.666667 ns | +0.4143 ns | +0.0250 ns | 0 |
+| 带 N55 IO，10 ns | +2.6568 ns | +0.0250 ns | 0 |
 
-内部 SoC 6.666667 ns 的最差 setup 为 −0.2356 ns。
-推荐为 100 MHz；125 MHz 仅完成预布局 STA 扫描，尚未经过对应频率的外部 SPI
+推荐为 100 MHz；125/150 MHz 仅完成预布局 STA 扫描，尚未经过对应频率的外部 SPI
 功能时序验收和物理实现，不能作为量产配置。
+当前 SDC 的 MISO 最大输入预算随 SPI 周期计算，100/125/150 MHz 时分别为
+8.1/6.7/6.1 ns。`flash_budget.py` 另以固定 8.1 ns（Flash 7 ns + 板级 1.1 ns）
+检查 150 MHz 的五角时序，最差 setup 仍为 +0.4143 ns、hold +0.0250 ns，
+MISO 输入路径最差 setup +0.6704 ns，无电气违例。结果与输入摘要保存在
+`build/rv32_soc/flash_budget`。这一检查仍是内部 SoC 边界；提高推荐频率前需完成
+对应频率的严格外部模型仿真、带 IO 的预算确认和物理实现。
 
-当前修复后内部 SoC 实例面积约 0.588814 mm²，61,254 个物理单元（含 32 个 SRAM）。
-带 IO 和电气评估时钟树约 0.671237 mm²，64,667 个物理单元（含 32 个 SRAM、9 个 IO）。
+当前修复后内部 SoC 实例面积约 0.589697 mm²，62,134 个物理单元（含 32 个 SRAM）。
+带 IO 和电气评估时钟树约 0.672526 mm²，65,737 个物理单元（含 32 个 SRAM、9 个 IO）。
 计数排除 Yosys `$scopeinfo` 元数据；面积为 Liberty 单元面积之和，非 core/die 面积。
 SRAM 宏面积之和约 0.480858 mm²，未计利用率、供电环、pad 间距或布线空间。
 
@@ -77,8 +84,8 @@ CPU 的 RTL 和映射网表各通过 100 项 Spike 差分、160 次 ACT4/Sail �
 归纳证明。外设状态机通过对原始参考实现的逐周期等价检查，UART/Flash 的接口
 控制和有效响应语义一致；实际 RTL 与 CX55 外设网表运行同一独立整数计分板。
 验证范围、模型抽象及复现命令见 [SoC 验证](../../sim/rv32/README.md)。
-当前内部 SoC 最差路径经过处理器写回旁路到 SRAM 控制端，后续提频需联合核与存储
-接口评估，不能仅依据定时器或独立核频率推算整机频率。
+当前内部 SoC 的限制路径包括复位分发到退休计数器，以及处理器旁路到取指队列
+数据选择。后续提频需联合核与存储接口评估，不能仅依据定时器或独立核频率推算整机频率。
 
 流片前仍需：实际 P&R/CTS/SPEF、多角 OCV 和时序签核、CDC/RDC、
 扫描链/ATPG、SRAM MBIST/维修策略、PG/POC/ESD/padframe、功耗及 IR/EM、

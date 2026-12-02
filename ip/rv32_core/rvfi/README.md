@@ -31,6 +31,7 @@ python3 ip/rv32_core/rvfi/formal_build.py
 python3 ip/rv32_core/rvfi/formal_run.py 'insn_*' --jobs 12 --engine 'btor btormc --checkall' --tag retry_combined --report instructions_results.json
 python3 ip/rv32_core/rvfi/formal_run.py 'cover_insn_*' --jobs 12 --report covers_results.json
 python3 ip/rv32_core/rvfi/formal_run.py reg_ch0 'pc_*' causal_ch0 unique_ch0 'bus_*' --jobs 4 --report consistency_results.json
+python3 ip/rv32_core/rvfi/formal_run.py bus_dmem_fault_ch0 --jobs 1 --engine 'abc bmc3' --tag retry_abc --timeout 300 --report dmem_fault_abc_results.json
 python3 ip/rv32_core/rvfi/cover_witness.py
 python3 ip/rv32_core/rvfi/audit.py
 ```
@@ -44,6 +45,7 @@ Spike/ACT4 的工具与测试镜像先按上级核 README 构建。形式引擎�
 cover 禁止使用 `--checkall`：SBY 会将四项覆盖合成“任一项满足”，不能视为
 四项全部覆盖；验收脚本也会拒绝这类缺少见证的 PASS。
 生成器会重建其专属 `build/rv32_core/rvfi_formal/cores/ecos/checks`，不要在检查运行时重新生成。
+包装与指令模型内容不变时保留已有文件，避免仿真和形式检查读取期间被重复截断写入。
 
 仿真在同一程序上同时运行 Spike 或 ACT4 自检，以及独立 RVFI 指令模型断言。
 检查整数/压缩/M 指令结果、源/目的寄存器、PC、访存、连续退休序号、异常和 handler 标记。

@@ -20,9 +20,11 @@ def generate():
     text+='    rv32_core #(.RESET_PC(RESET_PC)) u_core(.*);\n'
     text+='    rv32_rvfi rvfi_adapter(.*);\n'
     text+='`ifdef ECOS_RVFI_CHECK\n    rv32_rvfi_check rvfi_checker(.*);\n`endif\nendmodule\n'
-    (OUT/'rv32_checked.sv').write_text(text)
+    target=OUT/'rv32_checked.sv'
+    if not target.exists() or target.read_text()!=text:target.write_text(text)
     (OUT/'include').mkdir(exist_ok=True)
-    (OUT/'include/Vrv32_core.h').write_text('#include "Vrv32_checked.h"\nusing Vrv32_core=Vrv32_checked;\n')
+    target=OUT/'include/Vrv32_core.h';text='#include "Vrv32_checked.h"\nusing Vrv32_core=Vrv32_checked;\n'
+    if not target.exists() or target.read_text()!=text:target.write_text(text)
     return OUT/'rv32_checked.sv'
 
 

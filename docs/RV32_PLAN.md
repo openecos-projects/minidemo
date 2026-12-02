@@ -68,8 +68,9 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
 - 原 SoC：`make test console-test` 通过。
 - SRAM：`python3 ip/sram/sim/run.py`；512/1024/2048 三种银行包装与原厂模型
   逐响应比较通过，各约四万次请求；四态检查未初始化数据，独立字节数组核对内容。
-- 取指：`make -C ip/rv32_core fetch-test`；160 万周期，129,308 条指令，
-  48,658 次 redirect，30,728 次发生在请求背压期间。理想响应每周期取一条。
+- 取指：`make -C ip/rv32_core fetch-test fetch-gate-test`；RTL/映射网表各 160 万周期，
+  126,719 条指令，48,658 次 redirect，31,022 次发生在请求背压期间，241 次复位。
+  三个字的缓冲额度隔离消费端到请求 valid 的组合路径；理想响应每周期取一个字。
 - CPU：`make -C ip/rv32_core core-test`，100 项 Spike 差分，包括随机延迟、
   精确异常、CSR/MRET、直接/向量中断、M 边界与 RV32I/RV32IMC C 程序。
 - C 解码：全部 49,152 种压缩编码，四组数据模式，Spike 对照通过。
@@ -80,7 +81,8 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   11 份原始覆盖见证和三份期限定向见证经 BTOR 回放。一般乘积/商/余数等价
   不包含在这些协议证明中，范围及复现见核内 `formal/README.md`。
 - 形式：32/36/64 位快速加法器数学等价证明通过；fetch 协议 PDR 证明通过；
-  fetch 顺序检查为 12 步有界验证。RVFI 基础/MEM_FAULT/BUS 包装已建立，
+  取指顺序另由独立环形队列和 k-induction 无界验证，覆盖任意逐次响应数据/错误，
+  五份原始覆盖见证与故意接收作废响应的反例均经回放。RVFI 基础/MEM_FAULT/BUS 包装已建立，
   加入独立指令断言后的 100 项 Spike 和 160 次 ACT4 通过，执行周期与原生版本一致。
   有界形式任务及 cover 原始见证由 `ip/rv32_core/rvfi/audit.py` 审计，
   结果在 `build/rv32_core/rvfi/acceptance.json`，超时不计为通过。
@@ -101,16 +103,18 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
 - SRAM：512x32 银行包装在 5 ns、五个匹配 PVT 角经过评估网表缓冲修复后，
   最差 setup +0.9320 ns、hold +0.0456 ns、无转换时间违例。不能替代整 SoC 的修复。
 - 核级 PPA 与整 SoC 联合 STA 已建立。整 SoC 在 100 MHz、五个匹配 SRAM/标准
-  单元 PVT 角经过数据/复位缓冲与驱动修复后，最差 setup +3.0978 ns、hold
+  单元 PVT 角经过数据/复位缓冲与驱动修复后，最差 setup +3.7198 ns、hold
   +0.0250 ns，无转换时间/扇出违例；固定配置脚等 164 个端点逐项审计。
-  125 MHz 最差 setup +1.0978 ns，150 MHz 为 -0.2356 ns；推荐开发配置
+  125 MHz 最差 setup +1.7476 ns，150 MHz 为 +0.4143 ns；推荐开发配置
   仍为 SYS 100 MHz/SPI 50 MHz。预布局结果不代表布线后收敛或外部器件认证。
+  150 MHz 另以固定 Flash 7 ns + 板级 1.1 ns 输入预算通过五角检查，MISO 输入
+  路径最差 setup +0.6704 ns；整体 setup/hold 最小裕量不变。入口：`sim/rv32/flash_budget.py`。
   修复只增加缓冲或调整等功能驱动单元，每个原始单元引脚连接经过剥离缓冲核对，
   门函数对照实际 Liberty。脚本：`sim/rv32/soc_synth.py`、`soc_close.py`。
   报告在 `build/rv32_core/eval` 和 `build/rv32_soc/eval`，绑定 RTL/网表/约束摘要。
 - 当前核级 CX55 七角经过等价门驱动调整后无 setup/hold/转换时间违例；
-  `eval/tune.py` 输出的独立核网表在固定端口预算下最差 setup 推导周期约 5.2313 ns，
-  最小 hold slack +0.0258 ns，面积 60,986.24 µm²、28,277 个单元。
+  `eval/tune.py` 输出的独立核网表在固定端口预算下最差 setup 推导周期约 5.3077 ns，
+  最小 hold slack +0.0284 ns，面积 61,548.48 µm²、28,560 个单元。
   调整经过引脚连接审计及实际 Liberty 门函数证明，不改变程序执行周期。
   整 SoC 的映射和评估独立进行，不能将独立核的改善直接套用到 SoC 主频。
   此值仅为理想时钟、无布线寄生条件下的开发指标，不能作流片主频承诺。
@@ -124,7 +128,7 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   标准单元和连线未回标 SDF；这项检查是网表功能回归，时序依靠独立 STA。
 - 芯片：`chip_synth.py` / `chip_close.py` 链接九个真实 N55 IO 宏，逐脚核对配置。
   匹配五组标准单元/SRAM/IO PVT，外部负载假设 5 pF、SYS 100 MHz。
-  电气缓冲树和 hold 修复后，最差 setup +2.6530 ns、hold +0.0251 ns，
+  电气缓冲树和 hold 修复后，最差 setup +2.6568 ns、hold +0.0250 ns，
   无转换时间/扇出违例，165 个未约束端点逐项审计。该树只有负载和级数规划，
   未包含布局/线长/寄生/物理 CTS；结果不能用于签核。交接范围见
   [后端说明](../backend/rv32/README.md)。
