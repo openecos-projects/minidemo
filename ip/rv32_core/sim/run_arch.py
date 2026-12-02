@@ -45,7 +45,7 @@ def execute(item):
 def main():
     global OUT
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile',choices=['arch','arch_gate'],default='arch')
+    parser.add_argument('--profile',choices=['arch','arch_gate','arch_rvfi'],default='arch')
     args=parser.parse_args()
     OUT=ROOT/'build/rv32_core'/args.profile
     build=validate(args.profile)

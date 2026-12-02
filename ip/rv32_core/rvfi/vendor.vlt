@@ -1,0 +1,7 @@
+`verilator_config
+// Pinned riscv-formal uses Verilog integer expressions, sign extension and
+// vector truth tests. Preserve its mathematical models without editing them.
+lint_off -rule WIDTHEXPAND -file "*/riscv-formal/insns/*.v"
+lint_off -rule WIDTHTRUNC -file "*/riscv-formal/insns/*.v"
+lint_off -rule WIDTHEXPAND -file "*/rvfi/models/*.v"
+lint_off -rule WIDTHTRUNC -file "*/rvfi/models/*.v"

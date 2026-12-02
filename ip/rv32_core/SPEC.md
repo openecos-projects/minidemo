@@ -49,8 +49,11 @@ C instructions retire with their original zero-extended 16-bit encoding.
 
 Expose ordered retirement events: instruction, PC before/after, source register
 numbers/values, destination number/value, memory address/masks/data, trap and CSR
-changes. Full RVFI binding remains pending. Trap events are separately identifiable from
-normal instruction completion; interrupts carry boundary PC and cause.
+changes. An observational RVFI adapter supplies the base retirement interface,
+dynamic memory-fault extension and two bus channels for formal checks. Per-CSR
+RVFI tuples and full-core induction remain pending; see rvfi/README.md for the
+exact verification scope. Trap events are separately identifiable from normal
+instruction completion; interrupts carry boundary PC and cause.
 Architectural counters and MMIO input values require explicit reference-model
 synchronization. Verification must not silently skip instructions or device effects.
 

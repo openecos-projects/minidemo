@@ -9,7 +9,8 @@
 - WFI 实现为允许的空操作，不停钟；无 U/S 模式、MMU、PMP。
 - 两个独立 valid/ready 请求响应端口，各最多一个未响应请求；load-use 停顿，
   ALU 结果旁路，分支冲刷，FENCE.I 清除预取。
-- 提交事件用于 Spike 差分；中断事件单独标记。RVFI 完整绑定仍待加入。
+- 提交事件用于 Spike 差分；中断事件单独标记。独立 RVFI 包装已提供基础提交、
+  动态访问错误和总线接口；逐 CSR 的 RVFI 四元组尚未加入。
 
 接口、异常和存储语义见 [SPEC.md](SPEC.md)。项目阶段见
 [RV32_PLAN.md](../../docs/RV32_PLAN.md)。
@@ -53,6 +54,11 @@ PATH=${OSS_CAD_SUITE_BIN}:$PATH sby -f --prefix ../../../build/rv32_core/formal_
 加法器证明所有输入的数学等价性；取指 protocol 任务使用 PDR 证明协议性质，
 sequence 任务做 12 步有界指令顺序/数据检查。它们不是整颗 CPU 的形式证明。
 
+[RVFI 验证接口](rvfi/README.md) 在实际核上叠加独立指令模型断言，
+100 项 Spike 和 160 次 ACT4 均通过，结果及执行周期与原生接口逐项一致。
+该目录还提供固定版本 riscv-formal 的有界指令/一致性检查、cover 见证回放和
+输入摘要审计；超时明确保留为未完成，完整逐 CSR 和全核归纳证明尚未完成。
+
 ## 机器 CSR 配置
 
 | CSR | 行为 |
@@ -90,7 +96,7 @@ Sail 生成自检预期数据，在本核上运行无等待/随机等待两种�
 
 `archtest/` 描述的是独立 CPU 测试平台，使用 16 MiB RAM、标准 CLINT 地址及
 测试专用 tohost/console。它不代表实际 SoC 地址映射；实际 SoC 另有外设回归。
-本次 ACT4 选集不构成完整机器特权级认证，完整 RVFI/ISA 形式验证仍待完成。
+本次 ACT4 选集不构成完整机器特权级认证，也不能替代完整 ISA 形式证明。
 二进制工具下载及依赖固定在 `tools/archtest_tools.json`；启动脚本只写入 `build/`。
 
 ## M/C 验证范围

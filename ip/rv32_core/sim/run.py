@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "build/rv32_core"
 results = []
 parser=argparse.ArgumentParser(description='Run Spike differential tests on RTL or a mapped CPU.')
-parser.add_argument('--profile',choices=['core','core_gate'],default='core')
+parser.add_argument('--profile',choices=['core','core_gate','core_rvfi'],default='core')
 args=parser.parse_args()
 profile=args.profile
 logs=OUT if profile=='core' else OUT/profile

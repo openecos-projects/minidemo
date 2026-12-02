@@ -18,6 +18,12 @@ def hashes(profile='core'):
     if profile in ['arch_gate','core_gate']:
         sources += [ROOT/'ip/rv32_core/sim/gate_arch.py',OUT/'arch_gate/core.v',OUT/'arch_gate/cells.v']
     if profile=='core_gate':sources += [ROOT/'ip/rv32_core/sim/gate_core.py']
+    if profile.endswith('_rvfi'):
+        sources += [ROOT/'ip/rv32_core/rvfi'/n for n in ['rv32_rvfi.sv','rv32_rvfi_check.sv','generate.py','run.py','vendor.vlt','models.py']]
+        sources += [OUT/'rvfi/rv32_checked.sv',OUT/'rvfi/include/Vrv32_core.h']
+        models=OUT/'rvfi/models'
+        sources += [models/'isa_rv32imc.v',models/'isa_rv32imc.txt',models/'manifest.json']
+        sources += [models/f'insn_{n}.v' for n in (models/'isa_rv32imc.txt').read_text().split()]
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
 
 
@@ -31,7 +37,7 @@ def validate(profile='core'):
 
 if __name__=='__main__':
     profile=sys.argv[2] if len(sys.argv)>2 else 'core'
-    assert profile in ['core','arch','arch_gate','core_gate']
+    assert profile in ['core','arch','arch_gate','core_gate','core_rvfi','arch_rvfi']
     if sys.argv[1]=='capture':
         (OUT/f'{profile}_build_pending.json').write_text(json.dumps(hashes(profile),indent=2)+'\n')
     else:
