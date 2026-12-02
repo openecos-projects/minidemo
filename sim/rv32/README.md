@@ -11,6 +11,10 @@ python3 sim/rv32/soc_close.py
 python3 sim/rv32/soc_gate.py
 python3 sim/rv32/chip_synth.py
 python3 sim/rv32/chip_close.py
+python3 sim/rv32/chip_sweep.py
+python3 sim/rv32/frequency.py
+python3 sim/rv32/frequency.py --profiles gate --half-periods 4167 --delays 8100 --jobs 1
+python3 sim/rv32/frequency_audit.py
 ```
 
 SoC 回归检查真实 Flash 引脚事务、SRAM 字节数据、八条 M 指令、定时器/软件中断、
@@ -18,6 +22,35 @@ UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv3
 使用原厂 SRAM 时序模型；`rv32-chip-test` 加入九个 N55 IO Cell 的功能适配器。
 `soc_gate.py` 使用实际 CX55 映射网表、同库标准单元逻辑模型和原厂 SRAM 模型，
 标准单元及互连不回标 SDF；功能仿真与 STA 分开验收。
+
+## 频率与外部通信
+
+仿真入口支持 `flash.bin [tclqv_ps [half_period_ps [uart_bit_cycles]]]`，
+默认保持 SYS 100 MHz、UART 除数 54。主机发送与接收的 UART 位时长可独立指定。
+`frequency.py` 为每个主频编译最接近 115200 baud 的 UART 除数，主机则直接按
+115200 baud 和实际仿真周期计算位时长，避免仅以相同除数掩盖频率配置错误。
+同一频率的固件只编译一次并以输入/ELF/镜像摘要保存，后续仿真配置复用该产物。
+输入变化时先归档 `build/rv32_soc/frequency` 再重跑，不能将旧报告与新固件混用。
+
+| SYS（约） | SPI（约） | 固件 UART 除数 | 实际 baud |
+|---|---|---:|---:|
+| 100 MHz | 50 MHz | 54 | 115741 |
+| 120 MHz | 60 MHz | 65 | 115375 |
+| 125 MHz | 62.5 MHz | 68 | 114890 |
+| 150 MHz | 75 MHz | 81 | 115752 |
+
+RTL、原厂 SRAM 和 IO 功能包装各验证四个频率、两种外部响应延迟，共 24 项。
+SYS 半周期分别为 5000/4167/4000/3333 ps（约 100/120/125/150 MHz），
+SPI 为 SYS/2；外部 Flash 延迟为 7 ns 和 8.1 ns。使用原厂 SRAM 的映射网表
+另在约 120 MHz、8.1 ns 下回归。IO 适配器和标准单元不包含 pad/互连的传播延迟，
+因此 8.1 ns 只代表外部响应预算，pad 延迟必须由芯片 STA 单独检查。
+全部程序仍执行启动搬运、SRAM、M 指令、中断和 UART 收发/退出自检。
+
+三项负向测试要求过快 SCK、UART 时钟配置不匹配和超过采样窗口的 Flash 延迟
+均被检测。`frequency_audit.py` 核对源、镜像、日志、网表和配置摘要，比较 RTL/
+原厂模型/网表的逐项周期和事务统计；芯片包装仅多两拍复位释放延迟。
+结果位于 `build/rv32_soc/frequency`；包外五角扫描独立位于 `build/rv32_chip/frequency`。
+100 MHz 是推荐开发配置，120 MHz 仅为低裕量探索配置，125/150 MHz 的带 IO STA 失败。
 
 ## 机器定时器
 

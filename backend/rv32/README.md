@@ -20,6 +20,7 @@ python3 sim/rv32/flash_budget.py
 python3 sim/rv32/soc_gate.py
 python3 sim/rv32/chip_synth.py
 python3 sim/rv32/chip_close.py
+python3 sim/rv32/chip_sweep.py
 ```
 
 以上命令从项目根目录执行。输出分别在 `build/rv32_soc/eval`、
@@ -46,14 +47,29 @@ IO 电压随角为 3.3/2.97/3.63 V，包外负载假设为 5 pF。
 | 内部 SoC，6.666667 ns | +0.4143 ns | +0.0250 ns | 0 |
 | 带 N55 IO，10 ns | +2.6568 ns | +0.0250 ns | 0 |
 
-推荐为 100 MHz；125/150 MHz 仅完成预布局 STA 扫描，尚未经过对应频率的外部 SPI
-功能时序验收和物理实现，不能作为量产配置。
+推荐为 100 MHz；125/150 MHz 已完成严格外部模型功能回归与预布局 STA 扫描，
+但带 IO 的时序不通过，也没有物理实现结果，不能作为量产配置。
 当前 SDC 的 MISO 最大输入预算随 SPI 周期计算，100/125/150 MHz 时分别为
 8.1/6.7/6.1 ns。`flash_budget.py` 另以固定 8.1 ns（Flash 7 ns + 板级 1.1 ns）
 检查 150 MHz 的五角时序，最差 setup 仍为 +0.4143 ns、hold +0.0250 ns，
 MISO 输入路径最差 setup +0.6704 ns，无电气违例。结果与输入摘要保存在
 `build/rv32_soc/flash_budget`。这一检查仍是内部 SoC 边界；提高推荐频率前需完成
-对应频率的严格外部模型仿真、带 IO 的预算确认和物理实现。
+对应频率带 IO 的时序收敛、实际板级预算确认和物理实现。
+
+带真实 N55 IO 的独立扫描固定 Flash 输入延迟 8.1 ns、包外负载 5 pF，
+五角最差结果如下。时钟树仍是等深电气缓冲树，没有物理布线寄生。
+
+| SYS / SPI | 最差 setup | 最差 hold | 电气违例 |
+|---|---:|---:|---:|
+| 100 / 50 MHz | +2.6568 ns | +0.0250 ns | 0 |
+| 120 / 60 MHz | +0.1568 ns | +0.0250 ns | 0 |
+| 125 / 62.5 MHz | −0.3432 ns | +0.0250 ns | 0 |
+| 150 / 75 MHz | −2.3432 ns | +0.0250 ns | 0 |
+
+高频限制路径是 SCK 输出 pad、外部 Flash/板级延迟、MISO 输入 pad 到采样触发器。
+120 MHz 仅作为探索配置，推荐仍为 100 MHz。功能仿真通过的 125/150 MHz
+配置也必须保留上述 STA 失败结论；不能按内部 SoC 的频率给带 IO 芯片定频。
+逐路径报告与完整输入摘要位于 `build/rv32_chip/frequency`。
 
 当前修复后内部 SoC 实例面积约 0.589697 mm²，62,134 个物理单元（含 32 个 SRAM）。
 带 IO 和电气评估时钟树约 0.672526 mm²，65,737 个物理单元（含 32 个 SRAM、9 个 IO）。

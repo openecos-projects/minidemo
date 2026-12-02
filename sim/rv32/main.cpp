@@ -11,14 +11,15 @@ using Dut=Vrv32_soc;
 #include <stdexcept>
 #include <string>
 
-constexpr unsigned BIT_CYCLES=864;
 struct Uart {
+    unsigned bit_cycles;
     int stage=-1;
     unsigned countdown=0;
     uint8_t byte=0;
     std::string output;
+    explicit Uart(unsigned cycles):bit_cycles(cycles) {}
     void tick(bool tx) {
-        if(stage<0) {if(!tx){stage=0;countdown=BIT_CYCLES/2;byte=0;}return;}
+        if(stage<0) {if(!tx){stage=0;countdown=bit_cycles/2;byte=0;}return;}
         if(--countdown)return;
         if(stage==0 && tx)throw std::runtime_error("bad UART start bit");
         if(stage>=1 && stage<=8)byte|=uint8_t(tx)<<(stage-1);
@@ -26,37 +27,41 @@ struct Uart {
             if(!tx)throw std::runtime_error("bad UART stop bit");
             output+=char(byte);std::putchar(byte);std::fflush(stdout);stage=-1;return;
         }
-        ++stage;countdown=BIT_CYCLES;
+        ++stage;countdown=bit_cycles;
     }
 };
 
 int main(int argc,char**argv) {
     try {
-        if(argc<2 || argc>3)throw std::runtime_error("usage: Vrv32_soc flash.bin [tclqv_ps]");
-        uint64_t tclqv=argc==3 ? std::stoull(argv[2]) : 6000;
+        if(argc<2 || argc>5)throw std::runtime_error("usage: Vrv32_soc flash.bin [tclqv_ps [half_period_ps [uart_bit_cycles]]]");
+        uint64_t tclqv=argc>=3 ? std::stoull(argv[2]) : 6000;
+        uint64_t half_period=argc>=4 ? std::stoull(argv[3]) : 5000;
+        unsigned bit_cycles=argc>=5 ? std::stoul(argv[4]) : 864;
+        if(half_period<1000 || half_period>100000 || bit_cycles<16 || bit_cycles>100000)
+            throw std::runtime_error("clock/UART configuration out of supported simulation range");
         VerilatedContext context;
         context.commandArgs(argc,argv);
         Dut dut{&context};
         SpiFlash flash(argv[1]);
-        Uart uart;
+        Uart uart(bit_cycles);
         std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
-        uint64_t send_start=0,done=0;
+        uint64_t send_start=0,done=0,first_uart_cycle=0;
         unsigned send_index=0;
         const char input[]={'Z','q'};
         dut.uart_rx=1;dut.spi_miso=1;
         for(uint64_t cycle=0;cycle<10000000;++cycle) {
             dut.reset=cycle<12;
-            if(!send_start && uart.output.find("q to quit\n")!=std::string::npos)send_start=cycle+BIT_CYCLES*3;
+            if(!send_start && uart.output.find("q to quit\n")!=std::string::npos)send_start=cycle+bit_cycles*3;
             if(send_start && cycle>=send_start && send_index<2) {
-                uint64_t bit=(cycle-send_start)/BIT_CYCLES;
+                uint64_t bit=(cycle-send_start)/bit_cycles;
                 if(bit==0)dut.uart_rx=0;
                 else if(bit<=8)dut.uart_rx=(input[send_index]>>(bit-1))&1;
                 else dut.uart_rx=1;
                 if(bit>=12) {
                     ++send_index;
                     // Wait for the first byte to be echoed before sending quit.
-                    if(send_index==1)send_start=cycle+BIT_CYCLES*20;
+                    if(send_index==1)send_start=cycle+bit_cycles*20;
                 }
             }
             for(unsigned phase=0;phase<2;++phase) {
@@ -66,7 +71,7 @@ int main(int argc,char**argv) {
                 dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();
 #ifdef ECOS_TIMED_SRAM
-                const uint64_t next_edge=context.time()+5000;
+                const uint64_t next_edge=context.time()+half_period;
                 while(dut.eventsPending() && dut.nextTimeSlot()<next_edge) {
                     context.time(dut.nextTimeSlot());
                     dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
@@ -76,19 +81,21 @@ int main(int argc,char**argv) {
                 }
                 context.time(next_edge);
 #else
-                context.timeInc(5000);
+                context.timeInc(half_period);
 #endif
             }
             if(dut.reset)continue;
             if(dut.fault)throw std::runtime_error("CPU exception fault");
+            if(!dut.uart_tx && !first_uart_cycle)first_uart_cycle=cycle;
             uart.tick(dut.uart_tx);
             if(expected.compare(0,uart.output.size(),uart.output)!=0)throw std::runtime_error("unexpected UART output");
             if(uart.output==expected) {
                 if(!done)done=cycle;
-                if(cycle-done>12*BIT_CYCLES) {
+                if(cycle-done>12*bit_cycles) {
                     if(flash.first_address!=0 || flash.reads<100)throw std::runtime_error("missing external Flash boot");
-                    std::printf("SOC_RV32_PASS cycles=%llu flash_words=%llu commands=%llu tclqv_ps=%llu\n",
-                        (unsigned long long)cycle,(unsigned long long)flash.reads,(unsigned long long)flash.commands,(unsigned long long)tclqv);
+                    std::printf("SOC_RV32_PASS cycles=%llu flash_words=%llu commands=%llu tclqv_ps=%llu half_period_ps=%llu uart_bit_cycles=%u first_uart_cycle=%llu\n",
+                        (unsigned long long)cycle,(unsigned long long)flash.reads,(unsigned long long)flash.commands,(unsigned long long)tclqv,
+                        (unsigned long long)half_period,bit_cycles,(unsigned long long)first_uart_cycle);
                     dut.final();return 0;
                 }
             }
