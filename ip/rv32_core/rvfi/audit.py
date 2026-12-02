@@ -137,6 +137,16 @@ def main():
             witnesses[name+'@direct']=dict(replay,accepted=True)
             evidence[name].append({'check':name,'status':'COVER_REPLAY_PASS','accepted':True,
                                    'scope':row['scope'],'depth':row['depth'],'instruction':row['instruction']})
+    # The register proof keeps the original checker/bound/assumptions, adds
+    # proved state invariants, and broadens only x_result to arbitrary data.
+    # Its independent structural and witness auditor must pass on every run.
+    subprocess.run([sys.executable,str(ROOT/'ip/rv32_core/formal/register_audit.py')],cwd=ROOT,check=True)
+    register_path=ROOT/'build/rv32_core/register_flow_acceptance.json'
+    register=read(register_path)
+    assert register['status']=='PASS' and register['stock_check']=='reg_ch0'
+    assert register['stock_config_sha256']==digest(JOBS/'reg_ch0.sby')
+    evidence['reg_ch0'].append(dict(check='reg_ch0',status='INDUCTIVE_ABSTRACTION_PASS',accepted=True,
+        report=str(register_path),report_sha256=digest(register_path),scope=register['scope']))
     failed=sorted(n for n,rows in evidence.items() if any(r['status']=='FAIL' for r in rows))
     passed=sorted(n for n,rows in evidence.items() if n not in failed and any(r['accepted'] for r in rows))
     incomplete={n:[r['status'] if r['status']!='PASS' else 'REJECTED_WITNESS' for r in rows] or ['NOT_FINISHED']

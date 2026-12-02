@@ -75,6 +75,7 @@ python3 ip/rv32_core/rvfi/formal_run.py 'cover_insn_*' --jobs 12 --report covers
 python3 ip/rv32_core/rvfi/formal_run.py reg_ch0 'pc_*' causal_ch0 unique_ch0 'bus_*' --jobs 4 --report consistency_results.json
 python3 ip/rv32_core/rvfi/formal_run.py bus_dmem_fault_ch0 --jobs 1 --engine 'abc bmc3' --tag retry_abc --timeout 300 --report dmem_fault_abc_results.json
 python3 ip/rv32_core/rvfi/cover_witness.py
+python3 ip/rv32_core/formal/register_flow.py
 python3 ip/rv32_core/rvfi/audit.py
 ```
 
@@ -115,7 +116,15 @@ riscv-formal 固定提交 `c992aa61fdfe0846c5ed90324c596202a1c69b76`。
 普通指令在第 20 周期检查、乘法在第 24 周期检查、除法在第 44 周期检查；
 一致性检查边界为 24 周期。BMC 包含从 reset 可达的执行前缀，不代表无限深证明。
 每条指令另有 cover 任务，必须产生目标指令及检查周期的成功退休见证，防止不可达导致空通过。
-完整 Booth-Wallace/SRT 运算 RTL 保留在形式模型中。
+原有 BMC 模型保留完整 Booth-Wallace/SRT 运算 RTL。
+
+`reg_ch0` 另由 `formal/register_flow.py` 保留原版检查器及第 24 周期检查点、
+增加已证明的状态不变量后归纳通过。唯一的 `x_result` 驱动放宽为每周期任意值；
+逐单元结构审计确认原状态、消费者和约束都保留，因此证明覆盖真实实现。
+独立寄存器数据流任务允许任意后续复位并无界通过。12 项覆盖、四种 RTL 错误
+反例以及两种结构审计错误对照均通过核验；该证据不证明乘除结果的数学正确性。
+`audit.py` 每次调用独立审计器重新校验，并在保留原超时记录的同时记入
+`INDUCTIVE_ABSTRACTION_PASS`。详细性质、假设及复现见 `../formal/README.md`。
 
 `audit.py` 对每项 cover 的四个原始 BTOR 见证执行 `btorsim -c` 回放，
 核对覆盖性质编号、输入摘要与模型摘要，并确认故意破坏复位输入的见证会失败。
@@ -141,7 +150,8 @@ CPU 状态转移，也不新增模型假设。这些见证证明第 44 周期存
 逐 CSR 接口的独立验收见上文；全核归纳证明以及物理签核仍待完成。
 
 当前已验收：100 项 Spike、160 次 ACT4、62 项普通整数/压缩指令 BMC、
-70 项指令覆盖，以及 6 项一致性 BMC。70 项覆盖各有四个原始模型回放见证。
-尚未通过的形式项目是 8 条 M 指令结果断言、寄存器一致性、取指总线一致性
+70 项指令覆盖，以及 7 项一致性检查（6 项 BMC、1 项带结构审计的归纳证明）。
+70 项指令覆盖各有四个原始模型回放见证。
+尚未通过的基础形式项目是 8 条 M 指令结果断言、取指总线一致性
 和取指错误一致性。它们不影响已经记录的仿真通过结果，但不能据此宣称整核
 形式验收完成。统一报告会分别列出断言、覆盖、超时和被拒收的见证。

@@ -69,6 +69,7 @@ def main():
     for relative in ['build/rv32_core/fetch_acceptance.json','build/rv32_core/csr_acceptance.json','build/rv32_core/datapath_acceptance.json',
                      'build/rv32_core/booth_math_acceptance.json',
                      'build/rv32_core/srt_math_acceptance.json',
+                     'build/rv32_core/register_flow_acceptance.json',
                      'build/rv32_core/arithmetic_protocol_acceptance.json','build/rv32_soc/peripheral_acceptance.json',
                      'build/rv32_soc/frequency/acceptance.json','build/spi_fast/acceptance.json']:
         report(relative)
