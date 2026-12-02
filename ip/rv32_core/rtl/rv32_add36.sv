@@ -1,32 +1,36 @@
-// Four-bit local groups with parallel group carries.
+// Four-bit local carry groups with a balanced parallel prefix tree.
 module rv32_add36 (
-    input logic [35:0] a, b,
+    input logic [35:0] a,b,
     input logic cin,
     output logic [35:0] sum
 );
-    wire [35:0] p=a^b, g=a&b;
-    wire [8:0] gp, gg;
+    wire [35:0] p=a^b,g=a&b;
+    (* keep *) wire [8:0] gp[0:4] /* verilator split_var */;
+    (* keep *) wire [8:0] gg[0:4] /* verilator split_var */;
     wire [9:0] c;
     assign c[0]=cin;
-    for (genvar blocknum=0;blocknum<9;blocknum=blocknum+1) begin: blocks
-        localparam integer B=blocknum*4;
-        assign gp[blocknum]=&p[B+:4];
-        assign gg[blocknum]=g[B+3] | (p[B+3]&g[B+2]) |
+    for(genvar n=0;n<9;n=n+1)begin: local_group
+        localparam B=4*n;
+        assign gp[0][n]=&p[B+:4];
+        assign gg[0][n]=g[B+3] | (p[B+3]&g[B+2]) |
             (p[B+3]&p[B+2]&g[B+1]) | (p[B+3]&p[B+2]&p[B+1]&g[B]);
-        wire [blocknum:0] terms;
-        for (genvar prior=0;prior<=blocknum;prior=prior+1) begin: groups
-            if (prior==blocknum) begin: current_group
-                assign terms[prior]=gg[prior];
-            end else begin: earlier_group
-                assign terms[prior]=gg[prior] & (&gp[blocknum:prior+1]);
+        assign c[n+1]=gg[4][n] | (gp[4][n]&cin);
+        wire c1=g[B] | (p[B]&c[n]);
+        wire c2=g[B+1] | (p[B+1]&g[B]) | (p[B+1]&p[B]&c[n]);
+        wire c3=g[B+2] | (p[B+2]&g[B+1]) | (p[B+2]&p[B+1]&g[B]) |
+            (p[B+2]&p[B+1]&p[B]&c[n]);
+        assign sum[B+:4]=p[B+:4]^{c3,c2,c1,c[n]};
+    end
+    for(genvar level=0;level<4;level=level+1)begin: prefix
+        for(genvar n=0;n<9;n=n+1)begin: node
+            if(n>=(1<<level))begin: combine
+                assign gp[level+1][n]=gp[level][n]&gp[level][n-(1<<level)];
+                assign gg[level+1][n]=gg[level][n] | (gp[level][n]&gg[level][n-(1<<level)]);
+            end else begin: pass_through
+                assign gp[level+1][n]=gp[level][n];
+                assign gg[level+1][n]=gg[level][n];
             end
         end
-        assign c[blocknum+1]=(|terms) | (cin & (&gp[blocknum:0]));
-        wire c1=g[B] | (p[B]&c[blocknum]);
-        wire c2=g[B+1] | (p[B+1]&g[B]) | (p[B+1]&p[B]&c[blocknum]);
-        wire c3=g[B+2] | (p[B+2]&g[B+1]) | (p[B+2]&p[B+1]&g[B]) |
-            (p[B+2]&p[B+1]&p[B]&c[blocknum]);
-        assign sum[B+:4]=p[B+:4]^{c3,c2,c1,c[blocknum]};
     end
     wire unused_carry=c[9];
 endmodule

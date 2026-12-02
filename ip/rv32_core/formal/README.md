@@ -59,6 +59,8 @@ CSR 读数据、非法访问、IRQ、异常向量和返回 PC。除初始复位�
 从项目根目录执行：
 
 ```sh
+python3 ip/rv32_core/formal/datapath.py
+python3 ip/rv32_core/formal/datapath_audit.py
 python3 ip/rv32_core/formal/protocol.py
 python3 ip/rv32_core/formal/deadline.py
 python3 ip/rv32_core/formal/audit.py
@@ -76,6 +78,13 @@ make -C ip/rv32_core csr-gate-test csr-formal csr-audit
 实际模型和覆盖/反例见证摘要；任一正向任务失败或负向任务未捕获错误均退出非零。
 `fetch_audit.py` 再次核对实际求解器副本、模型和原始见证，并审计同一输入下
 RTL/映射网表的 160 万周期测试结果；汇总为 `build/rv32_core/fetch_acceptance.json`。
+
+数学验收汇总在 `build/rv32_core/datapath_acceptance.json`。三个加法任务没有输入
+假设，分别证明完整 32/36/64 位加法与进位。SRT 单步保留两个明确假设：除数已
+归一化且当前余数满足范围；检查商位范围、五种递推结果及下一余数范围，共八项断言。
+五份覆盖要求商位 -2/-1/0/1/2 均可达。故意断开 32 位加法器低段进位的副本必须
+产生可回放反例。审计核对实际模型的断言/假设数量、源文件副本及全部证据摘要。
+这些组合数学证明不包含整个多周期乘法器或除法器的一般结果证明。
 
 CSR 汇总在 `build/rv32_core/csr_acceptance.json`：四项无界证明、20 份覆盖、两个
 可达错误对照和 RTL/映射网表各 253,641 周期的独立计分板均验收通过。
