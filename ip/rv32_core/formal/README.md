@@ -1,6 +1,6 @@
-# 算术与取指形式检查
+# 核内形式检查
 
-所有任务使用实际算术 RTL。协议任务不替换乘法结果或 SRT 数据通路，
+所有任务使用实际 RTL。协议任务不替换乘法结果或 SRT 数据通路，
 也不假设操作数在请求接受后保持不变。使用本机 OSS CAD Suite 的 Yosys、
 SBY、ABC、Bitwuzla 和 BTORMC；产物只写入项目 `build/rv32_core`。
 
@@ -12,6 +12,8 @@ SBY、ABC、Bitwuzla 和 BTORMC；产物只写入项目 `build/rv32_core`。
 | srt_step | 归一化除数下的商位范围、递推等式与余数范围保持 | Z3 |
 | fetch protocol | 请求/响应、背压、重定向与复位协议 | 无界 PDR |
 | fetch sequence | 指令顺序和数据 | 12 步有界检查 |
+| counter | 4/8/16 位分段下完整 64 位计数、使能和半字写入 | 无界 k-induction |
+| csr_equiv | 完整 CSR 架构状态及输出对固定参考逐周期等价 | 无界 k-induction |
 | fetch_order | PC 顺序、任意逐次响应数据/错误、背压、重定向与复位 | 无界 k-induction |
 | muldiv_protocol / mul_prove | 乘法恰好 4 个时钟沿后 ready，复位及背压保持 | 无界 PDR |
 | muldiv_protocol / div_prove | 除零 1 沿、绝对值较小的被除数 4 沿、其余 22 沿；复位、背压及除零结果 | k-induction |
@@ -35,9 +37,22 @@ SRT 单步证明也不能直接替代整个多周期除法器的结果证明。
 固定数据；同一地址再次返回不同内容也在证明范围内。仅假设初始复位和响应必须
 对应一笔已接受的请求，没有等待时限或消费公平性假设。实际 RTL 只增加只读观察端口，
 删除这些声明和连接后必须逐字节恢复原源文件。参考队列与内部状态的辅助关系均为
-待证断言。六步基例和归纳步均通过，所以结论不限于六周期。
+待证断言。三个独热读写指针位置归一化为逻辑队列顺序，独热及指针/占用关系也必须证明。
+六步基例和归纳步均通过，所以结论不限于六周期。
 五份原始 BTOR 覆盖见证回放检查满队列、重定向恢复、背压请求作废、同时收发及错误响应。
 负向检查只在 build 副本中故意接收已作废响应，必须找到并回放可达反例。
+
+`counter` 用独立 64 位自增/写入模型核对分段实现，覆盖任意 increment、半字写入、
+写数据和后续复位。显式写入抑制整次自增，另一半保持原值；各分段的进位关系作为
+辅助断言一起证明。4/8/16 位配置各有五个可达覆盖，包含完整回卷、进位边界的
+高/低半字写、禁止计数及非零复位；关闭高段进位的副本必须产生可回放的反例。
+
+`csr_equiv` 保存固定的参考 CSR 实现，观察实际和参考的全部 324 位架构状态、
+CSR 读数据、非法访问、IRQ、异常向量和返回 PC。除初始复位外不约束输入；
+包括退休与写入同拍、trap/return 同拍以及三种中断同时有效。
+观测端口可逐字节移除以恢复原 RTL；不替换计数或 CSR 逻辑。五份覆盖与
+故意忽略 minstret 禁止位的反例均在原始 BTOR 模型重放。
+参考等价不构成独立的完整机器特权级认证，也不代替 RVFI CSR 接口。
 
 ## 复现与证据
 
@@ -50,6 +65,7 @@ python3 ip/rv32_core/formal/audit.py
 python3 ip/rv32_core/formal/fetch_order.py
 make -C ip/rv32_core fetch-gate-test
 python3 ip/rv32_core/formal/fetch_audit.py
+make -C ip/rv32_core csr-gate-test csr-formal csr-audit
 ```
 
 任一任务非 PASS 时运行器退出非零。`audit.py` 默认同样拒绝未完成项；
@@ -60,6 +76,9 @@ python3 ip/rv32_core/formal/fetch_audit.py
 实际模型和覆盖/反例见证摘要；任一正向任务失败或负向任务未捕获错误均退出非零。
 `fetch_audit.py` 再次核对实际求解器副本、模型和原始见证，并审计同一输入下
 RTL/映射网表的 160 万周期测试结果；汇总为 `build/rv32_core/fetch_acceptance.json`。
+
+CSR 汇总在 `build/rv32_core/csr_acceptance.json`：四项无界证明、20 份覆盖、两个
+可达错误对照和 RTL/映射网表各 253,641 周期的独立计分板均验收通过。
 
 审计核对源文件、SBY 配置、实际送入求解器的 RTL 副本，以及证明模型的 SHA256。
 除法辅助观察信号接入前后，逐项核对原有单元类型、参数和连接，确认只有六个原本

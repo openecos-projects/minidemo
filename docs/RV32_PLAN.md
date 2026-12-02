@@ -70,7 +70,8 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   逐响应比较通过，各约四万次请求；四态检查未初始化数据，独立字节数组核对内容。
 - 取指：`make -C ip/rv32_core fetch-test fetch-gate-test`；RTL/映射网表各 160 万周期，
   126,719 条指令，48,658 次 redirect，31,022 次发生在请求背压期间，241 次复位。
-  三个字的缓冲额度隔离消费端到请求 valid 的组合路径；理想响应每周期取一个字。
+  三个字的缓冲额度隔离消费端到请求 valid 的组合路径；独热环形队列隔离消费/冲刷
+  到数据写入的控制链，理想响应每周期取一个字。
 - CPU：`make -C ip/rv32_core core-test`，100 项 Spike 差分，包括随机延迟、
   精确异常、CSR/MRET、直接/向量中断、M 边界与 RV32I/RV32IMC C 程序。
 - C 解码：全部 49,152 种压缩编码，四组数据模式，Spike 对照通过。
@@ -87,8 +88,10 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   有界形式任务及 cover 原始见证由 `ip/rv32_core/rvfi/audit.py` 审计，
   结果在 `build/rv32_core/rvfi/acceptance.json`，超时不计为通过。
   完整逐 CSR 接口、全核归纳证明与完整特权认证尚未完成。
-- CSR：`make -C ip/rv32_core csr-test`；253,641 周期，65 种 64 位进位边界、
-  四种 inhibit 组合、写优先级与随机复位/写入通过独立整数模型检查。
+- CSR：`make -C ip/rv32_core csr-test csr-gate-test csr-formal csr-audit`；RTL/网表各
+  253,641 周期，65 种进位边界、四种 inhibit 组合、写优先级与随机复位/写入通过。
+  4/8/16 位分段计数和完整 CSR 架构状态/输出经过四项归纳等价证明，
+  20 份覆盖及进位/禁止计数错误反例均原始模型重放；独立完整特权认证仍未完成。
 - 外设计时：`mtime` 默认 8 位分段，4/8/16 位配置的计数、复位和软件半字写入均通过
   无界归纳等价证明。实际外设状态机对未分段参考实现的有效响应、状态、中断与
   UART/Flash 控制也通过归纳证明；19 份覆盖见证和进位错误反例经过原始 BTOR 回放。
@@ -108,17 +111,17 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   有效边沿间隔及无效样本非干扰性质经过归纳证明，两个覆盖和相位错误反例均原始模型重放。
   验收入口：`make rv32-flash-audit`。
 - 核级 PPA 与整 SoC 联合 STA 已建立。整 SoC 在 100 MHz、五个匹配 SRAM/标准
-  单元 PVT 角经过数据/复位缓冲与驱动修复后，最差 setup +3.5903 ns、hold
+  单元 PVT 角经过数据/复位缓冲与驱动修复后，最差 setup +3.7921 ns、hold
   +0.0250 ns，无转换时间/扇出违例；固定配置脚等 164 个端点逐项审计。
-  125 MHz 最差 setup +1.5903 ns，150 MHz 为 +0.2569 ns。
+  125 MHz 最差 setup +2.0724 ns，150 MHz 为 +0.7391 ns。
   SDC 外部 Flash 预算固定为 8.1 ns；150 MHz 的内部 MISO 输入路径最差 setup
-  +4.2333 ns，独立核对入口为 `sim/rv32/flash_budget.py`。
+  +4.2330 ns，独立核对入口为 `sim/rv32/flash_budget.py`。
   修复只增加缓冲或调整等功能驱动单元，每个原始单元引脚连接经过剥离缓冲核对，
   门函数对照实际 Liberty。脚本：`sim/rv32/soc_synth.py`、`soc_close.py`。
   报告在 `build/rv32_core/eval` 和 `build/rv32_soc/eval`，绑定 RTL/网表/约束摘要。
 - 当前核级 CX55 七角经过等价门驱动调整后无 setup/hold/转换时间违例；
-  `eval/tune.py` 输出的独立核网表在固定端口预算下最差 setup 推导周期约 5.3077 ns，
-  最小 hold slack +0.0284 ns，面积 61,548.48 µm²、28,560 个单元。
+  `eval/tune.py` 输出的独立核网表在固定端口预算下最差 setup 推导周期约 5.1162 ns，
+  最小 hold slack +0.0284 ns，面积 61,879.16 µm²、28,416 个单元。
   调整经过引脚连接审计及实际 Liberty 门函数证明，不改变程序执行周期。
   整 SoC 的映射和评估独立进行，不能将独立核的改善直接套用到 SoC 主频。
   此值仅为理想时钟、无布线寄生条件下的开发指标，不能作流片主频承诺。
@@ -132,14 +135,19 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   标准单元和连线未回标 SDF；这项检查是网表功能回归，时序依靠独立 STA。
 - 芯片：`chip_synth.py` / `chip_close.py` 链接九个真实 N55 IO 宏，逐脚核对配置。
   匹配五组标准单元/SRAM/IO PVT，外部负载假设 5 pF、SYS 100 MHz。
-  电气缓冲树和 hold 修复后，最差 setup +2.7345 ns、hold +0.0252 ns，
+  电气缓冲树和 hold 修复后，最差 setup +2.7298 ns、hold +0.0252 ns，
   无转换时间/扇出违例，165 个未约束端点逐项审计。该树只有负载和级数规划，
   未包含布局/线长/寄生/物理 CTS；结果不能用于签核。交接范围见
   [后端说明](../backend/rv32/README.md)。
 - 频率矩阵：RTL/原厂 SRAM/IO 功能包装各通过约 100/120/125/150 MHz、Flash
   7/8.1 ns 的八项回归；115200 baud 主机位时长独立于固件除数，三个负向用例均被捕获。
-  固定 8.1 ns 外部预算及 5 pF IO 负载的带 IO 五角 STA：125 MHz setup +1.5295 ns，
-  150 MHz +0.1697 ns，最差 hold +0.0252 ns，无电气违例。
+  固定 8.1 ns 外部预算及 5 pF IO 负载的带 IO 五角 STA：125 MHz setup +1.7298 ns，
+  150 MHz +0.1702 ns，最差 hold +0.0252 ns，无电气违例。
   开发目标为 SYS 125 MHz/SPI 62.5 MHz，150 MHz 为低裕量探索配置。
   映射网表另通过约 125/150 MHz 功能回归，合计 26 项频率/模型配置；
   证据审计入口见 `sim/rv32/README.md`。这些预布局结果不能替代物理签核。
+
+统一开发验收入口为 `python3 sim/rv32/acceptance.py --allow-incomplete-rvfi`，
+它重新核对当前编译输入、独立证明、原始见证、RTL/网表程序结果和核/SoC/IO 时序。
+报告位于 `build/rv32_core/acceptance.json`，尚未完成的形式任务和物理签核项单列；
+开发验收通过不表示 S5 已完成。

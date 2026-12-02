@@ -10,6 +10,7 @@ ip/rv32_core/rtl/rv32_decode.sv
 ip/rv32_core/rtl/rv32_fetch.sv
 ip/rv32_core/rtl/rv32_decompress.sv
 ip/rv32_core/rtl/rv32_align.sv
+ip/rv32_core/rtl/rv32_counter64.sv
 ip/rv32_core/rtl/rv32_csr.sv
 ip/rv32_core/rtl/rv32_muldiv.sv
 ip/rv32_core/rtl/rv32_core.sv

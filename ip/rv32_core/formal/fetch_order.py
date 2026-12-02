@@ -49,6 +49,7 @@ def main():
     original=rtl.read_text();depth=int(re.search(r'queue_pc\s*\[(\d+)\]',original)[1]);assert depth in [2,3]
     extra=f'''
     output wire [1:0] observe_count,
+    output wire [2:0] observe_head,observe_tail,
     output wire observe_pending,observe_pending_killed,observe_held,observe_held_killed,
     output wire [31:0] observe_pending_pc,observe_held_pc,observe_next_pc,
     output wire [{depth*32-1}:0] observe_queue_pc,observe_queue_data,
@@ -58,8 +59,14 @@ def main():
     connections=''
     for name in ['count','pending','pending_killed','held','held_killed','pending_pc','held_pc','next_pc']:
         connections+=f'    assign observe_{name}={name};\n'
+    connections+='    assign observe_head=head;\n    assign observe_tail=tail;\n'
+    # Normalize the physical ring into logical queue order for the independent
+    # four-entry reference FIFO. This only adds observation ports and wires.
     for name in ['queue_pc','queue_data','queue_error']:
-        connections+=f'    assign observe_{name}={{'+','.join(f'{name}[{i}]' for i in reversed(range(depth)))+'};\n'
+        words=[]
+        for offset in reversed(range(depth)):
+            words.append(f'(head[0] ? {name}[{offset}] : head[1] ? {name}[{(offset+1)%depth}] : {name}[{(offset+2)%depth}])')
+        connections+=f'    assign observe_{name}={{'+','.join(words)+'};\n'
     observed=OUT/'rv32_fetch.sv'
     observed.write_text(original.replace(boundary,extra+boundary).replace('endmodule',connections+'endmodule'))
     # Removing the exact added declarations/continuous observations must

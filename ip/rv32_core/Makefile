@@ -70,7 +70,7 @@ lint:
 csr-test:
 	mkdir -p $(OUT)
 	$(VERILATOR) --cc --exe --build -j $(JOBS) --assert -Wall --top-module rv32_csr \
-	    --Mdir $(OUT)/csr -CFLAGS '-std=c++17' rtl/rv32_csr.sv \
+	    --Mdir $(OUT)/csr -CFLAGS '-std=c++17' rtl/rv32_csr.sv rtl/rv32_counter64.sv \
 	    $(CURDIR)/sim/csr_test.cpp > $(OUT)/csr_build.log 2>&1
 	$(OUT)/csr/Vrv32_csr
 
@@ -85,3 +85,14 @@ core-gate-test: arch-gate-test
 
 fetch-gate-test:
 	python3 sim/gate_fetch.py
+
+.PHONY: csr-gate-test csr-formal csr-audit fetch-audit
+csr-gate-test:
+	python3 sim/gate_csr.py
+csr-formal:
+	python3 formal/counter.py
+	python3 formal/csr_equiv.py
+csr-audit:
+	python3 formal/csr_audit.py
+fetch-audit:
+	python3 formal/fetch_audit.py

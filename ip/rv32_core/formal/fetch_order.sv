@@ -6,6 +6,7 @@ module fetch_order #(parameter DEPTH=2)(input clk);
     wire req_valid,rsp_ready,inst_valid,inst_error;
     wire [31:0] req_addr,inst_pc,inst_data;
     wire [1:0] observe_count;
+    wire [2:0] observe_head,observe_tail;
     wire observe_pending,observe_pending_killed,observe_held,observe_held_killed;
     wire [31:0] observe_pending_pc,observe_held_pc,observe_next_pc;
     wire [32*DEPTH-1:0] observe_queue_pc,observe_queue_data;
@@ -60,6 +61,12 @@ module fetch_order #(parameter DEPTH=2)(input clk);
         end
         if(initialized)begin
             assert(observe_count==model_count);
+            assert($onehot(observe_head) && $onehot(observe_tail));
+            case(model_count)
+                0,3:assert(observe_tail==observe_head);
+                1:assert(observe_tail=={observe_head[1:0],observe_head[2]});
+                2:assert(observe_tail=={observe_head[0],observe_head[2:1]});
+            endcase
             assert(write_index==2'(read_index+model_count));
             assert({1'b0,observe_count}+{2'b0,observe_pending}+{2'b0,observe_held}<=DEPTH);
             assert(observe_pending==active);

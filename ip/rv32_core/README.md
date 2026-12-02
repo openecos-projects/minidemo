@@ -10,7 +10,8 @@
 - 两个独立 valid/ready 请求响应端口，各最多一个未响应请求；load-use 停顿，
   ALU 结果旁路，分支冲刷，FENCE.I 清除预取。
 - 取指具有三个字的缓冲额度；请求 valid 根据寄存后的占用量生成，
-  不经过消费端 ready 或重定向的组合逻辑。旧路径请求及响应在重定向后排空并丢弃。
+  不经过消费端 ready 或重定向的组合逻辑。数据使用三项环形队列和独热读写指针，
+  写入不依赖消费/冲刷控制；冲刷只清空有效元数据。旧路径请求及响应排空并丢弃。
 - 提交事件用于 Spike 差分；中断事件单独标记。独立 RVFI 包装已提供基础提交、
   动态访问错误和总线接口；逐 CSR 的 RVFI 四元组尚未加入。
 
@@ -30,6 +31,7 @@ python3 tools/bootstrap_archtest.py
 bash tools/build_archtest.sh
 make -C ip/rv32_core arch-test
 make -C ip/rv32_core core-gate-test muldiv-gate-test fetch-gate-test
+make -C ip/rv32_core csr-gate-test csr-formal csr-audit
 python3 ip/rv32_core/formal/fetch_order.py
 python3 ip/rv32_core/formal/fetch_audit.py
 ```
@@ -42,6 +44,11 @@ RISC-V GCC 8.3 编译 RV32I 与 RV32IMC/ILP32 固件。参考模型配置 M-only
 运行中的 mcycle 不与参考模型的“一条指令一周期”假设混淆；差分程序冻结后检查写入值。
 独立 `csr-test` 按真实时钟核对 64 位 mcycle/minstret，覆盖 253,641 周期、
 65 种进位边界、四种 inhibit 组合、写优先级、复位及随机读写。
+同一整数模型计分板也在实际 CX55 映射 CSR 网表上通过，逐项结果一致。
+`rv32_counter64` 默认按 8 位分段，保存低位全 1 的进位条件，隔离退休使能与
+64 位进位链。写任一半部均抑制整次自增，未写半部保持原值；这与 `mtime` 写语义不同。
+4/8/16 位分段配置通过独立 64 位算术模型的无界证明；完整 CSR 架构状态及输出
+另对固定参考实现证明逐周期等价。20 份覆盖和两份故障反例均经原始模型回放。
 
 测试包括随机指令/访存延迟、全部 RV32I 运算、控制转移、宽度与对齐、
 总线错误、精确异常、六种 CSR 操作、trap handler/MRET、机器中断优先级、
@@ -136,13 +143,13 @@ setup 推导周期只用于开发比较；有违例时不能称为可达签核�
 `eval/tune.py` 对独立核映射的关键门进行驱动选择，要求引脚兼容、保持所有连接，
 并使用实际 Liberty 证明所有变更门的布尔等价。最终网表位于
 `build/rv32_core/tuned/accepted/netlist.v`，来源、库与结果摘要位于同目录上级 `results.json`。
-当前该网表七角最差推导周期 5.3077 ns（约 188.4 MHz）、最小 hold slack +0.0284 ns，
-转换时间违例为零。逻辑面积 61,548.48 µm²，28,560 个标准单元；不含 SRAM/IO。
+当前该网表七角最差推导周期 5.1162 ns（约 195.5 MHz）、最小 hold slack +0.0284 ns，
+转换时间违例为零。逻辑面积 61,879.16 µm²，28,416 个标准单元；不含 SRAM/IO。
 该流程不改变 RTL、流水线延迟或程序周期数；原始映射仍在 `eval` 目录。
 搜索在候选关键门中已没有超过 5 ps 且满足约束的改善，这是本次局部搜索的终点，
 不代表架构、布局和整个驱动组合空间已经达到全局极限。
-当前独立核最慢路径经过 SRT 最终余数修正；SoC 的复位分发、流水线旁路和取指
-数据选择也需要单独评估。继续提频须同时衡量新增流水级与真实程序周期数。
+当前独立核最慢路径从 SRT 的除数寄存器到部分余数寄存器，经过商位选择与递推；
+SoC 的复位分发、流水线旁路和异常数据选择也需要单独评估。继续提频须同时衡量新增流水级与真实程序周期数。
 CPU/SRAM 联合 STA 和 IO 电气负载评估见项目后端说明；
 实际 CTS、SPEF、OCV、DFT/物理签核仍须完成。
 

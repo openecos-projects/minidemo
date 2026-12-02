@@ -50,6 +50,10 @@ int main(int argc,char**argv) {
         unsigned send_index=0;
         const char input[]={'Z','q'};
         dut.uart_rx=1;dut.spi_miso=1;
+        // Establish an explicit reset edge while the clock is low.
+        // Starting high alone need not trigger the chip reset synchronizer.
+        dut.clk=0;dut.reset=0;dut.eval();
+        dut.reset=1;dut.eval();
         for(uint64_t cycle=0;cycle<10000000;++cycle) {
             dut.reset=cycle<12;
             if(!send_start && uart.output.find("q to quit\n")!=std::string::npos)send_start=cycle+bit_cycles*3;

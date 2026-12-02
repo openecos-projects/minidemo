@@ -27,6 +27,16 @@ module rv32_csr (
     assign irq_cause = enabled[11] ? 32'h8000000b : enabled[3] ? 32'h80000003 : 32'h80000007;
     assign trap_vector = mtvec;
     assign return_pc = mepc;
+    rv32_counter64 cycle_counter (
+        .clk, .reset, .increment(!inhibit_cycle),
+        .write_enable(write_enable && (write_addr==12'hb00 || write_addr==12'hb80)),
+        .write_high(write_addr[7]), .write_data, .value(mcycle)
+    );
+    rv32_counter64 retired_counter (
+        .clk, .reset, .increment(retired && !inhibit_instret),
+        .write_enable(write_enable && (write_addr==12'hb02 || write_addr==12'hb82)),
+        .write_high(write_addr[7]), .write_data, .value(minstret)
+    );
     wire unused_alignment = &{1'b0,trap_pc[0]};
     always_comb begin
         illegal=0;
@@ -63,10 +73,8 @@ module rv32_csr (
         if (reset) begin
             mstatus_mie<=0; mstatus_mpie<=0;
             mie<=0; mtvec<=0; mepc<=0; mcause<=0; mtval<=0; mscratch<=0;
-            mcycle<=0; minstret<=0; inhibit_cycle<=0; inhibit_instret<=0;
+            inhibit_cycle<=0; inhibit_instret<=0;
         end else begin
-            if (!inhibit_cycle) mcycle<=mcycle+1;
-            if (retired && !inhibit_instret) minstret<=minstret+1;
             if (write_enable) begin
                 case (write_addr)
                     12'h300: begin mstatus_mie<=write_data[3]; mstatus_mpie<=write_data[7]; end
@@ -77,10 +85,6 @@ module rv32_csr (
                     12'h341: mepc<={write_data[31:1],1'b0};
                     12'h342: mcause<=write_data;
                     12'h343: mtval<=write_data;
-                    12'hb00: mcycle<={mcycle[63:32],write_data};
-                    12'hb80: mcycle<={write_data,mcycle[31:0]};
-                    12'hb02: minstret<={minstret[63:32],write_data};
-                    12'hb82: minstret<={write_data,minstret[31:0]};
                     default: ; // Architecturally read-only fields in writable CSRs are WARL.
                 endcase
             end
