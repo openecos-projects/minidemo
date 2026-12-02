@@ -118,7 +118,7 @@ python3 sim/rv32/acceptance.py --allow-incomplete-rvfi
 ```
 
 该入口核对实际源文件、网表、固件、日志与仿真二进制摘要，串联取指、CSR、
-加法/SRT 单步数学、Booth-Wallace 分层性质、算术协议、外设、Flash、频率矩阵和
+加法/SRT 单步数学、Booth-Wallace/SRT 分层性质、算术协议、外设、Flash、频率矩阵和
 RVFI 和完整 CSR 四元组审计，并检查七角核级与五角 SoC/IO 时序。
 输出 `build/rv32_core/acceptance.json`，包含面积、推导周期及尚未完成的形式任务。
 `--allow-incomplete-rvfi` 明确允许记录尚未证明的基础和 CSR RVFI 任务；超时不会计为通过，

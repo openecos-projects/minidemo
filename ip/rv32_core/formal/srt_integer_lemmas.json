@@ -1,0 +1,9 @@
+{
+  "product_base": "(declare-const D Int)(declare-const c Int)(assert (or (= c 0) (= c 1)))(assert (not (= (ite (= c 1) D 0) (* c D))))",
+  "product_step": "(declare-const Q Int)(declare-const D Int)(declare-const digit Int)(assert (not (= (+ (* 4 (* Q D)) (* digit D)) (* (+ (* 4 Q) digit) D))))",
+  "correction": "(declare-const Q Int)(declare-const D Int)(declare-const R Int)(declare-const c Int)(assert (not (= (+ (* (- Q c) D) (+ R (* c D))) (+ (* Q D) R))))",
+  "denormalize": "(declare-const A Int)(declare-const B Int)(declare-const T Int)(declare-const Q Int)(declare-const R Int)(assert (> T 0))(assert (= (* A T) (+ (* Q (* B T)) (* R T))))(assert (not (= A (+ (* Q B) R))))",
+  "quotient_unique": "(declare-const A Int)(declare-const B Int)(declare-const Q Int)(declare-const R Int)(assert (and (>= A 0) (<= A 4294967295) (> B 0) (>= R 0) (< R B) (= A (+ (* Q B) R))))(assert (not (and (>= Q 0) (<= Q 4294967295) (= Q (div A B)) (= R (mod A B)))))",
+  "sign_restore": "(declare-const A Int)(declare-const B Int)(declare-const Q Int)(declare-const R Int)(declare-const na Bool)(declare-const nb Bool)(assert (= A (+ (* Q B) R)))(define-fun SA () Int (ite na (- A) A))(define-fun SB () Int (ite nb (- B) B))(define-fun SQ () Int (ite (xor na nb) (- Q) Q))(define-fun SR () Int (ite na (- R) R))(assert (not (= SA (+ (* SQ SB) SR))))",
+  "ghost_bound": "(declare-const Q Int)(declare-const P Int)(declare-const W Int)(declare-const D Int)(declare-const digit Int)(assert (and (>= W 1) (<= W 1073741824) (> D 0) (< D 4294967296) (<= (- (- (* 2 W) 1)) Q) (<= Q (- (* 2 W) 1)) (< (- (* (- (* 2 W) 1) 4294967296)) P) (< P (* (- (* 2 W) 1) 4294967296)) (<= (- 2) digit) (<= digit 2)))(assert (not (and (< (- 34359738368) (+ (* 4 Q) digit)) (< (+ (* 4 Q) digit) 34359738368) (< (- 2361183241434822606848) (+ (* 4 P) (* digit D))) (< (+ (* 4 P) (* digit D)) 2361183241434822606848))))"
+}

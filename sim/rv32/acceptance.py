@@ -17,6 +17,7 @@ def main():
     args=parser.parse_args();reports={}
     commands=[['ip/rv32_core/formal/fetch_audit.py'],['ip/rv32_core/formal/csr_audit.py'],['ip/rv32_core/formal/datapath_audit.py'],
               ['ip/rv32_core/formal/booth_audit.py'],
+              ['ip/rv32_core/formal/srt_audit.py'],
               ['ip/rv32_core/formal/audit.py'],['sim/rv32/peripheral_audit.py'],['sim/rv32/frequency_audit.py'],
               ['ip/rv32_core/rvfi/csr_audit.py']+(['--allow-incomplete'] if args.allow_incomplete_rvfi else []),
               ['ip/rv32_core/rvfi/audit.py']+(['--allow-incomplete'] if args.allow_incomplete_rvfi else [])]
@@ -67,6 +68,7 @@ def main():
     csr_rvfi=report('build/rv32_core/rvfi_csr/acceptance.json');assert csr_rvfi['status']=='PASS_DEVELOPMENT'
     for relative in ['build/rv32_core/fetch_acceptance.json','build/rv32_core/csr_acceptance.json','build/rv32_core/datapath_acceptance.json',
                      'build/rv32_core/booth_math_acceptance.json',
+                     'build/rv32_core/srt_math_acceptance.json',
                      'build/rv32_core/arithmetic_protocol_acceptance.json','build/rv32_soc/peripheral_acceptance.json',
                      'build/rv32_soc/frequency/acceptance.json','build/spi_fast/acceptance.json']:
         report(relative)
