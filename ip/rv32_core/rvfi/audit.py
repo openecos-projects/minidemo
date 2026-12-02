@@ -147,6 +147,13 @@ def main():
     assert register['stock_config_sha256']==digest(JOBS/'reg_ch0.sby')
     evidence['reg_ch0'].append(dict(check='reg_ch0',status='INDUCTIVE_ABSTRACTION_PASS',accepted=True,
         report=str(register_path),report_sha256=digest(register_path),scope=register['scope']))
+    subprocess.run([sys.executable,str(ROOT/'ip/rv32_core/formal/imem_audit.py')],cwd=ROOT,check=True)
+    imem_path=ROOT/'build/rv32_core/imem_flow_acceptance.json';imem=read(imem_path)
+    assert imem['status']=='PASS' and len(imem['proofs'])==2
+    for name in ['bus_imem_ch0','bus_imem_fault_ch0']:
+        assert imem['stock_configs'][name]==digest(JOBS/(name+'.sby'))
+        evidence[name].append(dict(check=name,status='INDUCTIVE_ABSTRACTION_PASS',accepted=True,
+            report=str(imem_path),report_sha256=digest(imem_path),scope=imem['scope']))
     failed=sorted(n for n,rows in evidence.items() if any(r['status']=='FAIL' for r in rows))
     passed=sorted(n for n,rows in evidence.items() if n not in failed and any(r['accepted'] for r in rows))
     incomplete={n:[r['status'] if r['status']!='PASS' else 'REJECTED_WITNESS' for r in rows] or ['NOT_FINISHED']
@@ -165,7 +172,8 @@ def main():
             'formal_summary':summary,'formal_inputs_sha256':digest(BASE/'inputs.json'),
             'validator_sha256':digest(Path(__file__)),
             'formal_evidence':evidence,'cover_witness_replay':witnesses,'witness_negative_control':negative,
-            'scope':'RVFI base+MEM_FAULT+BUS; bounded checks; CSR tuples audited separately in rvfi_csr; full-core induction not completed'}
+            'scope':'RVFI base+MEM_FAULT+BUS; bounded checks plus audited register/imem induction at original check points; '
+                    'CSR tuples audited separately in rvfi_csr; full-core induction not completed'}
     (OUT/'acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('RVFI_AUDIT',json.dumps({'simulation':'PASS',**summary,'formal_incomplete':len(incomplete)}))
     assert not failed, 'formal FAIL must be resolved; --allow-incomplete does not waive counterexamples'

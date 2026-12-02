@@ -76,6 +76,7 @@ python3 ip/rv32_core/rvfi/formal_run.py reg_ch0 'pc_*' causal_ch0 unique_ch0 'bu
 python3 ip/rv32_core/rvfi/formal_run.py bus_dmem_fault_ch0 --jobs 1 --engine 'abc bmc3' --tag retry_abc --timeout 300 --report dmem_fault_abc_results.json
 python3 ip/rv32_core/rvfi/cover_witness.py
 python3 ip/rv32_core/formal/register_flow.py
+python3 ip/rv32_core/formal/imem_flow.py
 python3 ip/rv32_core/rvfi/audit.py
 ```
 
@@ -126,6 +127,12 @@ riscv-formal 固定提交 `c992aa61fdfe0846c5ed90324c596202a1c69b76`。
 `audit.py` 每次调用独立审计器重新校验，并在保留原超时记录的同时记入
 `INDUCTIVE_ABSTRACTION_PASS`。详细性质、假设及复现见 `../formal/README.md`。
 
+`bus_imem_ch0`、`bus_imem_fault_ch0` 同样保留原检查器、原假设和第 24 周期检查点，
+在逐级取指数据/地址/错误不变量及同一个结果驱动抽象下归纳通过。
+18 项可达覆盖、五种 RTL 错误反例和两种结构审计错误对照完成原始模型核验。
+原错误检查器额外生成的数据通道取指覆盖在模型中恒假，独立核验并记录，不计入
+覆盖通过数。`imem_audit.py` 每次重新核对全部源、配置、观察接线、性质和见证。
+
 `audit.py` 对每项 cover 的四个原始 BTOR 见证执行 `btorsim -c` 回放，
 核对覆盖性质编号、输入摘要与模型摘要，并确认故意破坏复位输入的见证会失败。
 当前工具的 Yosys 见证映射把 `regs[1:31]` 记为 size=31，却遗漏起始下标，
@@ -150,8 +157,8 @@ CPU 状态转移，也不新增模型假设。这些见证证明第 44 周期存
 逐 CSR 接口的独立验收见上文；全核归纳证明以及物理签核仍待完成。
 
 当前已验收：100 项 Spike、160 次 ACT4、62 项普通整数/压缩指令 BMC、
-70 项指令覆盖，以及 7 项一致性检查（6 项 BMC、1 项带结构审计的归纳证明）。
+70 项指令覆盖，以及全部 9 项一致性检查（6 项 BMC、3 项带结构审计的归纳证明）。
 70 项指令覆盖各有四个原始模型回放见证。
-尚未通过的基础形式项目是 8 条 M 指令结果断言、取指总线一致性
-和取指错误一致性。它们不影响已经记录的仿真通过结果，但不能据此宣称整核
+尚未通过的基础形式项目是 8 条 M 指令结果断言。
+它们不影响已经记录的仿真通过结果，但不能据此宣称整核
 形式验收完成。统一报告会分别列出断言、覆盖、超时和被拒收的见证。

@@ -70,6 +70,7 @@ def main():
                      'build/rv32_core/booth_math_acceptance.json',
                      'build/rv32_core/srt_math_acceptance.json',
                      'build/rv32_core/register_flow_acceptance.json',
+                     'build/rv32_core/imem_flow_acceptance.json',
                      'build/rv32_core/arithmetic_protocol_acceptance.json','build/rv32_soc/peripheral_acceptance.json',
                      'build/rv32_soc/frequency/acceptance.json','build/spi_fast/acceptance.json']:
         report(relative)
