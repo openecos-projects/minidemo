@@ -103,7 +103,7 @@ def repair(original, stages=7, fanout=8, resize=None, hold=None):
     buffers={c['connections']['Y'][0]:c['connections']['A'][0] for n,c in cells.items() if n.startswith('eco_buf_')}
 
     default={'NOR4X0P7H7R':'NOR4X1P4H7R','NOR4BBX0P5H7R':'NOR4BBX1H7R',
-             'NOR4X0P5H7R':'NOR4X1P4H7R'}
+             'NOR4X0P5H7R':'NOR4X1P4H7R','NOR4BX0P5H7R':'NOR4BX1H7R'}
     for name,cell in cells.items():
         old=cell['type'];new=(resize or {}).get(name,default.get(old,old))
         if new==old:continue

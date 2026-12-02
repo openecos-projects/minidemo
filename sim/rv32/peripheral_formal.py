@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Prove timer and bus behavior against the unsegmented reference peripheral.
+
+UART/Flash RTL is unchanged. Its identical instance connections are checked,
+then return values are replaced by shared unconstrained signals. Every signal
+sent to these instances is asserted equal, so no peripheral response or wait
+pattern is excluded by this abstraction.
+"""
+
+# Resolve shared configuration relative to this checkout, not the working directory.
+import sys as _project_sys
+from pathlib import Path as _ProjectPath
+_project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2] / "tools"))
+from project_env import formal_bin
+
+import hashlib,json,os,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+OUT=ROOT/'build/rv32_soc/peripheral_formal'
+TOOLS=Path(str(formal_bin()))
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def main():
+    OUT.mkdir(parents=True,exist_ok=True)
+    sources=[ROOT/'sim/rv32/peripherals_reference.sv',ROOT/'rtl/rv32_peripherals.sv',ROOT/'rtl/rv32_mtime.sv',Path(__file__).resolve()]
+    hashes={str(p):sha(p) for p in sources}
+    instances=[]
+    for name,path in zip(['reference','actual'],sources[:2]):
+        source=path.read_text()
+        assert source.count('module rv32_peripherals (')==1
+        source=source.replace('module rv32_peripherals (','module periph_'+name+''' (
+    input wire [31:0] oracle_uart_data,oracle_flash_data,
+    input wire oracle_uart_ready,oracle_flash_ready,oracle_flash_error,
+    output wire [74:0] observed_controls,
+    output wire [132:0] observed_state,
+''')
+        start=source.index('    uart_opt_uart_apb_irq uart (');end=source.index('    always_ff @(posedge clk)',start)
+        instances.append(source[start:end])
+        replacement='''
+    assign uart_data=oracle_uart_data;assign flash_data=oracle_flash_data;
+    assign uart_ready=oracle_uart_ready;assign flash_ready=oracle_flash_ready;
+    assign flash_error=oracle_flash_error;
+    assign uart_tx=0;assign uart_irq=0;assign spi_sck=0;assign spi_mosi=0;
+    assign flash_cs=0;assign unused_flash_irq=0;
+    assign observed_controls={active,penable,uart_select,flash_select,write_access,strobes,address,write_data,2'b0};
+    assign observed_state={mtime,mtimecmp,state,msip,timer_select,rsp_error};
+'''
+        (OUT/(name+'.sv')).write_text(source[:start]+replacement+source[end:])
+    assert instances[0]==instances[1],'UART/Flash instances or their connections changed'
+    harness='''module peripheral_formal(input clk);
+(* anyseq *) reg reset,req_valid,req_write,req_fetch,rsp_ready,uart_rx,spi_miso;
+(* anyseq *) reg [31:0] req_addr,req_wdata,oracle_uart_data,oracle_flash_data;
+(* anyseq *) reg [3:0] req_wstrb,req_rmask;
+(* anyseq *) reg oracle_uart_ready,oracle_flash_ready,oracle_flash_error;
+wire [1:0] req_ready,rsp_valid,rsp_error,uart_tx,uart_irq,timer_irq,software_irq,spi_cs_n,spi_sck,spi_mosi;
+wire [31:0] rsp_rdata[2];wire [74:0] observed_controls[2];wire [132:0] observed_state[2];
+reg initialized=0;
+always @(posedge clk)begin
+ initialized<=1;if(!initialized)assume(reset);
+ if(initialized)begin
+  assert(observed_state[0]==observed_state[1]);
+  assert(req_ready[0]==req_ready[1]);assert(rsp_valid[0]==rsp_valid[1]);
+  assert(timer_irq[0]==timer_irq[1]);assert(software_irq[0]==software_irq[1]);
+  assert(observed_controls[0]==observed_controls[1]);
+  if(rsp_valid[0])begin assert(rsp_error[0]==rsp_error[1]);assert(rsp_rdata[0]==rsp_rdata[1]);end
+  cover(rsp_valid[1] && rsp_error[1]);
+  cover(rsp_valid[1] && !rsp_error[1]);
+  cover(timer_irq[1] && software_irq[1]);
+  cover(rsp_valid[1] && !rsp_ready && $past(rsp_valid[1] && !rsp_ready));
+ end
+end
+'''
+    inputs=['clk','reset','req_valid','req_addr','req_wdata','req_write','req_fetch','req_wstrb','req_rmask','rsp_ready','uart_rx','spi_miso','oracle_uart_data','oracle_flash_data','oracle_uart_ready','oracle_flash_ready','oracle_flash_error']
+    outputs=['req_ready','rsp_valid','rsp_error','uart_tx','uart_irq','timer_irq','software_irq','spi_cs_n','spi_sck','spi_mosi','rsp_rdata','observed_controls','observed_state']
+    for i,name in enumerate(['reference','actual']):
+        harness+=f'periph_{name} u{i}('+','.join([f'.{p}({p})' for p in inputs]+[f'.{p}({p}[{i}])' for p in outputs])+');\n'
+    (OUT/'harness.sv').write_text(harness+'endmodule\n')
+    files=[sources[2],OUT/'reference.sv',OUT/'actual.sv',OUT/'harness.sv']
+    env=dict(os.environ);env['PATH']=str(TOOLS)+':'+env['PATH'];rows=[]
+    for mode in ['prove','cover']:
+        job=OUT/(mode+'.sby');engine='smtbmc bitwuzla' if mode=='prove' else 'btor btormc'
+        depth=12 if mode=='prove' else 24
+        job.write_text(f'[options]\nmode {mode}\ndepth {depth}\ntimeout 300\n\n[engines]\n{engine}\n\n[script]\nread -formal '
+            +' '.join(map(str,files))+'\nprep -top peripheral_formal\n\n[files]\n'+'\n'.join(map(str,files))+'\n')
+        with job.with_suffix('.run.log').open('w') as log:
+            result=subprocess.run(['sby','-f',str(job)],cwd=ROOT,env=env,stdout=log,stderr=subprocess.STDOUT)
+        directory=job.with_suffix('');status=(directory/'status').read_text().split()[0]
+        for p in files:assert sha(directory/'src'/p.name)==sha(p)
+        witnesses=[];model=None
+        if status=='PASS':
+            if mode=='prove':
+                log=(directory/'logfile.txt').read_text()
+                assert 'returned pass for basecase' in log and 'returned pass for induction' in log
+                model=directory/'model/design_smt2.smt2'
+                assert model.read_text().count('; yosys-smt2-assert ')==15
+            else:
+                model=directory/'model/design_btor.btor'
+                for trace in sorted((directory/'engine_0').glob('trace*.wit')):
+                    replay=subprocess.run([str(TOOLS/'btorsim'),'-c',str(model),str(trace)],text=True,capture_output=True,timeout=60)
+                    assert replay.returncode==0,replay.stderr
+                    witnesses.append({'property':trace.read_text().splitlines()[1],'sha256':sha(trace)})
+                assert {w['property'] for w in witnesses}=={f'b{i}' for i in range(4)}
+        row={'mode':mode,'status':status,'returncode':result.returncode,'model_sha256':sha(model) if model else None,'config_sha256':sha(job),'witnesses':witnesses}
+        print('PERIPHERAL_FORMAL',json.dumps(row),flush=True);rows.append(row)
+    assert hashes=={str(p):sha(p) for p in sources}
+    (OUT/'results.json').write_text(json.dumps({'sources':hashes,'generated':{str(p):sha(p) for p in files},
+        'uart_flash_instance_connections_identical':True,'checks':rows},indent=2)+'\n')
+    assert all(r['status']=='PASS' and r['returncode']==0 for r in rows)
+
+
+if __name__=='__main__':main()

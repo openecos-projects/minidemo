@@ -4,9 +4,23 @@ RV32_FLAGS := --top-module rv32_soc --timescale-override 1ns/1ps --no-timing --a
     sim/vendor.vlt sim/local.vlt sim/rv32/local.vlt
 RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
     $(wildcard ip/uart/rtl/*.v) rtl/spi_fast/spi_flash.v \
-    rtl/rv32_bus_arb.sv rtl/rv32_peripherals.sv rtl/rv32_soc.sv
+    rtl/rv32_bus_arb.sv rtl/rv32_mtime.sv rtl/rv32_peripherals.sv rtl/rv32_soc.sv
 
 .PHONY: rv32-test rv32-lint
+.PHONY: rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal rv32-peripheral-audit
+rv32-timer-test:
+	python3 sim/rv32/timer_test.py
+
+rv32-timer-gate-test:
+	python3 sim/rv32/timer_test.py --gate
+
+rv32-peripheral-formal:
+	python3 sim/rv32/timer_formal.py
+	python3 sim/rv32/peripheral_formal.py
+
+rv32-peripheral-audit:
+	python3 sim/rv32/peripheral_audit.py
+
 $(RV32_OUT):
 	mkdir -p $@
 

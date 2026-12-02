@@ -12,5 +12,6 @@ ip/uart/rtl/uart_tfifo.v
 ip/uart/rtl/uart_transmitter.v
 ip/uart/rtl/uart_apb_irq.v
 rtl/rv32_bus_arb.sv
+rtl/rv32_mtime.sv
 rtl/rv32_peripherals.sv
 rtl/rv32_soc.sv

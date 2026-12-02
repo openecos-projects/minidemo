@@ -18,6 +18,7 @@ CPU 从 `0x30000000` 取指，程序和字符串通过 SPI 引脚读取。默认
 
 ```sh
 make rv32-test rv32-vendor-test rv32-chip-test
+make rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal
 make -C ip/rv32_core core-test arch-test
 make -C ip/rv32_core core-gate-test muldiv-gate-test
 python3 sim/rv32/soc_synth.py

@@ -21,6 +21,11 @@ module rv32_peripherals (
     logic write_access,uart_select,flash_select,timer_select;
     logic [63:0] mtime,mtimecmp;
     logic msip;
+    rv32_mtime timer(
+        .clk(clk),.reset(reset),.write_data(write_data),.value(mtime),
+        .write_low(state==ACCESS && timer_select && write_access && address[4:2]==0),
+        .write_high(state==ACCESS && timer_select && write_access && address[4:2]==1)
+    );
     wire [3:0] enables=req_write ? req_wstrb : req_rmask;
     logic [1:0] lane;
     always_comb begin
@@ -64,17 +69,16 @@ module rv32_peripherals (
         if(reset) begin
             state<=IDLE;address<=0;write_data<=0;strobes<=0;write_access<=0;
             uart_select<=0;flash_select<=0;timer_select<=0;rsp_rdata<=0;rsp_error<=0;
-            mtime<=0;mtimecmp<=64'hffffffffffffffff;msip<=0;
+            mtimecmp<=64'hffffffffffffffff;msip<=0;
         end else begin
-            mtime<=mtime+1;
             case(state)
                 IDLE:if(req_valid)begin
                     address<=uart_request ? {req_addr[31:2],lane} : req_addr;
                     write_data<=req_wdata;write_access<=req_write;strobes<=req_wstrb;
                     uart_select<=uart_request;flash_select<=flash_request;timer_select<=timer_request;
-                    rsp_error<=0;
+                    rsp_error<=0;rsp_rdata<=0;
                     if(uart_request || flash_request || timer_request)state<=SETUP;
-                    else begin state<=RESPONSE;rsp_error<=1;rsp_rdata<=0;end
+                    else begin state<=RESPONSE;rsp_error<=1;end
                 end
                 SETUP:state<=ACCESS;
                 ACCESS:if((uart_select && uart_ready) || (flash_select && flash_ready) || timer_select)begin
@@ -83,8 +87,8 @@ module rv32_peripherals (
                     rsp_error<=flash_select && flash_error;
                     if(timer_select)begin
                         case(address[4:2])
-                            0:begin rsp_rdata<=mtime[31:0];if(write_access)mtime[31:0]<=write_data;end
-                            1:begin rsp_rdata<=mtime[63:32];if(write_access)mtime[63:32]<=write_data;end
+                            0:rsp_rdata<=mtime[31:0];
+                            1:rsp_rdata<=mtime[63:32];
                             2:begin rsp_rdata<=mtimecmp[31:0];if(write_access)mtimecmp[31:0]<=write_data;end
                             3:begin rsp_rdata<=mtimecmp[63:32];if(write_access)mtimecmp[63:32]<=write_data;end
                             4:begin rsp_rdata<={31'b0,msip};if(write_access)msip<=write_data[0];end
