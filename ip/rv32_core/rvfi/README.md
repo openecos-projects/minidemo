@@ -15,8 +15,50 @@
   数据错误不产生架构写入，故障字节掩码来自实际接受的总线请求。
 - 形式总线包装附加两个 RVFI_BUS 通道，在请求接受时观察 I/D 访问。请求数据、
   响应数据和错误在该事务内匹配；响应最早在接受后的下一周期返回。
-- 当前尚未输出逐 CSR 的 RVFI 四元组；CSR/特权语义由 Spike、ACT4 和独立计数器
-  scoreboard 验证。基础接口完成不等于全部特权行为已完成形式证明。
+- 完整 CSR 四元组由 `csr_generate.py` 的附加包装 `rv32_csr_checked` 输出。
+  基础 `rv32_checked` 保留原有接口与指令证明；附加包装单独验收，均不在量产 filelist 中。
+
+## CSR 观测与验收
+
+CSR 包装输出全部 77 组 `rvfi_csr_<name>_{rmask,wmask,rdata,wdata}`，对应 108 个
+已实现地址，包括 29 个读零写忽略的 HPM 计数器及 29 个事件选择寄存器。
+计数器四元组为 64 位，高低半字访问分别使用对应写掩码；其余 CSR 为 32 位。
+CSR 读取值取实际 EX 采样，写后值来自实际 CSR 状态；普通计数自增放在指令之间，
+不计为指令的 CSR 写入。MIP 的外部变化也不计为软件写入。同步异常记录 mstatus、
+mepc、mcause、mtval 的隐式变化，MRET 记录 mstatus 变化。独立 IRQ 边界包不作为
+指令退休，下一条指令观察中断进入后的状态。
+
+生成器仅在 build 中增加观测端口和快照寄存器。删除这些新增声明、连接与逻辑，
+并恢复模块名后，必须逐字节得到原 core/CSR 源文件。常量 CSR 观察值由实际读 mux
+在对应地址展开，计数器直接观察完整状态；不会以参考模型替代 DUT 输出。
+
+`csr_check.sv.in` 是独立退休监视器，只接收 RVFI、原生异常记录和 IRQ 边界记录，
+不读取内部执行控制或 CSR 写数据。它验证六种 CSR 指令、WARL/写忽略规则、非法和
+只读访问异常、异常返回、跨指令状态连续性及掩码。计数器本体的逐周期自增、禁止位、
+半字写优先级与 IRQ/trap/return 由独立寄存器组模型另行无界证明。
+
+```sh
+python3 ip/rv32_core/rvfi/csr_run.py
+python3 ip/rv32_core/rvfi/csr_stress.py
+python3 ip/rv32_core/rvfi/csr_negative.py
+python3 ip/rv32_core/rvfi/csr_bank_formal.py
+python3 ip/rv32_core/rvfi/csr_core_formal.py
+python3 ip/rv32_core/rvfi/csr_audit.py --allow-incomplete
+```
+
+附加监视器下的 100 项 Spike 和 160 次 ACT4 均通过，周期和结果与原生核一致。
+全地址专项程序在两种总线等待配置下分别检查 4096 个地址的读和写，覆盖全部
+六种指令形式、读零写忽略、五个只读身份 CSR、计数器半字和进位边界；每轮
+142,970 条指令包、45,088 条 CSR 指令、7,981 次预期异常和 MRET。
+现有 Spike 中断用例另覆盖 125 次中断边界。四个观测错误副本分别破坏读采样时刻、
+计数器半字掩码、隐式异常写和 WARL 写后值，均须被同一监视器捕获。
+
+寄存器组观察/状态性质通过基例和归纳步骤，八份覆盖和一个计数器观测错误反例
+经原始 BTOR 模型回放。整核 CSR 另配置 24 周期有界断言及合法访问、MRET、
+非法访问三项覆盖；未完成的断言任务单列，不能用仿真或寄存器组证明替代。
+报告 `build/rv32_core/rvfi_csr/acceptance.json` 审计当前输入、二进制、生成副本、
+日志、性质和全部原始见证。`--allow-incomplete` 只允许记录超时，任何反例或
+证据不匹配仍拒收；完整特权认证和全核归纳证明尚未完成。
 
 ## 复现
 
@@ -96,7 +138,7 @@ CPU 状态转移，也不新增模型假设。这些见证证明第 44 周期存
 只有 PASS 且配置/来源仍匹配才是通过证据；TIMEOUT 不是证明，也不等同于找到设计错误。
 `audit.py --allow-incomplete` 可以生成部分进度报告；不加此参数时，任一缺失或
 未通过任务都会使验收失败。统一报告位于 `build/rv32_core/rvfi/acceptance.json`。
-完整逐 CSR 接口、全核归纳证明以及物理签核仍待完成。
+逐 CSR 接口的独立验收见上文；全核归纳证明以及物理签核仍待完成。
 
 当前已验收：100 项 Spike、160 次 ACT4、62 项普通整数/压缩指令 BMC、
 70 项指令覆盖，以及 6 项一致性 BMC。70 项覆盖各有四个原始模型回放见证。

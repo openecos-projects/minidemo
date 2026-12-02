@@ -92,7 +92,12 @@ SoC 集成从 SYS=100 MHz、SPI=50 MHz 开始；新核更高频率独立测量�
   加入独立指令断言后的 100 项 Spike 和 160 次 ACT4 通过，执行周期与原生版本一致。
   有界形式任务及 cover 原始见证由 `ip/rv32_core/rvfi/audit.py` 审计，
   结果在 `build/rv32_core/rvfi/acceptance.json`，超时不计为通过。
-  完整逐 CSR 接口、全核归纳证明与完整特权认证尚未完成。
+  逐 CSR 接口由附加包装独立验收；全核归纳证明与完整特权认证尚未完成。
+- CSR RVFI：77 组四元组覆盖全部 108 个已实现地址；100 项 Spike、160 次 ACT4
+  与原核周期一致。两种等待配置下穷举 4096 地址读写，每轮捕获 7,981 次预期异常，
+  六种 CSR 形式、计数器半字与 WARL 检查通过。寄存器组对独立状态模型无界证明，
+  八份覆盖和一个观测错误反例回放通过，四种退休观测错误另由同一监视器捕获。
+  整核 CSR 有界证明独立记录，验收入口为 `rvfi/csr_audit.py --allow-incomplete`。
 - CSR：`make -C ip/rv32_core csr-test csr-gate-test csr-formal csr-audit`；RTL/网表各
   253,641 周期，65 种进位边界、四种 inhibit 组合、写优先级与随机复位/写入通过。
   4/8/16 位分段计数和完整 CSR 架构状态/输出经过四项归纳等价证明，

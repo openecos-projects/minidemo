@@ -155,7 +155,7 @@ def main():
             'formal_summary':summary,'formal_inputs_sha256':digest(BASE/'inputs.json'),
             'validator_sha256':digest(Path(__file__)),
             'formal_evidence':evidence,'cover_witness_replay':witnesses,'witness_negative_control':negative,
-            'scope':'RVFI base+MEM_FAULT+BUS; bounded checks; CSR-RVFI and full-core induction not completed'}
+            'scope':'RVFI base+MEM_FAULT+BUS; bounded checks; CSR tuples audited separately in rvfi_csr; full-core induction not completed'}
     (OUT/'acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('RVFI_AUDIT',json.dumps({'simulation':'PASS',**summary,'formal_incomplete':len(incomplete)}))
     assert not failed, 'formal FAIL must be resolved; --allow-incomplete does not waive counterexamples'

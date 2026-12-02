@@ -1,0 +1,156 @@
+// Independent retirement-level CSR semantics. This monitor has no access to
+// execution controls, CSR write-data logic or internal architectural state.
+module rv32_csr_check (
+    input logic clk,reset,rvfi_valid,rvfi_trap,rvfi_mem_fault,trace_valid,trace_interrupt,
+    input logic [31:0] rvfi_insn,rvfi_rs1_rdata,rvfi_rd_wdata,rvfi_pc_rdata,rvfi_pc_wdata,
+    input logic [4:0] rvfi_rs1_addr,rvfi_rd_addr,
+    input logic [31:0] trace_pc,trace_cause,trace_tval,
+@@PORTS@@
+);
+    localparam integer COUNT=@@COUNT@@;
+    wire [63:0] rdata[COUNT],wdata[COUNT],rmask[COUNT],wmask[COUNT],fullmask[COUNT];
+    wire [11:0] address[COUNT];
+    reg [63:0] shadow[COUNT];
+@@BINDINGS@@
+    function automatic [31:0] legalize(input [11:0] addr,input [31:0] value,input [31:0] old_value);
+        case(addr)
+            12'h300:legalize=(value&32'h88)|32'h1800;
+            12'h301:legalize=32'h40001104;
+            12'h304:legalize=value&32'h888;
+            12'h305:legalize=(value&32'hfffffffc)|((value&3)==1 ? 32'd1 : 32'd0);
+            12'h320:legalize=value&5;
+            12'h340,12'h342,12'h343,12'hb00,12'hb80,12'hb02,12'hb82:legalize=value;
+            12'h341:legalize=value&32'hfffffffe;
+            12'h344:legalize=old_value;
+            12'hf13:legalize=1;
+            default:legalize=0;
+        endcase
+    endfunction
+    function automatic implemented(input [11:0] addr);
+        case(addr)
+            12'h300,12'h301,12'h304,12'h305,12'h306,12'h310,12'h320,
+            12'h340,12'h341,12'h342,12'h343,12'h344,12'hb00,12'hb80,
+            12'hb02,12'hb82,12'hf11,12'hf12,12'hf13,12'hf14,12'hf15:implemented=1;
+            default:implemented=(addr>=12'h323 && addr<=12'h33f) ||
+                (addr>=12'hb03 && addr<=12'hb1f) || (addr>=12'hb83 && addr<=12'hb9f);
+        endcase
+    endfunction
+    wire csr_instruction=rvfi_insn[6:0]==7'h73 && rvfi_insn[13:12]!=0;
+    wire writes=rvfi_insn[13:12]==1 || rvfi_insn[19:15]!=0;
+    wire [11:0] csr_address=rvfi_insn[31:20];
+    wire [31:0] operand=rvfi_insn[14] ? {27'b0,rvfi_insn[19:15]} : rvfi_rs1_rdata;
+    wire legal=implemented(csr_address) && !(csr_address[11:10]==3 && writes);
+    wire mret=rvfi_insn==32'h30200073 && !rvfi_trap;
+    reg selected,high_half,volatile_csr;
+    reg [31:0] old_value,new_value,operation_result;
+    reg [63:0] expected,expected_mask;
+    integer index,matched;
+    // Coverage counts are exported by the dedicated Verilator harness.
+    integer packets,csr_packets,csr_traps,returns,interrupts;
+    reg [5:0] forms;
+    reg [COUNT-1:0] reads_seen,writes_seen;
+    // Blocking assignments below are temporary expected values, used only
+    // within this one monitor process; architectural shadow state uses <=.
+    /* verilator lint_off BLKSEQ */
+    always @(posedge clk)begin
+        if(reset)begin
+@@RESET@@
+            packets<=0;csr_packets<=0;csr_traps<=0;returns<=0;interrupts<=0;
+            forms<=0;reads_seen<=0;writes_seen<=0;
+        end else begin
+            if(trace_valid && trace_interrupt)begin
+                assert(!rvfi_valid);
+                shadow[@@MSTATUS@@]<=(shadow[@@MSTATUS@@]&~64'h88)|((shadow[@@MSTATUS@@]&8)<<4);
+                shadow[@@MEPC@@]<={32'b0,trace_pc&32'hfffffffe};
+                shadow[@@MCAUSE@@]<={32'b0,trace_cause};
+                shadow[@@MTVAL@@]<=0;
+                interrupts<=interrupts+1;
+            end
+            if(rvfi_valid)begin
+                packets<=packets+1;
+                if(csr_instruction)begin
+                    csr_packets<=csr_packets+1;
+                    if(rvfi_trap)csr_traps<=csr_traps+1;
+                    else begin
+                        assert(legal);
+                        assert(rvfi_rd_addr==rvfi_insn[11:7]);
+                        assert(rvfi_pc_wdata==rvfi_pc_rdata+4);
+                        if(rvfi_insn[14])begin assert(rvfi_rs1_addr==0);end
+                        else assert(rvfi_rs1_addr==rvfi_insn[19:15]);
+                        case(rvfi_insn[14:12])
+                            1:forms[0]<=1;2:forms[1]<=1;3:forms[2]<=1;
+                            5:forms[3]<=1;6:forms[4]<=1;7:forms[5]<=1;
+                            default:assert(0);
+                        endcase
+                    end
+                    if(!legal)assert(rvfi_trap && trace_cause==2);
+                    if(legal && !rvfi_mem_fault)assert(!rvfi_trap);
+                end
+                if(mret)begin
+                    assert(rvfi_pc_wdata==rdata[@@MEPC@@][31:0]);returns<=returns+1;
+                end
+                if(rvfi_trap)assert(rvfi_pc_wdata==(rdata[@@MTVEC@@][31:0]&32'hfffffffc));
+                matched=0;
+                for(index=0;index<COUNT;index=index+1)begin
+                    high_half=fullmask[index][63] && csr_address==(address[index]+12'h080);
+                    selected=csr_instruction && (csr_address==address[index] || high_half) && !rvfi_trap;
+                    if(selected)matched=matched+1;
+                    volatile_csr=address[index]==12'h344 || address[index]==12'hb00 || address[index]==12'hb02;
+                    assert(rmask[index]==fullmask[index]);
+                    if(!volatile_csr)assert(rdata[index]==shadow[index])
+`ifndef FORMAL
+                        else $error("CSR prior state addr=%h got=%h expected=%h pc=%h",address[index],rdata[index],shadow[index],rvfi_pc_rdata)
+`endif
+                        ;
+                    if(address[index]==12'h344)assert((rdata[index]&~64'h888)==0);
+                    expected=rdata[index];expected_mask=0;
+                    if(selected)begin
+                        reads_seen[index]<=1;
+                        old_value=high_half ? rdata[index][63:32] : rdata[index][31:0];
+                        if(rvfi_rd_addr!=0)assert(rvfi_rd_wdata==old_value);
+                        case(rvfi_insn[13:12])
+                            1:operation_result=operand;
+                            2:operation_result=old_value|operand;
+                            3:operation_result=old_value&~operand;
+                            default:operation_result=old_value;
+                        endcase
+                        if(writes)begin
+                            writes_seen[index]<=1;
+                            new_value=legalize(csr_address,operation_result,old_value);
+                            if(high_half)begin expected[63:32]=new_value;expected_mask=64'hffffffff00000000;end
+                            else begin expected[31:0]=new_value;expected_mask=64'h00000000ffffffff;end
+                            if(address[index]==12'h344)expected_mask=0;
+                        end
+                    end
+                    if(rvfi_trap)begin
+                        case(address[index])
+                            12'h300:begin expected=(rdata[index]&~64'h88)|((rdata[index]&8)<<4);expected_mask=fullmask[index];end
+                            12'h341:begin expected={32'b0,rvfi_pc_rdata&32'hfffffffe};expected_mask=fullmask[index];end
+                            12'h342:begin expected={32'b0,trace_cause};expected_mask=fullmask[index];end
+                            12'h343:begin expected={32'b0,trace_tval};expected_mask=fullmask[index];end
+                            default:;
+                        endcase
+                    end else if(mret && address[index]==12'h300)begin
+                        expected=(rdata[index]&~64'h88)|64'h80|((rdata[index]&64'h80)>>4);
+                        expected_mask=fullmask[index];
+                    end
+                    assert(wmask[index]==expected_mask);
+                    assert(wdata[index]==expected)
+`ifndef FORMAL
+                        else $error("CSR next state addr=%h got=%h expected=%h pc=%h insn=%h",address[index],wdata[index],expected,rvfi_pc_rdata,rvfi_insn)
+`endif
+                        ;
+                    shadow[index]<=expected;
+                end
+                if(csr_instruction && !rvfi_trap)assert(matched==1);
+            end else begin
+                for(index=0;index<COUNT;index=index+1)assert(rmask[index]==0 && wmask[index]==0);
+            end
+        end
+    end
+    /* verilator lint_on BLKSEQ */
+`ifndef FORMAL
+    final $display("RVFI_CSR_COVER packets=%0d csr=%0d traps=%0d returns=%0d interrupts=%0d forms=%h reads=%h writes=%h",
+        packets,csr_packets,csr_traps,returns,interrupts,forms,reads_seen,writes_seen);
+`endif
+endmodule
