@@ -90,7 +90,7 @@ def main():
               'stalled input stability, engine result-half selection, pipeline forwarding to architectural destination, '
               'PC/operand trace/no-memory side effects, arbitrary-reset cancellation; unbounded induction with only '
               'initial reset and tool clock sampling assumptions. This is a transport proof, not result==ISA arithmetic; '
-              'the eight full-core M-result obligations remain pending.')
+              'the eight full-core M-result obligations are closed separately by m_extension_close.py.')
     (OUT.parent/'m_transport_acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('M_TRANSPORT_ACCEPTANCE_PASS assertions=69 covers=14 rtl_negative=6 structural_negative=2 no_datapath_cuts')
 

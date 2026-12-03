@@ -22,6 +22,8 @@ def main():
               ['ip/rv32_core/formal/m_isa_boundary_audit.py'],
               ['ip/rv32_core/formal/booth_conservation.py'],
               ['ip/rv32_core/formal/audit.py'],['sim/rv32/peripheral_audit.py'],['sim/rv32/frequency_audit.py'],
+              ['ip/rv32_core/archtest/privileged.py','audit'],
+              ['ip/rv32_core/rvfi/machine_audit.py'],
               ['ip/rv32_core/rvfi/csr_audit.py']+(['--allow-incomplete'] if args.allow_incomplete_rvfi else []),
               ['ip/rv32_core/rvfi/audit.py']+(['--allow-incomplete'] if args.allow_incomplete_rvfi else [])]
     def report(relative):
@@ -70,6 +72,8 @@ def main():
     rvfi=report('build/rv32_core/rvfi/acceptance.json');assert rvfi['simulation']=='PASS' and not rvfi['formal_failures']
     m_extension=report('build/rv32_core/m_extension_acceptance.json');assert m_extension['status']=='PASS_M_EXTENSION' and m_extension['full_core_m_closed']
     csr_rvfi=report('build/rv32_core/rvfi_csr/acceptance.json');assert csr_rvfi['status']=='PASS_DEVELOPMENT'
+    privileged=report('build/rv32_core/privileged/acceptance.json');assert privileged['status']=='PASS'
+    machine_control=report('build/rv32_core/machine_formal/acceptance.json');assert machine_control['status']=='PASS'
     for relative in ['build/rv32_core/fetch_acceptance.json','build/rv32_core/csr_acceptance.json','build/rv32_core/datapath_acceptance.json',
                      'build/rv32_core/booth_math_acceptance.json',
                      'build/rv32_core/srt_math_acceptance.json',
@@ -85,7 +89,8 @@ def main():
     for name,path in [('core','build/rv32_core/tuned/accepted/stats.json'),('soc','build/rv32_soc/eval/repaired_stats.json'),('chip','build/rv32_chip/eval/buffered_stats.json')]:
         d=report(path)['design'];statistics[name]=dict(area_um2=d['area'],physical_cells=d['num_cells']-d['num_cells_by_type'].get('$scopeinfo',0))
     result=dict(status='PASS_DEVELOPMENT',sources=core['sources'],reports=reports,validator_sha256=sha(Path(__file__)),
-        spike_tests_per_layer=100,act4_tests_per_layer=160,rtl_gate_rvfi_results_identical=True,
+        spike_tests_per_layer=100,act4_tests_per_layer=160,privileged_tests_per_layer=80,
+        privileged=privileged,machine_control=machine_control,rtl_gate_rvfi_results_identical=True,
         core_period_ns=tuned['accepted']['period_ns'],area=statistics,rvfi_summary=rvfi['formal_summary'],
         rvfi_incomplete=rvfi['formal_incomplete'],csr_rvfi=csr_rvfi,m_extension=m_extension,
         not_completed=(['complete CSR retirement formal proof'] if csr_rvfi['core_formal_pending'] else [])+['complete privileged ISA certification',

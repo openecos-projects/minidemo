@@ -20,7 +20,7 @@
 
 ## CSR 观测与验收
 
-CSR 包装输出全部 77 组 `rvfi_csr_<name>_{rmask,wmask,rdata,wdata}`，对应 108 个
+CSR 包装输出全部 76 组 `rvfi_csr_<name>_{rmask,wmask,rdata,wdata}`，对应 107 个
 已实现地址，包括 29 个读零写忽略的 HPM 计数器及 29 个事件选择寄存器。
 计数器四元组为 64 位，高低半字访问分别使用对应写掩码；其余 CSR 为 32 位。
 CSR 读取值取实际 EX 采样，写后值来自实际 CSR 状态；普通计数自增放在指令之间，
@@ -42,7 +42,6 @@ python3 ip/rv32_core/rvfi/csr_run.py
 python3 ip/rv32_core/rvfi/csr_stress.py
 python3 ip/rv32_core/rvfi/csr_negative.py
 python3 ip/rv32_core/rvfi/csr_bank_formal.py
-python3 ip/rv32_core/rvfi/csr_core_formal.py
 python3 ip/rv32_core/rvfi/csr_pipeline.py
 python3 ip/rv32_core/rvfi/csr_retirement.py
 python3 ip/rv32_core/rvfi/csr_retirement_controls.py
@@ -52,15 +51,15 @@ python3 ip/rv32_core/rvfi/csr_audit.py
 附加监视器下的 100 项 Spike 和 160 次 ACT4 均通过，周期和结果与原生核一致。
 全地址专项程序在两种总线等待配置下分别检查 4096 个地址的读和写，覆盖全部
 六种指令形式、读零写忽略、五个只读身份 CSR、计数器半字和进位边界；每轮
-142,970 条指令包、45,088 条 CSR 指令、7,981 次预期异常和 MRET。
+142,950 条指令包、45,054 条 CSR 指令、7,983 次预期异常和 MRET。
 现有 Spike 中断用例另覆盖 125 次中断边界。四个观测错误副本分别破坏读采样时刻、
 计数器半字掩码、隐式异常写和 WARL 写后值，均须被同一监视器捕获。
 
 寄存器组观察/状态性质通过基例和归纳步骤，八份覆盖和一个计数器观测错误反例
-经原始 BTOR 模型回放。整核 CSR 退休通过无界归纳：保留原监视器全部 476 条
-断言，附加流水线、CSR 采样及参考状态关系，共 901 条性质。实际运算器、总线、
+经原始 BTOR 模型回放。整核 CSR 退休通过无界归纳：保留原监视器全部 470 条
+断言，附加流水线、CSR 采样及参考状态关系，共 890 条性质。实际运算器、总线、
 CSR 状态及全部指令保持原样；只假设初始复位与单时钟采样，后续复位、总线等待、
-响应数据、错误和中断任意。77 组参考状态连接逐单元核对，未添加功能数据通路切点。
+响应数据、错误和中断任意。76 组参考状态连接逐单元核对，未添加功能数据通路切点。
 
 14 项覆盖包括六种指令、两个计数器的高低半字、非法访问、MRET、中断和复位后
 执行。错误采样、WARL 位、禁用 MRET 状态恢复、错误 trap value 四个 RTL 副本
@@ -71,6 +70,28 @@ CSR 状态及全部指令保持原样；只假设初始复位与单时钟采样�
 性质与原始见证。直接 24 周期 BMC 的超时记录保留，退休义务由上述实际核归纳证明
 闭合；严格验收无需 `--allow-incomplete`。本证明针对 CSR 退休语义，完整特权认证
 及其他指令的整核归纳范围仍须分别验收。
+
+## 机器控制
+
+机器控制另使用 `machine.py` 在实际核上证明 184 条性质，包括 CSR 流水辅助关系、
+保存指令与译码控制的一致性、非法编码、异常优先级和原因/地址、访存故障退休、
+中断使能/优先级及直接/向量入口、PC 对齐、FENCE 排序、FENCE.I 重定向与 WFI 空操作。
+独立语义来自固定 RVFI 指令模型及 SYSTEM/FENCE 编码定义；重复译码只用于证明
+流水寄存器关系，不取代独立语义检查。实际算术和 CSR 数据通路没有切点。
+基例与归纳步骤均通过，结论不限于配置的六个展开周期。
+
+```sh
+python3 ip/rv32_core/rvfi/machine.py
+python3 ip/rv32_core/rvfi/machine_controls.py
+python3 ip/rv32_core/rvfi/machine_audit.py
+```
+
+验收另要求 23 项覆盖见证与六个实际 RTL 错误副本的反例完成原始 BTOR 回放。
+错误副本分别破坏取指异常、ECALL 原因、load/store 访问故障原因、中断优先级、
+向量步长与 FENCE.I 重定向。模型只有初始复位与单时钟采样两个 `assume`；
+总线包装按一笔未完成请求匹配响应，响应值、错误、等待、中断和后续复位任意。
+结果位于 `build/rv32_core/machine_formal/acceptance.json`；它不单独证明全部指令
+的数学结果或外部存储活性，CSR 状态效果与 M 算术由各自证书检查。
 
 ## 复现
 
@@ -172,15 +193,8 @@ CPU 状态转移，也不新增模型假设。这些见证证明第 44 周期存
 指令 BMC、八项 M 组合无界证明）、70 项指令覆盖，以及全部 9 项一致性检查
 （6 项 BMC、3 项带结构审计的归纳证明）。
 70 项指令覆盖各有四个原始模型回放见证。
-尚未通过的基础形式项目是 8 条 M 指令结果断言。
-实际整核的乘除请求、锁存操作数、符号/结果选择与退休传递另由
-`formal/m_transport.py` 无界证明（69 条断言、14 项覆盖、六种 RTL 错误对照）。
-它不改变这八项指令数学结果义务的判定。
-它们不影响已经记录的仿真通过结果，但不能据此宣称整核
-形式验收完成。统一报告会分别列出断言、覆盖、超时和被拒收的见证。
-
 八项 M 组合证明由 `../formal/m_extension_close.py` 重新验收实际 Booth/SRT 结果、
 实际核退休归纳、规格实例化及原 checker 消费关系，详情见 `../formal/README.md`。
 `audit.py` 保留原 BMC 的 TIMEOUT 证据，另添加 `COMPOSITIONAL_UNBOUNDED_PASS`；
 `stock_m_bmc` 字段列出原始状态。本基础接口的指令/一致性义务全部通过，
-逐 CSR 接口的整核退休形式任务仍单独列为未完成。
+逐 CSR 接口的整核退休义务由上述独立归纳证明闭合。

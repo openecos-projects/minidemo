@@ -1,0 +1,21 @@
+{
+  "package": "opensta_0~20191111gitc018cb2+dfsg-1build1_amd64.deb",
+  "version": "0~20191111gitc018cb2+dfsg-1build1",
+  "reported_version": "2.0.17",
+  "package_sha256": "b1272a4816bc2c67098872f39820f27b4dddf640205e09a31444c71c9fe41e9e",
+  "executable_sha256": "9630070fdbcfd2a92a9d0dc6b6e5480f7be8e216b720f1fb32f447fb4cedc2ff",
+  "dependencies": [
+    "libc6 >= 2.29",
+    "libgcc-s1 >= 3.0",
+    "libreadline8 >= 6.0",
+    "libstdc++6 >= 6",
+    "libtcl8.6 >= 8.6.0",
+    "zlib1g >= 1:1.1.4"
+  ],
+  "tools": {
+    "yosys": "Yosys 0.60 (git sha1 5bafeb77d, g++ 11.4.0-1ubuntu1~22.04.2 -fPIC -O3)",
+    "verilator": "Verilator 5.034 2025-02-24 rev conda-forge build 0",
+    "formal_yosys": "Yosys 0.48+57 (git sha1 d37449605, clang++ 18.1.8 -fPIC -O3)"
+  },
+  "executable_env": "OPENSTA"
+}

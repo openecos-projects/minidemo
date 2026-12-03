@@ -17,7 +17,6 @@ from csr_run import inputs,coverage
 from csr_stress import program
 from csr_negative import MUTATIONS
 from csr_bank_formal import harness
-from csr_core_formal import generate as formal_inputs,configuration
 
 TOOLS=Path(str(formal_bin()))
 
@@ -49,7 +48,7 @@ def main():
     expected=inputs()
     current(observed['generated'])
     assert observed['functional_source_restored_exactly'] and observed['csrs']==[list(row) for row in CSRS]
-    assert len(CSRS)==77 and len({a for _,a,_ in CSRS})==77
+    assert len(CSRS)==76 and len({a for _,a,_ in CSRS})==76
     macros=(ROOT/'build/tools-src/riscv-formal/checks/rvfi_macros.vh').read_text()
     for name,address,width in CSRS:
         assert re.search(r'csr_mindex_'+name+rf" = 12'h{address:03X};",macros)
@@ -84,13 +83,13 @@ def main():
     assert sha(OUT/'stress/stress.S')==stress['program_sha256']
     assert sha(OUT/'stress/stress.bin')==stress['image_sha256']
     assert stress['binary_sha256']==sha(OUT/'arch/Vrv32_core')
-    assert len(matrix)==8192 and sum(row['expected_trap'] for row in matrix)==7981
+    assert len(matrix)==8192 and sum(row['expected_trap'] for row in matrix)==7983
     assert len(stress['tests'])==2
     for waits,row in enumerate(stress['tests']):
         path=OUT/f'stress/waits_{waits}.log';assert sha(path)==row['log_sha256']
         seen=coverage(path.read_text());assert seen==row['coverage'] and row['waits']==waits
-        assert seen['traps']==seen['returns']==7981 and seen['forms']==63
-        assert seen['reads']==(1<<77)-1
+        assert seen['traps']==seen['returns']==7983 and seen['forms']==63
+        assert seen['reads']==(1<<76)-1
         assert seen['writes']==sum(1<<i for i,(_,a,_) in enumerate(CSRS) if a>>10!=3)
         assert 'TEST PASSED' in path.read_text() and 'TEST FAILED' not in path.read_text()
     negative=report(OUT/'negative/results.json');assert negative['status']=='PASS' and negative['inputs']==expected
@@ -123,31 +122,16 @@ def main():
         if name=='prove':
             model=job/'model/design_smt2.smt2';assert sha(model)==row['model_sha256']
             text=model.read_text()
-            assert text.count('; yosys-smt2-assert ')==90 and text.count('; yosys-smt2-assume ')==4
+            assert text.count('; yosys-smt2-assert ')==89 and text.count('; yosys-smt2-assume ')==4
             assumes=[line for line in text.splitlines() if line.startswith('; yosys-smt2-assume ')]
             assert sum('$auto$formalff.cc:' in line for line in assumes)==3
             assert sum('contract.sv:' in line for line in assumes)==1
             log=(job/'logfile.txt').read_text()
             assert 'returned pass for basecase' in log and 'returned pass for induction' in log
         else:replays(job,row,8 if name=='cover' else 1)
-    pending=[];core=report(OUT/'core_formal/results.json');current(core['sources'])
-    files,macros,formal_sources=formal_inputs();assert formal_sources==core['sources']
-    assert len(core['checks'])==2
-    for row in core['checks']:
-        name=row['name'];job=OUT/'core_formal'/name
-        assert job.with_suffix('.sby').read_text()==configuration(name,files,macros)
-        assert sha(job.with_suffix('.sby'))==row['config_sha256']
-        assert sha(job/'logfile.txt')==row['log_sha256']
-        assert (job/'status').read_text().split()[0]==row['status']
-        for file in [*files,macros]:assert sha(job/'src'/file.name)==sha(file)
-        assert row['status'] in ['PASS','TIMEOUT'],row
-        if row['status']=='TIMEOUT':pending.append(dict(task=name,status='TIMEOUT',depth=24));continue
-        assert row['returncode']==0
-        assert sha(job/'model/design_btor.btor')==row['model_sha256']
-        if name=='covers':replays(job,row,3)
-    # Preserve the direct BMC result as evidence. An actual-core induction of
-    # the complete original monitor discharges its pending safety obligation.
-    direct_bmc_pending=pending.copy();retirement=None
+    # Actual-core induction subsumes the former bounded retirement assertion
+    # job. Historical BMC evidence is archived with its matching source revision.
+    pending=[dict(task='retirement_induction',status='NOT_RUN')];retirement=None
     if (OUT/'retirement_formal/results.json').exists():
         from csr_retirement_audit import audit
         retirement=audit()
@@ -155,14 +139,14 @@ def main():
         assert retirement['full_core_csr_closed']
         pending=[]
     result=dict(status='PASS_DEVELOPMENT',inputs=expected,reports=reports,validator_sha256=sha(Path(__file__)),
-        csr_tuples=77,csr_addresses=108,spike_tests=100,act4_tests=160,coverage=totals,
-        all_address_stress=dict(configurations=2,csr_addresses_per_access_kind=4096,traps_per_run=7981,forms=6),
+        csr_tuples=76,csr_addresses=107,spike_tests=100,act4_tests=160,coverage=totals,
+        all_address_stress=dict(configurations=2,csr_addresses_per_access_kind=4096,traps_per_run=7983,forms=6),
         bank_unbounded_proof='PASS',bank_covers=8,bank_negative=1,monitor_negative=4,
-        direct_bmc_pending=direct_bmc_pending,core_formal_pending=pending,retirement=retirement,
+        core_formal_pending=pending,retirement=retirement,
         scope='Complete implemented CSR tuples; independent simulation, bank proof and actual-core CSR induction '
             'when retirement is present; no complete privileged ISA certification')
     (OUT/'acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('CSR_RVFI_ACCEPTANCE_PASS tuples=77 Spike=100 ACT4=160 stress=2 bank_proof=PASS negatives=5',
+    print('CSR_RVFI_ACCEPTANCE_PASS tuples=76 Spike=100 ACT4=160 stress=2 bank_proof=PASS negatives=5',
           'core_formal_pending='+str(len(pending)))
     assert not pending or args.allow_incomplete,'full-core CSR formal task remains unfinished'
 

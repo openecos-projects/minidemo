@@ -28,7 +28,7 @@ module rv32_csr_check (
     endfunction
     function automatic implemented(input [11:0] addr);
         case(addr)
-            12'h300,12'h301,12'h304,12'h305,12'h306,12'h310,12'h320,
+            12'h300,12'h301,12'h304,12'h305,12'h310,12'h320,
             12'h340,12'h341,12'h342,12'h343,12'h344,12'hb00,12'hb80,
             12'hb02,12'hb82,12'hf11,12'hf12,12'hf13,12'hf14,12'hf15:implemented=1;
             default:implemented=(addr>=12'h323 && addr<=12'h33f) ||

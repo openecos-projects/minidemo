@@ -9,7 +9,7 @@ from generate import ROOT,generate
 OUT=ROOT/'build/rv32_core/rvfi_csr'
 RTL=ROOT/'ip/rv32_core/rtl'
 CSRS=[('mstatus',0x300,32),('misa',0x301,32),('mie',0x304,32),('mtvec',0x305,32),
-      ('mcounteren',0x306,32),('mstatush',0x310,32),('mcountinhibit',0x320,32),
+      ('mstatush',0x310,32),('mcountinhibit',0x320,32),
       ('mscratch',0x340,32),('mepc',0x341,32),('mcause',0x342,32),('mtval',0x343,32),('mip',0x344,32),
       ('mcycle',0xb00,64),('minstret',0xb02,64),('mvendorid',0xf11,32),('marchid',0xf12,32),
       ('mimpid',0xf13,32),('mhartid',0xf14,32),('mconfigptr',0xf15,32)]

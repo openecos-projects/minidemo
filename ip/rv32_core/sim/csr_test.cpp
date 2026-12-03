@@ -60,5 +60,11 @@ int main(int argc,char** argv) {
         d.read_addr=group+index;d.access_write=0;d.eval();
         if(!d.illegal)throw std::runtime_error("unadvertised user counter alias accepted");
     }
+    // M-only harts do not expose the lower-mode counter enable CSR. Check both
+    // pure reads and writes; returning zero without raising illegal is wrong.
+    for(unsigned write:{0,1}) {
+        d.read_addr=0x306;d.access_write=write;d.eval();
+        if(!d.illegal)throw std::runtime_error("M-only mcounteren access accepted");
+    }
     d.final();std::printf("CSR_PASS counter_cycles=%llu carry_boundaries=65 inhibit_modes=4\n",(unsigned long long)steps);
 }

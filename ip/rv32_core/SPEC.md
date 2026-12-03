@@ -1,6 +1,6 @@
 # RV32 core interface and architecture contract
 
-Status: implementation in progress; this is the target contract, not a compliance claim.
+This is the implemented interface contract; verification scope is recorded separately.
 SystemVerilog, rising-edge clock, synchronous active-high reset. Reset PC parameter
 defaults to `0x30000000`. Current configuration: RV32IMC_Zicsr_Zifencei, ILP32,
 little-endian, 32 architectural registers, M-mode only. M and C are implemented.
@@ -54,8 +54,9 @@ C instructions retire with their original zero-extended 16-bit encoding.
 Expose ordered retirement events: instruction, PC before/after, source register
 numbers/values, destination number/value, memory address/masks/data, trap and CSR
 changes. An observational RVFI adapter supplies the base retirement interface,
-dynamic memory-fault extension and two bus channels for formal checks. Per-CSR
-RVFI tuples and full-core induction remain pending; see rvfi/README.md for the
+dynamic memory-fault extension and two bus channels for formal checks. The complete
+implemented CSR tuple interface and actual-core CSR retirement induction are available;
+M arithmetic and retirement have a separate compositional proof. See rvfi/README.md for the
 exact verification scope. Trap events are separately identifiable from normal
 instruction completion; interrupts carry boundary PC and cause.
 Architectural counters and MMIO input values require explicit reference-model

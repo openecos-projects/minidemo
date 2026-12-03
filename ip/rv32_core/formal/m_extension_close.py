@@ -73,8 +73,8 @@ def main():
         proof_method='COMPOSITIONAL_UNBOUNDED',functional_rtl_changes=False,unproved_arithmetic_premises=[],
         assumptions=['Initial synchronous reset','Single-clock sampling convention','Legal one-outstanding native bus handshake; response values, errors, waits, interrupts and later resets remain arbitrary'],
         scope='All eight M instruction result/checker obligations for the current core and RVFI configuration. Unit result theorems include all operands, zero division, signed overflow, backpressure and reset cancellation. Unbounded safety proof; no fairness/liveness assumption on external memory.',
-        stock_bmc='Original eight direct whole-core BMC TIMEOUT records are retained as such. The independently checked compositional certificate supplies the accepted instruction proof.',
-        outside_scope=['remaining CSR retirement formal task','whole privileged-ISA certification','all-instruction whole-core induction','physical implementation/signoff'])
+        stock_bmc='Direct whole-core BMC records, when present, keep their actual status and source revision. The independently checked compositional certificate supplies the accepted instruction proof for the current core.',
+        outside_scope=['CSR retirement (audited separately by rvfi/csr_audit.py)','whole privileged-ISA certification','all-instruction whole-core induction','physical implementation/signoff'])
     path=OUT/'m_extension_acceptance.json';path.write_text(json.dumps(result,indent=2)+'\n')
     print('M_EXTENSION_ACCEPTANCE_PASS instructions=8 unproved_arithmetic_premises=0 full_core_m_closed=True')
 

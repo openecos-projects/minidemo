@@ -36,7 +36,7 @@ module rv32_csr_reference (
             12'h301: read_data=32'h40001104;
             12'h304: read_data=mie;
             12'h305: read_data=mtvec;
-            12'h306,12'h310: read_data=0;
+            12'h310: read_data=0;
             12'h320: read_data={29'b0,inhibit_instret,1'b0,inhibit_cycle};
             12'h340: read_data=mscratch;
             12'h341: read_data=mepc;

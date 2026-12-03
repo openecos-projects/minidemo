@@ -98,7 +98,8 @@ sequence 任务做 12 步有界指令顺序/数据检查。独立 `fetch_order.p
 | mcycle/minstret、高半部 | 64 位；显式写入优先；异常不增加 minstret |
 | mcountinhibit | CY/IR 可写，其他字段为 0 |
 | mhpmevent3..31、mhpmcounter3..31 及计数器高半部 | 固定 0，写入忽略 |
-| mcounteren/mstatush | 固定 0 |
+| mstatush | 固定 0 |
+| mcounteren | M-only 配置不实现，访问触发非法指令异常 |
 | mvendorid/marchid/mhartid/mconfigptr | 固定 0 |
 | mimpid | 固定 1 |
 
@@ -119,6 +120,24 @@ Sail 生成自检预期数据，在本核上运行无等待/随机等待两种�
 网表保留提交跟踪端口，性能评估网表则去掉这些仿真端口。
 标准单元模型由实际映射 Liberty 导出，零延迟、无 SDF；功能检查不替代 STA。
 测试结果绑定 RTL、验证平台和仿真二进制 SHA256；测试 ELF 逐个记录 SHA256。
+
+机器模式另使用同一固定 ACT4 的 `Sm,Exceptions,InterruptsSm` 选集，配置为
+仅 M 模式、特权规范 1.12。40 个 ELF 各运行两种等待配置，RTL、CX55 网表、
+RVFI 包装三层各 80 次通过，周期和退休结果一致。30 个 ELF 含实际测试标签；
+另 10 个因未实现 S/U 等特性而条件编译为空，在验收报告中单列，不计作有效用例。
+共有 4,655 个编译测试标签；该数是静态清单，不代表逐标签执行覆盖率。
+
+```sh
+bash tools/build_privtest.sh
+python3 ip/rv32_core/archtest/privileged.py run --profile arch
+python3 ip/rv32_core/archtest/privileged.py run --profile arch_gate
+python3 ip/rv32_core/archtest/privileged.py run --profile arch_rvfi
+python3 ip/rv32_core/archtest/privileged.py audit
+```
+
+`Sm_mcsr_access-00` 和 `Sm_mcsr_walk-01` 验证本 M-only 配置下 `mcounteren`
+不存在，访问产生非法指令异常。全地址 CSR 专项及独立状态模型也检查该行为。
+选集结果保存在 `build/rv32_core/privileged/acceptance.json`。
 
 `archtest/` 描述的是独立 CPU 测试平台，使用 16 MiB RAM、标准 CLINT 地址及
 测试专用 tohost/console。它不代表实际 SoC 地址映射；实际 SoC 另有外设回归。
@@ -144,7 +163,7 @@ Sail 生成自检预期数据，在本核上运行无等待/随机等待两种�
 11 份原始 cover 见证经过实际 BTOR 模型回放，另有三类延迟的定向见证与负向检查。
 完整乘积、商、余数结果另有实际 RTL 的组合无界证明，包含零除与符号溢出。
 
-完整 CSR RVFI 包装提供 77 组四元组，并使用独立退休监视器运行同一套 Spike/ACT4。
+完整 CSR RVFI 包装提供 76 组四元组，并使用独立退休监视器运行同一套 Spike/ACT4。
 4096 地址读写专项回归、寄存器组和实际整核 CSR 退休无界证明及错误注入分别审计，见
 [RVFI 说明](rvfi/README.md)。包装只用于验证，不进入生产 RTL filelist；
 CSR 数据包接口完成不等于整核特权行为已经完成形式认证。
@@ -168,6 +187,10 @@ RTL 与整数论证的边界同样在形式验证说明中列明。
 将实际运算器结果、上述接入关系、退休归纳与固定版本 RVFI 指令模型连接，
 闭合全部八条 M 指令义务；无未证明的局部算术前提。
 
+机器控制在实际整核上另有 184 条无界归纳性质，验证异常优先级、访存故障退休、
+中断使能/优先级及直接/向量入口、PC 对齐与 FENCE/FENCE.I/WFI 行为。
+独立指令模型、辅助不变量及错误注入的范围见 [RVFI 说明](rvfi/README.md)。
+
 ## 性能报告边界
 
 `eval/core_synth.sv` 只保留功能端口，去除提交跟踪的仿真开销。
@@ -178,8 +201,8 @@ setup 推导周期只用于开发比较；有违例时不能称为可达签核�
 `eval/tune.py` 对独立核映射的关键门进行驱动选择，要求引脚兼容、保持所有连接，
 并使用实际 Liberty 证明所有变更门的布尔等价。最终网表位于
 `build/rv32_core/tuned/accepted/netlist.v`，来源、库与结果摘要位于同目录上级 `results.json`。
-当前该网表七角最差推导周期 4.9358 ns（约 202.6 MHz）、最小 hold slack +0.0284 ns，
-转换时间违例为零。逻辑面积 63,311.64 µm²，29,663 个标准单元；不含 SRAM/IO。
+当前该网表七角最差推导周期 4.9610 ns（约 201.6 MHz）、最小 hold slack +0.0284 ns，
+转换时间违例为零。逻辑面积 63,208.60 µm²，29,527 个标准单元；不含 SRAM/IO。
 该流程不改变 RTL、流水线延迟或程序周期数；原始映射仍在 `eval` 目录。
 搜索在候选关键门中已没有超过 5 ps 且满足约束的改善，这是本次局部搜索的终点，
 不代表架构、布局和整个驱动组合空间已经达到全局极限。

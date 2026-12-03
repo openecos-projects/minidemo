@@ -57,14 +57,14 @@ def audit():
     cfg=('[options]\nmode prove\ndepth 6\ntimeout 180\n[engines]\nsmtbmc bitwuzla\n[script]\n'
         'read -formal -D SYNTHESIS -D ECOS_RVFI_CHECK '+' '.join(map(str,files))+
         '\nprep -top csr_core_formal\n[files]\n'+'\n'.join(map(str,[*files,macros]))+'\n')
-    pipeline_proof=proof(pipeline.OUT,files,macros,cfg,[pipeline.PROPERTIES,Path(pipeline.__file__)],122,11)
+    pipeline_proof=proof(pipeline.OUT,files,macros,cfg,[pipeline.PROPERTIES,Path(pipeline.__file__)],121,11)
     files,macros=retirement.prepare_retirement()
     retirement_proof=proof(retirement.OUT,files,macros,retirement.config(files,macros,6),
-        [Path(retirement.__file__),Path(pipeline.__file__),pipeline.PROPERTIES],901,1)
+        [Path(retirement.__file__),Path(pipeline.__file__),pipeline.PROPERTIES],890,1)
     job=retirement.OUT/'prove'
     monitor_properties=[l for l in (job/'model/design_smt2.smt2').read_text().splitlines()
                         if l.startswith('; yosys-smt2-assert ') and 'rv32_csr_check.sv:' in l]
-    assert len(monitor_properties)==476
+    assert len(monitor_properties)==470
     retirement_proof['original_monitor_assertions']=len(monitor_properties)
     a=read(job/'src/observe_before.json')['modules']['csr_core_formal']
     b=read(job/'src/observe_after.json')['modules']['csr_core_formal']
