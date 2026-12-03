@@ -1,125 +1,85 @@
 # minidemo
 
-可综合的最小 Flash 启动 SoC。默认集成为 `ysyx_25010028` CPU、`ip/uart` 中的
-`uart_opt_uart_apb` 和 `spi_fast` 只读控制器，无 MemBridge、AXI、cache、片上 RAM 或 Boot ROM。
-CPU 从 `0x30000000` 取指，程序和字符串通过 SPI 引脚读取。默认运行串口控制台，
-支持帮助、系统信息、回显、Flash页查看和自检；另保留hello示例。
+一个从简单总线 SoC 演进而来的可复用 RISC-V 处理器与 SoC 工程。当前主线实现
+**RV32IMC + Zicsr + Zifencei、M 模式、64 KiB CX55 SRAM、UART、SPI Flash 启动与机器中断**，
+提供 Verilator/Icarus 仿真、Spike/Sail 对照、分层形式验证和 Yosys/OpenSTA 评估流程。
 
-芯片信号顶层为 [rtl/asic_top.sv](rtl/asic_top.sv)，包含9个CX55 N55 IO cell及外部复位同步释放。
-芯片filelist为 [rtl/filelist.f](rtl/filelist.f)，内部逻辑核filelist为 `rtl/core.f`。
-运行 `make asic-console` 使用带IO控制台，`make asic-test` 执行IO集成验收。
-接口、原厂模型及物理交接范围见 [芯片顶层说明](rtl/ASIC.md)。
+主线面向可复现的 RTL 开发与后端交接。已有功能、证明和预布局时序结果不等于
+完成物理流片签核；验证方法及边界见 [验证说明](docs/VERIFICATION.md)。
 
-## RV32 开发目标
+## 快速开始
 
-新增处理器和 SoC 使用独立目标，默认控制台目标仍对应上面的基础 SoC。
-处理器为 RV32IMC_Zicsr_Zifencei、M 模式、Booth-Wallace 乘法和 Radix-4 SRT 除法。
-包含 64 KiB CX55 SRAM、优化 UART、`ip/spi_fast` 读取器、机器定时器和中断。
-Flash 采用经过独立原厂模型回归与采样边沿形式检查的实现，见 [IP 说明](ip/spi_fast/README.md)。
+需要 GNU Make、Python 3、C++ 编译器、Verilator 和匹配固件的 RISC-V 工具链。
+按 [环境配置](docs/SETUP.md) 设置工具与可选工艺库路径；以下命令从仓库根目录执行。
 
 ```sh
-make rv32-test rv32-vendor-test rv32-chip-test
-make rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal
-make rv32-flash-test rv32-flash-formal rv32-flash-audit
-make -C ip/rv32_core core-test arch-test
-make -C ip/rv32_core core-gate-test muldiv-gate-test
-python3 sim/rv32/soc_synth.py
-python3 sim/rv32/soc_close.py
-python3 sim/rv32/soc_gate.py
-python3 sim/rv32/chip_synth.py
-python3 sim/rv32/chip_close.py
+git clone git@github.com:openecos-projects/minidemo.git
+cd minidemo
+
+# RV32 SoC：Flash 启动、SRAM、乘除、UART 与中断自检
+make rv32-test
+make rv32-lint
+
+# 带原厂 SRAM 模型、带 IO 包装的集成回归
+make rv32-vendor-test rv32-chip-test
 ```
 
-逻辑 filelist 为 `rtl/rv32_soc.f`，九个 N55 IO Cell 的芯片 filelist 为
-`rtl/rv32_chip.f`，综合顶层分别是 `rv32_soc` / `rv32_asic_top`。
-SRAM/IO 仿真模型需单独加载，不能作为综合 RTL。
-参考模型与官方架构测试的首次工具安装见 [核说明](ip/rv32_core/README.md)，
-地址映射、验证范围及流片阶段见 [实施计划](docs/RV32_PLAN.md)。
-当前后端输入和签核边界见 [RV32 后端交接](backend/rv32/README.md)。
-设计配置、严格验收入口、推荐主频及外部签核依赖集中在
-[RV32 开发交接](docs/RV32_HANDOFF.md)。
-上传开发历史、维护分支和发布标签见 [Git 维护流程](docs/GIT_WORKFLOW.md)。
-RV32 整机固件以 `-march=rv32imc` 编译，在 SRAM 中执行，包含八条 M 指令的
-独立预期值检查、除零/溢出边界、CRC、外设和中断；RTL 与网表使用同一镜像。
+`make rv32-test` 使用默认 SYS 100 MHz 固件配置。开发推荐 SYS 125 MHz / SPI
+62.5 MHz；切换频率必须同步修改 UART 固件除数，并运行对应频率回归。
+见 [SoC 仿真](sim/rv32/README.md) 和 [后端约束](backend/rv32/README.md)。
 
-## 运行
+仓库也保留轻量演示目标：`make run` 启动简单核 UART 控制台，`make hello`
+输出 `hello ecos`。这些目标使用简单核和优化外设，不是 RV32 主线验收入口；
+运行方式见 [演示目标](docs/DEMO.md)。
 
-需要 Verilator、C++17 编译器、GNU Make、Python 3 和支持 RV32E 的 RISC-V
-GCC/binutils。交叉编译器可通过 `CROSS_COMPILE` 指定。
+## 硬件组成
 
-```sh
-make run
-make console UART_DIV=864 CONSOLE_HALF_PS=5000
-make console-demo
-make console-test
-make hello
-make hello SPI_VARIANT=legacy
-make lint
-make test
-make soc-test
-make trace
-```
-
-`make run` 默认启动交互终端，主提示符输入q/Q退出，Ctrl-]可强制退出。默认SYS50MHz/SPI25MHz，UART每位432个SYS周期，
-DLL=27、DLM=0，约115741 baud。第二条命令使用推荐的SYS100MHz/SPI50MHz，DLL=54。
-控制台命令、输入节奏及固件说明见 [控制台说明](sw/CONSOLE.md)。
-`UART_DIV` 表示每位系统周期数，必须是16的正整数倍，最大1048560。
-`SPI_VARIANT=legacy` 选择原old_ip SPI/Flash，UART仍为优化版；保守推荐SYS50MHz/SPI25MHz。
-
-控制台镜像为 `build/console.bin`，仿真器为 `build/console_obj_fast/Vminidemo`。
-hello仿真器位于 `build/obj_dir_fast/Vminidemo` 或 `build/obj_dir_legacy/Vminidemo`。
-`--flash` 指定镜像，`--trace` 指定VCD，`--expect` 指定不含换行的期望字符串，
-`--max-cycles` 设置超时。成功返回0，协议、数据、停止位、总线或超时错误返回非零。
-完整输出后继续观察12个位周期，以检测额外字符。
-
-## 接口与地址
-
-内部逻辑顶层为 [rtl/minidemo.sv](rtl/minidemo.sv)，端口包括clk、reset、UART RX/TX、
-SPI CS/SCK/MOSI/MISO和fault。只连接CS0，外设IRQ未接入CPU。
-
-| 地址 | 用途 | 访问 |
+| 模块 | 实现 | 入口 |
 |---|---|---|
-| 0x30000000..0x30ffffff | Flash映射读 | IFU取指；LSU LBU或对齐LW；禁止写入 |
-| 0x10000000..0x10000007 | UART字节寄存器 | LBU/SB |
+| 处理器 | 五级顺序流水、旁路、RV32IMC、机器异常/中断 | [核说明](ip/rv32_core/README.md) |
+| 乘除 | Radix-4 Booth–Wallace / Radix-4 SRT | [形式与数学证明](ip/rv32_core/formal/README.md) |
+| SRAM | 32 个 512×32 CX55 宏，程序/数据各 32 KiB | [SRAM](ip/sram/README.md) |
+| UART | APB、16550 寄存器、16 字节 TX/RX FIFO、中断 | [UART](ip/uart/README.md) |
+| Flash 启动 | 单线 SPI、0x0B 连续映射只读，无 cache | [spi_fast](ip/spi_fast/README.md) |
+| 通用 Flash IP | 可复用命令/映射接口，编程、擦除、配置 | [spi_flash](ip/spi_flash/README.md) |
+| IO | 九个 N55 信号 IO、复位同步释放 | [后端交接](docs/RV32_HANDOFF.md) |
 
-CPU使用单周期请求脉冲。顶层锁存地址和数据，执行APB SETUP/ACCESS，等待PREADY，
-再返回单周期响应；最多一个事务在途。非法地址、宽度、对齐或请求置位fault。
+RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接入主线 SoC。
 
-`spi_fast` 使用Mode0、MSB first、0x0B、24位地址、8个dummy clocks，SCK=PCLK/2。
-连续+4地址保持CS，每个字仍实际接收32个串行数据位。Flash必须已上电可读，
-器件dummy配置须匹配，HOLD/WP保持非激活；控制器不执行Flash配置初始化。
-`legacy` 使用0x03逐字读取。两个集成配置均不开放通用SPI命令CSR。
+## 目录与文件列表
 
-UART寄存器按字节偏移0..7访问。DLAB选择DLL/DLM；其余为RBR/THR、IER、IIR/FCR、
-LCR、MCR、LSR、MSR、SCR。MCR读回为0。TX/RX FIFO各16字节；控制台轮询状态发送。
-THR写完成不代表串行发送完成。
+| 路径 | 用途 |
+|---|---|
+| `ip/rv32_core/` | 处理器 RTL、接口契约、单元/差分/形式验证 |
+| `ip/uart/`、`ip/spi_fast/`、`ip/spi_flash/`、`ip/sram/` | 可复用 IP 与专项验证 |
+| `rtl/` | 总线、外设集成、SoC/IO 顶层及 filelist |
+| `sw/rv32/`、`sim/rv32/` | 主线固件与集成验证 |
+| `lib/`、`sim/vendor/`、`rtl/vendor/` | 原厂宏、仿真模型和来源/哈希说明 |
+| `backend/rv32/` | RV32 综合和 STA 约束 |
+| `tools/` | 固定参考工具构建、环境配置及仓库检查 |
+| `docs/` | 环境、版本、验证、交接和贡献流程 |
+| `build/`、`out/`、`.local/` | 本地产物和机器配置，不提交 Git |
 
-CPU有16个通用寄存器，支持ADDI、JALR、LW、SW、ADD、LUI、SB、LBU、CSRRS、CSRRW，
-不支持完整RV32E指令集。固件仅使用支持的子集，无栈、无可写全局变量、无指令转换层。
-[sw/hello.S](sw/hello.S)和[sw/link.ld](sw/link.ld)分别定义程序与Flash布局。
+| 设计边界 | 综合顶层 | filelist |
+|---|---|---|
+| 独立处理器 | `rv32_core` | `rtl/rv32_core.f` |
+| 内部 SoC | `rv32_soc` | `rtl/rv32_soc.f` |
+| 芯片信号顶层 | `rv32_asic_top` | `rtl/rv32_chip.f` |
 
-## 独立IP与实现配置
+综合使用真实 SRAM/IO 宏，仿真模型单独加载。filelist 路径相对仓库根目录。
 
-- [通用单线SPI Flash IP](ip/spi_flash/README.md)：可配置映射读、全双工命令和软件驱动。
-- [UART IP](ip/uart/README.md)：APB UART、IRQ和可选modem接口。
-- [SoC配置](eval/soc_compare/README.md)：可复现的外设集成配置及各配置适用条件。
-- [整机约束](backend/REPORT.md)：默认SoC的综合、STA约束和验证结果。
-- [导入RTL来源](rtl/vendor/README.md)：源文件与SHA-256清单。
+## 版本与文档
 
-## 验证范围
+项目只有一条开发主线：**原始简单核 + old_ip UART/SPI → 优化外设/IO → RV32IMC SoC**。
+最初工程作为首个提交和 `v0.0.0-oldip` 标签保留，当前树不再复制一个发布目录。
+独立 IP 验证中的参考实现仍保留，用于功能对照；它们不是第二个工程。
 
-`make test` 检查导入文件哈希、启动输出、Flash数据变化和失败路径；它是集成回归。
-`make soc-test` 使用默认顶层运行UART寄存器、外部接收、回环及传输中复位等整机回归。
-运行 `python3 backend/evaluate.py` 后，`make soc-gate-test` 对当前CX55网表执行相同检查。
-`make acceptance-test` 运行spi_fast的严格引脚模型、N25Q模型、复位、映射等价、
-SDF包络、STA及默认控制台RTL/门级回归，范围见[spi_fast验收说明](sim/acceptance/REPORT.md)
-和[控制台说明](sw/CONSOLE.md)。
-独立IP的完整回归和结果分别见其VALIDATION.md。
+- [版本沿革](docs/VERSIONS.md)：标签、功能阶段和历史版本复现。
+- [环境配置](docs/SETUP.md)：工具、PDK、离线依赖与机器设置。
+- [验证说明](docs/VERIFICATION.md)：测试入口、证据和形式边界。
+- [开发交接](docs/RV32_HANDOFF.md)：推荐配置、时序与流片前依赖。
+- [Git 维护](docs/GIT_WORKFLOW.md)：功能分支、发布和迁移后的同步。
 
-Verilator使用 `--no-timing`，不模拟原IP的赋值延迟；已审核告警按文件列在
-[sim/vendor.vlt](sim/vendor.vlt)。厂商模型来源及其时序封装见
-[N25Q模型说明](sim/vendor/n25q/README.md)。门级功能检查、STA及SDF实验的覆盖范围
-分别记录，均不等同于CTS、布局布线寄生或实板签核。
-
-默认SoC的reset须由外部提供干净、相对SYS同步的信号，并满足SDC约定。
-spi_fast在复位期间要求PCLK持续运行，按时钟边沿停止串行输出并执行恢复等待。
+第三方代码保留各自声明和来源，参见 [原 IP](rtl/vendor/README.md)、
+[IO 模型](lib/README.md) 与 [Flash 模型](sim/vendor/n25q/README.md)。
+工艺库和宏的获取、访问及分发遵循对应授权；本仓库不授予这些文件额外许可。

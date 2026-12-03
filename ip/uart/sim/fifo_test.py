@@ -7,7 +7,7 @@ _project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[3] / "t
 from project_env import tool
 
 import hashlib,json,pathlib,subprocess
-P=pathlib.Path(__file__).resolve().parents[1];O=P/'build';iv=tool('iverilog', 'IVERILOG');vvp=iv.replace('iverilog','vvp')
+P=pathlib.Path(__file__).resolve().parents[1];O=P/'build';iv=tool('iverilog', 'IVERILOG');vvp=tool('vvp', 'VVP')
 rows=[];files=[P/'sim/fifo_tb.sv',pathlib.Path(__file__),*sorted((P/'rtl').glob('*')),*sorted((P/'baseline/rtl').glob('*'))]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();snapshot={str(p):sha(p) for p in files}
 for baseline,case in [(True,0),(True,1),(False,0)]:

@@ -1,12 +1,9 @@
 # RV32 开发交接
 
-开发目录为 `.`；原 `minidemo` 和
-`.baseline_snapshot` 保持只读。交接对象为可综合 RTL、固定配置的验证环境、
-CX55 预布局评估网表和约束。实际物理实现与流片签核仍按下表独立完成。
-
-当前严格统一验收为 `PASS_DEVELOPMENT`，已配置 RVFI/CSR 义务无缺项。
-M 扩展结果、CSR 退休和机器控制证明成功后，本轮停止继续迭代。
-该停止点对应已实现设计的开发验收与交接，不表示实际流片签核完成。
+交接对象为可综合 RTL、固定配置的验证环境、CX55 预布局评估流程和约束。
+v0.1.0-rv32imc-dev 对应 M 扩展、CSR 退休及机器控制证明闭合的开发验收。
+下面性能数据来自该硬件版本的既有验收；脚本配置整理后的复测范围见
+[验证说明](VERIFICATION.md)。开发验收不表示实际流片签核完成。
 
 ## 设计配置
 
@@ -19,7 +16,7 @@ M 扩展结果、CSR 退休和机器控制证明成功后，本轮停止继续�
 - 芯片信号边界为九个 `icsIOA_N55_3P3` IO，异步复位置位、两级同步释放。
 
 ISA、总线契约、CSR 与异常定义见 [核说明](../ip/rv32_core/README.md)。
-地址映射与阶段记录见 [实施计划](RV32_PLAN.md)。SRAM 原厂模型、Liberty、
+地址映射与后续工作见 [实施计划](RV32_PLAN.md)。SRAM 原厂模型、Liberty、
 LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 
 ## 构建与证据入口
@@ -39,16 +36,13 @@ LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 | 整机及频率回归 | `sim/rv32/README.md` 中的命令 | `build/rv32_soc/frequency/` |
 | 严格统一验收 | `python3 sim/rv32/acceptance.py` | `build/rv32_core/acceptance.json` |
 
-全部命令从开发根目录执行。发布验收不使用 `--allow-incomplete-rvfi`。
+全部命令从仓库根目录执行。发布验收不使用 `--allow-incomplete-rvfi`。
 验收重查当前源、编译二进制、网表、约束、模型、证明配置、日志与原始见证的摘要，
 任何内容不匹配必须重建相应证据。只保留一个 PASS 字样或历史日志不足以验收。
-固定工具下载和版本入口为 `tools/archtest_tools.json`、`tools/bootstrap_*.py`；
-本机形式工具使用 `${OSS_CAD_SUITE_BIN}`。
-实际评估工具版本及 OpenSTA 2.0.17 的安装包/可执行文件摘要在
-`tools/rv32_environment.json`，原安装包缓存于 `build/tools-cache/`。
-当前脚本使用 `${OPENSTA}`；迁移时须安装该匹配工具，
-或显式调整工具路径并重跑评估，不能沿用旧时序结果。
-综合/STA 脚本中保留 CX55 工艺库绝对路径，迁移机器须提供相同版本及摘要的授权库。
+固定工具下载和版本入口为 `tools/archtest_tools.json`、`tools/bootstrap_*.py`。
+实际评估版本与工具摘要在 `tools/rv32_environment.json`。工具和授权工艺库路径通过
+[环境配置](SETUP.md) 指定；迁移时需匹配版本及输入摘要，或重跑相关评估。
+不能沿用与当前输入不匹配的旧结果。
 
 无界证明、BMC 和仿真按各自边界报告：基础 62 项整数/压缩 RVFI 指令检查是
 固定检查周期的 BMC；八项 M 结果、CSR 退休及相应局部控制性质使用归纳/组合证明。
@@ -67,8 +61,7 @@ LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 实际 CTS、寄生与 OCV 可能改变结论；降低 SYS 频率不能解决 hold 问题。
 
 独立核七角驱动优化的 setup 推导周期为 4.9610 ns，面积 63,208.60 µm²，
-29,527 个标准单元。候选门局部搜索已无超过 5 ps 且保持约束的改善；这不构成
-架构或布局全局最优证明。内部 SoC 实例面积约 0.591859 mm²，63,588 个单元；
+29,527 个标准单元。这些结果不构成架构或布局全局最优证明。内部 SoC 实例面积约 0.591859 mm²，63,588 个单元；
 带 IO 电气评估顶层约 0.673839 mm²，66,610 个单元。面积包含宏但不含布局空白、
 供电环与 pad 间距，不是芯片面积。详细结果和预算见 [后端说明](../backend/rv32/README.md)。
 

@@ -16,7 +16,7 @@ RTL=ROOT/'ip/spi_fast/rtl/spi_flash.v';TB=ROOT/'ip/spi_fast/sim/flash_tb.sv';MOD
 sys.path.insert(0,str(ROOT/'ip/rv32_core/eval'))
 from evaluate import TT
 IVL=tool('iverilog', 'IVERILOG')
-VVP=str(Path(IVL).with_name('vvp'))
+VVP=tool('vvp', 'VVP')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def command(args,log,cwd=ROOT):
     run=subprocess.run(list(map(str,args)),cwd=cwd,text=True,capture_output=True,timeout=600)

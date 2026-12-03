@@ -4,9 +4,6 @@ __pycache__/
 /.baseline_snapshot/
 **/build/
 **/out/
-
 /.local/
-
 .env
-
 .env.local

@@ -6,7 +6,7 @@ LVT、按位写、显式电源端口版图。16 个银行构成 32 KiB；程序/
 
 选定宏的完整原厂产物保存在 `lib/sram/`，包括仿真模型、八角 Liberty、LEF、GDS、
 SPICE、datasheet、电源与测试模型。相邻 manifest 固定请求参数、编译器运行环境、
-来源目录和全部 SHA256；文件内容直接复制，不修改原厂模型。
+规格来源和全部 SHA256；文件内容直接复制，不修改原厂模型。
 
 `rtl/cx55_sram.sv` 提供32位请求/响应接口，将字节 strobe 展开成低有效 WEB。
 写响应数据固定为零；错误访问不使能宏；背压时停止接受新请求并保持响应。
@@ -16,8 +16,9 @@ SPICE、datasheet、电源与测试模型。相邻 manifest 固定请求参数�
 可选 `POWER_PIN`，与编译器原厂模型默认接口一致。
 
 ```sh
-python3 tools/memory_compiler.py
 python3 ip/sram/sim/run.py
+# 可选：配置 MEMORY_COMPILER_URL 后生成其他候选宏
+python3 tools/memory_compiler.py
 python3 ip/sram/eval/evaluate.py
 ```
 

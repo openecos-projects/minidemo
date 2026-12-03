@@ -30,7 +30,7 @@ tb=O/'divisor_tb.sv';tb.write_text(source[:a]+main+source[b:])
 files=[p for p in sorted((P/'rtl').glob('*')) if p.name not in ('uart_defines.v','uart_apb.v')]
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();snapshot={str(p):sha(p) for p in [*files,P/'sim/uart_tb.sv',tb,pathlib.Path(__file__)]}
 iv=tool('iverilog', 'IVERILOG');r=subprocess.run([iv,'-g2012','-s','uart_tb','-I'+str(P/'rtl'),'-o',str(O/'divisor.vvp'),str(tb),*map(str,files)],capture_output=True,text=True);assert not r.returncode,r.stderr
-r=subprocess.run([iv.replace('iverilog','vvp'),str(O/'divisor.vvp')],capture_output=True,text=True,timeout=180);log=r.stdout+r.stderr;(O/'divisor.log').write_text(log)
+r=subprocess.run([tool('vvp', 'VVP'),str(O/'divisor.vvp')],capture_output=True,text=True,timeout=180);log=r.stdout+r.stderr;(O/'divisor.log').write_text(log)
 assert not r.returncode and 'DIVISOR_PASS cases=13' in log,log[-3000:]
 assert snapshot=={n:sha(pathlib.Path(n)) for n in snapshot}
 (O/'divisor_results.json').write_text(json.dumps({'files':snapshot,'result':'PASS','log':log},indent=2)+'\n');print(log)

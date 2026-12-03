@@ -37,7 +37,7 @@ python3 ip/rv32_core/formal/fetch_audit.py
 ```
 
 Spike 固定于 `7df94dc089650d157b48cfb2f6bf935166fc6124`，软件位于
-`build/tools-src`，产物位于 `build/spike-build`。本机使用 GCC 11 构建参考模型，
+`build/tools-src`，产物位于 `build/spike-build`。参考验收使用 GCC 11 构建模型，
 RISC-V GCC 8.3 编译 RV32I 与 RV32IMC/ILP32 固件。参考模型配置 M-only，无 PMP。
 `mcountinhibit` 的 CY/IR 可写掩码通过 Spike 自身 masked CSR 类型配置为 5；
 此实现参数在参考模型默认未启用 Zicntr 时为 0。没有修改指令语义或绕过比较。
@@ -56,11 +56,11 @@ RISC-V GCC 8.3 编译 RV32I 与 RV32IMC/ILP32 固件。参考模型配置 M-only
 差分比较提交 PC、源寄存器、目的寄存器、访存副作用、异常原因/地址与下一 PC。
 中断在核选择的精确边界注入参考模型，同时独立检查请求电平、使能和优先级。
 
-形式验证从 `ip/rv32_core/formal` 执行，使用本机 OSS CAD Suite：
+形式验证从 `ip/rv32_core/formal` 执行，使用已配置的 OSS CAD Suite：
 
 ```sh
-PATH=${OSS_CAD_SUITE_BIN}:$PATH sby -f -d ../../../build/rv32_core/formal_add32 add32.sby
-PATH=${OSS_CAD_SUITE_BIN}:$PATH sby -f --prefix ../../../build/rv32_core/formal_fetch fetch.sby
+PATH="${OSS_CAD_SUITE_BIN}:$PATH" sby -f -d ../../../build/rv32_core/formal_add32 add32.sby
+PATH="${OSS_CAD_SUITE_BIN}:$PATH" sby -f --prefix ../../../build/rv32_core/formal_fetch fetch.sby
 ```
 
 加法器证明所有输入的数学等价性；取指 protocol 任务使用 PDR 证明协议性质，

@@ -1,6 +1,6 @@
 {
   "creator": "Yosys 0.60 (git sha1 5bafeb77d, g++ 11.4.0-1ubuntu1~22.04.2 -fPIC -O3)",
-  "invocation": "stat -json -liberty ${CX55_STD_LIB_DIR}/ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib ",
+  "invocation": "stat -json -liberty ${CX55_STD_LIB_DIR}/ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib",
   "modules": {
     "\\spi_flash_ip": {
       "num_wires": 6343,

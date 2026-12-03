@@ -2,7 +2,7 @@
 
 核内性质任务使用实际 RTL；下文的结果契约/RVFI 对照及代数引理单独标注。
 协议任务不替换乘法结果或 SRT 数据通路，
-也不假设操作数在请求接受后保持不变。使用本机 OSS CAD Suite 的 Yosys、
+也不假设操作数在请求接受后保持不变。使用已配置的 OSS CAD Suite 的 Yosys、
 SBY、ABC、Bitwuzla 和 BTORMC；产物只写入项目 `build/rv32_core`。
 
 ## 已证明的范围

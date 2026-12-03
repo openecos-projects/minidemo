@@ -28,7 +28,7 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();snapshot={str(p):sha(p) 
 iv=tool('iverilog', 'IVERILOG');r=subprocess.run([iv,'-g2012','-s','uart_tb','-I'+str(P/'rtl'),'-o',str(O/'perf.vvp'),str(tb),*map(str,files)],capture_output=True,text=True);assert not r.returncode,r.stderr
 rows=[]
 for half in (5000,2500,1667,1500):
- r=subprocess.run([iv.replace('iverilog','vvp'),str(O/'perf.vvp'),f'+half_ps={half}'],capture_output=True,text=True,timeout=60);log=r.stdout+r.stderr;(O/(str(half)+'.log')).write_text(log)
+ r=subprocess.run([tool('vvp', 'VVP'),str(O/'perf.vvp'),f'+half_ps={half}'],capture_output=True,text=True,timeout=60);log=r.stdout+r.stderr;(O/(str(half)+'.log')).write_text(log)
  assert not r.returncode and 'UART_PERF frames=16' in log,log
  frame,bps=map(float,re.search(r'frame_pclk=([\d.]+) bytes_per_second=([\d.]+)',log).groups())
  rows.append({'pclk_MHz':500000/half,'baud_Mbps':500000/half/16,'frame_pclk':frame,'bytes_per_second':bps});print('UART_PERFORMANCE_PASS',rows[-1],flush=True)

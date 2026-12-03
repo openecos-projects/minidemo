@@ -7,6 +7,7 @@ from pathlib import Path as _ProjectPath
 _project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[3] / "tools"))
 from project_env import tool
 
+import argparse
 import hashlib
 import json
 import os
@@ -20,11 +21,19 @@ VVP = os.environ.get("VVP", tool('vvp', 'VVP'))
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--words', nargs='+', type=int, choices=(512, 1024, 2048), default=[512])
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     rows = []
-    for words, mux in [(512, 4), (1024, 4), (2048, 8)]:
+    for words in args.words:
+        mux = 8 if words == 2048 else 4
         name = f"ics55_ecos_sram_{words}x32_m{mux}_vt2_ports"
         model = ROOT / "build/memory" / name / (name + ".v")
+        if not model.exists():
+            model = ROOT / 'lib/sram' / name / (name + '.v')
+        if not model.is_file():
+            parser.error(f'{words}-word macro model is missing; run tools/memory_compiler.py first')
         exe = OUT / f"sram_{words}.vvp"
         files = [ROOT / "ip/sram/rtl/cx55_sram.sv", ROOT / "ip/sram/sim/cx55_sram_model.sv",
                  ROOT / "ip/sram/sim/tb_sram.sv", model]

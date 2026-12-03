@@ -1,5 +1,9 @@
 # SPI Flash IP 验证与实现参数
 
+> 验证结果须绑定对应输入摘要；路径配置整理后的复测范围见
+> [验证说明](../../docs/VERIFICATION.md)。
+
+
 接口、ABI v2及软件使用规则见 [README.md](README.md)，结构见 [DESIGN.md](DESIGN.md)。
 `build/manifest.json` 绑定RTL、模型、镜像、CX55库、网表和验证结果。
 `make acceptance` 执行lint、驱动联调、综合/STA、模型/门级回归、性能测量及映射等价。

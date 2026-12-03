@@ -1,5 +1,9 @@
 # UART 验证与实现参数
 
+> 验证结果须绑定对应输入摘要；路径配置整理后的复测范围见
+> [验证说明](../../docs/VERIFICATION.md)。
+
+
 集成规则见 [README.md](README.md)。`build/manifest.json` 绑定RTL、约束、库、
 测试模型及结果；`make acceptance` 执行完整流程。本文记录当前版本的确定行为。
 

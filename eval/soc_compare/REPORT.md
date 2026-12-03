@@ -1,5 +1,9 @@
 # SoC配置验证记录
 
+> 本文适用于简单核演示/外设评估配置，数值属于对应硬件版本的参考结果。
+> RV32 主线的配置和复测边界见 [验证说明](../../docs/VERIFICATION.md)。
+
+
 每个配置使用同一简单CPU和APB适配器，无RAM、cache或MemBridge。
 接口和运行方式见 [README.md](README.md)。本文件按配置记录已验证参数。
 

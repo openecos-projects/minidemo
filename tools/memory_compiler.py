@@ -31,7 +31,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path("ip/sram/configs.json"))
     parser.add_argument("--out", type=Path, default=Path("build/memory"))
-    parser.add_argument("--service", default=os.environ.get("MEMORY_COMPILER_URL"))
+    parser.add_argument("--service", default=os.environ.get("MEMORY_COMPILER_URL"), help="Compiler service base URL; artifacts must be accessible on this host")
     args = parser.parse_args()
     spec = json.loads(args.config.read_text())
     service = args.service or spec.get("service")
@@ -86,7 +86,8 @@ def main():
                 shutil.copyfile(path, copied)
             files.append({"path": str(relative), "bytes": copied.stat().st_size,
                           "sha256": original_hash})
-        manifest = {"request": candidate, "response": reply,
+        public_reply = {k: v for k, v in reply.items() if k not in ("path", "statusUrl")}
+        manifest = {"request": candidate, "response": public_reply,
                     "compiler": catalog["value"]["versions"],
                     "runtime": catalog["value"]["runtime"], "files": files}
         (args.out / (reply["name"] + ".manifest.json")).write_text(

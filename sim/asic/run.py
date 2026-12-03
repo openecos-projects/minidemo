@@ -103,10 +103,8 @@ for row in csv.DictReader((ROOT/'rtl/pad_map.csv').open()):
     for pin in ('OE','IE','CS','PU','PD','DS0','DS1'):
         assert cell['connections'][pin]==[row[pin]],(cell_name,pin)
 
-iver = os.environ.get('IVERILOG') or shutil.which('iverilog')
-if not iver:
-    iver = tool('iverilog', 'IVERILOG')
-assert Path(iver).is_file(), 'Set IVERILOG to an installed Icarus Verilog executable'
+iver = shutil.which(tool('iverilog', 'IVERILOG'))
+assert iver and Path(iver).is_file(), 'Set IVERILOG to an installed Icarus Verilog executable'
 iver=Path(iver); prefix=iver.parent.parent
 ivl=prefix/'lib/x86_64-linux-gnu/ivl'
 ivcmd=[iver,*(['-B',ivl] if ivl.exists() else []),'-g2012']

@@ -113,8 +113,8 @@ python3 ip/rv32_core/formal/imem_flow.py
 python3 ip/rv32_core/rvfi/audit.py
 ```
 
-Spike/ACT4 的工具与测试镜像先按上级核 README 构建。形式引擎使用本机
-`${OSS_CAD_SUITE_BIN}` 的 Yosys、SBY、Boolector/BTORMC。
+Spike/ACT4 的工具与测试镜像先按上级核 README 构建。形式引擎使用环境变量
+`OSS_CAD_SUITE_BIN` 的 Yosys、SBY、Boolector/BTORMC。
 `formal_run.py` 默认四个并发进程，支持按 glob 选择检查、`--jobs` 和 `--report`。
 对超时的 BMC 任务可用 `--engine 'btor btormc --checkall' --tag retry_combined`
 或 `--engine 'abc bmc3' --tag retry_abc` 写入单独的配置和结果目录，并指定新的

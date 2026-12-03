@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "purpose": "Original commits mapped to the portable single-line development history. Original IDs remain historical evidence identifiers.",
+  "first_release": {
+    "tag": "v0.0.0-oldip",
+    "commit": "ea4f193521d5450755016abd9b77f35feb32a8a0",
+    "source": "Preserved original simple-core and old_ip project snapshot"
+  },
+  "commits": [
+    {
+      "original": "500b3554365b62d8c6ae0c66428d2d079aafaeca",
+      "rewritten": "957bb48c77dce8167262ecd1a633742a218ee314",
+      "subject": "Establish development baseline and staged RV32 implementation contract"
+    },
+    {
+      "original": "b04aa94b8a65c4e99dfc5515c7b571d2e2daf90f",
+      "rewritten": "e47f17fe815b1a133bbc5b796db8a4042fa9dbc2",
+      "subject": "Add CX55 SRAM exploration and first RV32I pipeline with Spike differential regression"
+    },
+    {
+      "original": "b4e56cb6f7bea1669dd8e06a3e4d1558185d3954",
+      "rewritten": "5a1606e314042db3e079ce44164b358aafead4cb",
+      "subject": "Optimize RV32 datapath, verify machine traps and IRQs, integrate banked CX55 SRAM SoC"
+    },
+    {
+      "original": "a7b6a351c999a1de8b2be9cce4f41bedbff5f378",
+      "rewritten": "21a58a7d6d9dca0d783fc155998e17a50c8683f2",
+      "subject": "Implement RV32IMC with verified Booth-Wallace and radix-4 SRT arithmetic"
+    },
+    {
+      "original": "d2fb1dc148f3058ef11c522536ce552ca304c41f",
+      "rewritten": "732ed12d83eace356e2edea28a026ede82db5963",
+      "subject": "Validate RV32IMC against ACT4 and close CX55 pre-layout SoC timing"
+    },
+    {
+      "original": "28fdb5569e16be3189d3783d50a081a1313d020a",
+      "rewritten": "54952f8aefdc3979d648d93fef4f1d8ac86effab",
+      "subject": "Fix SRT quotient sizing and validate mapped RV32IMC against Spike and ACT4"
+    },
+    {
+      "original": "d6c54b99730505aee84a43e9b17171efa3533987",
+      "rewritten": "124fc446368884b3c397e136fb81e83db1fd333c",
+      "subject": "Add RVFI verification and audited bounded checks"
+    },
+    {
+      "original": "367e4657c65527a8f3e3b01045a99743ca5ef12a",
+      "rewritten": "7e61712965d8b725c4f60ee72aa74be390229362",
+      "subject": "Prove arithmetic protocols and tune CX55 core gate drives"
+    },
+    {
+      "original": "2929646e88c326dbbb13e216c7c26957d20507b5",
+      "rewritten": "51aea3c66c3025d37efc8cfc5f1e6e9758db0fde",
+      "subject": "Shorten SoC timer and response paths with formal and gate acceptance"
+    },
+    {
+      "original": "faef571aef8ae94749b8a7db2172960d1a58a782",
+      "rewritten": "233a428046fea6a0cd8d1c4b4b28f0f61876b89a",
+      "subject": "Decouple fetch requests with proven queue ordering and SoC timing acceptance"
+    },
+    {
+      "original": "da702cec7b0d5aedf5af4d0339da7b328d930109",
+      "rewritten": "ff8c8d85a01e0968c88a0dc00b165e567454eb63",
+      "subject": "Validate SoC frequency configurations and package Flash timing limits"
+    },
+    {
+      "original": "48dbbfceaf5677500391624c2ff46fcea59997d9",
+      "rewritten": "7741058c529964fa67033946070b217ef74ccaa1",
+      "subject": "Extend Flash sampling window with strict RTL and CX55 acceptance"
+    },
+    {
+      "original": "e35a7e673fa4d5e3a7012b2ddb3fc01a721e5b23",
+      "rewritten": "b54a51469b600ccee68dfd4b364f5b637cd02858",
+      "subject": "Isolate fetch payload writes and segment CSR counters with strict acceptance"
+    },
+    {
+      "original": "70cd72cc7b94e4c0719f435f68c83ad14d05925d",
+      "rewritten": "3bd5c771a77880071edebeb5ad932c536daf51ff",
+      "subject": "Balance retained carry prefixes with mathematical and SoC acceptance"
+    },
+    {
+      "original": "ba93cc4277c56c1866052a1bbe143076d4743ac0",
+      "rewritten": "cd08a9470889d3109b3bba3cfd01d87f8cabe5f7",
+      "subject": "Prove Booth Wallace stage invariants and pipeline data transfers"
+    },
+    {
+      "original": "ba9ab0f42bcbf06f28c9aeb5e0686a9f1ff5fbe5",
+      "rewritten": "454aa30b2682331af77375a6cd35ecfb1a732bf9",
+      "subject": "Add complete CSR RVFI observations with independent semantics and strict audit"
+    },
+    {
+      "original": "8cbe16270dd52a6245db9b5e66e83d18ed7e3f27",
+      "rewritten": "95eeb85c1ec2c1a7447ee54edea27ddfa817dd40",
+      "subject": "Prove SRT state arithmetic invariants and audit integer composition"
+    },
+    {
+      "original": "58da4d5c72618a053798331f19caf6c4ddc65a16",
+      "rewritten": "b614bfac9ff886d0f596d5d785f7cbebb511c071",
+      "subject": "Prove register dataflow and stock RVFI register consistency"
+    },
+    {
+      "original": "356476e80834b99d1a5163ddc03905bb510514a2",
+      "rewritten": "ab3b33b94caf933eeb3ffd65aee19ea0fd10113f",
+      "subject": "Prove stock instruction bus data and fault consistency"
+    },
+    {
+      "original": "2cf575dc5dc1fcd50410fe98cda8a3176fc6c0a6",
+      "rewritten": "a16246ad43b186511f0cb1fa5b9128c2cae78f16",
+      "subject": "Prove actual M engine operands and retirement transport"
+    },
+    {
+      "original": "8e7a17a12a57c616df676cb6f083989f6fd6f47c",
+      "rewritten": "6d04003e037efdbb1f3fae2b37bc991b1c6c914e",
+      "subject": "Prove M result contracts against RVFI and extract actual compressor premises"
+    },
+    {
+      "original": "9cee166973db017e8ef72cf8eff3395a71f0dc60",
+      "rewritten": "16f5fe8fce75e984f0c4311face1beea73ac595c",
+      "subject": "Bind final Booth adder theorem to its actual SMT assertion"
+    },
+    {
+      "original": "06462145ab37a9cf0c4092a7245e5ac63e591f4d",
+      "rewritten": "f9dec5f0932a5975f1edc3583f7987db620f0158",
+      "subject": "Close actual M-extension arithmetic and RVFI retirement proofs"
+    },
+    {
+      "original": "5672c4a32bb72a1eddceaf05a64af8096344a057",
+      "rewritten": "78f5da6b8f7a55d415b47db02ffc512ef5816c0a",
+      "subject": "Prove complete CSR retirement monitor on actual core by induction"
+    },
+    {
+      "original": "90bfeb3700dd8818d193550642786a49e6a7425d",
+      "rewritten": "d2b306be096af3b1571cb0c10bddaecd03da6cc3",
+      "subject": "Align M-only CSR access and close machine-control verification"
+    },
+    {
+      "original": "56f3139bd24e4a86bff4aee7a9744a564ed16f53",
+      "rewritten": "029ae1781304b5042ff77007a792cf88fdce705a",
+      "subject": "docs: add Git upload and release workflow"
+    }
+  ]
+}

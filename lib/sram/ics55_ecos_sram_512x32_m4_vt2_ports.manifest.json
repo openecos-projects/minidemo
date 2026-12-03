@@ -170,5 +170,6 @@
       "bytes": 4281,
       "sha256": "b5f4341ae36aff0df5b29e81a446e3ec2063243a1649f0630d753f967062b71f"
     }
-  ]
+  ],
+  "provenance_note": "Compiler server location omitted; artifact identity, runtime digest and file hashes retained."
 }

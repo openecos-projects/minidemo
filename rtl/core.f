@@ -1,6 +1,6 @@
 // minidemo synthesis sources: ysyx_25010028 + optimized UART + spi_fast.
 // Top module: minidemo. Read all sources as SystemVerilog.
-// Paths are relative to the project root (.).
+// Paths are relative to the repository root.
 // Run tools from that directory; for tools supporting -f: -f rtl/core.f
 // Headers are resolved through +incdir+; no extra project defines are required.
 // Synthesis constraints: backend/constraints/synthesis.sdc

@@ -1,6 +1,10 @@
 # RV32 SoC 后端输入
 
-开发根目录为 `minidemo_dev`。目标为 CX55 标准单元、N55 3.3 V IO，
+> 验证结果须绑定对应输入摘要；路径配置整理后的复测范围见
+> [验证说明](../../docs/VERIFICATION.md)。
+
+
+命令从仓库根目录执行。目标为 CX55 标准单元、N55 3.3 V IO，
 32 个 `ics55_ecos_sram_512x32_m4_vt2_ports` 宏构成 64 KiB SRAM。
 
 ## 输入及复现
