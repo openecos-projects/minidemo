@@ -145,12 +145,22 @@ def main():
         assert row['returncode']==0
         assert sha(job/'model/design_btor.btor')==row['model_sha256']
         if name=='covers':replays(job,row,3)
+    # Preserve the direct BMC result as evidence. An actual-core induction of
+    # the complete original monitor discharges its pending safety obligation.
+    direct_bmc_pending=pending.copy();retirement=None
+    if (OUT/'retirement_formal/results.json').exists():
+        from csr_retirement_audit import audit
+        retirement=audit()
+        report(OUT/'retirement_acceptance.json')
+        assert retirement['full_core_csr_closed']
+        pending=[]
     result=dict(status='PASS_DEVELOPMENT',inputs=expected,reports=reports,validator_sha256=sha(Path(__file__)),
         csr_tuples=77,csr_addresses=108,spike_tests=100,act4_tests=160,coverage=totals,
         all_address_stress=dict(configurations=2,csr_addresses_per_access_kind=4096,traps_per_run=7981,forms=6),
         bank_unbounded_proof='PASS',bank_covers=8,bank_negative=1,monitor_negative=4,
-        core_formal_pending=pending,scope='Complete implemented CSR tuples; independent simulation and bank proof; '
-            'full-core CSR proof incomplete when pending is nonempty; no complete privileged ISA certification')
+        direct_bmc_pending=direct_bmc_pending,core_formal_pending=pending,retirement=retirement,
+        scope='Complete implemented CSR tuples; independent simulation, bank proof and actual-core CSR induction '
+            'when retirement is present; no complete privileged ISA certification')
     (OUT/'acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('CSR_RVFI_ACCEPTANCE_PASS tuples=77 Spike=100 ACT4=160 stress=2 bank_proof=PASS negatives=5',
           'core_formal_pending='+str(len(pending)))

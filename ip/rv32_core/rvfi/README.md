@@ -43,7 +43,10 @@ python3 ip/rv32_core/rvfi/csr_stress.py
 python3 ip/rv32_core/rvfi/csr_negative.py
 python3 ip/rv32_core/rvfi/csr_bank_formal.py
 python3 ip/rv32_core/rvfi/csr_core_formal.py
-python3 ip/rv32_core/rvfi/csr_audit.py --allow-incomplete
+python3 ip/rv32_core/rvfi/csr_pipeline.py
+python3 ip/rv32_core/rvfi/csr_retirement.py
+python3 ip/rv32_core/rvfi/csr_retirement_controls.py
+python3 ip/rv32_core/rvfi/csr_audit.py
 ```
 
 附加监视器下的 100 项 Spike 和 160 次 ACT4 均通过，周期和结果与原生核一致。
@@ -54,11 +57,20 @@ python3 ip/rv32_core/rvfi/csr_audit.py --allow-incomplete
 计数器半字掩码、隐式异常写和 WARL 写后值，均须被同一监视器捕获。
 
 寄存器组观察/状态性质通过基例和归纳步骤，八份覆盖和一个计数器观测错误反例
-经原始 BTOR 模型回放。整核 CSR 另配置 24 周期有界断言及合法访问、MRET、
-非法访问三项覆盖；未完成的断言任务单列，不能用仿真或寄存器组证明替代。
-报告 `build/rv32_core/rvfi_csr/acceptance.json` 审计当前输入、二进制、生成副本、
-日志、性质和全部原始见证。`--allow-incomplete` 只允许记录超时，任何反例或
-证据不匹配仍拒收；完整特权认证和全核归纳证明尚未完成。
+经原始 BTOR 模型回放。整核 CSR 退休通过无界归纳：保留原监视器全部 476 条
+断言，附加流水线、CSR 采样及参考状态关系，共 901 条性质。实际运算器、总线、
+CSR 状态及全部指令保持原样；只假设初始复位与单时钟采样，后续复位、总线等待、
+响应数据、错误和中断任意。77 组参考状态连接逐单元核对，未添加功能数据通路切点。
+
+14 项覆盖包括六种指令、两个计数器的高低半字、非法访问、MRET、中断和复位后
+执行。错误采样、WARL 位、禁用 MRET 状态恢复、错误 trap value 四个 RTL 副本
+必须被原监视器捕获，全部见证经原始 BTOR 模型回放；结构审计还拒绝断言和连接
+篡改。入口为 `csr_retirement_audit.py`，报告为 `retirement_acceptance.json`。
+
+`build/rv32_core/rvfi_csr/acceptance.json` 汇总当前输入、二进制、生成副本、日志、
+性质与原始见证。直接 24 周期 BMC 的超时记录保留，退休义务由上述实际核归纳证明
+闭合；严格验收无需 `--allow-incomplete`。本证明针对 CSR 退休语义，完整特权认证
+及其他指令的整核归纳范围仍须分别验收。
 
 ## 复现
 
