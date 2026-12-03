@@ -154,6 +154,19 @@ def main():
         assert imem['stock_configs'][name]==digest(JOBS/(name+'.sby'))
         evidence[name].append(dict(check=name,status='INDUCTIVE_ABSTRACTION_PASS',accepted=True,
             report=str(imem_path),report_sha256=digest(imem_path),scope=imem['scope']))
+    # A separate complete compositional proof discharges M arithmetic without
+    # changing the original bounded jobs or reclassifying their TIMEOUT status.
+    subprocess.run([sys.executable,str(ROOT/'ip/rv32_core/formal/m_extension_close.py')],cwd=ROOT,check=True)
+    m_path=ROOT/'build/rv32_core/m_extension_acceptance.json';m_proof=read(m_path)
+    assert m_proof['status']=='PASS_M_EXTENSION' and m_proof['full_core_m_closed']
+    assert not m_proof['unproved_arithmetic_premises']
+    stock_m_bmc={}
+    for instruction in m_proof['instructions']:
+        name='insn_'+instruction+'_ch0'
+        assert m_proof['stock_configs'][name]==digest(JOBS/(name+'.sby'))
+        stock_m_bmc[name]=[r['status'] for r in evidence[name]]
+        evidence[name].append(dict(check=name,status='COMPOSITIONAL_UNBOUNDED_PASS',accepted=True,
+            report=str(m_path),report_sha256=digest(m_path),scope=m_proof['scope']))
     failed=sorted(n for n,rows in evidence.items() if any(r['status']=='FAIL' for r in rows))
     passed=sorted(n for n,rows in evidence.items() if n not in failed and any(r['accepted'] for r in rows))
     incomplete={n:[r['status'] if r['status']!='PASS' else 'REJECTED_WITNESS' for r in rows] or ['NOT_FINISHED']
@@ -169,11 +182,11 @@ def main():
              for key,select in groups.items()}
     result={'simulation':'PASS','spike_tests':100,'act4_tests':160,'native_cycles_and_results_identical':True,
             'models':models,'model_test':modeltest['result'],'formal_passed':passed,'formal_incomplete':incomplete,'formal_failures':failed,
-            'formal_summary':summary,'formal_inputs_sha256':digest(BASE/'inputs.json'),
+            'formal_summary':summary,'stock_m_bmc':stock_m_bmc,'m_compositional_report_sha256':digest(m_path),'formal_inputs_sha256':digest(BASE/'inputs.json'),
             'validator_sha256':digest(Path(__file__)),
             'formal_evidence':evidence,'cover_witness_replay':witnesses,'witness_negative_control':negative,
             'scope':'RVFI base+MEM_FAULT+BUS; bounded checks plus audited register/imem induction at original check points; '
-                    'CSR tuples audited separately in rvfi_csr; full-core induction not completed'}
+                    'M instructions closed by audited compositional unbounded proof; CSR tuples audited separately in rvfi_csr; all-instruction full-core induction not completed'}
     (OUT/'acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('RVFI_AUDIT',json.dumps({'simulation':'PASS',**summary,'formal_incomplete':len(incomplete)}))
     assert not failed, 'formal FAIL must be resolved; --allow-incomplete does not waive counterexamples'

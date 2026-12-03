@@ -68,6 +68,7 @@ def main():
         assert not re.search(r'Error_Message|Warning_Message|SOC_RV32_FAIL',log)
     for command in commands:subprocess.run([sys.executable,*command],cwd=ROOT,check=True)
     rvfi=report('build/rv32_core/rvfi/acceptance.json');assert rvfi['simulation']=='PASS' and not rvfi['formal_failures']
+    m_extension=report('build/rv32_core/m_extension_acceptance.json');assert m_extension['status']=='PASS_M_EXTENSION' and m_extension['full_core_m_closed']
     csr_rvfi=report('build/rv32_core/rvfi_csr/acceptance.json');assert csr_rvfi['status']=='PASS_DEVELOPMENT'
     for relative in ['build/rv32_core/fetch_acceptance.json','build/rv32_core/csr_acceptance.json','build/rv32_core/datapath_acceptance.json',
                      'build/rv32_core/booth_math_acceptance.json',
@@ -86,9 +87,9 @@ def main():
     result=dict(status='PASS_DEVELOPMENT',sources=core['sources'],reports=reports,validator_sha256=sha(Path(__file__)),
         spike_tests_per_layer=100,act4_tests_per_layer=160,rtl_gate_rvfi_results_identical=True,
         core_period_ns=tuned['accepted']['period_ns'],area=statistics,rvfi_summary=rvfi['formal_summary'],
-        rvfi_incomplete=rvfi['formal_incomplete'],csr_rvfi=csr_rvfi,
+        rvfi_incomplete=rvfi['formal_incomplete'],csr_rvfi=csr_rvfi,m_extension=m_extension,
         not_completed=(['complete CSR retirement formal proof'] if csr_rvfi['core_formal_pending'] else [])+['complete privileged ISA certification',
-        'end-to-end multiplier/divider result proof','full-core induction','physical P&R/CTS/SPEF/SDF/OCV signoff',
+        'all-instruction full-core induction','physical P&R/CTS/SPEF/SDF/OCV signoff',
         'DFT/ATPG/SRAM MBIST','CDC/RDC signoff','PG/ESD/DRC/LVS/IR/EM'])
     (ROOT/'build/rv32_core/acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('RV32_DEVELOPMENT_ACCEPTANCE_PASS RVFI_UNFINISHED=',len(rvfi['formal_incomplete']),

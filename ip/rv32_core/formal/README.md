@@ -138,8 +138,9 @@ SRT 分层数学验收在 `build/rv32_core/srt_math_acceptance.json`。五项 RT
 修正 Qc=Q−[R<0]、Rc=R+[R<0]·D 后有 N=Qc·D+Rc；Rc 可被 T 整除，故
 A=Qc·B+Rc/T 且 0≤Rc/T<B，确定唯一的无符号商余数。符号恢复使用输入的符号，
 最小负数除以 −1 按 32 位结果回卷，余数为零；除零按独立零除结果性质处理。
-这是已证明的 RTL 不变量与整数引理之间的明确分层推导；没有将其标成单一求解器
-直接证明实际 RTL 的 `/`、`%` 等价，也不替代整核 DIV/REM 指令断言。
+这些不变量由 `srt_transaction.py` 对实际证明模型的状态转移逐项连接，
+`srt_result.py` 检查整数归纳证书与商余数唯一性，形成完整实际除法器结果定理。
+整核退休义务由下述 M 扩展闭合流程连接。
 
 11 份原始覆盖见证检查零除商/余数、短路径、符号溢出商/余数、四种非零商位、
 输出背压及复位中止后完成。六个 RTL 错误副本分别破坏归一化方向、负余数时的
@@ -188,46 +189,64 @@ python3 ip/rv32_core/formal/m_transport_audit.py
 参数、引脚和性质，禁止数据通路 cutpoint、黑盒或额外假设。报告位于
 `build/rv32_core/m_transport_acceptance.json`，纳入统一开发验收。
 此证明连接真实运算器的输入与输出到架构退休记录，但目标不是直接计算
-`result == ISA(a,b)`。它与 Booth/SRT 数学证明共同用于后续组合验证，不能
-单独关闭八项整核 M 指令数学结果义务。
+`result == ISA(a,b)`。它作为下述完整组合证明的一项前提，单独运行仅验收数据传递。
 
-## M 结果契约与组合证明边界
+## M 扩展结果证明与验收
 
 ```sh
+# 首次构建证明模型；需要先按 rvfi/README.md 建立固定版本工具与 RVFI 包装。
+python3 ip/rv32_core/formal/booth_math.py
+python3 ip/rv32_core/formal/booth_rows.py
+python3 ip/rv32_core/formal/srt_math.py
+python3 ip/rv32_core/formal/m_transport.py
 python3 ip/rv32_core/formal/m_isa_boundary.py
-python3 ip/rv32_core/formal/m_isa_boundary_audit.py
-python3 ip/rv32_core/formal/booth_conservation.py
-python3 ip/rv32_core/formal/m_extension_compose.py
+# 重审来源、回放见证、重跑语义连接与证书检查，输出完整闭合报告。
+python3 ip/rv32_core/formal/m_extension_close.py
 ```
 
-`m_isa_contract.sv` 是数学规格，不进入生产 filelist，也没有替换原整核形式任务中的
-运算器。它将扩展后的 64 位乘积、无符号绝对值的商/余数、符号恢复及除零结果
-按八种 M 操作选择输出。`m_isa_boundary.py` 将其对照固定版本的八个 RVFI 指令
-模型；只使用原来明确记录的 DIV/REM signed 表达式修正，不定义 ALTOPS。
-五条断言检查合法性/异常、源和目的寄存器、PC+4、无访存掩码及结果（包括 x0）。
-每条指令对任意 32 位操作数、PC、寄存器编码通过无假设组合证明。24 份覆盖
-包含最小负数/−1、非零被除数/零和 x0，八种符号/半字/除零错误副本均由结果
-断言检出；所有原始 BTOR 见证回放通过。报告为 `m_isa_boundary_acceptance.json`。
-这里证明的是结果契约与指令规格的一致性，尚未证明实际运算器实现该契约。
+`build/rv32_core/m_extension_acceptance.json` 的接受状态为 `PASS_M_EXTENSION`，
+`full_core_m_closed=true`，八条 M 指令均通过，未证明的算术前提为空。
+这是基于实际 RTL 的分层无界安全性证明，证明链如下。
 
-`booth_conservation.py` 读取已经通过 `booth_audit.py` 验收的实际 SMT 模型，
-从六层证明的真实断言提取 16 组压缩求和关系，并检查三条旁路为相同表达式；
-最终加法的实际证明模型另核对 product=sum_row+carry_row。
-提取器要求断言无条件使能，严格检查 64 位加法、零扩展和信号别名；通过模
-2⁶⁴ 下精确系数相加建立各层求和保持。六个关闭断言使能及一个以 XOR 替代
-最终加法的坏模型全部拒收。
-这项检查只连接组合层，不把流水寄存器两侧的不同周期视作同一个状态。
+1. `booth_rows.py` 为原乘法器附加完整位宽的观察端口，19 条性质证明修正部分积、
+   17 个 Booth 数字及重编码。`booth_rows_audit.py` 核对实际模型、无输入数据假设、
+   两个 RTL 错误副本和一个错误连接反例；四类 SMT 查询连接每个代数前提。
+   `booth_product.py` 以精确整数多项式系数检查模 2⁶⁴ 乘积证书。
+2. `booth_conservation.py` 从真实已证明断言提取 16 组压缩关系，检查三条旁路和
+   最终加法。`booth_transaction.py` 查询实际状态转移，给每个求和变量附加周期，
+   检查跨寄存器相加消去，证明接受的操作数到完整 64 位乘积、背压保持和复位取消。
+   不允许把不同周期同名信号直接相消；错误周期连接必须被拒绝。
+3. `srt_transaction.py` 查询原 SRT 证明模型。时序断言在后继状态采样，检查使用
+   真实转移连接到正确的源周期。加宽至 40/80 位的商与累加递推等式证明无溢出；
+   同时连接零除、短路径、16 轮迭代、归一化、修正、符号输出及复位/保持。
+   `srt_result.py` 检查整数归纳证书，先推出 S=Q·D，再从实际修正位和余数范围
+   推出唯一商余数。q=(Q−c) mod 2³² 是前提，q=Q−c 及商的合法范围是结论，
+   不循环假设截断商已经正确。
+4. `m_retirement.py` 复用实际完整核的 SMT 转移，检查复位基例与无界归纳步骤。
+   用任意纯函数 ISA 表示规格，唯一局部算术前提是运算器 ready 时的正确结果；
+   该前提由前两项实际运算器定理、接入证明及八组精确端口/符号/结果选择查询解除。
+   证明 MEM/WB 到实际 RVFI 的结果、x0 源值与目的规则、寄存器编码、PC+4、
+   零访存掩码及无访存故障。M 的取指故障包经真实适配器输出 insn=0，不混入正常退休。
+5. `m_contract_bind.py` 从实际规格 SMT 展开纯函数定义并按八种 opcode 实例化，
+   核对输入叶子及位宽，将上述具体乘除结果与 `m_isa_contract.sv` 对齐。
+   该规格不进入生产 filelist。`m_isa_boundary.py` 对照固定版本的八个原 RVFI
+   指令模型，无输入假设通过；只使用已审计的 DIV/REM signed 表达式修正，无 ALTOPS。
+6. `m_stock_boundary.py` 直接编译原 `rvfi_insn_check.sv` 及同一指令模型，保留所有断言。
+   精确 SMT 查询确认规格与结果契约使用相同的 x0 处理后操作数，再检查已证明的规格
+   元组和退休元组满足原 checker 的全部断言。所有正向前提要求可满足，错误结果必须拒收。
 
-`m_extension_compose.py` 检查候选整数/位向量代数引理，包括修正行求和消去、
-Booth 数字和乘积恒等式、SRT 修正商的范围及低 32 位截断、反归一化与符号恢复。
-每项引理同时要求前提可满足；负向检查必须有反例。它重新审计已有 RTL 分层
-证明，但字符串片段核对只是辅助检查，不能代替完整的语义连接证书，因此结果
-明确为 `LEMMAS_PASS`、`full_core_m_closed=false`，不计入整核 M 闭合。
+`m_extension_close.py` 按上述依赖重新验收，绑定源、配置、实际模型及报告摘要。
+各层包括原始 BTOR 覆盖/反例回放、算术系数/周期/结果错误对照；`m_retirement.py`
+移除局部算术定理后必须得到反例，避免将空证明当成闭合。
 
-M 扩展尚待完成：实际位向量到整数关系的全部前提连接、Booth 跨流水级/SRT
-短路径与最终修正的事务组合，以及实际退休输出到上述 RVFI 结果契约的连接。
-这三部分通过并审计后才能接受完整组合证明。八条原整核 M BMC 的 TIMEOUT
-记录保留；统一开发验收仍将端到端乘除结果证明列为未完成。
+覆盖所有 32 位操作数、八种操作、除零、最小负数除 −1、输出背压和复位中止。
+核外只要求合法的单笔未完成事务握手；响应数据、错误、等待、中断及后续复位任意。
+没有总线公平性假设，因此不承诺无限等待的外部存储器最终响应。
+
+八项原整核直接 BMC 的 TIMEOUT 记录保持原状态；RVFI 审计另添加
+`COMPOSITIONAL_UNBOUNDED_PASS` 证据。当前基础 RVFI 指令义务为 70/70，
+其中 62 项直接 BMC、8 项完整组合证明；覆盖 70/70、一致性 9/9。
+逐 CSR 退休形式任务、完整特权认证、全指令整核归纳及物理签核不属于本次 M 闭合。
 
 ## 寄存器数据流与 RVFI 寄存器一致性
 
