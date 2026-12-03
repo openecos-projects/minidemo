@@ -1,0 +1,15 @@
+{
+  "source_project": "ECOS_SoC2609",
+  "files": {
+    "rtl/apb4_i2c.sv": "new_ip/i2c/rtl/apb4_i2c.sv",
+    "rtl/i2c_master_bit_ctrl.sv": "new_ip/i2c/rtl/i2c_master_bit_ctrl.sv",
+    "rtl/i2c_master_byte_ctrl.sv": "new_ip/i2c/rtl/i2c_master_byte_ctrl.sv",
+    "rtl/i2c_define.svh": "new_ip/i2c/rtl/i2c_define.svh",
+    "common/apb4_if.svh": "new_ip/common/rtl/interface/apb4_if.svh",
+    "common/config.svh": "new_ip/common/rtl/config.svh",
+    "common/register.sv": "new_ip/common/rtl/utils/register.sv",
+    "model/at24cxxx.sv": "new_ip/i2c/model/at24cxxx.sv",
+    "LICENSE": "new_ip/i2c/LICENSE",
+    "common/LICENSE": "new_ip/common/LICENSE"
+  }
+}

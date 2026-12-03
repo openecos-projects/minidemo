@@ -1,0 +1,4 @@
+# Preserve upstream bytes so provenance hashes survive Git newline settings.
+ip/i2c/vendor/** -text
+# The unmodified AT24 vendor model uses CRLF and inherited trailing spaces.
+ip/i2c/vendor/model/at24cxxx.sv -whitespace
