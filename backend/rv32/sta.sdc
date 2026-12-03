@@ -36,8 +36,8 @@ set_input_delay  0.50 -max -clock SYS [get_ports reset]
 set_input_delay  0.10 -min -clock SYS [get_ports reset]
 set_input_delay  0.00 -max -clock SYS [get_ports uart_rx]
 set_input_delay  0.00 -min -clock SYS [get_ports uart_rx]
-set_output_delay 0.50 -max -clock SYS [get_ports {uart_tx fault}]
-set_output_delay 0.00 -min -clock SYS [get_ports {uart_tx fault}]
+set_output_delay 0.50 -max -clock SYS [get_ports {uart_tx fault i2c_scl_release i2c_sda_release}]
+set_output_delay 0.00 -min -clock SYS [get_ports {uart_tx fault i2c_scl_release i2c_sda_release}]
 
 # Fixed device/board budget: Flash tCLQV <=7 ns plus 1.1 ns board allowance.
 # Do not reduce this budget when increasing SYS/SPI frequency.
@@ -47,8 +47,8 @@ set_input_delay -0.10 -min -clock SPI_SCK -clock_fall [get_ports spi_miso]
 set_output_delay  5.10 -max -clock SPI_SCK [get_ports {spi_mosi spi_cs_n}]
 set_output_delay -5.10 -min -clock SPI_SCK [get_ports {spi_mosi spi_cs_n}]
 
-set_input_transition 0.10 [get_ports {reset uart_rx spi_miso}]
-set_load 0.05 [get_ports {uart_tx fault spi_sck spi_mosi spi_cs_n}]
+set_input_transition 0.10 [get_ports {reset uart_rx spi_miso i2c_scl_i i2c_sda_i}]
+set_load 0.05 [get_ports {uart_tx fault spi_sck spi_mosi spi_cs_n i2c_scl_release i2c_sda_release}]
 set_max_transition 0.75 [current_design]
 set_max_fanout 16 [current_design]
 # spi_sck is a generated-clock output, not a data output: no output_delay.
@@ -78,3 +78,8 @@ set_propagated_clock [all_clocks]
 set_case_analysis 0 [get_pins -hierarchical */MARE]
 set_case_analysis 0 [get_pins -hierarchical {*/MAR[0] */MAR[1] */MAR[2]}]
 set_case_analysis 1 [get_pins -hierarchical {*/MAR[3]}]
+
+# I2C open-drain feedback reaches only the first stage of two-flop synchronizers.
+set_input_delay 0 -max -clock SYS [get_ports {i2c_scl_i i2c_sda_i}]
+set_input_delay 0 -min -clock SYS [get_ports {i2c_scl_i i2c_sda_i}]
+set_false_path -from [get_ports {i2c_scl_i i2c_sda_i}]

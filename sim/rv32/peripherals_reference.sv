@@ -14,13 +14,15 @@ module rv32_peripherals (
     input logic uart_rx,
     output logic uart_tx,uart_irq,timer_irq,software_irq,
     output logic spi_cs_n,spi_sck,spi_mosi,
-    input logic spi_miso
+    input logic spi_miso,
+    input logic i2c_scl_i,i2c_sda_i,
+    output logic i2c_scl_release,i2c_sda_release,i2c_irq
 );
     typedef enum logic [1:0] {IDLE,SETUP,ACCESS,RESPONSE} state_t;
     state_t state;
     logic [31:0] address,write_data;
     logic [3:0] strobes;
-    logic write_access,uart_select,flash_select,timer_select;
+    logic write_access,uart_select,flash_select,timer_select,i2c_select;
     logic [63:0] mtime,mtimecmp;
     logic msip;
     wire [3:0] enables=req_write ? req_wstrb : req_rmask;
@@ -35,14 +37,18 @@ module rv32_peripherals (
     end
     wire byte_access=enables==1 || enables==2 || enables==4 || enables==8;
     wire uart_request=!req_fetch && req_addr[31:3]==29'h02000000 && byte_access;
+    // Aligned 32-bit accesses only; preserve the IP's 64-byte register aliases.
+    wire i2c_request=!req_fetch && req_addr[31:6]==26'h0400040 &&
+                     req_addr[1:0]==0 && enables==4'hf;
     wire flash_request=req_addr[31:24]==8'h30 && !req_write;
     wire timer_request=!req_fetch && req_addr[31:12]==20'h02000 && enables==4'hf &&
                        (req_addr[11:0]==0 || req_addr[11:0]==4 || req_addr[11:0]==8 ||
                         req_addr[11:0]==12 || req_addr[11:0]==16);
     wire active=state==SETUP || state==ACCESS;
     wire penable=state==ACCESS;
-    wire uart_ready,flash_ready,flash_error,unused_flash_irq;
-    wire [31:0] uart_data,flash_data;
+    wire uart_ready,flash_ready,flash_error,unused_flash_irq,i2c_ready,i2c_error;
+    wire unused_i2c_scl,unused_i2c_sda;
+    wire [31:0] uart_data,flash_data,i2c_data;
     wire [1:0] flash_cs;
     wire unused_cs=flash_cs[1];
     assign spi_cs_n=flash_cs[0];
@@ -62,10 +68,19 @@ module rv32_peripherals (
         .spi_clk(spi_sck),.spi_cs(flash_cs),.spi_mosi(spi_mosi),.spi_miso(spi_miso),
         .spi_irq_out(unused_flash_irq)
     );
+    ecos_i2c i2c (
+        .apb4_pclk(clk),.apb4_presetn(!reset),.apb4_paddr(address),
+        .apb4_pwdata(write_data),.apb4_pstrb(strobes),.apb4_pprot(3'b000),
+        .apb4_psel(active && i2c_select),.apb4_penable(penable),.apb4_pwrite(write_access),
+        .apb4_pready(i2c_ready),.apb4_prdata(i2c_data),.apb4_pslverr(i2c_error),
+        .i2c_scl_i(i2c_scl_i),.i2c_sda_i(i2c_sda_i),
+        .i2c_scl_o(unused_i2c_scl),.i2c_sda_o(unused_i2c_sda),
+        .i2c_scl_dir_o(i2c_scl_release),.i2c_sda_dir_o(i2c_sda_release),.i2c_irq_o(i2c_irq)
+    );
     always_ff @(posedge clk) begin
         if(reset) begin
             state<=IDLE;address<=0;write_data<=0;strobes<=0;write_access<=0;
-            uart_select<=0;flash_select<=0;timer_select<=0;rsp_rdata<=0;rsp_error<=0;
+            uart_select<=0;flash_select<=0;timer_select<=0;i2c_select<=0;rsp_rdata<=0;rsp_error<=0;
             mtime<=0;mtimecmp<=64'hffffffffffffffff;msip<=0;
         end else begin
             mtime<=mtime+1;
@@ -73,16 +88,16 @@ module rv32_peripherals (
                 IDLE:if(req_valid)begin
                     address<=uart_request ? {req_addr[31:2],lane} : req_addr;
                     write_data<=req_wdata;write_access<=req_write;strobes<=req_wstrb;
-                    uart_select<=uart_request;flash_select<=flash_request;timer_select<=timer_request;
+                    uart_select<=uart_request;flash_select<=flash_request;timer_select<=timer_request;i2c_select<=i2c_request;
                     rsp_error<=0;
-                    if(uart_request || flash_request || timer_request)state<=SETUP;
+                    if(uart_request || flash_request || timer_request || i2c_request)state<=SETUP;
                     else begin state<=RESPONSE;rsp_error<=1;rsp_rdata<=0;end
                 end
                 SETUP:state<=ACCESS;
-                ACCESS:if((uart_select && uart_ready) || (flash_select && flash_ready) || timer_select)begin
+                ACCESS:if((uart_select && uart_ready) || (flash_select && flash_ready) || timer_select || (i2c_select && i2c_ready))begin
                     state<=RESPONSE;
-                    rsp_rdata<=uart_select ? uart_data : flash_data;
-                    rsp_error<=flash_select && flash_error;
+                    rsp_rdata<=uart_select ? uart_data : (i2c_select ? i2c_data : flash_data);
+                    rsp_error<=(flash_select && flash_error) || (i2c_select && i2c_error);
                     if(timer_select)begin
                         case(address[4:2])
                             0:begin rsp_rdata<=mtime[31:0];if(write_access)mtime[31:0]<=write_data;end

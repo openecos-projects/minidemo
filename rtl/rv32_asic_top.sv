@@ -4,8 +4,10 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
     input wire clk, reset, uart_rx,
     output wire uart_tx, spi_cs_n, spi_sck, spi_mosi,
     input wire spi_miso,
+    inout wire i2c_scl,i2c_sda,
     output wire fault
 );
+    wire core_i2c_scl,core_i2c_sda,core_i2c_scl_release,core_i2c_sda_release;
     wire core_clk, pad_reset, core_uart_rx, core_spi_miso;
     wire core_uart_tx, core_spi_cs_n, core_spi_sck, core_spi_mosi, core_fault;
     // Input pads use a bidirectional library macro with OE tied low.
@@ -33,6 +35,13 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
     tc_io_tri_pad u_fault_pad
         (.pad(fault), .c2p(core_fault), .c2p_en(1'b1), .p2c());
 
+    // Open-drain pads must keep the receiver enabled while driving low.
+    // External board pull-ups are required; only zero or high impedance is driven.
+    ecos_i2c_pad u_i2c_scl_pad
+        (.pad(i2c_scl),.release_line(core_i2c_scl_release),.sense(core_i2c_scl));
+    ecos_i2c_pad u_i2c_sda_pad
+        (.pad(i2c_sda),.release_line(core_i2c_sda_release),.sense(core_i2c_sda));
+
     // Capture asynchronous assertion; release after two SYS rising edges.
     // Keep SYS running throughout reset so spi_fast can stop SCK safely.
     (* async_reg = "true", keep = 1 *) reg [1:0] reset_sync;
@@ -45,6 +54,8 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
         .clk(core_clk), .reset(reset_sync[1]),
         .uart_rx(core_uart_rx), .uart_tx(core_uart_tx),
         .spi_cs_n(core_spi_cs_n), .spi_sck(core_spi_sck),
-        .spi_mosi(core_spi_mosi), .spi_miso(core_spi_miso), .fault(core_fault)
+        .spi_mosi(core_spi_mosi), .spi_miso(core_spi_miso), .fault(core_fault),
+        .i2c_scl_i(core_i2c_scl),.i2c_sda_i(core_i2c_sda),
+        .i2c_scl_release(core_i2c_scl_release),.i2c_sda_release(core_i2c_sda_release)
     );
 endmodule

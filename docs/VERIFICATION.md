@@ -4,6 +4,14 @@
 `python3 sim/rv32/acceptance.py`，仅在所有关联证据与输入摘要匹配时接受。
 开发部分结果选项不能作为发布验收。
 
+## 当前 I²C 接入验收
+
+当前 RV32 SoC 新增 I²C 和两个开漏 IO；专项入口为
+`python3 sim/rv32/i2c_acceptance.py`，内容见 [I²C 接入](I2C_INTEGRATION.md)。
+该入口核对原版/优化版等价、独立模型、负向测试、网表、四态 IO、MMIO、
+外设控制证明、整机及多角 STA。CPU RTL 未变，本轮不重新声称完成历史 CPU 全证明链。
+后面的硬件基线和仓库整理记录对应各自版本。
+
 ## 已验收硬件基线
 
 v0.1.0-rv32imc-dev 对应的原始开发验收为 PASS_DEVELOPMENT。此次 Git 与配置整理

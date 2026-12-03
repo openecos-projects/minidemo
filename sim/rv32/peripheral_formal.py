@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prove timer and bus behavior against the unsegmented reference peripheral.
 
-UART/Flash RTL is unchanged. Its identical instance connections are checked,
+UART/Flash/I2C RTL is unchanged. Its identical instance connections are checked,
 then return values are replaced by shared unconstrained signals. Every signal
 sent to these instances is asserted equal, so no peripheral response or wait
 pattern is excluded by this abstraction.
@@ -30,31 +30,34 @@ def main():
         source=path.read_text()
         assert source.count('module rv32_peripherals (')==1
         source=source.replace('module rv32_peripherals (','module periph_'+name+''' (
-    input wire [31:0] oracle_uart_data,oracle_flash_data,
-    input wire oracle_uart_ready,oracle_flash_ready,oracle_flash_error,
-    output wire [74:0] observed_controls,
-    output wire [132:0] observed_state,
+    input wire [31:0] oracle_uart_data,oracle_flash_data,oracle_i2c_data,
+    input wire oracle_uart_ready,oracle_flash_ready,oracle_flash_error,oracle_i2c_ready,oracle_i2c_error,
+    output wire [75:0] observed_controls,
+    output wire [133:0] observed_state,
 ''')
         start=source.index('    uart_opt_uart_apb_irq uart (');end=source.index('    always_ff @(posedge clk)',start)
         instances.append(source[start:end])
         replacement='''
     assign uart_data=oracle_uart_data;assign flash_data=oracle_flash_data;
     assign uart_ready=oracle_uart_ready;assign flash_ready=oracle_flash_ready;
-    assign flash_error=oracle_flash_error;
+    assign flash_error=oracle_flash_error;assign i2c_error=oracle_i2c_error;
+    assign i2c_data=oracle_i2c_data;assign i2c_ready=oracle_i2c_ready;
+    assign i2c_scl_release=1;assign i2c_sda_release=1;assign i2c_irq=0;
+    assign unused_i2c_scl=0;assign unused_i2c_sda=0;
     assign uart_tx=0;assign uart_irq=0;assign spi_sck=0;assign spi_mosi=0;
     assign flash_cs=0;assign unused_flash_irq=0;
-    assign observed_controls={active,penable,uart_select,flash_select,write_access,strobes,address,write_data,2'b0};
-    assign observed_state={mtime,mtimecmp,state,msip,timer_select,rsp_error};
+    assign observed_controls={active,penable,uart_select,flash_select,i2c_select,write_access,strobes,address,write_data,2'b0};
+    assign observed_state={mtime,mtimecmp,state,msip,timer_select,i2c_select,rsp_error};
 '''
         (OUT/(name+'.sv')).write_text(source[:start]+replacement+source[end:])
-    assert instances[0]==instances[1],'UART/Flash instances or their connections changed'
+    assert instances[0]==instances[1],'UART/Flash/I2C instances or their connections changed'
     harness='''module peripheral_formal(input clk);
-(* anyseq *) reg reset,req_valid,req_write,req_fetch,rsp_ready,uart_rx,spi_miso;
-(* anyseq *) reg [31:0] req_addr,req_wdata,oracle_uart_data,oracle_flash_data;
+(* anyseq *) reg reset,req_valid,req_write,req_fetch,rsp_ready,uart_rx,spi_miso,i2c_scl_i,i2c_sda_i;
+(* anyseq *) reg [31:0] req_addr,req_wdata,oracle_uart_data,oracle_flash_data,oracle_i2c_data;
 (* anyseq *) reg [3:0] req_wstrb,req_rmask;
-(* anyseq *) reg oracle_uart_ready,oracle_flash_ready,oracle_flash_error;
-wire [1:0] req_ready,rsp_valid,rsp_error,uart_tx,uart_irq,timer_irq,software_irq,spi_cs_n,spi_sck,spi_mosi;
-wire [31:0] rsp_rdata[2];wire [74:0] observed_controls[2];wire [132:0] observed_state[2];
+(* anyseq *) reg oracle_uart_ready,oracle_flash_ready,oracle_flash_error,oracle_i2c_ready,oracle_i2c_error;
+wire [1:0] req_ready,rsp_valid,rsp_error,uart_tx,uart_irq,timer_irq,software_irq,spi_cs_n,spi_sck,spi_mosi,i2c_scl_release,i2c_sda_release,i2c_irq;
+wire [31:0] rsp_rdata[2];wire [75:0] observed_controls[2];wire [133:0] observed_state[2];
 reg initialized=0;
 always @(posedge clk)begin
  initialized<=1;if(!initialized)assume(reset);
@@ -71,8 +74,8 @@ always @(posedge clk)begin
  end
 end
 '''
-    inputs=['clk','reset','req_valid','req_addr','req_wdata','req_write','req_fetch','req_wstrb','req_rmask','rsp_ready','uart_rx','spi_miso','oracle_uart_data','oracle_flash_data','oracle_uart_ready','oracle_flash_ready','oracle_flash_error']
-    outputs=['req_ready','rsp_valid','rsp_error','uart_tx','uart_irq','timer_irq','software_irq','spi_cs_n','spi_sck','spi_mosi','rsp_rdata','observed_controls','observed_state']
+    inputs=['clk','reset','req_valid','req_addr','req_wdata','req_write','req_fetch','req_wstrb','req_rmask','rsp_ready','uart_rx','spi_miso','i2c_scl_i','i2c_sda_i','oracle_i2c_data','oracle_i2c_ready','oracle_i2c_error','oracle_uart_data','oracle_flash_data','oracle_uart_ready','oracle_flash_ready','oracle_flash_error']
+    outputs=['req_ready','rsp_valid','rsp_error','uart_tx','uart_irq','timer_irq','software_irq','spi_cs_n','spi_sck','spi_mosi','i2c_scl_release','i2c_sda_release','i2c_irq','rsp_rdata','observed_controls','observed_state']
     for i,name in enumerate(['reference','actual']):
         harness+=f'periph_{name} u{i}('+','.join([f'.{p}({p})' for p in inputs]+[f'.{p}({p}[{i}])' for p in outputs])+');\n'
     (OUT/'harness.sv').write_text(harness+'endmodule\n')

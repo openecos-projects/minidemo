@@ -1,7 +1,7 @@
 # minidemo
 
 一个从简单总线 SoC 演进而来的可复用 RISC-V 处理器与 SoC 工程。当前主线实现
-**RV32IMC + Zicsr + Zifencei、M 模式、64 KiB CX55 SRAM、UART、SPI Flash 启动与机器中断**，
+**RV32IMC + Zicsr + Zifencei、M 模式、64 KiB CX55 SRAM、UART、I²C、SPI Flash 启动与机器中断**，
 提供 Verilator/Icarus 仿真、Spike/Sail 对照、分层形式验证和 Yosys/OpenSTA 评估流程。
 
 主线面向可复现的 RTL 开发与后端交接。已有功能、证明和预布局时序结果不等于
@@ -16,7 +16,7 @@
 git clone git@github.com:openecos-projects/minidemo.git
 cd minidemo
 
-# RV32 SoC：Flash 启动、SRAM、乘除、UART 与中断自检
+# RV32 SoC：Flash 启动、SRAM、乘除、UART、I²C 与中断自检
 make rv32-test
 make rv32-lint
 
@@ -42,7 +42,8 @@ make rv32-vendor-test rv32-chip-test
 | UART | APB、16550 寄存器、16 字节 TX/RX FIFO、中断 | [UART](ip/uart/README.md) |
 | Flash 启动 | 单线 SPI、0x0B 连续映射只读，无 cache | [spi_fast](ip/spi_fast/README.md) |
 | 通用 Flash IP | 可复用命令/映射接口，编程、擦除、配置 | [spi_flash](ip/spi_flash/README.md) |
-| IO | 九个 N55 信号 IO、复位同步释放 | [后端交接](docs/RV32_HANDOFF.md) |
+| I²C | APB、读写/重复起始、延展、仲裁检测、中断、原生开漏 IO | [I²C](ip/i2c/README.md) |
+| IO | 十一个 N55 信号 IO、复位同步释放 | [后端交接](docs/RV32_HANDOFF.md) |
 
 RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接入主线 SoC。
 
@@ -51,7 +52,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 | 路径 | 用途 |
 |---|---|
 | `ip/rv32_core/` | 处理器 RTL、接口契约、单元/差分/形式验证 |
-| `ip/uart/`、`ip/spi_fast/`、`ip/spi_flash/`、`ip/sram/` | 可复用 IP 与专项验证 |
+| `ip/uart/`、`ip/spi_fast/`、`ip/spi_flash/`、`ip/i2c/`、`ip/sram/` | 可复用 IP 与专项验证 |
 | `rtl/` | 总线、外设集成、SoC/IO 顶层及 filelist |
 | `sw/rv32/`、`sim/rv32/` | 主线固件与集成验证 |
 | `lib/`、`sim/vendor/`、`rtl/vendor/` | 原厂宏、仿真模型和来源/哈希说明 |
@@ -76,6 +77,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 
 - [版本沿革](docs/VERSIONS.md)：标签、功能阶段和历史版本复现。
 - [环境配置](docs/SETUP.md)：工具、PDK、离线依赖与机器设置。
+- [I²C 接入](docs/I2C_INTEGRATION.md)：接口、严格验收和 CX55 评估。
 - [验证说明](docs/VERIFICATION.md)：测试入口、证据和形式边界。
 - [开发交接](docs/RV32_HANDOFF.md)：推荐配置、时序与流片前依赖。
 - [Git 维护](docs/GIT_WORKFLOW.md)：功能分支、发布和迁移后的同步。

@@ -42,7 +42,7 @@ def repair(original, stages=7, fanout=8, resize=None, hold=None):
 
     # Isolate package-equivalent loads from internal nets, including SCK. STA
     # propagates the actual SCK buffer delay into the related external clock.
-    for port in ['uart_tx','fault','spi_mosi','spi_cs_n','spi_sck']:
+    for port in ['uart_tx','fault','spi_mosi','spi_cs_n','spi_sck','i2c_scl_release','i2c_sda_release']:
         dst=mod['ports'][port]['bits'][0]
         internal=nextbit;nextbit+=1;aliases[internal]=dst
         nets['internal_'+port]={'hide_name':0,'bits':[internal],'attributes':{}}

@@ -32,6 +32,10 @@ def main():
             assert c['connections']['MARE']==['0'] and c['connections']['MAR']==['0','0','0','1']
             for pin in ['MARE',*[f'MAR[{i}]' for i in range(4)]]:approved[name+'/'+pin]='constant SRAM margin control'
     # The asynchronous reset exception stops at the reset synchronizer set pins.
+    for line in ('scl','sda'):
+        name=f'u_soc.i2c_{line}_meta'
+        assert model['cells'][name]['connections']['D']==model['netnames'][f'core_i2c_{line}']['bits']
+        approved[name+'/D']='first asynchronous I2C synchronizer'
     reset_net=model['netnames']['pad_reset']['bits'][0]
     assert sum(c['type'].startswith('INV') and c['connections'].get('A')==[reset_net] for c in model['cells'].values())==2
     rows=[]

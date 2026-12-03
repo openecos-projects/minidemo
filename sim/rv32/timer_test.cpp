@@ -74,7 +74,7 @@ struct Bench {
         while(phase!=IDLE){dut.rsp_ready=(rng()%3)!=0;tick();}
     }
     void run() {
-        dut.reset=1;dut.uart_rx=1;dut.spi_miso=0;dut.req_valid=0;dut.rsp_ready=0;
+        dut.reset=1;dut.i2c_scl_i=1;dut.i2c_sda_i=1;dut.uart_rx=1;dut.spi_miso=0;dut.req_valid=0;dut.rsp_ready=0;
         // The first edge initializes synchronous state before observing IRQs.
         dut.clk=0;dut.eval();dut.clk=1;dut.eval();++cycles;
         tick();dut.reset=0;

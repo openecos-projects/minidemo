@@ -152,3 +152,9 @@ clean:
 
 include sim/asic/Makefile
 include sim/rv32/Makefile
+
+.PHONY: i2c-test i2c-acceptance
+i2c-test:
+	$(MAKE) -C ip/i2c test
+i2c-acceptance:
+	$(MAKE) -C ip/i2c acceptance

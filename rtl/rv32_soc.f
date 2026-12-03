@@ -1,5 +1,6 @@
 +incdir+rtl/include
 +incdir+ip/uart/rtl
++incdir+ip/i2c/rtl
 -f rtl/rv32_core.f
 ip/sram/rtl/cx55_sram.sv
 ip/spi_fast/rtl/spi_flash.v
@@ -11,6 +12,9 @@ ip/uart/rtl/uart_sync_flops.v
 ip/uart/rtl/uart_tfifo.v
 ip/uart/rtl/uart_transmitter.v
 ip/uart/rtl/uart_apb_irq.v
+ip/i2c/rtl/ecos_i2c_bit.sv
+ip/i2c/rtl/ecos_i2c_byte.sv
+ip/i2c/rtl/ecos_i2c.sv
 rtl/rv32_bus_arb.sv
 rtl/rv32_mtime.sv
 rtl/rv32_peripherals.sv

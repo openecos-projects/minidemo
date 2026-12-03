@@ -83,3 +83,12 @@ set_propagated_clock [all_clocks]
 set_case_analysis 0 [get_pins -hierarchical */MARE]
 set_case_analysis 0 [get_pins -hierarchical {*/MAR[0] */MAR[1] */MAR[2]}]
 set_case_analysis 1 [get_pins -hierarchical {*/MAR[3]}]
+
+# Native open-drain I2C: data control stays timed; pad input is asynchronous.
+set_input_delay 0 -max -clock SYS [get_ports {i2c_scl i2c_sda}]
+set_input_delay 0 -min -clock SYS [get_ports {i2c_scl i2c_sda}]
+set_false_path -from [get_ports {i2c_scl i2c_sda}]
+set_output_delay 0.5 -max -clock SYS [get_ports {i2c_scl i2c_sda}]
+set_output_delay 0.0 -min -clock SYS [get_ports {i2c_scl i2c_sda}]
+set_input_transition 0.1 [get_ports {i2c_scl i2c_sda}]
+set_load 5.0 [get_ports {i2c_scl i2c_sda}]
