@@ -38,6 +38,7 @@ SRAM/IO 仿真模型需单独加载，不能作为综合 RTL。
 当前后端输入和签核边界见 [RV32 后端交接](backend/rv32/README.md)。
 设计配置、严格验收入口、推荐主频及外部签核依赖集中在
 [RV32 开发交接](docs/RV32_HANDOFF.md)。
+上传开发历史、维护分支和发布标签见 [Git 维护流程](docs/GIT_WORKFLOW.md)。
 RV32 整机固件以 `-march=rv32imc` 编译，在 SRAM 中执行，包含八条 M 指令的
 独立预期值检查、除零/溢出边界、CRC、外设和中断；RTL 与网表使用同一镜像。
 
