@@ -49,7 +49,7 @@ def main():
     mapped=report('mapped_equivalence/results.json')
     assert mapped['netlist_sha256']==sha(ROOT/'build/i2c/eval/optimized_closed/mapped.v')
     assert mapped['lib_sha256']==sha(std_lib_dir()/'ics55_LLSC_H7CR_typ_tt_1p2_25_nldm.lib')
-    for name in ['vendor']:
+    for name in ['vendor','pads','mmio']:
         d=report(name+'/results.json');assert d['result']=='PASS'
         if name=='vendor':assert len(d['rows'])==2 and all('I2C_VENDOR_PASS bytes=8' in r for r in d['rows'])
         else:
@@ -69,7 +69,7 @@ def main():
     for row in sweep['views']:
         p=ROOT/row['config'];assert sha(p)==row['config_sha256'] and sha(p.with_suffix('.log'))==row['log_sha256']
     result=dict(status='PASS_I2C',reports=reports,ppa=ppa,rtl_gate_result=results[0],validator_sha256=sha(Path(__file__)),
-        scope='Original sequential equivalence, independent pin protocol and digital timing checks, mapped equivalence/function, seven-corner pre-layout STA; SoC MMIO and pads are added at integration.',
+        scope='Original sequential equivalence, independent pin protocol and digital timing checks, mapped equivalence/function, MMIO, native OD pads, seven-corner pre-layout STA.',
         exclusions=['full multi-controller interoperability certification','analog RC/electrical signoff','standard-cell/interconnect SDF','physical CTS/SPEF/OCV'])
     (ROOT/'build/i2c/acceptance.json').write_text(json.dumps(result,indent=2)+'\n')
     print('I2C_ACCEPTANCE_PASS',json.dumps(ppa))

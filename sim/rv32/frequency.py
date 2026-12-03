@@ -42,7 +42,7 @@ def main():
     assert all(0<=d<=20000 for d in args.delays)
     OUT.mkdir(parents=True,exist_ok=True)
     inputs=[Path(__file__).resolve(),ROOT/'sim/rv32/Makefile',ROOT/'Makefile',ROOT/'sw/rv32/main.c',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/link.ld',
-            ROOT/'sim/rv32/main.cpp',ROOT/'sim/spi_flash_model.h',ROOT/'sim/rv32/muldiv_vectors.py']
+            ROOT/'sim/rv32/main.cpp',ROOT/'sim/spi_flash_model.h',ROOT/'sim/rv32/muldiv_vectors.py',ROOT/'ip/i2c/sim/i2c_bus.h',ROOT/'ip/i2c/rtl/i2c_define.svh',ROOT/'sim/rv32/chip_test_top.sv']
     def filelist(path):
         inputs.append(path)
         for line in path.read_text().splitlines():
@@ -53,7 +53,7 @@ def main():
     inputs += [ROOT/'ip/sram/sim/cx55_sram_model.sv',ROOT/'sim/asic/pbmux_functional.v',ROOT/'rtl/include/soc_define.sv',ROOT/'ip/uart/rtl/uart_defines.v',
         ROOT/'lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports.v']
     inputs += list((ROOT/'sim').glob('*.vlt'))+list((ROOT/'sim/rv32').glob('*.vlt'))+[ROOT/'sim/asic/lint.vlt']
-    binaries={'rtl':BASE/'obj/Vrv32_soc','vendor':BASE/'vendor/Vrv32_soc','chip':BASE/'chip/Vrv32_asic_top','gate':BASE/'gate/obj/Vrv32_soc'}
+    binaries={'rtl':BASE/'obj/Vrv32_soc','vendor':BASE/'vendor/Vrv32_soc','chip':BASE/'chip/Vrv32_asic_test','gate':BASE/'gate/obj/Vrv32_soc'}
     for profile in args.profiles:
         (OUT/profile).mkdir(exist_ok=True)
         if profile!='gate':
@@ -61,10 +61,11 @@ def main():
             validate_binary(binaries[profile])
             inputs.append(binaries[profile].with_name(binaries[profile].name+'.manifest.json'))
         else:
-            prior=json.loads((BASE/'gate/results.json').read_text())
+            prior=json.loads((BASE/'gate/build_manifest.json').read_text())
             for name,digest in prior['sources'].items():assert sha(ROOT/name)==digest,name
             assert sha(BASE/'eval/soc.v')==prior['sta_manifest']['netlist_sha256']
-            inputs += [BASE/'gate/results.json',BASE/'gate/soc.v',BASE/'gate/cells.v']
+            assert sha(binaries['gate'])==prior['binary_sha256']
+            inputs += [BASE/'gate/build_manifest.json',BASE/'gate/soc.v',BASE/'gate/cells.v']
         inputs.append(binaries[profile])
     snapshots={str(p):sha(p) for p in inputs}
     compiler=cross_prefix() + 'gcc'

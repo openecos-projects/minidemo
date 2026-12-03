@@ -18,7 +18,7 @@
 ```sh
 make rv32-test rv32-lint rv32-vendor-test
 make rv32-chip-test
-
+make -C ip/i2c acceptance
 ```
 
 独立模块契约见各 IP README，处理器证明范围见 [形式验证](../ip/rv32_core/formal/README.md)

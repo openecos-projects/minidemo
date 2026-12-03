@@ -12,8 +12,10 @@
 
 原厂四态零延迟模型是 `vendor/icsIOA_N55_3P3.v`。其中 `pmos/nmos/rtran`
 不能由当前Verilator 5.034解析；Icarus验收直接编译原模型。Verilator使用
-`sim/asic/pbmux_functional.v`，它固定支持本工程的推挽、关闭上下拉和8mA配置。
+`sim/asic/pbmux_functional.v`，它支持本工程的推挽/原生开漏、关闭上下拉和8mA配置。
 适配器针对原模型进行了X/Z、输入/输出、CMOS/Schmitt四态逐例对照。
+RV32 I²C 使用 `rtl/i2c_pad.sv`，OD=1、OE=IE=1、CS=0，始终读回实际线路，
+上拉由板级提供。新增 256 组四态对照见 `ip/i2c/sim/pad.py`。
 
 综合读取 `tc_io.sv`，通过 N55 IO Liberty 链接 P65_1233_PBMUX；不能综合仿真模型，
 也不能使用 PDK_BEHAV 代替。与源模型配套的库文件为：

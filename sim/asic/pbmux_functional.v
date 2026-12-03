@@ -6,12 +6,14 @@ module P65_1233_PBMUX (
     inout wire A, PAD,
     input wire IE, CS, I, OE, OD, PU, PD, DS0, DS1
 );
-    bufif1 (PAD, I, OE);
+    // Native open-drain mode disables only the pull-up transistor.
+    bufif1 (PAD, I, OE & ~OD);
+    bufif1 (PAD, 1'b0, OE & OD & ~I);
     and (C, PAD, IE);
     always @* begin
-        if (OD !== 1'b0 || PU !== 1'b0 || PD !== 1'b0 ||
+        if ((OD !== 1'b0 && OD !== 1'b1) || PU !== 1'b0 || PD !== 1'b0 ||
             DS0 !== 1'b0 || DS1 !== 1'b1)
-            $fatal(1, "PBMUX adapter only supports OD/pulls off and 8mA drive");
+            $fatal(1, "PBMUX adapter requires a known OD mode, pulls off and 8mA drive");
         if (CS !== 1'b0 && CS !== 1'b1)
             $fatal(1, "PBMUX adapter requires a known CMOS/Schmitt input selection");
     end

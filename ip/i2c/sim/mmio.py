@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Exercise the actual SoC peripheral MMIO boundary with response backpressure."""
+import json,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'eval'))
+from common import ROOT,IP,sources,run,sha,tool
+out=ROOT/'build/i2c/mmio';out.mkdir(parents=True,exist_ok=True)
+rtl=sources('optimized')+sorted((ROOT/'ip/uart/rtl').glob('*.v'))+[ROOT/'ip/spi_fast/rtl/spi_flash.v',ROOT/'rtl/rv32_mtime.sv',ROOT/'rtl/rv32_peripherals.sv']
+inputs=rtl+[IP/'sim/mmio.cpp',IP/'sim/i2c_bus.h',IP/'rtl/i2c_define.svh']
+runner_inputs={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__).resolve(),IP/'eval/common.py']}
+before={str(p.relative_to(ROOT)):sha(p) for p in inputs}
+run([tool('verilator'),'--cc','--exe','--build','-j','4','--top-module','rv32_peripherals','--assert','--no-timing',
+    '--timescale-override','1ns/1ps','-Wno-fatal','-Irtl/include','-Iip/i2c/rtl','-Iip/uart/rtl',
+    '--Mdir',out/'obj','-CFLAGS','-std=c++17',*rtl,IP/'sim/mmio.cpp'],out/'build.log')
+log=run([out/'obj/Vrv32_peripherals'],out/'test.log');assert 'I2C_MMIO_PASS' in log
+assert before=={str(p.relative_to(ROOT)):sha(p) for p in inputs}
+(out/'results.json').write_text(json.dumps({'result':'PASS','sources':before,'runner_inputs':runner_inputs,'log':log},indent=2)+'\n');print(log)

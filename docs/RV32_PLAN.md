@@ -1,6 +1,6 @@
 # RV32 架构与后续开发
 
-当前实现为 RV32IMC_Zicsr_Zifencei、M 模式、五级顺序流水，配套 SRAM、UART、
+当前实现为 RV32IMC_Zicsr_Zifencei、M 模式、五级顺序流水，配套 SRAM、UART、I²C、
 SPI Flash 启动、机器定时器及中断。ISA 和接口契约见 [SPEC](../ip/rv32_core/SPEC.md)，
 验证方法见 [验证说明](VERIFICATION.md)，交付边界见 [开发交接](RV32_HANDOFF.md)。
 
@@ -11,6 +11,7 @@ SPI Flash 启动、机器定时器及中断。ISA 和接口契约见 [SPEC](../i
 | 0x30000000..0x30ffffff | SPI Flash 只读映射，复位启动入口 |
 | 0x80000000..0x8000ffff | 64 KiB SRAM，低/高 32 KiB 分别安排程序/数据 |
 | 0x10000000..0x10000007 | UART 字节寄存器 |
+| 0x10001000..0x1000103f | I²C 寄存器，仅支持对齐完整 32 位访问 |
 | 0x02000000..0x02000010 | mtime、mtimecmp 的低/高字及 msip，间隔 4 字节 |
 
 SRAM 使用 32 个 512×32 mux4 CX55 宏，字节 strobe 展开为按位写掩码。

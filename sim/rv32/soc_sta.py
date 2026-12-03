@@ -41,6 +41,10 @@ def main():
         if cell['type']==NAME:
             assert cell['connections']['MARE']==['0'] and cell['connections']['MAR']==['0','0','0','1']
             for pin in ['MARE',*[f'MAR[{i}]' for i in range(4)]]:approved[name+'/'+pin]='constant SRAM margin control'
+    for line in ('scl','sda'):
+        name=f'i2c_{line}_meta'
+        assert model['cells'][name]['connections']['D']==model['ports'][f'i2c_{line}_i']['bits']
+        approved[name+'/D']='first asynchronous I2C synchronizer input'
     rows=[]
     for corner,memcorner in PAIRS.items():
         for period in args.periods:

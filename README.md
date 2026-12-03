@@ -1,8 +1,8 @@
 # minidemo
 
 可综合的 RISC-V SoC：RV32IMC + Zicsr + Zifencei、M 模式、五级顺序流水、64 KiB CX55 SRAM、
-UART、SPI Flash 启动、机器定时器和软件中断。
-芯片信号顶层采用 N55 IO，包含 9 个信号 pad。功能、时序和物理检查分别验收。
+UART、SPI Flash 启动、机器定时器和软件中断。外设包括 I²C。
+芯片信号顶层采用 N55 IO，包含 11 个信号 pad。功能、时序和物理检查分别验收。
 
 ## 快速开始
 
@@ -33,6 +33,7 @@ filelist 路径相对仓库根目录。综合链接真实 SRAM/IO 库，功能�
 - [UART](ip/uart/README.md)
 - [Flash 启动](ip/spi_fast/README.md)
 - [通用 Flash IP](ip/spi_flash/README.md)
+- [I2C](ip/i2c/README.md)
 
 SoC 使用 `ip/spi_fast` 的连续映射读；`ip/spi_flash` 提供独立命令、编程、擦除和配置接口。
 简单核串口控制台使用 `make run`，`make hello` 输出 `hello ecos`，详见 [演示说明](docs/DEMO.md)。

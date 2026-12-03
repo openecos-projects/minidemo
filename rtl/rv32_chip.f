@@ -3,4 +3,5 @@
 +define+PDK_CX55
 -f rtl/rv32_soc.f
 lib/tc_io.sv
+rtl/i2c_pad.sv
 rtl/rv32_asic_top.sv

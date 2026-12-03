@@ -51,7 +51,7 @@ def main():
     (OUT/'abc.constr').write_text('set_driving_cell BUFX2H7R\nset_load 15\n')
     (OUT/'synth.ys').write_text('\n'.join([
         f'read_liberty -lib -ignore_miss_func {MTT}',
-        'read_verilog -sv -Irtl/include -Iip/uart/rtl '+' '.join(map(str,sources)),
+        'read_verilog -sv -Irtl/include -Iip/uart/rtl -Iip/i2c/rtl '+' '.join(map(str,sources)),
         'hierarchy -check -top rv32_soc','synth -top rv32_soc -flatten -noabc',
         'check -assert','select -assert-none t:$dlatch t:$adlatch t:$_DLATCH_*',
         f'dfflibmap -liberty {TT}',f'abc -liberty {TT} -D 10000 -constr {OUT/"abc.constr"}',
@@ -72,6 +72,16 @@ def main():
         owners=[n for n,c in cells.items() if c['type'].startswith('DFF') and c['connections'].get('Q')==net['bits']]
         assert len(owners)==1,(fragment,owners)
         cells[stable]=cells.pop(owners[0]);bindings[stable]=name
+    for line in ('scl','sda'):
+        fragment='i2c.u_i2c_master_byte_ctrl.u_i2c_master_bit_ctrl.r_c'+line.upper()
+        matches=[v for n,v in m['netnames'].items() if n.endswith(fragment)]
+        assert len(matches)==1,(fragment,matches)
+        for stage in range(2):
+            bit=matches[0]['bits'][stage]
+            owners=[n for n,c in cells.items() if c['type'].startswith('DFF') and c['connections'].get('Q')==[bit]]
+            assert len(owners)==1,owners
+            name=f'i2c_{line}_'+('meta' if stage==0 else 'sync')
+            cells[name]=cells.pop(owners[0]);bindings[name]=fragment+f'[{stage}]'
     (OUT/'bound.json').write_text(json.dumps(d))
     (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
     execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')

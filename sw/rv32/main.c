@@ -5,8 +5,9 @@
 #define UART_DLL 54
 #endif
 #define UART ((volatile uint8_t *)0x10000000u)
+#define I2C ((volatile uint32_t *)0x10001000u)
 #define TIMER ((volatile uint32_t *)0x02000000u)
-static volatile uint32_t timer_count,software_count,rx_count;
+static volatile uint32_t timer_count,software_count,rx_count,i2c_count,i2c_status;
 static volatile uint8_t rx_byte;
 static volatile uint32_t initialized=0x12345678;
 static uint32_t buffer[2048];
@@ -35,8 +36,36 @@ void trap_handler(uint32_t cause) {
     if(cause==0x80000007u) {TIMER[2]=0xffffffff;TIMER[3]=0xffffffff;++timer_count;}
     else if(cause==0x80000003u) {TIMER[4]=0;++software_count;}
     else if(cause==0x8000000bu) {
+        if(I2C[5]&1) {i2c_status=I2C[5];I2C[4]=1;++i2c_count;}
         while(UART[5]&1) {rx_byte=UART[0];++rx_count;}
     } else fail();
+}
+
+static uint32_t i2c_command(unsigned command) {
+    // Mask machine IRQ during publication to avoid a completion/read race.
+    __asm__ volatile("csrc mstatus,%0"::"r"(8):"memory");
+    i2c_count=0;I2C[4]=command;
+    __asm__ volatile("csrs mstatus,%0"::"r"(8):"memory");
+    unsigned timeout=1000000;
+    while(!i2c_count && --timeout) {}
+    if(!timeout || (i2c_status&0x20))fail();
+    return i2c_status;
+}
+static void i2c_send(unsigned byte,unsigned flags) {
+    I2C[2]=byte;
+    if(i2c_command(0x10|flags)&0x80)fail();
+}
+static void check_i2c(void) {
+    I2C[0]=0;I2C[1]=124;I2C[0]=0xc0;
+    i2c_send(0xa0,0x80);i2c_send(0x40,0);
+    for(unsigned i=0;i<16;++i)i2c_send((i*17+3)&255,i==15?0x40:0);
+    i2c_send(0xa0,0x80);i2c_send(0x40,0);i2c_send(0xa1,0x80);
+    for(unsigned i=0;i<16;++i) {
+        i2c_command(0x20|(i==15?0x48:0));
+        if(I2C[3]!=((i*17+3)&255))fail();
+    }
+    I2C[0]=0;I2C[4]=1;
+    puts_uart("I2C read/write and IRQ PASS\n");
 }
 
 static uint32_t crc32(const uint8_t *data,unsigned count) {
@@ -72,6 +101,7 @@ int main(void) {
     while(!timer_count){}
     if(software_count!=1 || timer_count!=1)fail();
     puts_uart("Timer and software IRQ PASS\n");
+    check_i2c();
     UART[1]=1;
     puts_uart("UART IRQ ready: q to quit\n");
     for(;;) {

@@ -1,12 +1,13 @@
 #ifdef ECOS_CHIP
-#include "Vrv32_asic_top.h"
-using Dut=Vrv32_asic_top;
+#include "Vrv32_asic_test.h"
+using Dut=Vrv32_asic_test;
 #else
 #include "Vrv32_soc.h"
 using Dut=Vrv32_soc;
 #endif
 #include "verilated.h"
 #include "../../sim/spi_flash_model.h"
+#include "../../ip/i2c/sim/i2c_bus.h"
 #include <cstdio>
 #include <stdexcept>
 #include <string>
@@ -45,12 +46,13 @@ int main(int argc,char**argv) {
         Dut dut{&context};
         SpiFlash flash(argv[1]);
         Uart uart(bit_cycles);
-        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
+        I2cBus i2c;i2c.stretch_every=5;i2c.stretch_ps=1800000;
+        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
         uint64_t send_start=0,done=0,first_uart_cycle=0;
         unsigned send_index=0;
         const char input[]={'Z','q'};
-        dut.uart_rx=1;dut.spi_miso=1;
+        dut.uart_rx=1;dut.spi_miso=1;dut.i2c_scl_i=1;dut.i2c_sda_i=1;
         // Establish an explicit reset edge while the clock is low.
         // Starting high alone need not trigger the chip reset synchronizer.
         dut.clk=0;dut.reset=0;dut.eval();
@@ -73,6 +75,8 @@ int main(int argc,char**argv) {
                 dut.clk=phase;
                 if(primed)dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();primed=true;
+                i2c.update(context.time(),dut.i2c_scl_release,dut.i2c_sda_release,dut.reset);
+                dut.i2c_scl_i=i2c.scl;dut.i2c_sda_i=i2c.sda;dut.eval();
                 dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();
 #ifdef ECOS_TIMED_SRAM
@@ -97,6 +101,10 @@ int main(int argc,char**argv) {
             if(uart.output==expected) {
                 if(!done)done=cycle;
                 if(cycle-done>12*bit_cycles) {
+                    if(i2c.starts<3 || !i2c.restarts || !i2c.stretches || i2c.transmitted.size()!=16)
+                        throw std::runtime_error("missing I2C integration coverage");
+                    for(unsigned i=0;i<16;++i)if(i2c.memory[0x40+i]!=uint8_t(i*17+3))
+                        throw std::runtime_error("I2C target scoreboard mismatch");
                     if(flash.first_address!=0 || flash.reads<100)throw std::runtime_error("missing external Flash boot");
                     std::printf("SOC_RV32_PASS cycles=%llu flash_words=%llu commands=%llu tclqv_ps=%llu half_period_ps=%llu uart_bit_cycles=%u first_uart_cycle=%llu\n",
                         (unsigned long long)cycle,(unsigned long long)flash.reads,(unsigned long long)flash.commands,(unsigned long long)tclqv,

@@ -9,6 +9,8 @@ test:
 	cd $(ROOT) && python3 ip/i2c/sim/run.py --fault 2
 	cd $(ROOT) && python3 ip/i2c/sim/run.py --fault 3
 	cd $(ROOT) && python3 ip/i2c/sim/vendor.py
+	cd $(ROOT) && python3 ip/i2c/sim/pad.py
+	cd $(ROOT) && python3 ip/i2c/sim/mmio.py
 formal:
 	cd $(ROOT) && python3 ip/i2c/formal/equivalence.py
 evaluate:

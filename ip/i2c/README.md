@@ -80,4 +80,4 @@ make -C ip/i2c acceptance
 
 产物位于 `build/i2c/`，不提交 Git。验收绑定目标 RTL、参考实现、模型、二进制、
 修复网表、Liberty、约束和日志摘要。验证范围见 [验收说明](VALIDATION.md)，
-SoC 接入及评估见 集成说明 (introduced with the corresponding integration)。
+SoC 接入及评估见 [集成说明](../../docs/I2C_INTEGRATION.md)。

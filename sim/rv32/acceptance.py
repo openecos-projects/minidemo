@@ -15,7 +15,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-incomplete-rvfi',action='store_true',help='report unfinished formal obligations without treating them as passes')
     args=parser.parse_args();reports={}
-    commands=[['ip/rv32_core/formal/fetch_audit.py'],['ip/rv32_core/formal/csr_audit.py'],['ip/rv32_core/formal/datapath_audit.py'],
+    commands=[['ip/i2c/sim/audit.py'],['ip/rv32_core/formal/fetch_audit.py'],['ip/rv32_core/formal/csr_audit.py'],['ip/rv32_core/formal/datapath_audit.py'],
               ['ip/rv32_core/formal/booth_audit.py'],
               ['ip/rv32_core/formal/srt_audit.py'],
               ['ip/rv32_core/formal/m_transport_audit.py'],
@@ -83,7 +83,7 @@ def main():
                      'build/rv32_core/register_flow_acceptance.json',
                      'build/rv32_core/imem_flow_acceptance.json',
                      'build/rv32_core/arithmetic_protocol_acceptance.json','build/rv32_soc/peripheral_acceptance.json',
-                     'build/rv32_soc/frequency/acceptance.json','build/spi_fast/acceptance.json']:
+                     'build/rv32_soc/frequency/acceptance.json','build/spi_fast/acceptance.json','build/i2c/acceptance.json']:
         report(relative)
     statistics={}
     for name,path in [('core','build/rv32_core/tuned/accepted/stats.json'),('soc','build/rv32_soc/eval/repaired_stats.json'),('chip','build/rv32_chip/eval/buffered_stats.json')]:
