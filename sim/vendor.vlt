@@ -1,0 +1,15 @@
+`verilator_config
+// Keep imported RTL byte-for-byte unchanged. Waive only reviewed legacy issues.
+// Functional simulation deliberately ignores the original #1/#Tp flop delays.
+lint_off -rule ASSIGNDLY -file "*rtl/vendor/old_ip/*"
+lint_off -rule DEFPARAM -file "*rtl/vendor/old_ip/uart/rtl/uart16550/uart_regs.v"
+lint_off -rule WIDTHEXPAND -file "*rtl/vendor/old_ip/spi/rtl/spi_flash.v"
+lint_off -rule WIDTHEXPAND -file "*rtl/vendor/old_ip/uart/rtl/uart16550/uart_regs.v"
+lint_off -rule WIDTHEXPAND -file "*rtl/vendor/old_ip/uart/rtl/uart16550/uart_transmitter.v"
+lint_off -rule CASEX -file "*rtl/vendor/old_ip/uart/rtl/uart16550/uart_transmitter.v"
+// Explicit sensitivity lists in the original combinational SPI FSM.
+lint_off -rule BLKSEQ -file "*rtl/vendor/old_ip/spi/rtl/spi_flash.v"
+lint_off -rule SYNCASYNCNET -file "*rtl/vendor/old_ip/spi/rtl/spi_flash.v"
+// CPU reset is synchronous; legacy peripherals use asynchronous reset. The
+// original SPI FSM also lists APB signals in an explicit sensitivity list.
+lint_off -rule SYNCASYNCNET -file "*rtl/minidemo.sv"
