@@ -1,6 +1,7 @@
 # 核内形式检查
 
-所有任务使用实际 RTL。协议任务不替换乘法结果或 SRT 数据通路，
+核内性质任务使用实际 RTL；下文的结果契约/RVFI 对照及代数引理单独标注。
+协议任务不替换乘法结果或 SRT 数据通路，
 也不假设操作数在请求接受后保持不变。使用本机 OSS CAD Suite 的 Yosys、
 SBY、ABC、Bitwuzla 和 BTORMC；产物只写入项目 `build/rv32_core`。
 
@@ -189,6 +190,42 @@ python3 ip/rv32_core/formal/m_transport_audit.py
 此证明连接真实运算器的输入与输出到架构退休记录，但目标不是直接计算
 `result == ISA(a,b)`。它与 Booth/SRT 数学证明共同用于后续组合验证，不能
 单独关闭八项整核 M 指令数学结果义务。
+
+## M 结果契约与组合证明边界
+
+```sh
+python3 ip/rv32_core/formal/m_isa_boundary.py
+python3 ip/rv32_core/formal/m_isa_boundary_audit.py
+python3 ip/rv32_core/formal/booth_conservation.py
+python3 ip/rv32_core/formal/m_extension_compose.py
+```
+
+`m_isa_contract.sv` 是数学规格，不进入生产 filelist，也没有替换原整核形式任务中的
+运算器。它将扩展后的 64 位乘积、无符号绝对值的商/余数、符号恢复及除零结果
+按八种 M 操作选择输出。`m_isa_boundary.py` 将其对照固定版本的八个 RVFI 指令
+模型；只使用原来明确记录的 DIV/REM signed 表达式修正，不定义 ALTOPS。
+五条断言检查合法性/异常、源和目的寄存器、PC+4、无访存掩码及结果（包括 x0）。
+每条指令对任意 32 位操作数、PC、寄存器编码通过无假设组合证明。24 份覆盖
+包含最小负数/−1、非零被除数/零和 x0，八种符号/半字/除零错误副本均由结果
+断言检出；所有原始 BTOR 见证回放通过。报告为 `m_isa_boundary_acceptance.json`。
+这里证明的是结果契约与指令规格的一致性，尚未证明实际运算器实现该契约。
+
+`booth_conservation.py` 读取已经通过 `booth_audit.py` 验收的实际 SMT 模型，
+从六层证明的真实断言提取 16 组压缩求和关系，并检查三条旁路为相同表达式。
+提取器要求断言无条件使能，严格检查 64 位加法、零扩展和信号别名；通过模
+2⁶⁴ 下精确系数相加建立各层求和保持。六个关闭断言使能的坏模型全部拒收。
+这项检查只连接组合层，不把流水寄存器两侧的不同周期视作同一个状态。
+
+`m_extension_compose.py` 检查候选整数/位向量代数引理，包括修正行求和消去、
+Booth 数字和乘积恒等式、SRT 修正商的范围及低 32 位截断、反归一化与符号恢复。
+每项引理同时要求前提可满足；负向检查必须有反例。它重新审计已有 RTL 分层
+证明，但字符串片段核对只是辅助检查，不能代替完整的语义连接证书，因此结果
+明确为 `LEMMAS_PASS`、`full_core_m_closed=false`，不计入整核 M 闭合。
+
+M 扩展尚待完成：实际位向量到整数关系的全部前提连接、Booth 跨流水级/SRT
+短路径与最终修正的事务组合，以及实际退休输出到上述 RVFI 结果契约的连接。
+这三部分通过并审计后才能接受完整组合证明。八条原整核 M BMC 的 TIMEOUT
+记录保留；统一开发验收仍将端到端乘除结果证明列为未完成。
 
 ## 寄存器数据流与 RVFI 寄存器一致性
 

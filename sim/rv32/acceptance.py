@@ -19,6 +19,8 @@ def main():
               ['ip/rv32_core/formal/booth_audit.py'],
               ['ip/rv32_core/formal/srt_audit.py'],
               ['ip/rv32_core/formal/m_transport_audit.py'],
+              ['ip/rv32_core/formal/m_isa_boundary_audit.py'],
+              ['ip/rv32_core/formal/booth_conservation.py'],
               ['ip/rv32_core/formal/audit.py'],['sim/rv32/peripheral_audit.py'],['sim/rv32/frequency_audit.py'],
               ['ip/rv32_core/rvfi/csr_audit.py']+(['--allow-incomplete'] if args.allow_incomplete_rvfi else []),
               ['ip/rv32_core/rvfi/audit.py']+(['--allow-incomplete'] if args.allow_incomplete_rvfi else [])]
@@ -71,6 +73,8 @@ def main():
                      'build/rv32_core/booth_math_acceptance.json',
                      'build/rv32_core/srt_math_acceptance.json',
                      'build/rv32_core/m_transport_acceptance.json',
+                     'build/rv32_core/m_isa_boundary_acceptance.json',
+                     'build/rv32_core/formal_booth_conservation/results.json',
                      'build/rv32_core/register_flow_acceptance.json',
                      'build/rv32_core/imem_flow_acceptance.json',
                      'build/rv32_core/arithmetic_protocol_acceptance.json','build/rv32_soc/peripheral_acceptance.json',
