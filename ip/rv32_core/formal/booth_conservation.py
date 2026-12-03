@@ -163,6 +163,17 @@ def extract(index,text):
                 conserved_sum=dict(sorted(combined.items())))
 
 
+def extract_final(text):
+    smt=SMT(text);smt.register(['product','sum_row','carry_row'])
+    actual=smt.equalities()
+    expected=Counter({smt.leaves[smt.signal('product')]:1})
+    expected.subtract(smt.leaves[smt.signal(n)] for n in ['sum_row','carry_row'])
+    expected=Counter({n:c%MOD for n,c in expected.items() if c%MOD})
+    assert len(actual)==1 and actual[0][1]==expected,actual
+    return dict(model_sha256=hashlib.sha256(text.encode()).hexdigest(),
+                property=actual[0][0],equation=dict(expected))
+
+
 def main():
     subprocess.run([sys.executable,str(Path(__file__).with_name('booth_audit.py'))],cwd=ROOT,check=True)
     report=json.loads((BASE/'results.json').read_text());stages=[];negative=[]
@@ -180,16 +191,30 @@ def main():
         try:extract(k,broken)
         except AssertionError:negative.append(f'stage{k}_disabled_assertion')
         else:raise AssertionError('accepted disabled premise')
+    path=BASE/'final/model/design_smt2.smt2';text=path.read_text()
+    row=next(r for r in report['checks'] if r['name']=='final')
+    assert row['status']=='PASS' and sha(path)==row['model_sha256']
+    final=extract_final(text)
+    # Replace addition by xor in the claimed lemma. The original AST and width
+    # must be checked: checking only the assertion count would miss this.
+    addition=next(line for line in text.splitlines()
+                  if line.startswith('(define-fun '+PREFIX) and '; $add$' in line
+                  and 'formal_booth_math/final.sv:134' in line)
+    broken=text.replace(addition,addition.replace('(bvadd ', '(bvxor ',1))
+    assert broken!=text
+    try:extract_final(broken)
+    except AssertionError:negative.append('final_xor_instead_of_sum')
+    else:raise AssertionError('accepted a non-additive final contract')
     # The theorem consists of six independent stage conservation equations;
     # adding them across stage1 requires a temporal contract, which is not
     # silently assumed here.
-    result=dict(status='PASS',stages=stages,negative_controls=negative,
+    result=dict(status='PASS',stages=stages,final=final,negative_controls=negative,
                 source_sha256=sha(Path(__file__)),component_sha256=sha(BASE/'results.json'),
-                scope='Actual SMT clauses certify all 16 compressor groups and three alias edges modulo 2^64; stage sum conservation follows by exact coefficient addition.',
+                scope='Actual SMT clauses certify all 16 compressor groups, three alias edges and the final sum modulo 2^64; stage sum conservation follows by exact coefficient addition.',
                 full_core_m_closed=False,pending='Compose across pipeline registers and connect corrected Booth rows to the product and architectural retirement.')
     OUT.mkdir(parents=True,exist_ok=True)
     (OUT/'results.json').write_text(json.dumps(result,indent=2)+'\n')
-    print('BOOTH_CONSERVATION_PASS stages=6 groups=16 aliases=3 rejected_corruptions=6')
+    print('BOOTH_CONSERVATION_PASS stages=6 groups=16 aliases=3 final=1 rejected_corruptions=7')
 
 
 if __name__=='__main__':main()
