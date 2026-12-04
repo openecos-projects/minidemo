@@ -1,0 +1,15 @@
+{
+  "source_project": "ECOS_SoC2609",
+  "files": {
+    "rtl/apb4_gpio.sv": "new_ip/gpio/rtl/apb4_gpio.sv",
+    "rtl/gpio_define.svh": "new_ip/gpio/rtl/gpio_define.svh",
+    "rtl/gpio_define.sv": "new_ip/gpio/rtl/gpio_define.sv",
+    "common/apb4_if.svh": "new_ip/common/rtl/interface/apb4_if.svh",
+    "common/config.svh": "new_ip/common/rtl/config.svh",
+    "common/register.sv": "new_ip/common/rtl/utils/register.sv",
+    "common/edge_det.sv": "new_ip/common/rtl/utils/edge_det.sv",
+    "common/cdc_sync.sv": "new_ip/common/rtl/cdc/cdc_sync.sv",
+    "LICENSE": "new_ip/gpio/LICENSE",
+    "common/LICENSE": "new_ip/common/LICENSE"
+  }
+}
