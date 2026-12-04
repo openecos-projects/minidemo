@@ -22,3 +22,4 @@ rtl/rv32_peripherals.sv
 rtl/rv32_soc.sv
 ip/gpio/rtl/ecos_gpio.sv
 ip/timer/rtl/ecos_timer.sv
+ip/pwm/rtl/ecos_pwm.sv

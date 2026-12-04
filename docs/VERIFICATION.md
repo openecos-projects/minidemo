@@ -22,6 +22,7 @@ make -C ip/i2c acceptance
 make -C ip/plic acceptance
 make -C ip/gpio acceptance
 make -C ip/timer acceptance
+make -C ip/pwm acceptance
 ```
 
 独立模块契约见各 IP README，处理器证明范围见 [形式验证](../ip/rv32_core/formal/README.md)

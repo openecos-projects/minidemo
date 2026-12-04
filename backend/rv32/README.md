@@ -1,7 +1,7 @@
 # RV32 SoC 后端输入
 
-> SoC/IO 数据对应当前 Timer 接入，源与证据绑定入口见
-> [集成验收](../../docs/TIMER_INTEGRATION.md)。核级验证范围见验证说明。
+> SoC/IO 数据对应当前 Timer/PWM 接入，源与证据绑定入口见
+> [集成验收](../../docs/PWM_INTEGRATION.md)。核级验证范围见验证说明。
 
 
 命令从仓库根目录执行。目标为 CX55 标准单元、N55 3.3 V IO，
@@ -39,9 +39,10 @@ python3 sim/rv32/chip_sweep.py
 SYS 100 MHz、SPI 50 MHz；setup uncertainty 0.20 ns、hold uncertainty 0.10 ns。
 CPU 独立评估采用不同的接口预算，不能直接代替 SoC/芯片结论。
 
-内部标准单元/SRAM 保留五角检查。当前带 IO 验收只使用 TT 1.2 V/3.3 V/25°C，
-由 [io_corners.json](io_corners.json) 选择。常规包外负载为 5 pF，GPIO 为 0.5 pF，
-GPIO 最大输出延迟为 0.5 ns；电气规则直接要求原始违例数为零。
+内部 SoC 保留五个标准单元/SRAM 匹配角：TT 1.2 V/25°C、SS 1.08 V/−40°C、
+SS 1.08 V/125°C、FF 1.32 V/−40°C、FF 1.32 V/125°C。
+带 N55 IO 的正式验收只使用 TT 1.2 V/3.3 V/25°C，由 [io_corners.json](io_corners.json)
+选择。常规包外负载为 5 pF，GPIO 为 0.5 pF，GPIO 最大输出延迟预算为 0.5 ns。
 内部标准单元目标转换时间 0.75 ns；宏保留自身更严的 Liberty 限制；
 包外 IO 使用 N55 库的转换时间限制，不能套用内部 50 fF 负载预算。
 I²C 使用原生开漏控制，输入和输出路径分别建模；5 pF 是 STA 负载假设，
@@ -49,11 +50,12 @@ I²C 使用原生开漏控制，输入和输出路径分别建模；5 pF 是 STA
 
 | 边界 | 最差 setup | 最差 hold | 转换时间/扇出违例 |
 |---|---:|---:|---:|
-| 内部 SoC，10 ns | +3.5816 ns | +0.0250 ns | 0 |
-| 内部 SoC，8 ns | +2.5438 ns | +0.0250 ns | 0 |
-| 内部 SoC，6.666667 ns | +1.2104 ns | +0.0250 ns | 0 |
+| 内部 SoC，10 ns | +3.6391 ns | +0.0250 ns | 0 |
+| 内部 SoC，8 ns | +2.2951 ns | +0.0250 ns | 0 |
+| 内部 SoC，6.666667 ns | +0.9618 ns | +0.0250 ns | 0 |
+| 带 N55 IO，TT，10 ns | +3.5660 ns | +0.0491 ns | 0 |
 
-开发目标为 SYS 125 MHz/SPI 62.5 MHz；150 MHz 为低裕量探索配置。
+开发目标为 SYS 125 MHz/SPI 62.5 MHz；150 MHz 为探索配置。
 默认约束和基础仿真仍使用 100 MHz，其他频率通过 `SYS_PERIOD_NS` 显式覆盖，
 并使用匹配主频的 UART 固件配置。开发目标不代表物理签核或量产频率承诺。
 
@@ -65,11 +67,23 @@ I²C 使用原生开漏控制，输入和输出路径分别建模；5 pF 是 STA
 `flash_budget.py` 单独核对 150 MHz 的固定外部预算；整机最差路径还包括 CPU、
 复位分发及取指接口，不能只看内部 MISO 的余量。
 
-带 IO 的 TT 结果由本分支的 `chip_synth.py`、`chip_close.py`、`chip_sweep.py`
-生成至 `build/rv32_chip`。STA 保留动态 OE；库特性和验证范围见
-[GPIO pad 时序](../../docs/GPIO_PAD_TIMING.md)。只采用与本分支源、网表、库和约束摘要一致的结果。
+带 N55 IO 的 TT 扫描固定 Flash 外部预算 8.1 ns、常规包外负载 5 pF，GPIO 负载
+0.5 pF、最大输出延迟 0.5 ns。下面为 TT 结果，原始电气规则检查无违例，未设置 GPIO 豁免。
+时钟树为等深电气缓冲树，没有物理布线寄生。
 
-含时序缓冲的内部 SoC 实例面积约 0.608415 mm²，71,095 个物理单元（含 32 个 SRAM）。
+| SYS / SPI | TT setup | TT hold | 电气违例 |
+|---|---:|---:|---:|
+| 100 / 50 MHz | +3.5660 ns | +0.0491 ns | 0 |
+| 120 / 60 MHz | +2.7327 ns | +0.0491 ns | 0 |
+| 125 / 62.5 MHz | +2.5660 ns | +0.0491 ns | 0 |
+| 150 / 75 MHz | +1.3232 ns | +0.0491 ns | 0 |
+
+150 MHz 的 TT 限制路径为 SPI MOSI 输出接口。
+全 IO PVT、实际 CTS、寄生和 OCV 仍需后续评估；降低频率不能修复 hold。
+逐路径报告与完整输入摘要位于 `build/rv32_chip/frequency`。
+
+含时序缓冲的内部 SoC 实例面积约 0.611575 mm²，72,466 个物理单元（含 32 个 SRAM）。
+带 IO 和电气评估时钟树约 0.778792 mm²，75,729 个物理单元（含 32 个 SRAM、19 个 IO）。
 计数排除 Yosys `$scopeinfo` 元数据；面积为 Liberty 单元面积之和，非 core/die 面积。
 SRAM 宏面积之和约 0.480858 mm²，未计利用率、供电环、pad 间距或布线空间。
 
@@ -80,7 +94,7 @@ Liberty 的布尔函数。芯片时钟树采用等深非反相缓冲，仅用于
 尚无布局、线长、真实偏斜和寄生信息，不是物理 CTS。
 
 OpenSTA 的未约束端点逐项核对：SRAM MARE/MAR 固定配置、常量 D 输入、
-UART/I²C 首级异步输入和 SPI 生成时钟输出。出现其他端点会使评估失败。
+UART/I²C/GPIO/Timer 首级异步输入和 SPI 生成时钟输出。出现其他端点会使评估失败。
 SPI multicycle 来自控制器有效采样边沿；没有用放宽周期或假路径消除内部 hold。
 包外 reset 的例外仅覆盖复位同步器的异步置位入口，下游同步释放仍检查恢复/移除。
 

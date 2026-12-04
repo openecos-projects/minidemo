@@ -18,6 +18,6 @@ python3 ip/timer/sim/mmio.py
 make rv32-lint rv32-test rv32-vendor-test rv32-chip-test
 ```
 
-完整系统验收入口为 `python3 sim/rv32/ip_acceptance.py --ip timer`；运行顺序及依赖见 [后端说明](../backend/rv32/README.md)。
+完整系统验收入口为 `python3 sim/rv32/ip_acceptance.py --ip pwm`；运行顺序及依赖见 [后端说明](../backend/rv32/README.md)。
 
 证据须匹配实际 RTL、固件、模型、约束和库。数字模型不覆盖模拟亚稳态、电压阈值或板级负载；物理签核单独进行。
