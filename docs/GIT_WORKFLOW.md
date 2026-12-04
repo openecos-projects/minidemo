@@ -55,7 +55,7 @@ bundle 保存 Git 对象与引用，不包括忽略的工具、机器配置和�
 
 新 IP 从最近验收分支建立下一条分支，形成顺序开发历史；每条分支提交 RTL、固件、
 验证、约束与文档。当前顺序为 `feat/i2c-integration` → `feat/plic-integration` →
-`feat/gpio-integration`；后续按 Timer → PWM 的顺序各自建立新分支。本地维护，不自动推送。按相同顺序推送、审阅和合并，
+`feat/gpio-integration` → `feat/timer-integration`；后续从这里建立 PWM 等新增 IP 分支。本地维护，不自动推送。按相同顺序推送、审阅和合并，
 后续分支自然包含前一 IP 的已验收提交。
 
 独立优化先于 SoC 接入，具体验收顺序见 [IP 开发流程](IP_WORKFLOW.md)。

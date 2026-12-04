@@ -2,7 +2,7 @@ RV32_OUT := $(abspath build/rv32_soc)
 RV32_FLAGS := --top-module rv32_soc --timescale-override 1ns/1ps --no-timing --assert \
     -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-EOFNEWLINE \
     sim/vendor.vlt sim/local.vlt sim/rv32/local.vlt
-RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) $(wildcard ip/i2c/rtl/*.sv) $(wildcard ip/plic/rtl/*.sv) $(wildcard ip/gpio/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
+RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) $(wildcard ip/i2c/rtl/*.sv) $(wildcard ip/plic/rtl/*.sv) $(wildcard ip/gpio/rtl/*.sv) $(wildcard ip/timer/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
     $(wildcard ip/uart/rtl/*.v) ip/spi_fast/rtl/spi_flash.v \
     rtl/rv32_bus_arb.sv rtl/rv32_mtime.sv rtl/rv32_peripherals.sv rtl/rv32_soc.sv ip/i2c/rtl/i2c_define.svh
 

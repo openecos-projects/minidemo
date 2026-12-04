@@ -4,12 +4,16 @@
 `python3 sim/rv32/acceptance.py`，仅在所有关联证据与输入摘要匹配时接受。
 开发部分结果选项不能作为发布验收。
 
-## 当前 GPIO 接入验收
+## 当前外设接入验收
 
-当前 SoC 包含 I²C、PLIC、GPIO/PINMUX。入口为 `python3 sim/rv32/gpio_acceptance.py`，
-要求 IP、实际 MMIO、程序、网表、约束及库的证据与当前源一致。内部 SoC 保留五角检查，
-带 IO 仅验收 TT，并直接要求原始电气规则违例数为零。见 [GPIO pad 时序](GPIO_PAD_TIMING.md)。
-CPU RTL 未变，不将历史 CPU 全证明链当作本轮重跑结果。
+当前 SoC 包含 I²C、PLIC、GPIO/PINMUX 和通用 Timer。Timer 先独立完成计分板、负控、
+原版缺陷复现、RTL/映射等价及七角 PPA，再接入整机；入口为
+`python3 sim/rv32/ip_acceptance.py --ip timer`，范围见 [Timer 接入](TIMER_INTEGRATION.md)。
+该入口要求各 IP 及实际 MMIO、外设控制证明、整机频率矩阵、网表和多角 STA 证据均与
+当前源一致。CPU RTL 未变，不重新声称完成历史 CPU 全证明链。
+内部 SoC 保留五角检查；带 IO 仅验收 TT，原始电气规则违例必须为零。
+GPIO 接口条件见 [pad 时序](GPIO_PAD_TIMING.md)。
+后面的硬件基线和仓库整理记录对应各自版本。
 
 ## 已验收硬件基线
 

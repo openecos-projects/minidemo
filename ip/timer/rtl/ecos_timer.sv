@@ -43,8 +43,8 @@ module ecos_timer #(parameter integer OPT=5, CW=32, PW=20)(
      assign prop_borrow[j]=timestamp[K+:N]==last_rise[K+:N];
      assign terms[j]=0;
      for(genvar h=0;h<j;h=h+1)begin: term
-       if(h==j-1)assign terms[h]=gen_borrow[h];
-       else assign terms[h]=gen_borrow[h]&&(&prop_borrow[j-1:h+1]);
+       if(h==j-1)begin: adjacent assign terms[h]=gen_borrow[h];end
+       else begin: preceding assign terms[h]=gen_borrow[h]&&(&prop_borrow[j-1:h+1]);end
      end
      assign capture_delta[K+:N]=timestamp[K+:N]-last_rise[K+:N]-{{(N-1){1'b0}},(|terms)};
    end
@@ -53,8 +53,8 @@ module ecos_timer #(parameter integer OPT=5, CW=32, PW=20)(
    for(genvar k=0;k<CW;k=k+SEG)begin: subtract
      localparam integer N=(k+SEG>CW)?CW-k:SEG;
      wire borrow;
-     if(k==0)assign borrow=0;
-     else assign borrow=timestamp[k-1:0]<last_rise[k-1:0];
+     if(k==0)begin: first assign borrow=0;end
+     else begin: higher assign borrow=timestamp[k-1:0]<last_rise[k-1:0];end
      assign capture_delta[k+:N]=timestamp[k+:N]-last_rise[k+:N]-{{(N-1){1'b0}},borrow};
    end
  end endgenerate
@@ -68,9 +68,9 @@ module ecos_timer #(parameter integer OPT=5, CW=32, PW=20)(
    for(genvar k=0;k<CW;k=k+STEP)begin: chunks
      localparam integer N=(k+STEP>CW)?CW-k:STEP;
      wire carry_up,carry_down,cap_borrow,time_carry;
-     if(k==0)begin
+     if(k==0)begin: first
        assign carry_up=1;assign carry_down=1;assign cap_borrow=1;assign time_carry=1;
-     end else begin
+     end else begin: higher
        assign carry_up=&count[k-1:0];assign carry_down=~|count[k-1:0];
        assign cap_borrow=~|capture[k-1:0];assign time_carry=&timestamp[k-1:0];
      end
@@ -81,7 +81,7 @@ module ecos_timer #(parameter integer OPT=5, CW=32, PW=20)(
    for(genvar k=0;k<PW;k=k+STEP)begin: prescaler
      localparam integer N=(k+STEP>PW)?PW-k:STEP;
      wire carry;
-     if(k==0)assign carry=1;else assign carry=&phase[k-1:0];
+     if(k==0)begin: first assign carry=1;end else begin: higher assign carry=&phase[k-1:0];end
      assign phase_next[k+:N]=phase[k+:N]+{{(N-1){1'b0}},carry};
    end
  end endgenerate

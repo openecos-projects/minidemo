@@ -103,3 +103,6 @@ set_output_delay 0 -min -clock SYS [get_ports gpio*]
 # Dynamic output-enable characterization supports up to 0.5 pF external load.
 # Apply the same output timing budget to data and direction control.
 set_load 0.5 [get_ports gpio*]
+
+# Timer external inputs: exempt only package GPIO -> first synchronizer D.
+set_false_path -from [get_ports gpio*] -to [get_pins -hierarchical {u_soc.gptimer_ext_meta/D u_soc.gptimer_cap_meta/D}]
