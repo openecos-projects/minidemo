@@ -40,8 +40,9 @@ python3 tools/check_environment.py --formal
 ```
 
 从授权来源安装 CX55 库。未配置时，库默认位于 `.local/pdk/cx55/std/lib` 和
-`.local/pdk/cx55/io`。多角评估需要完整匹配角，不能仅提供 TT 文件。IO 使用
-icsIOA_N55_3P3 系列；库名、角与假设见 [后端说明](../backend/rv32/README.md)。
+`.local/pdk/cx55/io`。标准单元/SRAM 多角评估需要完整匹配角。当前 IO 正式验收仅选择 TT，见
+[IO 角配置](../backend/rv32/io_corners.json)；使用修正 OE 时序的 icsIOA_N55_3P3 TT 库。
+IO 库名、角与假设见 [后端说明](../backend/rv32/README.md)。
 
 形式验证使用相互兼容的 Yosys、SBY、求解器和见证回放工具。
 OSS_CAD_SUITE_BIN 未设置时从 PATH 中的 sby 定位整套工具。

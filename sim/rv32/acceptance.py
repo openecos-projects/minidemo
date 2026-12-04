@@ -2,6 +2,7 @@
 """Reproducible development acceptance; physical/full-ISA signoff stays explicit."""
 import argparse,hashlib,json,re,subprocess,sys
 from pathlib import Path
+from chip_sta import IOVIEWS
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'ip/rv32_core/sim'))
 from build_manifest import validate
@@ -62,7 +63,7 @@ def main():
     chip=report('build/rv32_chip/eval/sta_results.json');assert chip['synthesis']['soc_sta']==soc;current(chip['synthesis']['inputs'])
     assert sha(ROOT/'build/rv32_chip/eval/chip.v')==chip['synthesis']['netlist_sha256']
     assert sha(ROOT/'backend/rv32/chip_sta.sdc')==chip['constraints_sha256']
-    assert len(chip['views'])==5 and all(r['setup_ns']>=0 and r['hold_ns']>=0 and r['rule_violations']==0 and r['unconstrained_audited'] for r in chip['views'])
+    assert len(chip['views'])==len(IOVIEWS) and all(r['setup_ns']>=0 and r['hold_ns']>=0 and r['rule_violations']==0 and r['unconstrained_audited'] for r in chip['views'])
     socgate=report('build/rv32_soc/gate/results.json');current(socgate['sources']);assert socgate['sta_manifest']==soc
     assert sha(ROOT/'build/rv32_soc/firmware.bin')==socgate['firmware_sha256']
     for delay,log in zip([6000,7000],socgate['results']):

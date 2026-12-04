@@ -11,3 +11,4 @@
 - For each new IP, first audit and retain the original implementation, define its contract, build independent verification, and iterate standalone synthesis/STA. Integrate into the SoC only after standalone acceptance passes; then rerun system simulation, synthesis and STA.
 - Keep each accepted IP on a new local branch based on the previous accepted branch. Do not push unless explicitly requested.
 - Prioritize correctness, then reachable frequency and application performance, then area. Record any deliberate changes to legacy behavior and any open timing/model limitations.
+- Fix an existing IP or its constraints on that IP's branch, then propagate the fix to every later dependent branch before continuing development. Do not create a permanent fix branch unless requested.

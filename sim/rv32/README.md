@@ -61,7 +61,7 @@ PLIC 专项入口要求 100/125 MHz 的 16 组配置；完整矩阵与专项结�
 三项负向测试要求过快 SCK、UART 时钟配置不匹配和超过采样窗口的 Flash 延迟
 均被检测。`frequency_audit.py` 核对源、镜像、日志、网表和配置摘要，比较 RTL/
 原厂模型/网表的逐项周期和事务统计；芯片包装仅多两拍复位释放延迟。
-结果位于 `build/rv32_soc/frequency`；包外五角扫描独立位于 `build/rv32_chip/frequency`。
+结果位于 `build/rv32_soc/frequency`；包外 TT 扫描独立位于 `build/rv32_chip/frequency`。
 125 MHz 是开发目标，150 MHz 是低裕量探索配置；两者均须在物理实现后重新签核。
 默认仿真仍为 100 MHz；实际运行其他主频时，必须同时选择相应固件 UART 除数。
 超过采样窗口的负向 Flash 延迟为 25 ns（100 MHz 下有效窗口为 20 ns）。
@@ -129,7 +129,7 @@ python3 sim/rv32/acceptance.py
 
 该入口核对实际源文件、网表、固件、日志与仿真二进制摘要，串联取指、CSR、
 加法/SRT 单步数学、Booth-Wallace/SRT 分层性质、算术协议、外设、Flash、I²C、频率矩阵和
-RVFI 和完整 CSR 四元组审计，并检查七角核级与五角 SoC/IO 时序。
+RVFI 和完整 CSR 四元组审计，并检查七角核级、五角内部 SoC 与配置内 IO 时序（当前 TT）。
 输出 `build/rv32_core/acceptance.json`，包含面积、推导周期及尚未完成的形式任务。
 当前验收要求全部已配置 RVFI 指令、一致性与 CSR 退休义务通过；超时不计为通过。
 `--allow-incomplete-rvfi` 仅用于开发中的部分进度报告，不能作为发布验收。

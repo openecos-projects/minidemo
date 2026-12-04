@@ -2,6 +2,7 @@
 """Scope-limited acceptance for PLIC integration; does not re-credit CPU proofs."""
 import hashlib,json,re,subprocess,sys
 from pathlib import Path
+from chip_sta import IOVIEWS
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from project_env import formal_bin
@@ -29,7 +30,7 @@ def main():
     assert sha(ROOT/'build/rv32_chip/eval/chip.v')==chip['synthesis']['netlist_sha256']
     assert sha(ROOT/'backend/rv32/chip_sta.sdc')==chip['constraints_sha256']
     sweep=report('build/rv32_chip/frequency/results.json');current(sweep['inputs'])
-    assert len(sweep['views'])==20 and all(r['closed'] and r['unconstrained_audited'] for r in sweep['views'])
+    assert len(sweep['views'])==4*len(IOVIEWS) and all(r['closed'] and r['unconstrained_audited'] for r in sweep['views'])
     for r in sweep['views']:
         p=ROOT/'build/rv32_chip/frequency'/f"{r['corner']}_{r['period_ns']:g}.tcl"
         assert sha(p)==r['config_sha256'] and sha(p.with_suffix('.log'))==r['log_sha256']

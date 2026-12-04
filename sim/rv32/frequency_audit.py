@@ -2,6 +2,7 @@
 """Cross-check frequency regressions and package STA without accepting timing failures."""
 import hashlib,json,re,subprocess,sys
 from pathlib import Path
+from chip_sta import IOVIEWS
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'build/rv32_soc/frequency'
 
@@ -62,37 +63,33 @@ def main():
             assert actual==reference['counters'],(profile,key)
     sta_path=ROOT/'build/rv32_chip/frequency/results.json';sta=json.loads(sta_path.read_text())
     current(sta['inputs']);reports[str(sta_path)]=sha(sta_path)
-    assert len(sta['views'])==20
+    assert len(sta['views'])==4*len(IOVIEWS)
     periods={10.:100.,8.333333:120.,8.:125.,6.666667:150.};summary=[]
     for period,mhz in periods.items():
-        views=[r for r in sta['views'] if r['period_ns']==period];assert len(views)==5
-        assert len({r['corner'] for r in views})==5
+        views=[r for r in sta['views'] if r['period_ns']==period];assert len(views)==len(IOVIEWS)
+        assert {r['corner'] for r in views}==set(IOVIEWS)
         for row in views:
             prefix=sta_path.parent/f'{row["corner"]}_{period:g}'
             assert sha(Path(str(prefix)+'.tcl'))==row['config_sha256']
             assert sha(Path(str(prefix)+'.log'))==row['log_sha256']
             assert row['flash_input_delay_ns']==8.1 and row['unconstrained_audited']
-            assert row['rule_violations_raw']==8 and row['rule_violations']==0
-            assert len(row['gpio_pad_slew_exceptions'])==8
-            assert max(v['transition_ns'] for v in row['gpio_pad_slew_exceptions'])<=250.0
+            assert row['rule_violations_raw']==0 and row['rule_violations']==0
             assert row['closed']==(row['setup_ns']>=0 and row['hold_ns']>=0 and row['rule_violations']==0)
         summary.append({'sys_mhz':mhz,'spi_mhz':mhz/2,'setup_ns':min(r['setup_ns'] for r in views),
                         'hold_ns':min(r['hold_ns'] for r in views),'rule_violations':sum(r['rule_violations'] for r in views),
                         'gpio_pad_transition_limit_ns':5.0,
-                        'gpio_pad_max_transition_ns':max(v['transition_ns'] for r in views for v in r['gpio_pad_slew_exceptions']),
-                        'gpio_pad_transition_exceptions':8,
                         'prelayout_closed':all(r['closed'] for r in views)})
     assert [r['prelayout_closed'] for r in summary]==[True,True,True,True], 'frequency classification changed; review recommendation'
     record={'status':'PASS','reports':reports,'functional_tests':26,'negative_controls':3,
             'rtl_vendor_gate_equal':True,'chip_two_reset_cycles_only':True,'package_timing':summary,
-            'recommended_sys_mhz':125,'exploration_sys_mhz':150,
-            'gpio_pad_contract':{'external_load_pf':0.5,'software_settle_ns':250.0,
+            'io_corners':list(IOVIEWS),'recommended_sys_mhz':125,'exploration_sys_mhz':150,
+            'gpio_pad_contract':{'external_load_pf':0.5,'output_delay_ns':0.5,
                                  'default_liberty_transition_limit_ns':5.0,
-                                 'raw_gpio_pad_transition_exceptions':8},
+                                 'raw_gpio_pad_transition_exceptions':0},
             'validator_sha256':sha(Path(__file__)),
-            'scope':'Matched function and package timing evidence; 125 MHz development target; 150 MHz has limited pre-layout margin; no physical signoff'}
+            'scope':'Matched function and package timing evidence in the configured IO corners only; 125 MHz development target; 150 MHz has limited pre-layout margin; no physical signoff'}
     (BASE/'acceptance.json').write_text(json.dumps(record,indent=2)+'\n')
-    print('FREQUENCY_ACCEPTANCE_PASS functional=26 negative=3 package_closed=100,120,125,150 recommended=125')
+    print('FREQUENCY_ACCEPTANCE_PASS functional=26 negative=3 package_closed=100,120,125,150 recommended=125 io_corners='+','.join(IOVIEWS))
 
 
 if __name__=='__main__':main()

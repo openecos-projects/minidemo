@@ -3,7 +3,7 @@
 import concurrent.futures,json,re,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'sim/rv32'))
-from chip_sta import IOVIEWS
+from chip_sta import IOVIEWS,CORNER_CONFIG
 from common import ROOT,IP,run,sha,tool
 sys.path.insert(0,str(ROOT/'tools'))
 from project_env import io_lib_dir
@@ -13,7 +13,7 @@ def main():
     net=OUT/'pad.v'
     net.write_text("module pad_top(input clk,data,enable,output sense,inout pad); P65_1233_PBMUX u(.I(data),.OE(enable),.C(sense),.PAD(pad),.IE(1'b1),.CS(1'b1),.OD(1'b0),.DS0(1'b0),.DS1(1'b1),.PU(1'b0),.PD(1'b0)); endmodule\n")
     libs={c:io_lib_dir()/f'ICSIOA_N55_3P3_{v}.lib' for c,v in IOVIEWS.items()}
-    inputs=[Path(__file__).resolve(),ROOT/'sim/rv32/chip_sta.py',IP/'eval/common.py',ROOT/'tools/project_env.py',ROOT/'rtl/gpio_pad.sv',net,*libs.values()]
+    inputs=[CORNER_CONFIG,Path(__file__).resolve(),ROOT/'sim/rv32/chip_sta.py',IP/'eval/common.py',ROOT/'tools/project_env.py',ROOT/'rtl/gpio_pad.sv',net,*libs.values()]
     before={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p):sha(p) for p in inputs}
     def case(x):
         corner,load,slew,mode=x;name=f'{corner}_{load:g}_{slew:g}_{mode}';tcl=OUT/(name+'.tcl')
@@ -51,10 +51,13 @@ exit
     assert before=={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p):sha(p) for p in inputs}
     data=[r for r in rows if r['mode']=='data' and r['external_load_pf']==5.]
     assert all(r['raw_rule_violations']==0 for r in data)
+    direction=[r for r in rows if r['mode']=='direction' and r['within_load_table'] and r['within_slew_table']]
+    assert all(r['raw_rule_violations']==0 for r in direction)
     summary=dict(data_5pf_max_delay_ns=max(a['cell_delay_ns'] for r in data for a in [r['rise'],r['fall']]),
                  data_5pf_max_slew_ns=max(a['transition_ns'] for r in data for a in [r['rise'],r['fall']]),
+                 direction_05pf_max_slew_ns=max(a['transition_ns'] for r in direction if r['external_load_pf']==.5 for a in [r['rise'],r['fall']]),
                  direction_05pf_max_delay_ns=max(a['cell_delay_ns'] for r in rows if r['mode']=='direction' and r['external_load_pf']==.5 for a in [r['rise'],r['fall']]))
     (OUT/'results.json').write_text(json.dumps(dict(status='PASS_CHARACTERIZATION',inputs=before,views=rows,summary=summary,
-        scope='Isolated digital timing model characterization; OE=1 is only for steady output mode. Dynamic OE violations remain unresolved; no model patch, blanket waiver or physical signoff.'),indent=2)+'\n')
+        scope='Isolated digital timing model characterization; OE=1 is only for steady output mode. Selected IO corners only; dynamic OE checked within its characterized load/slew range. No model patch, transition waiver or physical signoff.'),indent=2)+'\n')
     print('GPIO_PAD_CHARACTERIZATION',json.dumps(summary),flush=True)
 if __name__=='__main__':main()

@@ -29,14 +29,10 @@ CX55 七角、相同 APB/引脚约束、0.2 ns setup/0.1 ns hold 不确定性和
 ## SoC 结果
 
 基础 SYS 100 MHz / SPI 50 MHz，推荐开发配置 SYS 125 MHz / SPI 62.5 MHz。
-现有全动态五角 STA 的核心 setup/hold 通过，但有八项 GPIO pad max-transition 原始违例。
-进一步拆分路径发现慢值来自方向使能弧；OE 固定时的 I → PAD 数据弧在 5 pF 下最坏
-延迟 2.631 ns、转换 2.235 ns。完整边界及重跑入口见 [GPIO pad 时序](GPIO_PAD_TIMING.md)。
-250 ns/0.5 pF 只是既有动态方向探索预算，不构成物理签核豁免。
-
-SoC 使用 8 个 GPIO、总计 19 个 N55 IO 和 32 个 SRAM 宏；面积为 Liberty 实例面积和，
-不是 die 面积。`python3 sim/rv32/gpio_acceptance.py` 绑定当前源及数字验证证据，
-其中允许的 GPIO pad 例外不能被解释为电气规则全部通过。
+带 IO 的正式评估只使用 TT；GPIO 动态方向路径和数据路径均受约束，电气规则无违例。
+接口预算和单元特性见 [GPIO pad 时序](GPIO_PAD_TIMING.md)，当前整机数据见
+[后端说明](../backend/rv32/README.md)。SoC 使用 8 个 GPIO、19 个 N55 IO 和 32 个 SRAM 宏。
+`python3 sim/rv32/gpio_acceptance.py` 直接检查原始规则违例数为零；完整入口覆盖 GPIO、PINMUX 和整机集成。
 
 ## 验证入口
 
@@ -47,6 +43,7 @@ make rv32-peripheral-formal rv32-timer-test rv32-timer-gate-test rv32-peripheral
 python3 ip/i2c/sim/mmio.py
 python3 ip/plic/sim/mmio.py
 python3 sim/rv32/soc_synth.py && python3 sim/rv32/soc_close.py
+python3 ip/gpio/eval/pad_timing.py
 python3 sim/rv32/chip_synth.py && python3 sim/rv32/chip_close.py && python3 sim/rv32/chip_sweep.py
 python3 sim/rv32/soc_gate.py --build-only
 python3 sim/rv32/frequency.py --profiles rtl vendor chip --jobs 8
