@@ -5,3 +5,4 @@
 lib/tc_io.sv
 rtl/i2c_pad.sv
 rtl/rv32_asic_top.sv
+rtl/gpio_pad.sv

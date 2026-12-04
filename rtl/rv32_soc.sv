@@ -3,6 +3,8 @@ module rv32_soc #(
     parameter bit SRAM_SIM_MODEL=0
 ) (
     input wire clk,reset,
+    input wire [7:0] gpio_i,
+    output wire [7:0] gpio_o,gpio_oe,
     input wire uart_rx,
     output wire uart_tx,
     output wire spi_cs_n,spi_sck,spi_mosi,
@@ -87,6 +89,7 @@ module rv32_soc #(
                 .req_addr(address),.req_wdata(write_data),.req_write(write_access),.req_fetch(fetch_access),
                 .req_wstrb(write_strobes),.req_rmask(read_mask),
                 .rsp_valid(response),.rsp_ready(response_ready),.rsp_rdata(read_data),.rsp_error(error),
+                .gpio_i(gpio_i),.gpio_o(gpio_o),.gpio_oe(gpio_oe),
                 .uart_rx(uart_rx),.uart_tx(uart_tx),.uart_irq(uart_irq),.timer_irq(timer_irq),.software_irq(software_irq),
                 .spi_cs_n(spi_cs_n),.spi_sck(spi_sck),.spi_mosi(spi_mosi),.spi_miso(spi_miso),
                 .i2c_scl_i(i2c_scl_i),.i2c_sda_i(i2c_sda_i),

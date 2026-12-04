@@ -82,6 +82,15 @@ def main():
             assert len(owners)==1,owners
             name=f'i2c_{line}_'+('meta' if stage==0 else 'sync')
             cells[name]=cells.pop(owners[0]);bindings[name]=fragment+f'[{stage}]'
+    for stage in ['meta','data']:
+        fragment='gpio.sync_'+stage
+        matches=[v for n,v in m['netnames'].items() if n.endswith(fragment)]
+        assert len(matches)==1 and len(matches[0]['bits'])==8
+        for pin,bit in enumerate(matches[0]['bits']):
+            owners=[n for n,c in cells.items() if c['type'].startswith('DFF') and c['connections'].get('Q')==[bit]]
+            assert len(owners)==1
+            name=f'gpio_{pin}_'+('meta' if stage=='meta' else 'sync')
+            cells[name]=cells.pop(owners[0]);bindings[name]=fragment+f'[{pin}]'
     (OUT/'bound.json').write_text(json.dumps(d))
     (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
     execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')

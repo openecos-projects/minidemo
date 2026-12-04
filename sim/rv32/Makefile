@@ -2,7 +2,7 @@ RV32_OUT := $(abspath build/rv32_soc)
 RV32_FLAGS := --top-module rv32_soc --timescale-override 1ns/1ps --no-timing --assert \
     -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM -Wno-EOFNEWLINE \
     sim/vendor.vlt sim/local.vlt sim/rv32/local.vlt
-RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) $(wildcard ip/i2c/rtl/*.sv) $(wildcard ip/plic/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
+RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) $(wildcard ip/i2c/rtl/*.sv) $(wildcard ip/plic/rtl/*.sv) $(wildcard ip/gpio/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
     $(wildcard ip/uart/rtl/*.v) ip/spi_fast/rtl/spi_flash.v \
     rtl/rv32_bus_arb.sv rtl/rv32_mtime.sv rtl/rv32_peripherals.sv rtl/rv32_soc.sv ip/i2c/rtl/i2c_define.svh
 
@@ -64,7 +64,7 @@ rv32-vendor-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/vendor/Vrv32_soc
 	$(RV32_OUT)/vendor/Vrv32_soc $(RV32_OUT)/firmware.bin 6000 > $(RV32_OUT)/vendor_test.log 2>&1
 	python3 -c "from pathlib import Path; s=Path('$(RV32_OUT)/vendor_test.log').read_text(); assert 'SOC_RV32_PASS' in s and 'Error_Message' not in s and 'Warning_Message' not in s; print(s)"
 
-$(RV32_OUT)/chip/Vrv32_asic_test: FORCE $(RV32_RTL) rtl/rv32_asic_top.sv rtl/i2c_pad.sv sim/rv32/chip_test_top.sv rtl/rv32_chip.f lib/tc_io.sv \
+$(RV32_OUT)/chip/Vrv32_asic_test: FORCE $(RV32_RTL) rtl/rv32_asic_top.sv rtl/i2c_pad.sv rtl/gpio_pad.sv sim/rv32/chip_test_top.sv rtl/rv32_chip.f lib/tc_io.sv \
         sim/asic/pbmux_functional.v sim/asic/lint.vlt sim/rv32/main.cpp ip/i2c/sim/i2c_bus.h | $(RV32_OUT)
 	python3 sim/rv32/build.py --profile chip --binary "$@" -- $(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) --top-module rv32_asic_test \
 	    "-GSRAM_SIM_MODEL=1'b1" sim/asic/lint.vlt \

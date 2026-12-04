@@ -42,18 +42,19 @@ def repair(original, stages=7, fanout=8, resize=None, hold=None):
 
     # Isolate package-equivalent loads from internal nets, including SCK. STA
     # propagates the actual SCK buffer delay into the related external clock.
-    for port in ['uart_tx','fault','spi_mosi','spi_cs_n','spi_sck','i2c_scl_release','i2c_sda_release']:
-        dst=mod['ports'][port]['bits'][0]
-        internal=nextbit;nextbit+=1;aliases[internal]=dst
-        nets['internal_'+port]={'hide_name':0,'bits':[internal],'attributes':{}}
-        for cell in cells.values():
-            for pin,bits in cell['connections'].items():
-                cell['connections'][pin]=[internal if b==dst else b for b in bits]
-        for name,net in nets.items():
-            if name not in mod['ports']:net['bits']=[internal if b==dst else b for b in net['bits']]
-        out=add(internal,'BUFX4H7R')
-        cells[f'eco_buf_{count-1:05d}']['connections']['Y']=[dst]
-        del nets[f'eco_buf_{count-1:05d}_net']
+    for port in ['uart_tx','fault','spi_mosi','spi_cs_n','spi_sck','i2c_scl_release','i2c_sda_release','gpio_o','gpio_oe']:
+        for index,dst in enumerate(mod['ports'][port]['bits']):
+            internal=nextbit;nextbit+=1;aliases[internal]=dst
+            suffix=f'_{index}' if len(mod['ports'][port]['bits'])>1 else ''
+            nets['internal_'+port+suffix]={'hide_name':0,'bits':[internal],'attributes':{}}
+            for cell in cells.values():
+                for pin,bits in cell['connections'].items():
+                    cell['connections'][pin]=[internal if b==dst else b for b in bits]
+            for name,net in nets.items():
+                if name not in mod['ports']:net['bits']=[internal if b==dst else b for b in net['bits']]
+            add(internal,'BUFX4H7R')
+            cells[f'eco_buf_{count-1:05d}']['connections']['Y']=[dst]
+            del nets[f'eco_buf_{count-1:05d}_net']
 
     flop_outputs={c['connections']['Q'][0] for c in cells.values() if c['type'].startswith('DFF')}
     delayed=[]

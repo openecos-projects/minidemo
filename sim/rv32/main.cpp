@@ -47,12 +47,12 @@ int main(int argc,char**argv) {
         SpiFlash flash(argv[1]);
         Uart uart(bit_cycles);
         I2cBus i2c;i2c.stretch_every=5;i2c.stretch_ps=1800000;
-        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
+        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
         uint64_t send_start=0,done=0,first_uart_cycle=0;
         unsigned send_index=0;
         const char input[]={'Z','q'};
-        dut.uart_rx=1;dut.spi_miso=1;dut.i2c_scl_i=1;dut.i2c_sda_i=1;
+        dut.gpio_i=0xa0;dut.uart_rx=1;dut.spi_miso=1;dut.i2c_scl_i=1;dut.i2c_sda_i=1;
         // Establish an explicit reset edge while the clock is low.
         // Starting high alone need not trigger the chip reset synchronizer.
         dut.clk=0;dut.reset=0;dut.eval();
@@ -76,7 +76,7 @@ int main(int argc,char**argv) {
                 if(primed)dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();primed=true;
                 i2c.update(context.time(),dut.i2c_scl_release,dut.i2c_sda_release,dut.reset);
-                dut.i2c_scl_i=i2c.scl;dut.i2c_sda_i=i2c.sda;dut.eval();
+                dut.i2c_scl_i=i2c.scl;dut.i2c_sda_i=i2c.sda;dut.gpio_i=(dut.gpio_o & dut.gpio_oe) | (0xa0 & ~dut.gpio_oe);dut.eval();
                 dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();
 #ifdef ECOS_TIMED_SRAM
