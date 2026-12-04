@@ -1,0 +1,19 @@
+{
+  "source_project": "ECOS_SoC2609",
+  "files": {
+    "rtl/apb4_tmr.sv": "new_ip/timer/rtl/apb4_tmr.sv",
+    "rtl/tmr_define.svh": "new_ip/timer/rtl/tmr_define.svh",
+    "rtl/tmr_define.sv": "new_ip/timer/rtl/tmr_define.sv",
+    "LICENSE": "new_ip/timer/LICENSE",
+    "common/LICENSE": "new_ip/common/LICENSE",
+    "common/register.sv": "new_ip/common/rtl/utils/register.sv",
+    "common/edge_det.sv": "new_ip/common/rtl/utils/edge_det.sv",
+    "common/cdc_sync.sv": "new_ip/common/rtl/cdc/cdc_sync.sv",
+    "common/clk_int_div.sv": "new_ip/common/rtl/clkrst/clk_int_div.sv",
+    "common/counter.sv": "new_ip/common/rtl/clkrst/counter.sv",
+    "common/apb4_if.svh": "new_ip/common/rtl/interface/apb4_if.svh",
+    "common/config.svh": "new_ip/common/rtl/config.svh",
+    "doc/datasheet.md": "new_ip/timer/doc/datasheet.md",
+    "driver/timer.c": "new_ip/timer/driver/timer.c"
+  }
+}
