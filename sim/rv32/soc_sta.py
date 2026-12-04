@@ -49,6 +49,16 @@ def main():
         name=f'gpio_{pin}_meta'
         assert model['cells'][name]['connections']['D']==[model['ports']['gpio_i']['bits'][pin]]
         approved[name+'/D']='first asynchronous GPIO synchronizer input'
+    buffer_inputs={c['connections']['Y'][0]:c['connections']['A'][0] for c in model['cells'].values() if c['type'].startswith('BUFX')}
+    def unbuffer(bit):
+        while bit in buffer_inputs:bit=buffer_inputs[bit]
+        return bit
+    for line,pin in [('ext',6),('cap',7)]:
+        meta=model['cells']['gptimer_'+line+'_meta']
+        sync=model['cells']['gptimer_'+line+'_sync']
+        assert unbuffer(sync['connections']['D'][0])==unbuffer(meta['connections']['Q'][0])
+        # PINMUX gates the raw pin; only its package origin is false-pathed.
+        assert isinstance(meta['connections']['D'][0],int)
     rows=[]
     for corner,memcorner in PAIRS.items():
         for period in args.periods:

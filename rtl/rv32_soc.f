@@ -21,3 +21,4 @@ ip/plic/rtl/ecos_plic.sv
 rtl/rv32_peripherals.sv
 rtl/rv32_soc.sv
 ip/gpio/rtl/ecos_gpio.sv
+ip/timer/rtl/ecos_timer.sv

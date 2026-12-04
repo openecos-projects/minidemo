@@ -47,9 +47,9 @@ int main(int argc,char**argv) {
         SpiFlash flash(argv[1]);
         Uart uart(bit_cycles);
         I2cBus i2c;i2c.stretch_every=5;i2c.stretch_ps=1800000;
-        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
+        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nTimer capture ready\nAPB Timer and capture PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
-        uint64_t send_start=0,done=0,first_uart_cycle=0;
+        uint64_t send_start=0,done=0,first_uart_cycle=0,capture_start=0;
         unsigned send_index=0;
         const char input[]={'Z','q'};
         dut.gpio_i=0xa0;dut.uart_rx=1;dut.spi_miso=1;dut.i2c_scl_i=1;dut.i2c_sda_i=1;
@@ -71,12 +71,18 @@ int main(int argc,char**argv) {
                     if(send_index==1)send_start=cycle+bit_cycles*20;
                 }
             }
+            if(!capture_start && uart.output.find("Timer capture ready\n")!=std::string::npos)capture_start=cycle+1;
+            unsigned external_gpio=0xa0;
+            if(capture_start && cycle>=capture_start){
+                uint64_t n=cycle-capture_start;
+                external_gpio=0x20|((n%64<24)?0x80:0)|((n%40<13)?0x40:0);
+            }
             for(unsigned phase=0;phase<2;++phase) {
                 dut.clk=phase;
                 if(primed)dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();primed=true;
                 i2c.update(context.time(),dut.i2c_scl_release,dut.i2c_sda_release,dut.reset);
-                dut.i2c_scl_i=i2c.scl;dut.i2c_sda_i=i2c.sda;dut.gpio_i=(dut.gpio_o & dut.gpio_oe) | (0xa0 & ~dut.gpio_oe);dut.eval();
+                dut.i2c_scl_i=i2c.scl;dut.i2c_sda_i=i2c.sda;dut.gpio_i=(dut.gpio_o & dut.gpio_oe) | (external_gpio & ~dut.gpio_oe);dut.eval();
                 dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
                 dut.eval();
 #ifdef ECOS_TIMED_SRAM

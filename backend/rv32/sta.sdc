@@ -92,3 +92,6 @@ set_false_path -from [get_ports gpio_i*]
 set_output_delay 0.5 -max -clock SYS [get_ports {gpio_o* gpio_oe*}]
 set_output_delay 0 -min -clock SYS [get_ports {gpio_o* gpio_oe*}]
 set_load 0.05 [get_ports {gpio_o* gpio_oe*}]
+
+# Timer external inputs: exempt only package GPIO -> first synchronizer D.
+set_false_path -from [get_ports gpio_i*] -to [get_pins -hierarchical {gptimer_ext_meta/D gptimer_cap_meta/D}]

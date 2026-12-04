@@ -51,6 +51,16 @@ def main():
                 if c['type'].startswith('DFF') and c['connections'].get('Q')==[reset_bit]]
     assert len(reset_cell)==1 and reset_cell[0][1]['connections']['D']==['0']
     approved[reset_cell[0][0]+'/D']='first reset synchronizer constant data'
+    buffer_inputs={c['connections']['Y'][0]:c['connections']['A'][0] for c in model['cells'].values() if c['type'].startswith('BUFX')}
+    def unbuffer(bit):
+        while bit in buffer_inputs:bit=buffer_inputs[bit]
+        return bit
+    for line,pin in [('ext',6),('cap',7)]:
+        meta=model['cells']['u_soc.gptimer_'+line+'_meta']
+        sync=model['cells']['u_soc.gptimer_'+line+'_sync']
+        assert unbuffer(sync['connections']['D'][0])==unbuffer(meta['connections']['Q'][0])
+        # PINMUX gates the raw pin; only its package origin is false-pathed.
+        assert isinstance(meta['connections']['D'][0],int)
     library_inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in
         [IODIR/("ICSIOA_N55_3P3_"+v+".lib") for v in IOVIEWS.values()]}
     rows=[]
