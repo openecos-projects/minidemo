@@ -30,10 +30,10 @@ def main():
         source=path.read_text()
         assert source.count('module rv32_peripherals (')==1
         source=source.replace('module rv32_peripherals (','module periph_'+name+''' (
-    input wire [31:0] oracle_uart_data,oracle_flash_data,oracle_i2c_data,oracle_plic_data,oracle_gpio_data,oracle_gptimer_data,
-    input wire oracle_uart_ready,oracle_flash_ready,oracle_flash_error,oracle_i2c_ready,oracle_i2c_error,oracle_plic_ready,oracle_plic_error,oracle_plic_irq,oracle_gpio_ready,oracle_gpio_error,oracle_gptimer_ready,oracle_gptimer_error,
-    output wire [78:0] observed_controls,
-    output wire [136:0] observed_state,
+    input wire [31:0] oracle_uart_data,oracle_flash_data,oracle_i2c_data,oracle_plic_data,oracle_gpio_data,oracle_gptimer_data,oracle_pwm_data,
+    input wire oracle_uart_ready,oracle_flash_ready,oracle_flash_error,oracle_i2c_ready,oracle_i2c_error,oracle_plic_ready,oracle_plic_error,oracle_plic_irq,oracle_gpio_ready,oracle_gpio_error,oracle_gptimer_ready,oracle_gptimer_error,oracle_pwm_ready,oracle_pwm_error,
+    output wire [79:0] observed_controls,
+    output wire [137:0] observed_state,
 ''')
         start=source.index('    uart_opt_uart_apb_irq uart (');end=source.index('    always_ff @(posedge clk)',start)
         instances.append(source[start:end])
@@ -43,6 +43,7 @@ def main():
     assign flash_error=oracle_flash_error;assign i2c_error=oracle_i2c_error;
     assign i2c_data=oracle_i2c_data;assign i2c_ready=oracle_i2c_ready;
     assign gptimer_data=oracle_gptimer_data;assign gptimer_ready=oracle_gptimer_ready;assign gptimer_error=oracle_gptimer_error;assign gptimer_irq=0;
+    assign pwm_data=oracle_pwm_data;assign pwm_ready=oracle_pwm_ready;assign pwm_error=oracle_pwm_error;assign pwm_irq=0;assign pwm_out=0;
     assign gpio_data=oracle_gpio_data;assign gpio_ready=oracle_gpio_ready;assign gpio_error=oracle_gpio_error;
     assign gpio_o=0;assign gpio_oe=0;assign gpio_irq=0;assign unused_gpio_alt=0;
     assign plic_data=oracle_plic_data;assign plic_ready=oracle_plic_ready;assign plic_error=oracle_plic_error;assign plic_irq=oracle_plic_irq;
@@ -50,21 +51,21 @@ def main():
     assign unused_i2c_scl=0;assign unused_i2c_sda=0;
     assign uart_tx=0;assign uart_irq=0;assign spi_sck=0;assign spi_mosi=0;
     assign flash_cs=0;assign unused_flash_irq=0;
-    assign observed_controls={active,penable,uart_select,flash_select,i2c_select,plic_select,gpio_select,gptimer_select,write_access,strobes,address,write_data,2'b0};
-    assign observed_state={mtime,mtimecmp,state,msip,timer_select,i2c_select,plic_select,gpio_select,gptimer_select,rsp_error};
+    assign observed_controls={active,penable,uart_select,flash_select,i2c_select,plic_select,gpio_select,gptimer_select,pwm_select,write_access,strobes,address,write_data,2'b0};
+    assign observed_state={mtime,mtimecmp,state,msip,timer_select,i2c_select,plic_select,gpio_select,gptimer_select,pwm_select,rsp_error};
 '''
         notification=source[source.index('    wire plic_irq;'):source.index('    ecos_plic')]
         (OUT/(name+'.sv')).write_text(source[:start]+notification+replacement+source[end:])
-    assert instances[0]==instances[1],'UART/Flash/I2C/PLIC/GPIO/Timer instances or their connections changed'
+    assert instances[0]==instances[1],'UART/Flash/I2C/PLIC/GPIO/Timer/PWM instances or their connections changed'
     harness='''module peripheral_formal(input clk);
 (* anyseq *) reg reset,req_valid,req_write,req_fetch,rsp_ready,uart_rx,spi_miso,i2c_scl_i,i2c_sda_i;
-(* anyseq *) reg [31:0] req_addr,req_wdata,oracle_gpio_data,oracle_gptimer_data,oracle_uart_data,oracle_flash_data,oracle_i2c_data,oracle_plic_data;
+(* anyseq *) reg [31:0] req_addr,req_wdata,oracle_gpio_data,oracle_gptimer_data,oracle_pwm_data,oracle_uart_data,oracle_flash_data,oracle_i2c_data,oracle_plic_data;
 (* anyseq *) reg [7:0] gpio_i;
 wire [7:0] gpio_o[2],gpio_oe[2];
 (* anyseq *) reg [3:0] req_wstrb,req_rmask;
-(* anyseq *) reg oracle_uart_ready,oracle_flash_ready,oracle_flash_error,oracle_i2c_ready,oracle_i2c_error,oracle_plic_ready,oracle_plic_error,oracle_plic_irq,oracle_gpio_ready,oracle_gpio_error,oracle_gptimer_ready,oracle_gptimer_error;
+(* anyseq *) reg oracle_uart_ready,oracle_flash_ready,oracle_flash_error,oracle_i2c_ready,oracle_i2c_error,oracle_plic_ready,oracle_plic_error,oracle_plic_irq,oracle_gpio_ready,oracle_gpio_error,oracle_gptimer_ready,oracle_gptimer_error,oracle_pwm_ready,oracle_pwm_error;
 wire [1:0] req_ready,rsp_valid,rsp_error,uart_tx,uart_irq,timer_irq,software_irq,spi_cs_n,spi_sck,spi_mosi,i2c_scl_release,i2c_sda_release,i2c_irq,external_irq;
-wire [31:0] rsp_rdata[2];wire [78:0] observed_controls[2];wire [136:0] observed_state[2];
+wire [31:0] rsp_rdata[2];wire [79:0] observed_controls[2];wire [137:0] observed_state[2];
 reg initialized=0;
 always @(posedge clk)begin
  initialized<=1;if(!initialized)assume(reset);
@@ -83,7 +84,7 @@ always @(posedge clk)begin
  end
 end
 '''
-    inputs=['clk','reset','req_valid','req_addr','req_wdata','req_write','req_fetch','req_wstrb','req_rmask','rsp_ready','uart_rx','spi_miso','i2c_scl_i','i2c_sda_i','oracle_i2c_data','oracle_i2c_ready','oracle_i2c_error','oracle_plic_data','oracle_plic_ready','oracle_plic_error','oracle_plic_irq','oracle_gpio_data','oracle_gpio_ready','oracle_gpio_error','oracle_gptimer_data','oracle_gptimer_ready','oracle_gptimer_error','gpio_i','oracle_uart_data','oracle_flash_data','oracle_uart_ready','oracle_flash_ready','oracle_flash_error']
+    inputs=['clk','reset','req_valid','req_addr','req_wdata','req_write','req_fetch','req_wstrb','req_rmask','rsp_ready','uart_rx','spi_miso','i2c_scl_i','i2c_sda_i','oracle_i2c_data','oracle_i2c_ready','oracle_i2c_error','oracle_plic_data','oracle_plic_ready','oracle_plic_error','oracle_plic_irq','oracle_gpio_data','oracle_gpio_ready','oracle_gpio_error','oracle_gptimer_data','oracle_gptimer_ready','oracle_gptimer_error','oracle_pwm_data','oracle_pwm_ready','oracle_pwm_error','gpio_i','oracle_uart_data','oracle_flash_data','oracle_uart_ready','oracle_flash_ready','oracle_flash_error']
     outputs=['gpio_o','gpio_oe','req_ready','rsp_valid','rsp_error','uart_tx','uart_irq','timer_irq','software_irq','spi_cs_n','spi_sck','spi_mosi','i2c_scl_release','i2c_sda_release','i2c_irq','external_irq','rsp_rdata','observed_controls','observed_state']
     for i,name in enumerate(['reference','actual']):
         harness+=f'periph_{name} u{i}('+','.join([f'.{p}({p})' for p in inputs]+[f'.{p}({p}[{i}])' for p in outputs])+');\n'

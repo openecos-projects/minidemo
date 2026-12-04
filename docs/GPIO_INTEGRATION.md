@@ -32,7 +32,8 @@ CX55 七角、相同 APB/引脚约束、0.2 ns setup/0.1 ns hold 不确定性和
 带 IO 的正式评估只使用 TT；GPIO 动态方向路径和数据路径均受约束，电气规则无违例。
 接口预算和单元特性见 [GPIO pad 时序](GPIO_PAD_TIMING.md)，当前整机数据见
 [后端说明](../backend/rv32/README.md)。SoC 使用 8 个 GPIO、19 个 N55 IO 和 32 个 SRAM 宏。
-`python3 sim/rv32/gpio_acceptance.py` 直接检查原始规则违例数为零；完整入口覆盖 GPIO、PINMUX 和整机集成。
+`python3 sim/rv32/gpio_acceptance.py` 直接检查原始规则违例数为零；本轮当前 SoC 的统一
+外设入口为 `python3 sim/rv32/ip_acceptance.py --ip pwm`。
 
 ## 验证入口
 

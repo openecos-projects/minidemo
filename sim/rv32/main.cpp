@@ -46,9 +46,10 @@ int main(int argc,char**argv) {
         SpiFlash flash(argv[1]);
         Uart uart(bit_cycles);
         I2cBus i2c;i2c.stretch_every=5;i2c.stretch_ps=1800000;
-        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nTimer capture ready\nAPB Timer and capture PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
+        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nTimer capture ready\nAPB Timer and capture PASS\nPWM capture ready\nPWM capture loopback PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
-        uint64_t send_start=0,done=0,first_uart_cycle=0,capture_start=0;
+        uint64_t send_start=0,done=0,first_uart_cycle=0,capture_start=0,pwm_start=0,pwm_rise=0,pwm_fall=0;
+        unsigned pwm_periods=0;bool previous_pwm=false;
         unsigned send_index=0;
         const char input[]={'Z','q'};
         dut.gpio_i=0xa0;dut.uart_rx=1;dut.spi_miso=1;dut.i2c_scl_i=1;dut.i2c_sda_i=1;
@@ -71,11 +72,13 @@ int main(int argc,char**argv) {
                 }
             }
             if(!capture_start && uart.output.find("Timer capture ready\n")!=std::string::npos)capture_start=cycle+1;
+            if(!pwm_start && uart.output.find("PWM capture ready\n")!=std::string::npos)pwm_start=cycle+1;
             unsigned external_gpio=0xa0;
             if(capture_start && cycle>=capture_start){
                 uint64_t n=cycle-capture_start;
                 external_gpio=0x20|((n%64<24)?0x80:0)|((n%40<13)?0x40:0);
             }
+            if(pwm_start && cycle>=pwm_start)external_gpio=(external_gpio&~0x80u)|((dut.gpio_o&2)?0x80:0);
             for(unsigned phase=0;phase<2;++phase) {
                 dut.clk=phase;
                 if(primed)dut.spi_miso=flash.update(dut.spi_cs_n,dut.spi_sck,dut.spi_mosi,context.time(),tclqv,108);
@@ -99,6 +102,14 @@ int main(int argc,char**argv) {
 #endif
             }
             if(dut.reset)continue;
+            if(pwm_start && cycle>pwm_start+240){
+                if((dut.gpio_oe&0x1e)!=0x1e)throw std::runtime_error("PWM pin direction mismatch");
+                bool pin=dut.gpio_o&2;
+                if(pin&&!previous_pwm){if(pwm_rise && cycle-pwm_rise!=120)throw std::runtime_error("PWM pin period mismatch");pwm_rise=cycle;++pwm_periods;}
+                if(!pin&&previous_pwm){if(pwm_rise && cycle-pwm_rise!=90)throw std::runtime_error("PWM pin high mismatch");pwm_fall=cycle;}
+                if(!(dut.gpio_o&8)||(dut.gpio_o&16))throw std::runtime_error("PWM 0/100 duty endpoint mismatch");
+            }
+            previous_pwm=dut.gpio_o&2;
             if(dut.fault)throw std::runtime_error("CPU exception fault");
             if(!dut.uart_tx && !first_uart_cycle)first_uart_cycle=cycle;
             uart.tick(dut.uart_tx);
@@ -106,6 +117,7 @@ int main(int argc,char**argv) {
             if(uart.output==expected) {
                 if(!done)done=cycle;
                 if(cycle-done>12*bit_cycles) {
+                    if(pwm_periods<10 || !pwm_fall)throw std::runtime_error("missing PWM pin coverage");
                     if(i2c.starts<3 || !i2c.restarts || !i2c.stretches || i2c.transmitted.size()!=16)
                         throw std::runtime_error("missing I2C integration coverage");
                     for(unsigned i=0;i<16;++i)if(i2c.memory[0x40+i]!=uint8_t(i*17+3))

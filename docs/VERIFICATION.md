@@ -6,13 +6,12 @@
 
 ## 当前外设接入验收
 
-当前 SoC 包含 I²C、PLIC、GPIO/PINMUX 和通用 Timer。Timer 先独立完成计分板、负控、
+当前 SoC 包含 I²C、PLIC、GPIO/PINMUX、通用 Timer 和四路 PWM。Timer/PWM 分别先独立完成模型、负控、
 原版缺陷复现、RTL/映射等价及七角 PPA，再接入整机；入口为
-`python3 sim/rv32/ip_acceptance.py --ip timer`，范围见 [Timer 接入](TIMER_INTEGRATION.md)。
+`python3 sim/rv32/ip_acceptance.py --ip pwm`，范围见 [PWM 接入](PWM_INTEGRATION.md)。
 该入口要求各 IP 及实际 MMIO、外设控制证明、整机频率矩阵、网表和多角 STA 证据均与
 当前源一致。CPU RTL 未变，不重新声称完成历史 CPU 全证明链。
-内部 SoC 保留五角检查；带 IO 仅验收 TT，原始电气规则违例必须为零。
-GPIO 接口条件见 [pad 时序](GPIO_PAD_TIMING.md)。
+带 IO 仅验收 TT，GPIO 原始电气检查无违例，见 [pad 时序](GPIO_PAD_TIMING.md)。
 后面的硬件基线和仓库整理记录对应各自版本。
 
 ## 已验收硬件基线

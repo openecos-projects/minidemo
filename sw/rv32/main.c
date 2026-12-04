@@ -5,13 +5,14 @@
 #define UART_DLL 54
 #endif
 #define UART ((volatile uint8_t *)0x10000000u)
+#define PWM ((volatile uint32_t *)0x10004000u)
 #define GPTIMER ((volatile uint32_t *)0x10003000u)
 #define GPIO ((volatile uint32_t *)0x10002000u)
 #define PLIC ((volatile uint32_t *)0x0c000000u)
 #define I2C ((volatile uint32_t *)0x10001000u)
 #define TIMER ((volatile uint32_t *)0x02000000u)
 static volatile uint32_t timer_count,software_count,rx_count,i2c_count,i2c_status,gpio_count,gpio_status;
-static volatile uint32_t gptimer_count,gptimer_status;
+static volatile uint32_t gptimer_count,gptimer_status,pwm_count,pwm_status;
 static volatile uint8_t rx_byte;
 static volatile uint32_t initialized=0x12345678;
 static uint32_t buffer[2048];
@@ -43,6 +44,7 @@ void trap_handler(uint32_t cause) {
         unsigned id;
         while((id=PLIC[0x200004/4])!=0) {
             if(id==2) {i2c_status=I2C[5];I2C[4]=1;++i2c_count;}
+            else if(id==5) {pwm_status=PWM[8];PLIC[0x2000/4]&=~32u;++pwm_count;}
             else if(id==4) {GPTIMER[0]=0;gptimer_status=GPTIMER[4];++gptimer_count;}
             else if(id==3) {gpio_status=GPIO[6];++gpio_count;}
             else if(id==1) {while(UART[5]&1) {rx_byte=UART[0];++rx_count;}}
@@ -110,6 +112,20 @@ static void check_gptimer(void) {
     puts_uart("APB Timer and capture PASS\n");
 }
 
+static void check_pwm(void) {
+    PWM[0]=4;PWM[1]=2;PWM[3]=40;PWM[4]=10;PWM[5]=20;PWM[6]=0;PWM[7]=40;PWM[9]=1;
+    GPIO[8]|=0x1e;GPIO[7]|=0x9e;PWM[0]=3;
+    unsigned timeout=1000000;while(!pwm_count && --timeout){}
+    if(!timeout || pwm_status!=1)fail();
+    GPTIMER[9]=0;GPTIMER[10]=3;
+    puts_uart("PWM capture ready\n");
+    while(!(UART[5]&0x40)){}
+    GPTIMER[9]=1;timeout=1000000;while((GPTIMER[10]&3)!=3 && --timeout){}
+    if(!timeout || GPTIMER[7]!=120 || GPTIMER[8]!=90)fail();
+    GPTIMER[9]=0;GPTIMER[10]=3;
+    puts_uart("PWM capture loopback PASS\n");
+}
+
 static uint32_t crc32(const uint8_t *data,unsigned count) {
     uint32_t crc=0xffffffff;
     for(unsigned i=0;i<count;++i) {
@@ -143,10 +159,11 @@ int main(void) {
     while(!timer_count){}
     if(software_count!=1 || timer_count!=1)fail();
     puts_uart("Timer and software IRQ PASS\n");
-    PLIC[1]=1;PLIC[2]=2;PLIC[3]=3;PLIC[4]=4;PLIC[0x2000/4]=30;
+    PLIC[1]=1;PLIC[2]=2;PLIC[3]=3;PLIC[4]=4;PLIC[5]=5;PLIC[0x2000/4]=62;
     check_i2c();
     check_gpio();
     check_gptimer();
+    check_pwm();
     UART[1]=1;
     puts_uart("UART IRQ ready: q to quit\n");
     for(;;) {

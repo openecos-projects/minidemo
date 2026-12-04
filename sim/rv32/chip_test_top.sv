@@ -9,7 +9,7 @@ module rv32_asic_test #(parameter bit SRAM_SIM_MODEL=0) (
     for(genvar pin=0;pin<8;pin=pin+1)begin: external_gpio
         assign gpio[pin]=gpio_oe[pin] ? 1'bz : gpio_i[pin];
     end
-    assign gpio_o=chip.core_gpio_o;
+    assign gpio_o=(gpio & chip.core_gpio_oe) | (chip.core_gpio_o & ~chip.core_gpio_oe);
     assign gpio_oe=chip.core_gpio_oe;
     tri1 scl,sda;
     assign scl=i2c_scl_i ? 1'bz : 1'b0;
