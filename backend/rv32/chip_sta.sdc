@@ -98,9 +98,8 @@ set_input_delay 0 -max -clock SYS [get_ports gpio*]
 set_input_delay 0 -min -clock SYS [get_ports gpio*]
 set_input_transition 0.1 [get_ports gpio*]
 set_false_path -to [get_pins -hierarchical u_soc.gpio_*_meta/D]
-set_output_delay -250.0 -max -clock SYS [get_ports gpio*]
+set_output_delay 0.5 -max -clock SYS [get_ports gpio*]
 set_output_delay 0 -min -clock SYS [get_ports gpio*]
-# The PBMUX output-enable arc is characterized near 200 ns. GPIO is therefore
-# a software-timed interface: the receiver must allow 250 ns after an enable
-# change. The package/board output load is capped at 0.5 pF.
+# Dynamic output-enable characterization supports up to 0.5 pF external load.
+# Apply the same output timing budget to data and direction control.
 set_load 0.5 [get_ports gpio*]

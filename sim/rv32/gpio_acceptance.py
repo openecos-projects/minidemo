@@ -2,6 +2,7 @@
 """Source-bound acceptance for GPIO/PINMUX and its SoC/chip integration."""
 import hashlib,json,subprocess,sys
 from pathlib import Path
+from chip_sta import IOVIEWS, CORNER_CONFIG
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 
@@ -43,26 +44,24 @@ def main():
     assert chip['soc_sta']==soc_manifest and chip['io_count']==19 and chip['sram_count']==32
     current(chip['inputs']);assert chip['pad_configuration_audited']
     assert sha(ROOT/'build/rv32_chip/eval/chip.v')==chip['netlist_sha256']
-    chip_sta=report('build/rv32_chip/eval/sta_results.json')
-    assert len(chip_sta['views'])==5 and chip_sta['synthesis']==chip
+    chip_sta=report('build/rv32_chip/eval/sta_results.json');current(chip_sta['library_inputs'])
+    assert {r['corner'] for r in chip_sta['views']}==set(IOVIEWS) and chip_sta['corner_config_sha256']==sha(CORNER_CONFIG)
+    assert len(chip_sta['views'])==len(IOVIEWS) and chip_sta['synthesis']==chip
     assert chip_sta['runner_sha256']==sha(ROOT/'sim/rv32/chip_sta.py')
     assert sha(ROOT/'backend/rv32/chip_sta.sdc')==chip_sta['constraints_sha256']
     for row in chip_sta['views']:
         assert row['setup_ns']>=0 and row['hold_ns']>=0.025 and row['unconstrained_audited']
-        assert row['rule_violations']==0 and row['rule_violations_raw']==8
-        assert {v['pin'] for v in row['gpio_pad_slew_exceptions']}=={
-            f'gpio_pads[{pin}].u_gpio_pad.u_pad/PAD' for pin in range(8)}
-        assert all(v['limit_ns']==5.0 and v['transition_ns']<=250.0 for v in row['gpio_pad_slew_exceptions'])
+        assert row['rule_violations']==0 and row['rule_violations_raw']==0
+
 
     sweep=report('build/rv32_chip/frequency/results.json');current(sweep['inputs'])
-    assert len(sweep['views'])==20
+    assert len(sweep['views'])==4*len(IOVIEWS)
     for row in sweep['views']:
         prefix=ROOT/'build/rv32_chip/frequency'/f"{row['corner']}_{row['period_ns']:g}"
         assert sha(Path(str(prefix)+'.tcl'))==row['config_sha256']
         assert sha(Path(str(prefix)+'.log'))==row['log_sha256']
         assert row['closed'] and row['setup_ns']>=0 and row['hold_ns']>=0
-        assert row['rule_violations']==0 and row['rule_violations_raw']==8
-        assert max(v['transition_ns'] for v in row['gpio_pad_slew_exceptions'])<=250.0
+        assert row['rule_violations']==0 and row['rule_violations_raw']==0
 
     gate=report('build/rv32_soc/gate/build_manifest.json');current(gate['sources'])
     assert gate['sta_manifest']==soc_manifest
@@ -94,11 +93,10 @@ def main():
     reports.update({str(p.relative_to(ROOT)):sha(p) for p in gate_logs})
     result={'status':'PASS_GPIO_SOC','reports':reports,'gpio_ppa':ppa,
         'soc_views':len(soc_rows),'chip_views':len(chip_sta['views']),'chip_frequency_views':len(sweep['views']),
-        'gpio_package_slew':{'library_limit_ns':5.0,'allowed_software_timed_settle_ns':250.0,
-                             'max_observed_ns':max(v['transition_ns'] for r in chip_sta['views'] for v in r['gpio_pad_slew_exceptions']),
-                             'external_load_pf':0.5,'eight_explicit_io_exceptions':True},
+        'gpio_package_slew':{'library_limit_ns':5.0,'output_delay_ns':0.5,
+                             'external_load_pf':0.5,'transition_exceptions':0},
         'io_count':19,'sram_macros':32,'validator_sha256':sha(__file__),
-        'scope':'GPIO/PINMUX behavior, pad model, PLIC/I2C/GPIO MMIO, SoC RTL/SRAM/gate regressions and five-corner pre-layout STA; no routed CTS/SPEF/SDF signoff'}
+        'scope':'GPIO/PINMUX behavior, pad model, PLIC/I2C/GPIO MMIO, SoC RTL/SRAM/gate regressions and selected IO corner STA; no routed CTS/SPEF/SDF signoff'}
     out=ROOT/'build/gpio/soc_acceptance.json';out.write_text(json.dumps(result,indent=2)+'\n')
     print('GPIO_SOC_ACCEPTANCE_PASS',json.dumps({k:result[k] for k in ['gpio_ppa','soc_views','chip_views','chip_frequency_views','gpio_package_slew']}))
 

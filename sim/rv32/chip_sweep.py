@@ -2,7 +2,7 @@
 """Sweep package timing with fixed Flash/board delay and all matched PVT views."""
 import argparse,concurrent.futures,hashlib,json,re,subprocess
 from pathlib import Path
-from chip_sta import ROOT,CHIP,PAIRS,STA
+from chip_sta import ROOT,CHIP,PAIRS,STA,CORNER_CONFIG
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -15,11 +15,14 @@ def main():
     args=parser.parse_args();assert all(p>0 for p in args.periods) and args.input_delay>=0
     out=ROOT/'build/rv32_chip/frequency';out.mkdir(parents=True,exist_ok=True)
     reference=json.loads((CHIP/'sta_results.json').read_text())
+    assert reference['corner_config_sha256']==sha(CORNER_CONFIG)
+    assert {r['corner'] for r in reference['views']}==set(PAIRS)
+    for name,digest in reference['library_inputs'].items():assert sha(Path(name))==digest,name
     assert sha(CHIP/'chip.v')==reference['synthesis']['netlist_sha256']
     assert sha(ROOT/'backend/rv32/chip_sta.sdc')==reference['constraints_sha256']
     for name,digest in reference['synthesis']['soc_sta']['synthesis']['sources'].items():assert sha(ROOT/name)==digest,name
     for name,digest in reference['synthesis']['inputs'].items():assert sha(Path(name))==digest,name
-    inputs=[Path(__file__).resolve(),ROOT/'sim/rv32/chip_sta.py',CHIP/'sta_results.json',CHIP/'chip.v',ROOT/'backend/rv32/chip_sta.sdc']
+    inputs=[CORNER_CONFIG,Path(__file__).resolve(),ROOT/'sim/rv32/chip_sta.py',CHIP/'sta_results.json',CHIP/'chip.v',ROOT/'backend/rv32/chip_sta.sdc']
     for corner in PAIRS:
         path=CHIP/(corner+'.tcl');inputs.append(path)
         inputs.extend(Path(p) for p in re.findall(r'^read_liberty \{([^}]+)\}',path.read_text(),re.M))
@@ -44,13 +47,7 @@ def main():
             if key=='SETUP':row['limiting_path']=paths[0][1]
         rules=log.split('RULES\n')[-1].split('UNCONSTRAINED\n')[0]
         row['rule_violations_raw']=rules.count('(VIOLATED)')
-        gpio_slew=[]
-        for line_text in rules.splitlines():
-            match=re.match(r'(gpio_pads\[\d+\]\.u_gpio_pad\.u_pad/PAD)\s+([\d.]+)\s+([\d.]+)\s+(-?[\d.]+) \(VIOLATED\)',line_text)
-            if match:gpio_slew.append({'pin':match[1],'limit_ns':float(match[2]),'transition_ns':float(match[3])})
-        assert len(gpio_slew)==8 and all(v['transition_ns']<=250.0 for v in gpio_slew),gpio_slew
-        row['gpio_pad_slew_exceptions']=gpio_slew
-        row['rule_violations']=row['rule_violations_raw']-len(gpio_slew)
+        row['rule_violations']=row['rule_violations_raw']
         block=log.split('CHECK_SETUP\n')[-1].split('SETUP\n')[0]
         endpoints={v.strip() for v in block.split('unconstrained endpoints.\n')[-1].strip().splitlines()}
         assert endpoints==set(reference['endpoint_audit'])

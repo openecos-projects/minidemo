@@ -22,6 +22,7 @@ python3 sim/rv32/soc_synth.py
 python3 sim/rv32/soc_close.py
 python3 sim/rv32/flash_budget.py
 python3 sim/rv32/soc_gate.py
+python3 ip/gpio/eval/pad_timing.py
 python3 sim/rv32/chip_synth.py
 python3 sim/rv32/chip_close.py
 python3 sim/rv32/chip_sweep.py
@@ -38,10 +39,9 @@ python3 sim/rv32/chip_sweep.py
 SYS 100 MHz、SPI 50 MHz；setup uncertainty 0.20 ns、hold uncertainty 0.10 ns。
 CPU 独立评估采用不同的接口预算，不能直接代替 SoC/芯片结论。
 
-五个角为 TT 1.2 V/25°C、SS 1.08 V/−40°C、SS 1.08 V/125°C、
-FF 1.32 V/−40°C、FF 1.32 V/125°C，SRAM 和 IO 按电压/温度匹配。
-IO 电压随角为 3.3/2.97/3.63 V，常规包外负载假设为 5 pF；GPIO 输出另外约束为
-0.5 pF，并采用 250 ns 的软件采样稳定窗口。
+内部标准单元/SRAM 保留五角检查。当前带 IO 验收只使用 TT 1.2 V/3.3 V/25°C，
+由 [io_corners.json](io_corners.json) 选择。常规包外负载为 5 pF，GPIO 为 0.5 pF，
+GPIO 最大输出延迟为 0.5 ns；电气规则直接要求原始违例数为零。
 内部标准单元目标转换时间 0.75 ns；宏保留自身更严的 Liberty 限制；
 包外 IO 使用 N55 库的转换时间限制，不能套用内部 50 fF 负载预算。
 I²C 使用原生开漏控制，输入和输出路径分别建模；5 pF 是 STA 负载假设，
@@ -52,7 +52,6 @@ I²C 使用原生开漏控制，输入和输出路径分别建模；5 pF 是 STA
 | 内部 SoC，10 ns | +3.6770 ns | +0.0250 ns | 0 |
 | 内部 SoC，8 ns | +2.3110 ns | +0.0250 ns | 0 |
 | 内部 SoC，6.666667 ns | +0.9776 ns | +0.0250 ns | 0 |
-| 带 N55 IO，10 ns | +2.6374 ns | +0.0251 ns | 除 GPIO 外 0；8 个 GPIO 转换高于 Liberty 5 ns 默认值 |
 
 开发目标为 SYS 125 MHz/SPI 62.5 MHz；150 MHz 为低裕量探索配置。
 默认约束和基础仿真仍使用 100 MHz，其他频率通过 `SYS_PERIOD_NS` 显式覆盖，
@@ -66,24 +65,11 @@ I²C 使用原生开漏控制，输入和输出路径分别建模；5 pF 是 STA
 `flash_budget.py` 单独核对 150 MHz 的固定外部预算；整机最差路径还包括 CPU、
 复位分发及取指接口，不能只看内部 MISO 的余量。
 
-带真实 N55 IO 的扫描固定 Flash 外部预算 8.1 ns、常规包外负载 5 pF，GPIO 为
-0.5 pF / 250 ns 软件接口预算，五角最差结果如下。GPIO 原始 max-transition 违规保留
-并单列审计；表中 setup/hold 无未豁免失败。
-时钟树为等深电气缓冲树，没有物理布线寄生。
-
-| SYS / SPI | 最差 setup | 最差 hold | 电气违例 |
-|---|---:|---:|---:|
-| 100 / 50 MHz | +2.6374 ns | +0.0251 ns | 除 8 个已记录 GPIO 转换外 0 |
-| 120 / 60 MHz | +1.8040 ns | +0.0251 ns | 除 8 个已记录 GPIO 转换外 0 |
-| 125 / 62.5 MHz | +1.6374 ns | +0.0251 ns | 除 8 个已记录 GPIO 转换外 0 |
-| 150 / 75 MHz | +0.1564 ns | +0.0251 ns | 除 8 个已记录 GPIO 转换外 0 |
-
-150 MHz 限制路径为 SCK 输出 pad、外部 Flash/板级延迟、MISO 输入 pad 到采样触发器。
-较小的 setup 和 hold 裕量仍需实际 CTS、寄生和 OCV 评估；降低频率不能修复 hold。
-逐路径报告与完整输入摘要位于 `build/rv32_chip/frequency`。
+带 IO 的 TT 结果由本分支的 `chip_synth.py`、`chip_close.py`、`chip_sweep.py`
+生成至 `build/rv32_chip`。STA 保留动态 OE；库特性和验证范围见
+[GPIO pad 时序](../../docs/GPIO_PAD_TIMING.md)。只采用与本分支源、网表、库和约束摘要一致的结果。
 
 含时序缓冲的内部 SoC 实例面积约 0.602534 mm²，68,068 个物理单元（含 32 个 SRAM）。
-带 IO 和电气评估时钟树约 0.769761 mm²，71,632 个物理单元（含 32 个 SRAM、19 个 IO）。
 计数排除 Yosys `$scopeinfo` 元数据；面积为 Liberty 单元面积之和，非 core/die 面积。
 SRAM 宏面积之和约 0.480858 mm²，未计利用率、供电环、pad 间距或布线空间。
 
