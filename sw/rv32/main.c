@@ -5,10 +5,11 @@
 #define UART_DLL 54
 #endif
 #define UART ((volatile uint8_t *)0x10000000u)
+#define GPIO ((volatile uint32_t *)0x10002000u)
 #define PLIC ((volatile uint32_t *)0x0c000000u)
 #define I2C ((volatile uint32_t *)0x10001000u)
 #define TIMER ((volatile uint32_t *)0x02000000u)
-static volatile uint32_t timer_count,software_count,rx_count,i2c_count,i2c_status;
+static volatile uint32_t timer_count,software_count,rx_count,i2c_count,i2c_status,gpio_count,gpio_status;
 static volatile uint8_t rx_byte;
 static volatile uint32_t initialized=0x12345678;
 static uint32_t buffer[2048];
@@ -40,6 +41,7 @@ void trap_handler(uint32_t cause) {
         unsigned id;
         while((id=PLIC[0x200004/4])!=0) {
             if(id==2) {i2c_status=I2C[5];I2C[4]=1;++i2c_count;}
+            else if(id==3) {gpio_status=GPIO[6];++gpio_count;}
             else if(id==1) {while(UART[5]&1) {rx_byte=UART[0];++rx_count;}}
             else fail();
             PLIC[0x200004/4]=id;
@@ -72,6 +74,22 @@ static void check_i2c(void) {
     }
     I2C[0]=0;I2C[4]=1;
     puts_uart("I2C read/write and IRQ PASS\n");
+}
+
+static void gpio_settle(void) {for(volatile unsigned n=0;n<200;++n){} }
+static void check_gpio(void) {
+    GPIO[3]=0;GPIO[7]=0;GPIO[2]=0;GPIO[0]=15;gpio_settle();
+    GPIO[10]=5;gpio_settle();if(GPIO[1]!=0xa5)fail();
+    GPIO[11]=1;GPIO[12]=3;gpio_settle();if(GPIO[1]!=0xa7)fail();
+    GPIO[11]=1;gpio_settle();GPIO[4]=0;GPIO[5]=1;GPIO[9]=255;GPIO[3]=1;
+    GPIO[10]=1;unsigned timeout=1000000;while(!gpio_count && --timeout){}
+    if(!timeout || gpio_count!=1 || gpio_status!=1)fail();
+    GPIO[3]=0;GPIO[9]=255;
+    GPIO[8]=1;GPIO[7]=1;gpio_settle();if(GPIO[1]&1)fail();
+    GPIO[7]=0;gpio_settle();puts_uart("GPIO and IRQ PASS\n");
+    while(!(UART[5]&0x40)){}
+    GPIO[8]=0;GPIO[7]=1;gpio_settle();puts_uart("GPIO PINMUX PASS\n");
+    while(!(UART[5]&0x40)){}gpio_settle();if(!(GPIO[1]&1))fail();
 }
 
 static uint32_t crc32(const uint8_t *data,unsigned count) {
@@ -107,8 +125,9 @@ int main(void) {
     while(!timer_count){}
     if(software_count!=1 || timer_count!=1)fail();
     puts_uart("Timer and software IRQ PASS\n");
-    PLIC[1]=1;PLIC[2]=2;PLIC[0x2000/4]=6;
+    PLIC[1]=1;PLIC[2]=2;PLIC[3]=3;PLIC[0x2000/4]=14;
     check_i2c();
+    check_gpio();
     UART[1]=1;
     puts_uart("UART IRQ ready: q to quit\n");
     for(;;) {

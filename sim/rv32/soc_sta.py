@@ -45,6 +45,10 @@ def main():
         name=f'i2c_{line}_meta'
         assert model['cells'][name]['connections']['D']==model['ports'][f'i2c_{line}_i']['bits']
         approved[name+'/D']='first asynchronous I2C synchronizer input'
+    for pin in range(8):
+        name=f'gpio_{pin}_meta'
+        assert model['cells'][name]['connections']['D']==[model['ports']['gpio_i']['bits'][pin]]
+        approved[name+'/D']='first asynchronous GPIO synchronizer input'
     rows=[]
     for corner,memcorner in PAIRS.items():
         for period in args.periods:

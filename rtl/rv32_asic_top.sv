@@ -5,8 +5,10 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
     output wire uart_tx, spi_cs_n, spi_sck, spi_mosi,
     input wire spi_miso,
     inout wire i2c_scl,i2c_sda,
+    inout wire [7:0] gpio,
     output wire fault
 );
+    wire [7:0] core_gpio_i,core_gpio_o,core_gpio_oe;
     wire core_i2c_scl,core_i2c_sda,core_i2c_scl_release,core_i2c_sda_release;
     wire core_clk, pad_reset, core_uart_rx, core_spi_miso;
     wire core_uart_tx, core_spi_cs_n, core_spi_sck, core_spi_mosi, core_fault;
@@ -42,6 +44,9 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
     ecos_i2c_pad u_i2c_sda_pad
         (.pad(i2c_sda),.release_line(core_i2c_sda_release),.sense(core_i2c_sda));
 
+    for(genvar pin=0;pin<8;pin=pin+1)begin: gpio_pads
+        ecos_gpio_pad u_gpio_pad(.pad(gpio[pin]),.data(core_gpio_o[pin]),.enable(core_gpio_oe[pin]),.sense(core_gpio_i[pin]));
+    end
     // Capture asynchronous assertion; release after two SYS rising edges.
     // Keep SYS running throughout reset so spi_fast can stop SCK safely.
     (* async_reg = "true", keep = 1 *) reg [1:0] reset_sync;
@@ -52,6 +57,7 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
 
     rv32_soc #(.SRAM_SIM_MODEL(SRAM_SIM_MODEL)) u_soc (
         .clk(core_clk), .reset(reset_sync[1]),
+        .gpio_i(core_gpio_i),.gpio_o(core_gpio_o),.gpio_oe(core_gpio_oe),
         .uart_rx(core_uart_rx), .uart_tx(core_uart_tx),
         .spi_cs_n(core_spi_cs_n), .spi_sck(core_spi_sck),
         .spi_mosi(core_spi_mosi), .spi_miso(core_spi_miso), .fault(core_fault),

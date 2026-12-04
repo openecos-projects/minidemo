@@ -2,7 +2,7 @@
 
 交接对象为可综合 RTL、固定配置的验证环境、CX55 预布局评估流程和约束。
 v0.1.0-rv32imc-dev 对应 M 扩展、CSR 退休及机器控制证明闭合的开发验收。
-当前 SoC 已接入 I²C/PLIC，以下 SoC 数据对应 PLIC 接入版本；核级数字沿用未变 CPU 的既有验收。复测范围见
+当前 SoC 已接入 I²C、PLIC、GPIO/PINMUX，以下 SoC 数据对应 GPIO/PINMUX 接入版本；核级数字沿用未变 CPU 的既有验收。复测范围见
 [验证说明](VERIFICATION.md)。开发验收不表示实际流片签核完成。
 
 ## 设计配置
@@ -12,8 +12,8 @@ v0.1.0-rv32imc-dev 对应 M 扩展、CSR 退休及机器控制证明闭合的开
 - Radix-4 Booth–Wallace 乘法，归一化 Radix-4 SRT 除法；单元响应为乘法 4 沿、
   除法 1/4/22 沿。核发射/退休及数据依赖另有开销。
 - 64 KiB CX55 SRAM：程序/数据各 32 KiB，32 个 `512x32 mux4` 原厂宏。
-- 优化 UART、只读连续映射 `spi_fast`、I²C 主控制器、PLIC、机器定时器、软件与外部中断。
-- 芯片信号边界为十一个 `icsIOA_N55_3P3` IO，异步复位置位、两级同步释放。
+- 优化 UART、只读连续映射 `spi_fast`、I²C 主控制器、PLIC、GPIO/PINMUX、机器定时器、软件与外部中断。
+- 芯片信号边界为十九个 `icsIOA_N55_3P3` 信号 IO，含八个 GPIO/PINMUX pad，异步复位置位、两级同步释放。
 
 ISA、总线契约、CSR 与异常定义见 [核说明](../ip/rv32_core/README.md)。
 地址映射与后续工作见 [实施计划](RV32_PLAN.md)。SRAM 原厂模型、Liberty、
@@ -54,16 +54,20 @@ LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 开发推荐 SYS 125 MHz、SPI 62.5 MHz；115200 baud 的 UART 除数为 68。
 默认约束/基础固件仍使用 SYS 100 MHz、除数 54；改变主频必须重编匹配固件。
 150 MHz/SPI 75 MHz 作为低裕量探索配置，UART 除数 81。
-I²C 的地址、分频建议和本轮验证入口见 [I²C 集成](I2C_INTEGRATION.md)。
+I²C、PLIC、GPIO/PINMUX 的地址和本轮验证入口分别见对应接入说明。
+GPIO pad 输出使能按软件控制接口预算 250 ns 稳定时间、0.5 pF 外部负载；CX55 IO
+Liberty 仍报告八个 GPIO 输出转换时间高于其 5 ns 默认门限，最坏 244.7 ns。这是已记录
+的 pad 限制，不能当成所有 IO 电气规则均无违例。
 
-固定 Flash/板级预算 8.1 ns、包外负载 5 pF，带 IO 五角预布局 STA 在 125 MHz
-最差 setup 为 +1.5781 ns，150 MHz 为 +0.1866 ns，最差 hold 为 +0.0251 ns。
+Flash/板级输入预算固定 8.1 ns，常规 IO 负载 5 pF；GPIO 单独按 0.5 pF 和 250 ns
+软件采样窗口约束。带 IO 五角预布局 STA 在 125 MHz 最差 setup 为 +1.6374 ns，
+150 MHz 为 +0.1564 ns，最差 hold 为 +0.0251 ns。
 150 MHz 的最差路径经过 SCK 输出 pad、外部 Flash/板级延迟和 MISO 输入 pad。
 实际 CTS、寄生与 OCV 可能改变结论；降低 SYS 频率不能解决 hold 问题。
 
 独立核七角驱动优化的 setup 推导周期为 4.9610 ns，面积 63,208.60 µm²，
-29,527 个标准单元。这些结果不构成架构或布局全局最优证明。内部 SoC 实例面积约 0.600953 mm²，67,265 个单元；
-带 IO 电气评估顶层约 0.700280 mm²，70,654 个单元。面积包含宏但不含布局空白、
+29,527 个标准单元。这些结果不构成架构或布局全局最优证明。内部 SoC 实例面积约 0.602534 mm²，68,068 个单元；
+带 IO 电气评估顶层约 0.769761 mm²，71,632 个单元。面积包含宏但不含布局空白、
 供电环与 pad 间距，不是芯片面积。详细结果和预算见 [后端说明](../backend/rv32/README.md)。
 
 继续提频的主要方向是 SRT 初始化阈值路径、存储选择/复位分发和外部 SPI 往返。
