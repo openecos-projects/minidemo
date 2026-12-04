@@ -1,0 +1,17 @@
+{
+  "source_project": "ECOS_SoC2609",
+  "files": {
+    "rtl/apb4_pwm.sv": "new_ip/pwm/rtl/apb4_pwm.sv",
+    "rtl/pwm_define.svh": "new_ip/pwm/rtl/pwm_define.svh",
+    "rtl/pwm_define.sv": "new_ip/pwm/rtl/pwm_define.sv",
+    "LICENSE": "new_ip/pwm/LICENSE",
+    "doc/datasheet.md": "new_ip/pwm/doc/datasheet.md",
+    "driver/pwm.c": "new_ip/pwm/driver/pwm.c",
+    "common/LICENSE": "new_ip/common/LICENSE",
+    "common/register.sv": "new_ip/common/rtl/utils/register.sv",
+    "common/cdc_sync.sv": "new_ip/common/rtl/cdc/cdc_sync.sv",
+    "common/clk_int_div.sv": "new_ip/common/rtl/clkrst/clk_int_div.sv",
+    "common/apb4_if.svh": "new_ip/common/rtl/interface/apb4_if.svh",
+    "common/config.svh": "new_ip/common/rtl/config.svh"
+  }
+}
