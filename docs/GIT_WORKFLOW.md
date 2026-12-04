@@ -14,7 +14,8 @@ python3 tools/check_repository.py
 git diff --check
 git add <本次修改的文件>
 git commit -m "Describe the change and its purpose"
-git push -u origin feat/next-core
+# 本地验收后保留分支；需要同步时再逐个推送
+# git push -u origin feat/next-core
 ```
 
 把功能、验证和必要文档一起提交。不提交 build、out、.local、波形、工具缓存、凭证
@@ -49,3 +50,10 @@ git bundle verify ../minidemo-backup.bundle
 ```
 
 bundle 保存 Git 对象与引用，不包括忽略的工具、机器配置和验证产物；后者按需单独备份。
+
+## 每个 IP 一条本地分支
+
+新 IP 从最近验收分支建立下一条分支，形成顺序开发历史；每条分支提交 RTL、固件、
+验证、约束与文档。当前顺序为 `feat/i2c-integration` → `feat/plic-integration` →
+后续新增 IP 各自建立新分支。本地维护，不自动推送。按相同顺序推送、审阅和合并，
+后续分支自然包含前一 IP 的已验收提交。

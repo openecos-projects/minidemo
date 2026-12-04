@@ -1,0 +1,17 @@
+{
+  "source_project": "ECOS_SoC2609",
+  "files": {
+    "rtl/apb4_plic.sv": "new_ip/plic/rtl/apb4_plic.sv",
+    "rtl/prio_tree.sv": "new_ip/plic/rtl/prio_tree.sv",
+    "rtl/plic_define.svh": "new_ip/plic/rtl/plic_define.svh",
+    "rtl/plic_define.sv": "new_ip/plic/rtl/plic_define.sv",
+    "rtl/plic_gateway.sv": "new_ip/plic/rtl/plic_gateway.sv",
+    "rtl/plic_core.sv": "new_ip/plic/rtl/plic_core.sv",
+    "common/apb4_if.svh": "new_ip/common/rtl/interface/apb4_if.svh",
+    "common/config.svh": "new_ip/common/rtl/config.svh",
+    "common/register.sv": "new_ip/common/rtl/utils/register.sv",
+    "common/edge_det.sv": "new_ip/common/rtl/utils/edge_det.sv",
+    "LICENSE": "new_ip/plic/LICENSE",
+    "common/LICENSE": "new_ip/common/LICENSE"
+  }
+}

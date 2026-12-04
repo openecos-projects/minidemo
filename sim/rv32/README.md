@@ -1,6 +1,6 @@
 # RV32 SoC 验证
 
-> 当前 I²C 接入的专项结果见 [集成验收](../../docs/I2C_INTEGRATION.md)。
+> 当前 PLIC 接入的专项结果见 [集成验收](../../docs/PLIC_INTEGRATION.md)。
 > 本文列出完整回归流程；历史 CPU 证明的复测边界见 [验证说明](../../docs/VERIFICATION.md)。
 
 
@@ -23,7 +23,7 @@ python3 sim/rv32/frequency_audit.py
 ```
 
 SoC 回归检查真实 Flash 引脚事务、SRAM 字节数据、八条 M 指令、定时器/软件中断、
-I²C 读写/重复起始/延展/共享外部中断、UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv32-vendor-test`
+I²C 读写/重复起始/延展/PLIC 外部中断、UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv32-vendor-test`
 使用原厂 SRAM 时序模型；`rv32-chip-test` 加入十一个 N55 IO Cell 的功能适配器。
 `soc_gate.py` 使用实际 CX55 映射网表、同库标准单元逻辑模型和原厂 SRAM 模型，
 标准单元及互连不回标 SDF；功能仿真与 STA 分开验收。
@@ -55,7 +55,7 @@ SPI 为 SYS/2；外部 Flash 延迟为 7 ns 和 8.1 ns。使用原厂 SRAM 的�
 另在约 125/150 MHz、8.1 ns 下回归，合计 26 项正向配置。IO 适配器和标准单元不包含 pad/互连的传播延迟，
 因此 8.1 ns 只代表外部响应预算，pad 延迟必须由芯片 STA 单独检查。
 全部程序执行启动搬运、SRAM、M 指令、中断、I²C 和 UART 收发/退出自检。
-本轮 I²C 专项实际验收 100/125 MHz 的 16 组配置；完整矩阵与专项结果分别核对，
+PLIC 专项入口要求 100/125 MHz 的 16 组配置；完整矩阵与专项结果分别核对，
 不能用专项 PASS 代替 26 项完整频率验收。
 
 三项负向测试要求过快 SCK、UART 时钟配置不匹配和超过采样窗口的 Flash 延迟
