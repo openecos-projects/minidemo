@@ -16,11 +16,11 @@ module rv32_soc #(
     wire d_req_valid,d_req_ready,d_rsp_valid,d_rsp_ready,d_rsp_error,d_req_write;
     wire [31:0] d_req_addr,d_req_wdata,d_rsp_data;
     wire [3:0] d_req_wstrb,d_req_rmask;
-    wire uart_irq,timer_irq,software_irq,i2c_irq;
+    wire uart_irq,timer_irq,software_irq,i2c_irq,external_irq;
     wire trace_valid,trace_trap,trace_interrupt;
     wire [31:0] trace_cause;
     rv32_core cpu (
-        .clk(clk),.reset(reset),.irq_external(uart_irq | i2c_irq),.irq_timer(timer_irq),.irq_software(software_irq),
+        .clk(clk),.reset(reset),.irq_external(external_irq),.irq_timer(timer_irq),.irq_software(software_irq),
         .i_req_valid(i_req_valid),.i_req_ready(i_req_ready),.i_req_addr(i_req_addr),
         .i_rsp_valid(i_rsp_valid),.i_rsp_ready(i_rsp_ready),.i_rsp_data(i_rsp_data),.i_rsp_error(i_rsp_error),
         .d_req_valid(d_req_valid),.d_req_ready(d_req_ready),.d_req_addr(d_req_addr),
@@ -90,7 +90,7 @@ module rv32_soc #(
                 .uart_rx(uart_rx),.uart_tx(uart_tx),.uart_irq(uart_irq),.timer_irq(timer_irq),.software_irq(software_irq),
                 .spi_cs_n(spi_cs_n),.spi_sck(spi_sck),.spi_mosi(spi_mosi),.spi_miso(spi_miso),
                 .i2c_scl_i(i2c_scl_i),.i2c_sda_i(i2c_sda_i),
-                .i2c_scl_release(i2c_scl_release),.i2c_sda_release(i2c_sda_release),.i2c_irq(i2c_irq)
+                .i2c_scl_release(i2c_scl_release),.i2c_sda_release(i2c_sda_release),.i2c_irq(i2c_irq),.external_irq(external_irq)
             );
         end
     end

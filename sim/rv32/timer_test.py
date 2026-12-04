@@ -14,6 +14,7 @@ def main():
     OUT=ROOT/'build/rv32_soc'/('timer_gate' if args.gate else 'timer_test')
     OUT.mkdir(parents=True,exist_ok=True)
     rtl=[ROOT/'rtl/rv32_mtime.sv',ROOT/'rtl/rv32_peripherals.sv',ROOT/'ip/spi_fast/rtl/spi_flash.v']
+    rtl+=[ROOT/'ip/plic/rtl/ecos_plic.sv']
     rtl+=sorted((ROOT/'ip/uart/rtl').glob('*.v'))+sorted((ROOT/'ip/i2c/rtl').glob('*.sv'))
     test=ROOT/'sim/rv32/timer_test.cpp'
     inputs=rtl+[test,Path(__file__).resolve(),ROOT/'sim/vendor.vlt',ROOT/'sim/local.vlt']

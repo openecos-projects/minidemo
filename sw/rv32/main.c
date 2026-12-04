@@ -5,6 +5,7 @@
 #define UART_DLL 54
 #endif
 #define UART ((volatile uint8_t *)0x10000000u)
+#define PLIC ((volatile uint32_t *)0x0c000000u)
 #define I2C ((volatile uint32_t *)0x10001000u)
 #define TIMER ((volatile uint32_t *)0x02000000u)
 static volatile uint32_t timer_count,software_count,rx_count,i2c_count,i2c_status;
@@ -36,8 +37,13 @@ void trap_handler(uint32_t cause) {
     if(cause==0x80000007u) {TIMER[2]=0xffffffff;TIMER[3]=0xffffffff;++timer_count;}
     else if(cause==0x80000003u) {TIMER[4]=0;++software_count;}
     else if(cause==0x8000000bu) {
-        if(I2C[5]&1) {i2c_status=I2C[5];I2C[4]=1;++i2c_count;}
-        while(UART[5]&1) {rx_byte=UART[0];++rx_count;}
+        unsigned id;
+        while((id=PLIC[0x200004/4])!=0) {
+            if(id==2) {i2c_status=I2C[5];I2C[4]=1;++i2c_count;}
+            else if(id==1) {while(UART[5]&1) {rx_byte=UART[0];++rx_count;}}
+            else fail();
+            PLIC[0x200004/4]=id;
+        }
     } else fail();
 }
 
@@ -101,6 +107,7 @@ int main(void) {
     while(!timer_count){}
     if(software_count!=1 || timer_count!=1)fail();
     puts_uart("Timer and software IRQ PASS\n");
+    PLIC[1]=1;PLIC[2]=2;PLIC[0x2000/4]=6;
     check_i2c();
     UART[1]=1;
     puts_uart("UART IRQ ready: q to quit\n");

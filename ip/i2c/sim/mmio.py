@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'eval'))
 from common import ROOT,IP,sources,run,sha,tool
 out=ROOT/'build/i2c/mmio';out.mkdir(parents=True,exist_ok=True)
-rtl=sources('optimized')+sorted((ROOT/'ip/uart/rtl').glob('*.v'))+[ROOT/'ip/spi_fast/rtl/spi_flash.v',ROOT/'rtl/rv32_mtime.sv',ROOT/'rtl/rv32_peripherals.sv']
+rtl=[ROOT/'ip/plic/rtl/ecos_plic.sv']+sources('optimized')+sorted((ROOT/'ip/uart/rtl').glob('*.v'))+[ROOT/'ip/spi_fast/rtl/spi_flash.v',ROOT/'rtl/rv32_mtime.sv',ROOT/'rtl/rv32_peripherals.sv']
 inputs=rtl+[IP/'sim/mmio.cpp',IP/'sim/i2c_bus.h',IP/'rtl/i2c_define.svh']
 runner_inputs={str(p.relative_to(ROOT)):sha(p) for p in [Path(__file__).resolve(),IP/'eval/common.py']}
 before={str(p.relative_to(ROOT)):sha(p) for p in inputs}

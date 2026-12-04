@@ -19,4 +19,6 @@ acceptance: test formal evaluate
 	cd $(ROOT) && python3 ip/plic/sim/run.py --gate
 	cd $(ROOT) && python3 ip/plic/sim/audit.py
 
-.PHONY: 
+.PHONY: mmio
+mmio:
+	cd $(ROOT) && python3 ip/plic/sim/mmio.py

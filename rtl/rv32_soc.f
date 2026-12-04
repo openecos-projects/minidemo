@@ -17,5 +17,6 @@ ip/i2c/rtl/ecos_i2c_byte.sv
 ip/i2c/rtl/ecos_i2c.sv
 rtl/rv32_bus_arb.sv
 rtl/rv32_mtime.sv
+ip/plic/rtl/ecos_plic.sv
 rtl/rv32_peripherals.sv
 rtl/rv32_soc.sv
