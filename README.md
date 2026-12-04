@@ -79,6 +79,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 
 - [版本沿革](docs/VERSIONS.md)：标签、功能阶段和历史版本复现。
 - [环境配置](docs/SETUP.md)：工具、PDK、离线依赖与机器设置。
+- [IP 开发流程](docs/IP_WORKFLOW.md)：先独立优化验收，再接入整机。
 - [GPIO/PINMUX 接入](docs/GPIO_INTEGRATION.md)：软件寄存器、引脚、验证和性能。
 - [PLIC 接入](docs/PLIC_INTEGRATION.md)：中断接口、功能修正与评估。
 - [I²C 接入](docs/I2C_INTEGRATION.md)：接口、严格验收和 CX55 评估。

@@ -28,17 +28,15 @@ CX55 七角、相同 APB/引脚约束、0.2 ns setup/0.1 ns hold 不确定性和
 
 ## SoC 结果
 
-基础 SYS 100 MHz / SPI 50 MHz，推荐配置仍为 SYS 125 MHz / SPI 62.5 MHz。
-Flash/板级响应预算 8.1 ns，带 N55 IO 的五角 STA 在 100/125 MHz 收敛 setup、hold
-和除 GPIO pad 之外的规则检查；GPIO 的八个 PBMUX 输出转换高于 Liberty 5 ns 默认值，
-最坏 244.7 ns。SDC 明确限定 GPIO 为软件时序接口、最迟 250 ns 后采样且外部负载不高于
-0.5 pF；STA 保留并审计八项原始转换违规，不能将它们隐藏为零。实际 PPA 与最差路径
-记录于 `build/rv32_chip/eval/sta_results.json`。
-SoC 预布局修复、电气树结果使用真实 8 个 GPIO、总计 19 个 N55 IO 和 32 个 SRAM 宏；
-面积为 Liberty 实例面积和，不是 die 面积。运行 `python3 sim/rv32/gpio_acceptance.py`
-以读取当前源、映射网表、约束、测试二进制和日志，输出 `build/gpio/soc_acceptance.json`。
-GPIO 输出按软件控制接口约束：PBMUX 输出使能弧在所用 Liberty 中约 200–245 ns，约束采用
-250 ns 输出稳定时间和最大 0.5 pF 外部负载；适合慢速 GPIO 控制，不代表逐周期同步输出。
+基础 SYS 100 MHz / SPI 50 MHz，推荐开发配置 SYS 125 MHz / SPI 62.5 MHz。
+现有全动态五角 STA 的核心 setup/hold 通过，但有八项 GPIO pad max-transition 原始违例。
+进一步拆分路径发现慢值来自方向使能弧；OE 固定时的 I → PAD 数据弧在 5 pF 下最坏
+延迟 2.631 ns、转换 2.235 ns。完整边界及重跑入口见 [GPIO pad 时序](GPIO_PAD_TIMING.md)。
+250 ns/0.5 pF 只是既有动态方向探索预算，不构成物理签核豁免。
+
+SoC 使用 8 个 GPIO、总计 19 个 N55 IO 和 32 个 SRAM 宏；面积为 Liberty 实例面积和，
+不是 die 面积。`python3 sim/rv32/gpio_acceptance.py` 绑定当前源及数字验证证据，
+其中允许的 GPIO pad 例外不能被解释为电气规则全部通过。
 
 ## 验证入口
 
@@ -51,15 +49,16 @@ python3 ip/plic/sim/mmio.py
 python3 sim/rv32/soc_synth.py && python3 sim/rv32/soc_close.py
 python3 sim/rv32/chip_synth.py && python3 sim/rv32/chip_close.py && python3 sim/rv32/chip_sweep.py
 python3 sim/rv32/soc_gate.py --build-only
-python3 sim/rv32/frequency.py --profiles rtl vendor chip gate --half-periods 5000 4000 --delays 7000 8100 --jobs 8
+python3 sim/rv32/frequency.py --profiles rtl vendor chip --jobs 8
+python3 sim/rv32/frequency.py --profiles gate --half-periods 4000 3333 --delays 8100 --jobs 2
 python3 sim/rv32/gpio_acceptance.py
 ```
 
 独立回归逐拍检查 1/8/16/32 位参数、事件累计和同时读清、GPIO/PINMUX、复位和非法
 行为；原版缺陷、三种错误实现负控、RTL/网表等价、原厂 N55 pad 四态对照均单独留证。
-SoC 固件从实际 pad loopback 检查 `0xa5/0xa7`、GPIO 中断及 UART 两种备用功能输出；
-MMIO 测试再随机化访问并插入响应停顿。专项频率矩阵包括 RTL、原厂 SRAM、IO 包装和
-映射网表的 100/125 MHz × 7/8.1 ns 共16组结果。
+SoC 固件从实际 pad loopback 检查 `0xa5/0xa7`、GPIO 中断及 UART/timer 两种备用功能输出；
+MMIO 测试再随机化访问并插入响应停顿。完整频率矩阵包括 RTL、原厂 SRAM、IO 包装的 100/120/125/150 MHz × 7/8.1 ns，
+以及映射网表 125/150 MHz、8.1 ns，共 26 组正向与 3 组负向配置。
 
 数字回归不能模拟亚稳态概率、外部线路负载或已布线 pad 延迟，不替代 CTS、SDF、
 寄生、OCV、GPIO 电压/驱动强度及板级复用毛刺签核。
