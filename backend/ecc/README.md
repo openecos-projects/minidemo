@@ -74,6 +74,9 @@ run 保存命令、退出状态、资源用量，随后调用 ECC 原生 report/
 已有运行使用 `--resume` 明确续跑，或通过 `fork_case.py` 从指定步骤创建参数实验，
 避免批量调度覆盖已经执行的案例。`audit_geometry.py` 与 `audit_padframe.py` 是
 补充证据审计，分别检查实例占地面积和 CDG 环的抽象连接，不替代 ECC 或 foundry 签核。
+面积审计按实际 LEF 引脚区分带信号引脚的 CORE 单元与仅有电源/地引脚的填充、
+tap 等单元；总实例数不能直接作为逻辑 cell 数。带信号引脚的分类仍包含 tie、
+时钟 buffer 和其他物理优化插入的功能单元。
 
 SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部 32 个宏位置，
 并通过 `--pg-access-lef` 指定经 GDS 覆盖检查的保守 M4 电源接入视图。原厂宏文件保持
@@ -86,8 +89,13 @@ SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部
 用于记录供电参数实验；必须启用连接并对未连接端口报错。配置通过输入检查不表示
 物理连接合格，仍须通过后续 PDN 连通检查、LVS 和 DRC。当前供电参数探索见
 [工具记录](reports/TOOL_FINDINGS.md)。
+`diagnostics/reserve_macro_edge_channel.py` 可为宏阵列预留右侧电源通道，保持宏
+CLK 轨道对齐并检查宏间重叠；它只生成候选位置，必须重新运行后续流程。
 
 已取得的微型 IO 环及完整内部 I2C SoC 的 DRC/LVS 证据见
 [物理检查记录](reports/physical_validation.json)。它们的设计边界和剩余检查明确分开，
 不代表其他分支通过。生成时钟的跨工具诊断单独放在 `build/ecc/diagnostics/`，
 只用于定位 ECC 时序语义，不替代 ECC 分支验收。
+`diagnostics/check_routed_sta.py` 对指定 ECC 工作区和 PVT/RC 角执行独立 STA，
+绑定完全相同的网表、约束和寄生文件，记录命令错误与全部警告。该工具用于区分
+时序语义差异和真实的 hold/DRV 问题，结果仍保存在 ECC 诊断目录中。

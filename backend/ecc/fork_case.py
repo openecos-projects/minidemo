@@ -17,6 +17,7 @@ def main():
     p.add_argument("--source-workspace", default="full")
     p.add_argument("--from-step", required=True)
     p.add_argument("--set", action="append", default=[])
+    p.add_argument("--parameter-step", help="ECC step scope for parameters that require --step")
     p.add_argument("--cpus", required=True)
     p.add_argument("--ecc", type=Path, default=ROOT / ".local/ecc_campaign/bin/ecc")
     args = p.parse_args()
@@ -27,7 +28,9 @@ def main():
                  "--from", args.from_step, "--project", str(project), "--plain"]]
     if args.set:
         commands.append([str(ecc), "param", "apply", "--project", str(project),
-                         "--workspace", args.name, "--plain", *[word for v in args.set for word in ["--set", v]]])
+                         "--workspace", args.name, "--plain",
+                         *(["--step", args.parameter_step] if args.parameter_step else []),
+                         *[word for v in args.set for word in ["--set", v]]])
     record = []
     for i, command in enumerate(commands):
         print(" ".join(command[1:]), flush=True)

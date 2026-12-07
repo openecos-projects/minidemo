@@ -13,9 +13,11 @@ def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def collect(base):
+def collect(base, manifest_pattern):
     rows = []
-    for manifest in sorted(base.rglob("inputs.json")):
+    # Project roots have a fixed campaign layout. Avoid traversing the large
+    # implementation trees merely to rediscover these top-level manifests.
+    for manifest in sorted(base.glob(manifest_pattern)):
         # Only campaign project roots, not copied tool origin inputs.
         if not (manifest.parent / "ecc.toml").is_file():
             continue
@@ -52,7 +54,9 @@ def collect(base):
 def main():
     stamp = datetime.now(timezone.utc).isoformat()
     report = {"schema":1,"captured_utc":stamp,"toolchain_lock_sha256":digest(ROOT/"backend/ecc/toolchain.lock.json"),
-              "cases":collect(ROOT/"build/ecc/projects"),"diagnostics":collect(ROOT/"build/ecc/diagnostics"),
+              "collector_sha256":digest(Path(__file__)),
+              "cases":collect(ROOT/"build/ecc/projects", "*/*/inputs.json"),
+              "diagnostics":collect(ROOT/"build/ecc/diagnostics", "*/inputs.json"),
               "notice":"Stage execution is not DRC clean or tapeout acceptance. Legacy reports are excluded."}
     out = ROOT/"backend/ecc/reports/campaign_status.json"
     out.write_text(json.dumps(report,indent=2)+'\n')

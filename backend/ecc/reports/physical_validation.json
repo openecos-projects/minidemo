@@ -231,7 +231,7 @@
     },
     {
       "case": "i2c/core-aligned-pg-m4-100/full",
-      "scope": "complete internal I2C branch SoC, 32 SRAM macros; no IO ring; STA pending at capture",
+      "scope": "complete internal I2C branch SoC, 32 SRAMs, no IO ring; physical checks clean, STA failed",
       "inputs": {
         "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/inputs.json",
         "sha256": "459d29d0d618f05cf6f4292cb0d7b23385019f05b226b0f12ee33a3b152d23ef"
@@ -267,7 +267,48 @@
           "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/13_filler_ecc/output/minidemo_i2c_filler.v.gz",
           "sha256": "b2e6b6c7947fd95f5006f4ebdf8c898509bdf0c3ce2a1f8e021adf2bc74921b5"
         }
-      ]
+      ],
+      "sta": {
+        "evidence": {
+          "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/19_sta_ecc/analysis/qor_summary.json",
+          "sha256": "7a95705321b3da9d403c12e66fe91372bc2b6dc14fcbd518566bfe3cfc90b96a"
+        },
+        "quality": "blocked",
+        "gates": [
+          {
+            "id": "qor.sta.setup_closed",
+            "state": "pass",
+            "metrics": {
+              "sta_setup_wns": 0.876,
+              "sta_setup_tns": 0,
+              "sta_setup_violation_count": 0
+            }
+          },
+          {
+            "id": "qor.sta.hold_closed",
+            "state": "failed",
+            "metrics": {
+              "sta_hold_wns": -0.069,
+              "sta_hold_tns": -0.1,
+              "sta_hold_violation_count": 8
+            }
+          },
+          {
+            "id": "qor.sta.drv_clean",
+            "state": "failed",
+            "metrics": {
+              "sta_max_transition_violation_count": 139,
+              "sta_max_capacitance_violation_count": 37,
+              "sta_max_fanout_violation_count": 0
+            }
+          }
+        ]
+      },
+      "sta_evidence": {
+        "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/19_sta_ecc/feature/sta.step.json",
+        "sha256": "aa7867ee370c1aacdfb03a216175c468889107e4d59f7ccc550997f6a95ccfd2"
+      },
+      "acceptance": "NOT_SIGNOFF: generated-input timing semantics plus unresolved real DRV violations"
     },
     {
       "case": "timer/core-aligned-pg-m4-100/full",
@@ -763,7 +804,7 @@
     "postroute_lec": "PASS"
   },
   "gpio_route_eco": {
-    "scope": "candidate only; original branch remains at 1 DRC; native downstream workflow queued",
+    "scope": "ECO applied; native DRC=0, LVS=0 and postroute LEC passed; RCX/STA ongoing",
     "baseline_original_lef_drc": {
       "path": "build/ecc/diagnostics/gpio-original-lef-drc/result.json",
       "sha256": "a12c7a2ab07189a187014393182dba8931f022869298d7c1a5fa9f67b8f1b21f"
@@ -793,6 +834,22 @@
     "prior_trials": {
       "25nm_shift_drc": 1,
       "200nm_shift_drc": 181
+    },
+    "applied_adapter": {
+      "path": "build/ecc/projects/gpio/core-aligned-pg-m4-100/experiments/macro-escape-50nm/adapter.json",
+      "sha256": "e401b64f53fa76fb6efdc48c07792ea71641119bab4a10e46a6cb0ae0dbed749"
+    },
+    "native_drc": {
+      "path": "build/ecc/projects/gpio/core-aligned-pg-m4-100/macro-escape-50nm/15_drc_ecc/feature/drc.step.json",
+      "sha256": "62126c178f484b0547d8e70b165c45e428997240f000d8edb47bb3fb211e800a"
+    },
+    "native_lvs": {
+      "path": "build/ecc/projects/gpio/core-aligned-pg-m4-100/macro-escape-50nm/14_lvs_ecc/report/lvs.rpt",
+      "sha256": "2d6939462987f1c38552ba1d5d0518a5c3254c1b11dbf4b835b80bf6bf440d53"
+    },
+    "postroute_lec": {
+      "path": "build/ecc/projects/gpio/core-aligned-pg-m4-100/macro-escape-50nm/17_post_route_lec_kepler_formal/checklist.json",
+      "sha256": "182bc99d828b59256af0bf16a3390146355ab7a79a831220256afab0f8e44e80"
     }
   },
   "bonding_physical_models": {
@@ -998,13 +1055,385 @@
     }
   },
   "blocked_lower_pg_candidate": {
-    "scope": "new view under evaluation; no acceptance claim",
+    "scope": "Single SRAM diagnostic passed native physical and 17-corner STA checks, including original LEF DRC reload; full SoC candidates remain under evaluation",
     "audit": {
       "path": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.audit.json",
       "sha256": "39b9d51688511aff48eae409e1bf8e97fc0edb3bf90a24c8da5129515c20f958"
     },
     "reason": "Timer original-LEF recheck exposes two MET3 PG spacing violations hidden by access-only view",
     "diagnostic_case": "sram-pg-m4-blocked-aligned",
-    "soc_candidate": "timer/core-pg-blocked-noicg-100"
+    "soc_candidate": "timer/core-pg-blocked-noicg-100",
+    "original_lef_drc_count": 0,
+    "original_lef_drc": {
+      "path": "build/ecc/diagnostics/sram-blocked-original-lef-drc/result.json",
+      "sha256": "ad8720de4ddee176be0ac1ad1fdfe31e30371c210f4afd022e32b38a9f50a397"
+    },
+    "drc": {
+      "path": "build/ecc/diagnostics/sram-pg-m4-blocked-aligned/full/15_drc_ecc/feature/drc.step.json",
+      "sha256": "570bbf43c79335b221cadef34c7f86ca59683ec89224a1bc79006a0f8abdaceb"
+    },
+    "lvs": {
+      "path": "build/ecc/diagnostics/sram-pg-m4-blocked-aligned/full/14_lvs_ecc/report/lvs.rpt",
+      "sha256": "9311dbcb2ee433afcfa66def95a0965071bb80702d27d1c91494e7548f619b26"
+    },
+    "lec": {
+      "path": "build/ecc/diagnostics/sram-pg-m4-blocked-aligned/full/17_post_route_lec_kepler_formal/checklist.json",
+      "sha256": "3979671eb5ff6de91f649bf09f7b3420839947b651ab3fe8ca6c1656b4b20c32"
+    },
+    "sta": {
+      "evidence": {
+        "path": "build/ecc/diagnostics/sram-pg-m4-blocked-aligned/full/19_sta_ecc/analysis/qor_summary.json",
+        "sha256": "94285836356b24a4bbdf726d199266d5fae24c0253572b8d96f261b64f107c7f"
+      },
+      "quality": "pass",
+      "gates": [
+        {
+          "id": "qor.sta.setup_closed",
+          "state": "pass",
+          "metrics": {
+            "sta_setup_wns": 6.764,
+            "sta_setup_tns": 0,
+            "sta_setup_violation_count": 0
+          }
+        },
+        {
+          "id": "qor.sta.hold_closed",
+          "state": "pass",
+          "metrics": {
+            "sta_hold_wns": 0.121,
+            "sta_hold_tns": 0,
+            "sta_hold_violation_count": 0
+          }
+        },
+        {
+          "id": "qor.sta.drv_clean",
+          "state": "pass",
+          "metrics": {
+            "sta_max_transition_violation_count": 0,
+            "sta_max_capacitance_violation_count": 0,
+            "sta_max_fanout_violation_count": 0
+          }
+        }
+      ]
+    },
+    "soc_candidates": [
+      "base/core-pg-blocked-noicg-100",
+      "plic/core-pg-blocked-noicg-100",
+      "timer/core-pg-blocked-noicg-100",
+      "wdg/core-pg-blocked-noicg-100"
+    ]
+  },
+  "wdg_noicg_physical": {
+    "scope": "Complete internal WDG, automatic CKGT mapping disabled; original-view check failed",
+    "inputs": {
+      "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/inputs.json",
+      "sha256": "045fcf97b7a9b3951caba5f0a78a4d130afb94a431aa6a2dc6a57c9a7a02f408"
+    },
+    "workflow_drc_count": 0,
+    "workflow_lvs_count": 0,
+    "drc": {
+      "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full/15_drc_ecc/feature/drc.step.json",
+      "sha256": "64cb120ca59e698043d07a47ac37ce3626b0f9bb815fe09b18fc312031c3e17d"
+    },
+    "lvs": {
+      "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full/14_lvs_ecc/report/lvs.rpt",
+      "sha256": "9e0ac5b610b540640a4885eb028311cff4400c3eff5396aa95acdc45c0ef89ec"
+    },
+    "lec": {
+      "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full/17_post_route_lec_kepler_formal/checklist.json",
+      "sha256": "a2e4aab49bb2d066213bb65ac689d78efb566da68956c85cadb9de20f77aa1d8"
+    },
+    "original_lef_drc_count": 1,
+    "original_lef_drc": {
+      "path": "build/ecc/diagnostics/wdg-noicg-original-lef-drc/result.json",
+      "sha256": "19f2063ddf9c207e6f5b3d2346bfec03460b8c39e08b751e335700349db2f6d6"
+    },
+    "physical_acceptance": "FAIL_ORIGINAL_VIEW_DRC",
+    "reason": "MET3 signal/VSS short hidden by removed lower PG metal; corrected blocked view must be rerun",
+    "sta_status": "RUNNING_AT_CAPTURE"
+  },
+  "pwm_io_core_channel": {
+    "scope": "Complete PWM chip floorplan only; full implementation ongoing",
+    "inputs": {
+      "path": "build/ecc/projects/pwm/chip-pdn-noicg-100/inputs.json",
+      "sha256": "b18481a129b4ab83fc94b93e995be200eb7240dc85d44fadcca207b8d859bf90"
+    },
+    "experiment": {
+      "path": "build/ecc/projects/pwm/chip-pdn-noicg-100/experiments/right-pg24/commands.json",
+      "sha256": "e333e78cc7f1ee9b8b33df354d229d8ff0b6d7023c92b3ffbceed676300f9a60"
+    },
+    "placement_derivation": {
+      "path": "build/ecc/experiments/pwm-right-pg-corridor-frozen/placements.audit.json",
+      "sha256": "dce76fe0426e73c427390b0e83132e5d511c13cfefb4df79312016ef48c51356"
+    },
+    "connected_ports": 38,
+    "unresolved_ports": 0,
+    "connectivity_report": {
+      "path": "build/ecc/projects/pwm/chip-pdn-noicg-100/right-pg24/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt",
+      "sha256": "e51c29bdf9631c96b3fa528bca94ca77e0c6128c446ba543607edef5cecf33fc"
+    },
+    "macro_pg_report": {
+      "path": "build/ecc/projects/pwm/chip-pdn-noicg-100/right-pg24/04_post_floorplan_ecc/data/fp/pdn_generator/pg_connectivity.rpt",
+      "sha256": "c112d73551f6d73869a1129673c1b733162b9ea0c3c669716534f21f5877e1bd"
+    },
+    "failed_parameter_controls": [
+      "full: 2 unresolved",
+      "pdn-m3-pitch9: 2 unresolved",
+      "pdn-m3-pitch8-narrow: 2 unresolved"
+    ],
+    "acceptance": "NOT_SIGNOFF: final routing, original macro view DRC, LVS, LEC, 17-corner STA and coverage review remain required",
+    "negative_control": {
+      "path": "build/ecc/diagnostics/edge-channel-negative-control/result.json",
+      "sha256": "76cdfd23fa17b130c23c206e58024bafe893c74a6d670f3e9b439690d6710067"
+    },
+    "source_guard": {
+      "path": "build/ecc/diagnostics/edge-channel-frozen-negative-control/result.json",
+      "sha256": "95261e77eb68f910b03735295163bbedfb6ae1d8453e78caec1429f3624a2085"
+    }
+  },
+  "final_geometry_roles": [
+    {
+      "case": "gpio-core-aligned-pg-m4-100",
+      "evidence": {
+        "path": "build/ecc/geometry/gpio-core-aligned-pg-m4-100-final-roles.json",
+        "sha256": "7925174feef81d86d2ef9d0687bb9f1cd216338206f2d0ed9dc6a8bc59ae0af3"
+      },
+      "instances": 195417,
+      "role_counts": {
+        "core_without_signal_pins": 155843,
+        "core_with_signal_pins": 39542,
+        "BLOCK": 32
+      },
+      "role_area_um2": {
+        "core_without_signal_pins": "811942.20",
+        "core_with_signal_pins": "156763.08",
+        "BLOCK": "480857.812800"
+      },
+      "definition": "CORE classified by LEF pins: POWER/GROUND-only or zero-pin cells are excluded from core_with_signal_pins; ties, buffers and clock cells remain included. This is not an RTL gate count."
+    },
+    {
+      "case": "i2c-core-aligned-pg-m4-100",
+      "evidence": {
+        "path": "build/ecc/geometry/i2c-core-aligned-pg-m4-100-final-roles.json",
+        "sha256": "3adcb4f6223f2fe05b66f549ca54a859fb33e7d03e7ddbf7a67226491d6bfdc4"
+      },
+      "instances": 186721,
+      "role_counts": {
+        "core_without_signal_pins": 149961,
+        "core_with_signal_pins": 36728,
+        "BLOCK": 32
+      },
+      "role_area_um2": {
+        "core_without_signal_pins": "800471.52",
+        "core_with_signal_pins": "140817.24",
+        "BLOCK": "480857.812800"
+      },
+      "definition": "CORE classified by LEF pins: POWER/GROUND-only or zero-pin cells are excluded from core_with_signal_pins; ties, buffers and clock cells remain included. This is not an RTL gate count."
+    },
+    {
+      "case": "timer-core-aligned-pg-m4-100",
+      "evidence": {
+        "path": "build/ecc/geometry/timer-core-aligned-pg-m4-100-final-roles.json",
+        "sha256": "18a291b418845ab6edad2060a14e87596144ed2f98b95271e246daecfd70fc7b"
+      },
+      "instances": 201526,
+      "role_counts": {
+        "core_without_signal_pins": 160034,
+        "core_with_signal_pins": 41460,
+        "BLOCK": 32
+      },
+      "role_area_um2": {
+        "core_without_signal_pins": "823307.76",
+        "core_with_signal_pins": "163891.44",
+        "BLOCK": "480857.812800"
+      },
+      "definition": "CORE classified by LEF pins: POWER/GROUND-only or zero-pin cells are excluded from core_with_signal_pins; ties, buffers and clock cells remain included. This is not an RTL gate count."
+    },
+    {
+      "case": "wdg-core-aligned-pg-m4-noicg-100",
+      "evidence": {
+        "path": "build/ecc/geometry/wdg-core-aligned-pg-m4-noicg-100-final-roles.json",
+        "sha256": "a68311979ed1a27ce58d80b420797dde34a7e96841f5189880c67bb94f0c0eb3"
+      },
+      "instances": 210620,
+      "role_counts": {
+        "core_without_signal_pins": 166080,
+        "core_with_signal_pins": 44508,
+        "BLOCK": 32
+      },
+      "role_area_um2": {
+        "core_without_signal_pins": "838309.32",
+        "core_with_signal_pins": "183605.76",
+        "BLOCK": "480857.812800"
+      },
+      "definition": "CORE classified by LEF pins: POWER/GROUND-only or zero-pin cells are excluded from core_with_signal_pins; ties, buffers and clock cells remain included. This is not an RTL gate count."
+    }
+  ],
+  "routed_sta_crosscheck": {
+    "scope": "Independent OpenSTA bundled with OpenROAD on identical ECC artifacts; diagnostic only, aliases in SPEF remain warnings",
+    "tool_version": "v2.0-17598-ga008522d8",
+    "cases": [
+      {
+        "corner": "MIN",
+        "record": {
+          "path": "build/ecc/diagnostics/wdg-routed-sta-recorded-min/record.json",
+          "sha256": "d05f7f4a9a10c0b50c1c338e2ef04dba667b60472e624c28c552f6c4a2105827"
+        },
+        "errors": 0,
+        "warnings": 88,
+        "worst_slacks_ns": [
+          "-0.019291790",
+          "4.272908211"
+        ],
+        "slew_violated_rows": 0,
+        "capacitance_violated_rows": 0
+      },
+      {
+        "corner": "MAX",
+        "record": {
+          "path": "build/ecc/diagnostics/wdg-routed-sta-recorded-max/record.json",
+          "sha256": "74c188e7e7eb864078610b728db87c355ec92fd75f715d420763ad890baa316e"
+        },
+        "errors": 0,
+        "warnings": 88,
+        "worst_slacks_ns": [
+          "0.119003922",
+          "1.986408472"
+        ],
+        "slew_violated_rows": 11,
+        "capacitance_violated_rows": 3
+      }
+    ],
+    "reset_pipe_hold_ns": {
+      "ecc_MIN_m40_Cbest": -0.0190797782,
+      "opensta_MIN_m40_Cbest": -0.01929179
+    },
+    "finding": "Reset-pipe hold and slow-corner DRV are real closure work; generated-clock input discrepancy remains separately tracked as F12",
+    "negative_control": {
+      "path": "build/ecc/diagnostics/routed-sta-negative-control/negative_control.json",
+      "sha256": "3a2c66269dad60110793a9671d2cf526d3c2c53f92865a2a64f8140118c9775d"
+    },
+    "warnings_detail": {
+      "spef_alias_warnings": 39,
+      "liberty_lef_pin_warnings": 48,
+      "obsolete_lef_syntax_warnings": 1,
+      "liberty_lef_warning_masters_used_in_netlist": []
+    }
+  },
+  "gpio_completed_sta": {
+    "case": "build/ecc/projects/gpio/core-aligned-pg-m4-100/full",
+    "evidence": {
+      "path": "build/ecc/projects/gpio/core-aligned-pg-m4-100/full/19_sta_ecc/analysis/qor_summary.json",
+      "sha256": "c9330a0fe649804b8bb1d79b2dbb3611bb2ed8622c31e32e43dc1823fb697d2b"
+    },
+    "gates": [
+      {
+        "id": "qor.sta.setup_closed",
+        "state": "pass",
+        "metrics": {
+          "sta_setup_wns": 0.885,
+          "sta_setup_tns": 0,
+          "sta_setup_violation_count": 0
+        }
+      },
+      {
+        "id": "qor.sta.hold_closed",
+        "state": "failed",
+        "metrics": {
+          "sta_hold_wns": -0.383,
+          "sta_hold_tns": -0.4,
+          "sta_hold_violation_count": 16
+        }
+      },
+      {
+        "id": "qor.sta.drv_clean",
+        "state": "failed",
+        "metrics": {
+          "sta_max_transition_violation_count": 903,
+          "sta_max_capacitance_violation_count": 70,
+          "sta_max_fanout_violation_count": 0
+        }
+      }
+    ]
+  },
+  "timer_completed_sta": {
+    "case": "build/ecc/projects/timer/core-aligned-pg-m4-100/full",
+    "evidence": {
+      "path": "build/ecc/projects/timer/core-aligned-pg-m4-100/full/19_sta_ecc/analysis/qor_summary.json",
+      "sha256": "daea4deaee1e97422b5c6a3f00eb8007de08efa02aec6c40f5e48ba66ad16e6e"
+    },
+    "gates": [
+      {
+        "id": "qor.sta.setup_closed",
+        "state": "pass",
+        "metrics": {
+          "sta_setup_wns": 0.521,
+          "sta_setup_tns": 0,
+          "sta_setup_violation_count": 0
+        }
+      },
+      {
+        "id": "qor.sta.hold_closed",
+        "state": "failed",
+        "metrics": {
+          "sta_hold_wns": -0.38,
+          "sta_hold_tns": -0.4,
+          "sta_hold_violation_count": 49
+        }
+      },
+      {
+        "id": "qor.sta.drv_clean",
+        "state": "failed",
+        "metrics": {
+          "sta_max_transition_violation_count": 103,
+          "sta_max_capacitance_violation_count": 16,
+          "sta_max_fanout_violation_count": 0
+        }
+      }
+    ]
+  },
+  "bonding_offset06": {
+    "scope": "Same 19 physical PAD declarations and strict checks; M2 grid shifted 0.1um",
+    "workspace": "cdg-related-clock/bonded-m2-offset06",
+    "proposal": {
+      "path": "build/ecc/diagnostics/cdg-bonding-offset06/proposal.json/audit.json",
+      "sha256": "7056bfa003f3c4825161832059217449f9e92d9926da2682316d75884d68ab85"
+    },
+    "adapter": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/experiments/bonded-m2-offset06/adapter.json",
+      "sha256": "c847861d345b6bb031038d852b48ef3b79748183cd5862fe380c0389604d1bf7"
+    },
+    "drc_count": 1,
+    "violations": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-offset06/15_drc_ecc/data/drc/violation_map.json",
+      "sha256": "4d4e4291d37947e2c123ff137dcc47b2b03fc14e361d826a663a5723721877f1"
+    },
+    "acceptance": "FAIL_DRC: u_reset_pad_A versus VSS MET2 short; other checks ongoing"
+  },
+  "bonding_m2_rail_legalization": {
+    "scope": "Internal legalizer option exploration, no clean/signoff claim",
+    "baseline": "cdg-related-clock/bonded-physical-models",
+    "workspace": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-hard-placement",
+    "adapter": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/experiments/bonded-m2-hard/adapter.json",
+      "sha256": "7ac1e4d3c46947890f0dd1d0636c2906c54f6ac90bdae6c954a0e9048f14c680"
+    },
+    "native_parameter_commands": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/experiments/bonded-m2-hard-placement/commands.json",
+      "sha256": "49806c36906702bcb4a4a0cff4987945476f8436ccb25634d2de4402022d8240"
+    },
+    "actual_placement_config": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-hard-placement/06_placement_dreamplace/config/dreamplace_ecc.json",
+      "sha256": "1eb29e3aad6fedc396b7df819b10e4240531b4657facc9934368d31d7c31c3bf"
+    },
+    "option_values": {
+      "m2_pg_rail_legalization_blockage_flag": 1,
+      "m2_pg_rail_legalization_mode": "hybrid_hard",
+      "detailed_place_flag": 0
+    },
+    "prior_attempts": {
+      "bonded-m2-hard": "rejected: hybrid_hard requires detailed_place_flag=0",
+      "bonded-m2-hard-no-detail": "parameter apply rejected: placement step scope required"
+    }
   }
 }

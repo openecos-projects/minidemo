@@ -161,8 +161,16 @@ PVT/RC STA；STA 汇总 setup/hold、transition/capacitance/fanout 均为零违�
 靠近 SRAM VSS 金属。仅删除低层 PG 接入形状会让部分真实金属不再参与布线避让，
 即使原有 OBS 未变也存在覆盖缺口。`--block-removed-metal` 在新适配视图中
 将移除的 MET1/2/3 PG 形状保留为额外 OBS，每层 721 个矩形；所有原始 OBS、
-signal pin 和 M4 PG 形状保持原值。新的 `sram-pg-m4-blocked-aligned` 从头验证，
-在其通过前不声称补强视图已验收。所有最终案例仍须使用原厂 LEF 复查。
+signal pin 和 M4 PG 形状保持原值。新的 `sram-pg-m4-blocked-aligned` 已从头通过
+DRC=0、LVS=0、布线后等价和 17 组时序角（setup 6.764 ns、hold 0.121 ns、
+DRV 零违例）；最终 DEF 重载原厂 LEF 的 DRC 仍为 0。
+这验证了单宏范围的输入修正，完整 base/PLIC/Timer/WDG 候选仍在运行。
+所有最终案例仍须使用原厂 LEF 复查。
+同样的补强视图也已用于完整 WDG 芯片的 `chip-pg-blocked-noicg-100`。
+
+WDG `core-aligned-pg-m4-noicg-100` 的工作流也出现 DRC=0、原厂视图复查=1
+的差异：GPTimer 信号与 SRAM VSS 在 MET3 上短路。该候选被明确判为物理检查
+不通过，不能将其低 CTS skew 与适配视图 DRC=0 组合为收敛结论。
 
 ## F10：默认整芯片 PDN 未连接 IO 电源环和核心网格
 
@@ -193,8 +201,18 @@ MET1→MET3，均有一个 IO 端口未接通；调整 offset 的 `io-core-m3-of
 
 完整 I2C 分支的内部 SoC `core-aligned-pg-m4-100/full` 也已达到原生 DRC=0、
 LVS=0、布线后等价通过；最终 DEF 使用原厂完整 SRAM LEF 独立重载，DRC 仍为 0。
-它含全部 32 个 SRAM，但没有 IO 环，多角时序尚未完成。上述两项物理证据见
+它含全部 32 个 SRAM，但没有 IO 环。17 组时序角现已完成：setup 最差 0.876 ns，
+hold 最差 −0.069 ns，跨角 hold 8 项、transition 139 项、capacitance 37 项违例，
+所以不能签核；MISO 路径还受 F12 的语义问题影响。上述物理与时序证据见
 [physical_validation.json](physical_validation.json)。
+
+完整 PWM `chip-pdn-noicg-100` 的右侧两个 VSS IO 未接通。将 M3 pitch 从
+18 µm 改为 9 µm，或改为 8 µm 并缩窄到 0.3 µm，都没有消除这两个开路。
+这两个 IO 正对靠近核心右边缘的 SRAM；`right-pg24` 仅改变宏位置，预留至少
+24 µm 的右边通道，并向左传播必要的避让，共移动 10 个宏，保持 M2 CLK 轨道
+对齐。原电源网格参数下 38 个目标 IO 端口全部接通，32 个宏的电源检查也通过。
+`reserve_macro_edge_channel.py` 可逐字节复现该位置参数；完整布线、LVS/DRC
+和时序仍需完成。这是布局通道改善的证据，不是 EM/IR 或整机签核通过。
 
 ## F11：时序优化产物就绪不代表 hold 闭合
 
@@ -222,8 +240,20 @@ base、I2C、GPIO 的 M4 PG 案例随后分别在 30m27s、27m03s、32m21s 完�
 这说明运行时间长与质量不达标需要分别记录，不能把前者直接归为死锁。
 WDG `core-aligned-pg-m4-noicg-100` 在综合中排除自动门控单元，CTS 报告
 5,444 个 sink、435 个 buffer、skew=0.043259 ns，达到 0.08 ns 目标，
-耗时 42m15s；后续布线及完整 STA 仍在检查。组合该策略与修正供电参数的
+耗时 42m15s；后续工作流 DRC/LVS 为 0，但原厂 SRAM 视图发现 1 个短路，见 F09；
+完整 STA 仍在检查。组合该策略与修正供电参数的
 整芯片实验为 `chip-pdn-noicg-100`，不能把 CTS 达标提前当作布线后闭合。
+
+`check_routed_sta.py` 对相同 ECC 布线比较网表、原厂库、SPEF 和完整 SDC 做了
+独立交叉诊断，使用本地 OpenROAD `v2.0-17598-ga008522d8` 内的 OpenSTA。
+MIN/−40°C/Cbest 的 Flash reset_pipe[2]→reset_pipe[3]，ECC hold 为
+−0.019079778 ns，独立结果为 −0.019291790 ns；这条真实短路径需要物理修复。
+MAX/125°C/Cbest 也复现 11 条 slew 和 3 条 capacitance 违例，涉及乘法器、
+APB 返回数据和 GPTimer 驱动单元，不能归入 F12 的输入时钟语义问题。
+运行无 Tcl 错误；39 条 SPEF 别名警告、48 条库/LEF 引脚警告和 1 条旧 LEF 语法
+警告均保留，故此交叉诊断不替代完整签核。证据与输入哈希在
+`build/ecc/diagnostics/wdg-routed-sta-recorded-{min,max}/`。库/LEF 警告涉及的
+master 没有在此网表中实例化；SPEF 别名警告仍需单独处理。
 
 ## F12：生成时钟输入延迟缺少物理参考延迟
 
@@ -282,6 +312,17 @@ PAD 伪装成 filler，也没有删掉物理网表中的 PAD 来绕过检查。
 物理 DRC 仍有 2 条 MET2 spacing，分别为 `u_reset_pad_A`、`u_reset_pad_ST`
 与 VSS 网格的距离不足，不能标为 clean；键合/ESD 覆盖缺口仍然保留。
 
+`bonded-m2-offset06` 将 M2 网格 offset 从 0.5 改为 0.6 µm 后仍未收敛：
+剩余 1 条 `u_reset_pad_A` 对 VSS 的 MET2 短路，不能只按违例数量减少视为改善。
+冲突涉及 tie 单元引脚/接入过孔与电源条，后续试验启用 DreamPlace 内部
+`m2_pg_rail_legalization_blockage_flag=1`、`m2_pg_rail_legalization_mode=hybrid_hard`。
+这些字段未在 ECC 的 `place.*` CLI schema 中公开，使用有记录的工作区
+`[params.dreamplace]` 输入适配，实际生成配置确认已经读取，工具二进制不变。
+首例 `bonded-m2-hard` 被明确拒绝为需要 `detailed_place_flag=0`；独立分叉
+`bonded-m2-hard-no-detail` 的参数应用又被拒绝为缺少 placement 阶段范围。
+`fork_case.py --parameter-step placement` 记录并应用这一原生参数要求，
+`bonded-m2-hard-placement` 继续验证该组合，尚无物理验收结论。
+
 ## 局部布线修正实验
 
 GPIO 内部 SoC 原生布线和独立原厂 LEF 检查均发现 1 条 MET2 spacing：
@@ -292,8 +333,10 @@ SRAM WEB 总线过孔到 Q[0] 引出线只有 65 nm，tech LEF 要求 100 nm。
 
 `apply_layout_eco.py` 验证原始/候选哈希、单网几何差分和端点不变，并在新工作区
 重跑 LVS、DRC、LEC、RCX、STA 等后续检查。故意改变一个 WEB 端点的负向输入
-已在创建工作区前被拒绝。正式 `macro-escape-50nm` 等待原案例时序采集结束，
-当前只能称候选 DRC 通过。这是外部几何 ECO，不计为 ECC 自动布线达到 clean。
+已在创建工作区前被拒绝。正式 `macro-escape-50nm` 已通过原生 DRC=0、LVS=0、
+布线后等价检查，RCX/17 角 STA 继续运行。原案例 STA 最差 setup 0.885 ns、
+hold −0.383 ns，跨角 transition/capacitance 违例 903/70 项；修正一条走线不能
+替代这些时序检查。这是外部几何 ECO，不计为 ECC 自动布线达到 clean。
 
 ## LVS 独立输入负向控制
 
