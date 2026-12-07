@@ -95,7 +95,7 @@ def timing_fields(sdc, frequency):
             "timing_exceptions": body[divider:]}
 
 
-def mapped_constraints(sdc, branch, chip):
+def mapped_constraints(sdc, branch, chip, static_io_cases=False):
     """Translate legacy-flow register aliases to ECC's preserved RTL names.
 
     Counts are checked by STA after linking. Never silently accept an empty
@@ -127,6 +127,17 @@ def mapped_constraints(sdc, branch, chip):
         preamble += [f"set ecc_{label} [get_pins -hierarchical {{{pattern}}}]",
                      f'if {{[llength $ecc_{label}] != {count}}} {{error "ECC {label}: expected {count} first-stage D pins"}}',
                      f'puts "ECC_CONSTRAINT_MATCH {label} [llength $ecc_{label}]"']
+    if static_io_cases:
+        if not chip:
+            raise ValueError("static IO modes apply only to the CDG chip boundary")
+        preamble.append("# RTL-fixed tc_io directions. GPIO and I2C dynamic output enables are not constrained.")
+        for cell, output in [("clk",False),("reset",False),("uart_rx",False),("spi_miso",False),
+                             ("uart_tx",True),("fault",True),("spi_sck",True),("spi_mosi",True),("spi_cs",True)]:
+            for pin, level in [("IE",int(not output)),("OE",int(output))]:
+                preamble += [f"set ecc_io_mode [get_pins -hierarchical {{*u_{cell}_pad.u_PDBSDU/{pin}}}]",
+                             f'if {{[llength $ecc_io_mode] != 1}} {{error "ECC CDG {cell}/{pin}: expected one mode pin"}}',
+                             f"set_case_analysis {level} $ecc_io_mode"]
+        preamble.append('puts "ECC_CONSTRAINT_MATCH static_cdg_direction_pins 18"')
     return "\n".join(preamble) + "\n" + sdc.replace("set_propagated_clock [all_clocks]", "# Clock propagation is selected by ECC for each physical phase.")
 
 
@@ -143,9 +154,13 @@ def main():
     parser.add_argument("--padding", type=int, default=1)
     parser.add_argument("--frozen-sdc", action="store_true",
                         help="Use ECC's existing-workspace full-SDC loader via a recorded workspace input adapter")
+    parser.add_argument("--static-io-cases", action="store_true",
+                        help="Explicitly constrain only the nine RTL-fixed CDG IE/OE mode pairs")
     parser.add_argument("--generated-clock-in-io", action="store_true",
                         help="Keep identical generated-clock SDC in the IO field; avoid ECC's unsupported collection loop")
     args = parser.parse_args()
+    if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
+        parser.error("--static-io-cases requires --boundary chip --frozen-sdc")
     if not (0.01 <= args.utilization <= 1 and 0.1 <= args.density <= 1):
         parser.error("invalid utilization/density")
     if not (0 < args.frequency <= 10000 and 0 <= args.padding <= 64):
@@ -215,7 +230,7 @@ def main():
     sdc += sdc_source.read_text()
     (project / "constraints.sdc").write_text(sdc)
     if args.frozen_sdc:
-        (project / "mapped_constraints.sdc").write_text(mapped_constraints(sdc, args.branch, chip))
+        (project / "mapped_constraints.sdc").write_text(mapped_constraints(sdc, args.branch, chip, args.static_io_cases))
     timing = timing_fields(sdc, args.frequency)
     if args.generated_clock_in_io:
         timing["io_constraints"] = timing["generated_clocks"] + "\n" + timing["io_constraints"]
