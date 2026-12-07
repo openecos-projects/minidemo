@@ -162,6 +162,8 @@ def main():
                         help="Conservative SRAM PG access LEF with a matching GDS coverage audit")
     parser.add_argument("--macro-placements", type=Path,
                         help="JSON with all 32 fixed macro placements for a distinct experiment")
+    parser.add_argument("--dont-use-list", type=Path,
+                        help="Explicit JSON cell exclusion list, preserving baseline PDK exclusions")
     args = parser.parse_args()
     if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--static-io-cases requires --boundary chip --frozen-sdc")
@@ -277,6 +279,11 @@ def main():
         if any(x['x'] < 0 or x['y'] < 0 for x in placements):
             raise ValueError('negative macro coordinate')
         sections['params.macro'] = {'placements': placements}
+    if args.dont_use_list:
+        exclusions = json.loads(args.dont_use_list.read_text())
+        if not isinstance(exclusions,list) or not exclusions or any(not isinstance(x,str) or not x for x in exclusions):
+            raise ValueError('invalid cell exclusion list')
+        sections['pdk.overrides']['dont_use'] = exclusions
     if chip:
         io_def = {
             "corner": {"master": "PCORNER"}, "signal_masters": ["PDBSDU"],
@@ -322,6 +329,8 @@ def main():
         record['pg_access_adapter'] = pg_access_audit
     if args.macro_placements:
         record['macro_placements_sha256'] = sha256(args.macro_placements)
+    if args.dont_use_list:
+        record['dont_use_list_sha256'] = sha256(args.dont_use_list)
     if args.frozen_sdc:
         record["mapped_constraint_sha256"] = sha256(project / "mapped_constraints.sdc")
         record["constraint_method"] = "frozen full SDC through recorded workspace adapter; no auto IO budgets or multicycles"

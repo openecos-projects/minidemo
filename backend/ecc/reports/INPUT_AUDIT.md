@@ -60,3 +60,9 @@ ECC 默认 `ics55_synthetic.tech` 是测试数据，不能用其结果宣称真�
 同层引脚边界接触：各网络都是一个闭合连通分量，电源 pad 数满足每边至少两组，
 POC 只有一个驱动单元且没有交叉全局绑定。删除 POC、移除 POC 绑定、断开 filler 的
 负向控制均能使审计失败。此为 LEF/DEF 抽象审计，不能替代 GDS LVS/ESD。
+
+`diagnostics/propose_bondpads.py` 已根据 WDG 的实际环位置生成 95 个交错 PAD
+提案（19 个信号、76 个电源/地）：49 个 `PAD_P55_DUP_LINE_STAG_B` 和 46 个
+`PAD_P55_DUP_STAG_T`。ECC 自带 KLayout 检查全部 M4 landing 均被覆盖，
+PAD 之间同层金属交叠为零。该提案尚未接入任何正式布线案例，也没有证明最小间距、
+IO 内部连通、键合工艺或封装要求；产物独立标记为 `CDG_BONDING_PROPOSAL_NOT_SIGNOFF`。

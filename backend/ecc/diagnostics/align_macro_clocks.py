@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import tomllib
 
 
 def sha(p):
@@ -21,7 +22,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('project',type=Path);p.add_argument('def_file',type=Path);p.add_argument('--output',type=Path,required=True)
     args=p.parse_args();inputs=json.loads((args.project/'inputs.json').read_text())
-    lefs=[Path(x) for x in inputs['view_sha256'] if x.endswith('_ports.lef')]
+    config=tomllib.loads((args.project/'ecc.toml').read_text())
+    lefs=[Path(x) for x in config['pdk']['overrides']['lefs'] if x.endswith('_ports.lef')]
     if len(lefs)!=1: raise ValueError('expected one SRAM LEF')
     lef=lefs[0]
     if sha(lef)!=inputs['view_sha256'][str(lef)]:raise ValueError('SRAM LEF changed')

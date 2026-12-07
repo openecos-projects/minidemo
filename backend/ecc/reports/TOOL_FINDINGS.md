@@ -97,7 +97,16 @@ CTS、合法化和时序优化并进入布线。其余宏视图、时钟、阻�
 `diagnostics/align_macro_clocks.py` 从实际 LEF/DEF 计算最小平移，检查输入哈希、
 宏数量和 R0 方向，生成独立的 `macro.placements` 参数。WDG 完整约束案例的
 32 个宏均需 x 平移 −0.080 µm；已建立 `clk-track-aligned` 分叉，从宏放置重新运行
-所有后续阶段。原始失败保留，不改 PDK 引脚/阻挡、不屏蔽 RC 错误。
+所有后续阶段。该完整 WDG 案例现已完成 CTS，消除了原 SRAM RC 接入错误。
+原始失败保留，不改 PDK 引脚/阻挡、不屏蔽 RC 错误。
+
+CTS 产物存在并不意味着达到优化目标：该例 5,756 个 SYS sink 的报告 skew 从
+1.336319 ns 降为 1.071179 ns，仍大于 0.080 ns 目标；652 个新增时钟 buffer，
+CTS 用时约 652.7 s。该阶段 checklist 只检查 DEF/Verilog 产物存在，显示 ready，
+因此必须另外查看 `timing_quality.target_unmet_count` 以及最终布线时序。
+`cts-input-slew100ps` 分叉显式设置 0.1 ns 根输入 slew；另一个完整 WDG 案例
+`core-aligned-pg-m4-noicg-100` 保留原生全部 dont-use 项并增加 CKGT*，探索自动门控
+映射对时钟树、面积和时序的影响。原始 RTL 和 PDK 未改变，结果尚在运行中。
 
 ## F08：CDG 时钟输出 pad 的关闭回读弧进入 FastSTA 混合域分析
 
@@ -125,8 +134,8 @@ PVT/RC STA；STA 汇总 setup/hold、transition/capacitance/fanout 均为零违�
 `sram-pg-m4-aligned` 诊断使用保守的 PG 接入视图：只保留 VDD/VSS 已有的 M4
 接入矩形，减少接入选择，所有 signal pin、宏尺寸及 OBS 文本保持原值。
 原厂 LEF/GDS/Liberty 未修改。ECC 自带 KLayout 对 GDS 验证了保留的
-364 个 VDD 和 357 个 VSS 矩形均被 M4 金属完全覆盖。后续须对布线结果重新使用
-原厂 LEF 检查，不能仅依据适配视图宣布通过。生成与审计脚本为
+364 个 VDD 和 357 个 VSS 矩形均被 M4 金属完全覆盖。最终检查须对布线结果使用
+原厂 LEF，不能仅依据适配视图宣布通过。生成与审计脚本为
 `diagnostics/restrict_pg_access.py`，产物和哈希位于 `build/ecc/derived_views/`。
 
 该 M4 接入案例现已获得 ECC 原生 DRC=0、LVS=0、布线后等价通过，以及
@@ -164,4 +173,7 @@ DEF/LEF 连通检查并不等于晶体管级 GDS/CDL LVS。
 
 首轮失败时 `signoff inspect` 返回命令成功，但实际状态为 `blocked`；
 `signoff export` 拒绝缺少布线、DRC/LVS、STA、RCX 等证据的包。报告保留两者原文。
+单宏 M4 接入案例完成 harden 后，`signoff inspect` 为 `attention`，尽管 EMIR
+仍为 `Incomplete`，ECC 允许导出 `signoff.tar.gz`：该版本将 EMIR 作为 advisory。
+因此包导出成功也不能等同流片签核通过，需同时查看检查状态和覆盖范围。
 完整 signoff 检查范围、天线覆盖、LVS 的比较边界和 foundry DRC 规则覆盖仍在审计。
