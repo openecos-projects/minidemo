@@ -101,6 +101,7 @@ def main():
     parser.add_argument("--case", default="core-baseline-100")
     parser.add_argument("--pdk", type=Path, required=True)
     parser.add_argument("--source", type=Path)
+    parser.add_argument("--boundary", choices=["core", "chip"], default="core")
     parser.add_argument("--frequency", type=float, default=100.0)
     parser.add_argument("--utilization", type=float, default=0.4)
     parser.add_argument("--density", type=float, default=0.4)
@@ -127,7 +128,11 @@ def main():
     if project.exists():
         raise FileExistsError(f"use a new case name; refusing to replace {project}")
     evidence = {}
-    files = filelist(source, source / "rtl/rv32_soc.f", evidence)
+    chip = args.boundary == "chip"
+    top = "rv32_asic_top" if chip else "rv32_soc"
+    files = filelist(source, source / ("rtl/rv32_chip.f" if chip else "rtl/rv32_soc.f"), evidence)
+    if chip and "+define+PDK_CX55_CDG" not in files:
+        raise ValueError("chip boundary requires a committed CDG migration source")
     std = pdk / "IP/STD_cell"
     lefs, gds = [], []
     for vt in ("SVT", "LVT", "HVT"):
@@ -137,6 +142,11 @@ def main():
     macro = source / "lib/sram" / MACRO
     lefs.append(macro / f"{MACRO}.lef")
     gds.append(macro / f"{MACRO}.gds")
+    if chip:
+        for leaf in ["IC055L_GPIO3P3V_CDG_6M.lef", "IC055L_PAD_1P6M_5IM_T4M2.lef"]:
+            lefs.append(pdk / "IP/IO/lef" / leaf)
+        for leaf in ["IC055L_GPIO3P3V_CDG_6M_0901.gds", "IC055L_PAD_1P6M_5IM_T4M2.gds"]:
+            gds.append(pdk / "IP/IO/gds" / leaf)
     corners = [
         ("MAX", 125, "ss_v1p08_125c", "ss1p08v125ccmax"),
         ("WCL", -40, "ss_v1p08_-40c", "ss1p08vm40ccmax"),
@@ -149,13 +159,18 @@ def main():
         paths = [std / f"ICsprout55_SC9T_BASIC_{vt}" / "liberty" /
                  f"ICsprout55_9T{vt}_{suffix}_basic_nldm.lib" for vt in ("SVT", "LVT", "HVT")]
         paths.append(macro / f"{MACRO}_{mem_suffix}.lib")
+        if chip:
+            io_suffix = {"MAX": "ss_v1p08_v2p97_125c", "WCL": "ss_v1p08_v2p97_m40c",
+                         "TYP": "tt_v1p20_v3p30_25c", "MIN": "ff_v1p32_v3p63_m40c",
+                         "ML": "ff_v1p32_v3p63_125c"}[name]
+            paths.append(pdk / "IP/IO/liberty" / f"ic055l_gpio3p3v_cdg_{io_suffix}_nldm.lib")
         liberties.append({"corner": name, "temperature": temperature, "path": list(map(str, paths))})
     views = lefs + gds + [Path(p) for corner in liberties for p in corner["path"]]
     views += [pdk / "prtech/techLEF/N551P6M_ecos.lef", pdk / "techfile/icsprout55.layermap"]
     views += sorted((pdk / "techfile").glob("*.tech")) + sorted((pdk / "techfile").glob("*.captab"))
     # Fail before creating a project when a required physical/timing view is absent.
     view_hashes = {str(p): sha256(p) for p in views}
-    sdc_source = source / "backend/rv32/sta.sdc"
+    sdc_source = source / "backend/rv32" / ("chip_sta.sdc" if chip else "sta.sdc")
     evidence[str(sdc_source.relative_to(source))] = sha256(sdc_source)
     project.mkdir(parents=True)
     (project / "sources.f").write_text("\n".join(files) + "\n")
@@ -172,7 +187,7 @@ def main():
     signoff = {c[0]: (["TYPICAL"] if c[0] == "TYP" else ["Cbest", "Cworst", "RCbest", "RCworst"])
                for c in corners}
     sections = {
-        "design": {"name": f"minidemo_{args.branch}", "top": "rv32_soc", "rtl": ["sources.f"],
+        "design": {"name": f"minidemo_{args.branch}", "top": top, "rtl": ["sources.f"],
                    "clock_port": "clk", "frequency_mhz": args.frequency, "sdc": "timing_inputs.toml"},
         "pdk": {"name": "ics55", "root": str(pdk)},
         "pdk.overrides": {"lefs": list(map(str, lefs)), "libs": liberties[0]["path"],
@@ -183,6 +198,32 @@ def main():
                                          "cell_padding_sites": args.padding, "num_threads": 16},
         "params.sta": {"liberty": liberties, "signoff": [signoff], "max_parallel_corners": 2},
     }
+    if chip:
+        io_def = {
+            "corner": {"master": "PCORNER"}, "signal_masters": ["PDBSDU"],
+            "power_members": [
+                {"master": "PVDD1", "pin": "VDD", "net_pattern": ["VDD"]},
+                {"master": "PVSS1", "pin": "VSS", "net_pattern": ["VSS"]},
+                {"master": "PVDD2", "pin": "VDDD", "net_pattern": ["VDDD"]},
+                {"master": "PVSS2", "pin": "VSSD", "net_pattern": ["VSSD"]}],
+            "ring_cells": [{"master": "PVDDPOC", "count": 1}],
+            "filler_masters": [{"master": name, "width_micron": width} for name, width in
+                               [("PFILL10", 10), ("PFILL5", 5), ("PFILL2", 2), ("PFILL1", 1),
+                                ("PFILL01", .1), ("PFILL001", .01), ("PFILL0005", .005), ("PFILL0001", .001)]]}
+        (project / "io.json").write_text(json.dumps(io_def, indent=2) + "\n")
+        sections["params.floorplan"]["core_margin"] = [160.0, 160.0]
+        sections["params.floorplan.die_builder"] = {"mode": "die_size",
+                                                   "die_size": {"width_micron": 1600.0, "height_micron": 1600.0}}
+        sections["params.floorplan.io_placer"] = {"mode": "io_cell", "io_cell": {
+            "definition_file_path": str(project / "io.json"), "power": {"target_group_spacing": 15.0}}}
+        # Keep POC as its own ring net driven by PVDDPOC; never short it to VSS.
+        # LEF/Liberty classify POC as ground even though its startup value is dynamic.
+        connections = [{"net_name": n, "instance_pin_name": n, "is_power": n in ["VDD", "VDDD"]}
+                       for n in ["VDD", "VSS", "VDDD", "VSSD", "POC"]]
+        connections += [{"net_name": "VDD", "instance_pin_name": "VNW", "is_power": True},
+                        {"net_name": "VSS", "instance_pin_name": "VPW", "is_power": False}]
+        sections["params.floorplan.pdn_generator"] = {"core_power_net": "VDD", "core_ground_net": "VSS",
+                                                      "global_connect": connections}
     config = "\n\n".join("[" + k + "]\n" + "\n".join(f"{n} = {value(v)}" for n, v in d.items())
                             for k, d in sections.items()) + "\n"
     tomllib.loads(config)
@@ -190,11 +231,17 @@ def main():
     record = {"schema": 1, "branch": branch, "source_sha": actual_sha,
               "source_files": evidence, "pdk": campaign["pdk"], "view_sha256": view_hashes,
               "parameters": vars(args) | {"pdk": str(pdk), "source": str(source)},
-              "design_boundary": "internal_soc_not_full_chip", "macro_count_expected": 32,
+              "design_boundary": "chip_signal_io_with_padframe_exploration" if chip else "internal_soc_not_full_chip",
+              "macro_count_expected": 32,
+              "io_count_expected": (9 if args.branch == "base" else 11 if args.branch in ["i2c", "plic"] else 19) if chip else 0,
               "constraint_method": "five-field input; preserves source commands but generated ECC additions require audit",
               "config_sha256": sha256(project / "ecc.toml"),
               "timing_input_sha256": sha256(project / "timing_inputs.toml"),
               "constraint_sha256": sha256(project / "constraints.sdc")}
+    if chip:
+        record["io_definition_sha256"] = sha256(project / "io.json")
+        record["physical_open_items"] = ["bonding PAD overlay not yet inserted", "POC/PG connectivity requires audit",
+                                          "power-group count and ESD distances require audit", "no foundry EMIR input"]
     (project / "inputs.json").write_text(json.dumps(record, indent=2) + "\n")
     print(project)
 
