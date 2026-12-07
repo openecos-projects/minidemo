@@ -1887,5 +1887,121 @@
       }
     },
     "native_gds_limitation": "F13 retained abstract master metal; independent GDS delivery audits required"
+  },
+  "timer_both_edge_candidate": {
+    "scope": "Full Timer chip candidate; baseline stopped with two unconnected left IO PG ports; new full flow pending",
+    "baseline_inputs": {
+      "path": "build/ecc/projects/timer/chip-bonded-rail-100/inputs.json",
+      "sha256": "ed48280989abadf180fce055a59e543d92feec8d1cf76241f50361e0ad6fab48"
+    },
+    "baseline_flow": {
+      "path": "build/ecc/projects/timer/chip-bonded-rail-100/bonded_flow/record.json",
+      "sha256": "8a0b4c504be0f2e2c6eefb3a671050bbabf284756da33532d1253aa4b75bf288"
+    },
+    "baseline_connections": {
+      "path": "build/ecc/projects/timer/chip-bonded-rail-100/full/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt",
+      "sha256": "cf773f32d991460cf7915dc8803abd31a57f8bcb4dd211c4c52a5ab109d35469"
+    },
+    "unresolved": [
+      "IO_POWER_vdd_left_1/VDD PORT 1",
+      "IO_POWER_vss_left_1/VSS PORT 0"
+    ],
+    "placement_audit": {
+      "path": "build/ecc/experiments/timer-bonded-both-edge24/placements.audit.json",
+      "sha256": "0c867f055438cf3a19153506ca35dbc5e448b945483e232248d7ed3889b2ffe0"
+    },
+    "independent_placement_check": {
+      "path": "build/ecc/experiments/timer-bonded-both-edge24/placement_validation.json",
+      "sha256": "21fb8ef0f600b46df77bd2041269b9d62c671cbd1a7eefc026cf95f62584d58d"
+    },
+    "preparation": {
+      "path": "build/ecc/experiments/timer-bonded-both-edge24/prepare_command.json",
+      "sha256": "9da65da99ac86ccb22e2790d2c6a80ddfd849811f335cf5743b9b7ea6ca19497"
+    },
+    "inputs": {
+      "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/inputs.json",
+      "sha256": "bb69c092fb1dd964264c54910772f707025343feb86168eddb05a2216207ee5a"
+    },
+    "acceptance": "NOT_ESTABLISHED"
+  },
+  "blocked_core_routing_limits": [
+    {
+      "branch": "base",
+      "inputs": {
+        "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/inputs.json",
+        "sha256": "9be936a5069df1799ed30ade5c0e78764fbbe5adc29b38373972697463d470c6"
+      },
+      "routing_config": {
+        "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/full/config/routing_ecc.json",
+        "sha256": "8985e3649690c668dc5c42baf5140cf81a2f831bdacb5eb8e88255c934f5a3c8"
+      },
+      "evidence": {
+        "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/full/12_routing_ecc/log/routing.log",
+        "sha256": "3ea64b9af7797005d1e3e6744e5c90f76e148f117a11e104330b1b8cdfd217ad"
+      },
+      "scope": "Native global router stops before detailed routing; not a final DRC failure count",
+      "max_edge_overflow": 10,
+      "total_overflow": 536,
+      "required_max_edge_overflow_less_than": 4,
+      "candidate_workspace": "route-top-t4m2",
+      "candidate_scope": "Higher routing layer also invalidates placement; complete downstream rerun; final checks unchanged",
+      "candidate_status": "PARAMETERS_APPLIED_DOWNSTREAM_RUNNING_NOT_ACCEPTED",
+      "candidate_commands": {
+        "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/experiments/route-top-t4m2/commands.json",
+        "sha256": "7a94c8ccc3297def8b9cba1c111bbb96b8e57da0effeb6f30dfba53fc5e5a250"
+      },
+      "candidate_routing_config": {
+        "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/route-top-t4m2/config/routing_ecc.json",
+        "sha256": "b2644139a1c744c1f8216eeb515c460c79fccca9307969bf28fd402f72e6ca1b"
+      }
+    },
+    {
+      "branch": "plic",
+      "inputs": {
+        "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/inputs.json",
+        "sha256": "eff683993e6889e5f8f2963c58201bdcec4e56983887847de4ea00f5e54a00a1"
+      },
+      "routing_config": {
+        "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/full/config/routing_ecc.json",
+        "sha256": "7f786021a78c07b16127e474dd6da58ec62a2b2232ed3399c92afb3a41c810e0"
+      },
+      "evidence": {
+        "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/full/12_routing_ecc/log/routing.log",
+        "sha256": "3674c079e5a393f86173913e4f6e32917d31a5b54ceb9b5821e72700028c3f65"
+      },
+      "scope": "Native global router stops before detailed routing; not a final DRC failure count",
+      "max_edge_overflow": 9,
+      "total_overflow": 490,
+      "required_max_edge_overflow_less_than": 4,
+      "candidate_workspace": "route-top-t4m2",
+      "candidate_scope": "Higher routing layer also invalidates placement; complete downstream rerun; final checks unchanged",
+      "candidate_status": "PARAMETERS_APPLIED_DOWNSTREAM_RUNNING_NOT_ACCEPTED",
+      "candidate_commands": {
+        "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/experiments/route-top-t4m2/commands.json",
+        "sha256": "931eca2148064603e79a0e3b1cbca0aae60a5051fb45a5c8a5b02e19719b3966"
+      },
+      "candidate_routing_config": {
+        "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/route-top-t4m2/config/routing_ecc.json",
+        "sha256": "02b206a27f5e7177b89bb8a8fd074384209e6a1a5e03a85c095c2d6d5ed935b5"
+      }
+    }
+  ],
+  "wdg_root_slew_control": {
+    "scope": "Original-PG WDG input-slew parameter control; reported final STA unchanged, not closure",
+    "workspace": "build/ecc/projects/wdg/core-contract-100/cts-input-slew100ps",
+    "sta": {
+      "path": "build/ecc/projects/wdg/core-contract-100/cts-input-slew100ps/19_sta_ecc/analysis/qor_summary.json",
+      "sha256": "1552797f540d9fa93eabab4ffb3db4230355b27ee00d6356bdd2be927f205564"
+    },
+    "setup_wns_ns": 0.506,
+    "hold_wns_ns": -0.602,
+    "hold_count": 25,
+    "transition_count": 208,
+    "capacitance_count": 27,
+    "fanout_count": 0,
+    "cts_config": {
+      "path": "build/ecc/projects/wdg/core-contract-100/cts-input-slew100ps/config/cts_ecc.json",
+      "sha256": "355f5b8999522521112a73ba296fdb17ff43c0bbbc73baa685ae4b143e219260"
+    }
   }
 }

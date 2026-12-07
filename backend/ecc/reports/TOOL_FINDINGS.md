@@ -106,7 +106,9 @@ CTS 用时约 652.7 s。该阶段 checklist 只检查 DEF/Verilog 产物存在�
 因此必须另外查看 `timing_quality.target_unmet_count` 以及最终布线时序。
 `cts-input-slew100ps` 分叉显式设置 0.1 ns 根输入 slew；另一个完整 WDG 案例
 `core-aligned-pg-m4-noicg-100` 保留原生全部 dont-use 项并增加 CKGT*，探索自动门控
-映射对时钟树、面积和时序的影响。原始 RTL 和 PDK 未改变，结果尚在运行中。
+映射对时钟树、面积和时序的影响。原始 RTL 和 PDK 未改变。
+输入 slew 对照已完成 17 角 STA，setup 0.506 ns、hold −0.602 ns，hold 25 项、
+transition 208 项、capacitance 27 项，与原始参数的最终报告相同，没有证明改善。
 
 ## F08：CDG 时钟输出 pad 的关闭回读弧进入 FastSTA 混合域分析
 
@@ -215,6 +217,13 @@ hold 最差 −0.069 ns，跨角 hold 8 项、transition 139 项、capacitance 3
 对齐。原电源网格参数下 38 个目标 IO 端口全部接通，32 个宏的电源检查也通过。
 `reserve_macro_edge_channel.py` 可逐字节复现该位置参数；完整布线、LVS/DRC
 和时序仍需完成。这是布局通道改善的证据，不是 EM/IR 或整机签核通过。
+
+七分支带 PAD 的 `chip-bonded-rail-100` 使用右侧 24 µm 通道。Timer 在严格
+floorplan 检查中仍有左侧 `IO_POWER_vdd_left_1/VDD` 和
+`IO_POWER_vss_left_1/VSS` 两个端口未接通；全部 64 个宏 PG 端口已接通。
+独立候选 `chip-bonded-both-edge24-100` 再移动 4 个左侧宏，左右间隙分别至少
+24.12/24.05 µm，独立检查确认无重叠、Y/方向不变、平移为整数 M2 pitch。
+该候选重新运行完整流程；几何通道成立不提前等同电源连接通过。
 
 ## F11：时序优化产物就绪不代表 hold 闭合
 
@@ -370,13 +379,21 @@ master，保留原生文件。它核对顶层引用和所有非 master 的直接
 仅导出设计可达层级，避免替换后无引用的旧库辅助 cell 成为额外顶层。
 微型带 PAD 案例的修正文件经独立重新读取，32 类 master 逐层 XOR 为零、
 12,241 个实例与 DEF 相符；单 SRAM 修正文件的 37 类 master、3,206 个实例
-也通过同样检查。故意删除一个 PAD、在单元内增加金属的两项负向
-检查分别被实例计数和图形比较检出。
+也通过同样检查。进一步重新读取两个候选文件，全部实例的位置和方向与 DEF
+一致；分别有 49、330 个设计可达的非 master cell，其序列化图形及引用与原生
+导出一致。非零 LEF ORIGIN 或非网格坐标会显式拒绝，不静默近似。
+故意删除 PAD、在单元内增加金属、将 PAD 移动 1 nm、镜像一个 TIELO、
+增加电源布线图形的五项负向检查均被相应规则检出，原始文件保持不变。
 这是**外部交付修正实验**，不是 ECC 原生 GDS 正确或全层 DRC/LVS 通过；
-实例位置、顶层 GDS 连通和工艺规则仍需另行检查。证据及输入/工具哈希见
+顶层 GDS 电气连通和工艺规则仍需另行检查。证据及输入/工具哈希见
 [gds_delivery_validation.json](gds_delivery_validation.json)。七分支最终文件将接受同样检查。
 
 ## 局部布线修正实验
+
+保留低层 PG 金属阻挡后的内部 base、PLIC 案例在全局布线拥塞检查提前停止：
+最大边 overflow 分别为 10、9，门限要求小于 4；总 overflow 为 536、490。
+这不是最终 DRC 数。`route-top-t4m2` 分叉增加可用布线层，按 ECC 的参数依赖
+重新执行布局及后续步骤；保留原始失败和最终检查门限。结果尚待完成。
 
 GPIO 内部 SoC 原生布线和独立原厂 LEF 检查均发现 1 条 MET2 spacing：
 SRAM WEB 总线过孔到 Q[0] 引出线只有 65 nm，tech LEF 要求 100 nm。

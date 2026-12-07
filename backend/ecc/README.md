@@ -54,6 +54,9 @@ ECC 自身调用的综合、实现和检查组件也必须记录版本；使用 
 CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.json)。
 已采集阶段状态见 [运行快照](reports/CAMPAIGN_STATUS.md)，由
 `python3 backend/ecc/campaign_status.py` 刷新；快照会标注采集时间。
+选定整芯片案例的实际质量指标见 [分支结果](reports/branch_results.md)，由
+`python3 backend/ecc/summarize_results.py` 采集。该表只读取已完成阶段的证据，
+缺失数据不计为零；原生门限、原厂宏复查及 GDS 交付检查分别记录。
 
 ## 运行入口
 
@@ -121,9 +124,11 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 [签核覆盖审计](reports/signoff_coverage.json)。已发布但未执行的规则列为工具限制，
 真实 EMIR、封装及缺失 PAD 文档列为缺失输入；二者均不算流片通过。
 
-最终 GDS 还须运行 `audit_hardened_gds.py`，核对 DEF 实例数以及各 master
-与冻结原厂 GDS 的逐层图形。固定 ECC 版本存在保留抽象金属的导出问题；
+最终 GDS 还须运行 `audit_hardened_gds.py`，核对 DEF 实例数、位置、方向，以及
+各 master 与冻结原厂 GDS 的逐层图形。固定 ECC 版本存在保留抽象金属的导出问题；
 `diagnostics/restore_gds_masters.py` 仅在独立目录生成修正候选，原文件保留，
 随后必须使用 `audit_hardened_gds.py --gds-file <候选>` 重新验证。
-这些检查不等同于实例位置/顶层 GDS 连通或工艺 DRC/LVS，结果见
+候选还须保持原生导出的非 master 图形和引用层级不变。两项正向复查及删除 PAD、
+增加单元金属、移动 PAD、镜像单元、修改布线五项负向检查均已执行。
+这些检查不等同于顶层 GDS 电气连通或工艺 DRC/LVS，结果见
 [GDS 交付验证](reports/gds_delivery_validation.json)。

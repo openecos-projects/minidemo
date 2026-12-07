@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Propose a right-edge PG corridor while preserving SRAM clock-track alignment.
+"""Propose an edge PG corridor while preserving SRAM clock-track alignment.
 
 This is a placement parameter experiment, not connectivity or DRC acceptance.
 All downstream ECC stages and original-view checks must run again.
@@ -23,6 +23,7 @@ def main():
     p.add_argument('--core-left', type=D, required=True)
     p.add_argument('--core-right', type=D, required=True)
     p.add_argument('--channel', type=D, required=True)
+    p.add_argument('--edge', choices=['right', 'left'], default='right')
     p.add_argument('--output', type=Path, required=True)
     args = p.parse_args()
     manifest = args.project/'inputs.json'
@@ -52,7 +53,12 @@ def main():
         raise ValueError('only R0 SRAMs are supported')
     if not D(0) < args.channel < args.core_right-args.core_left-width:
         raise ValueError('invalid channel width')
-    old = [D(str(v['x'])) for v in placements]
+    physical_old = [D(str(v['x'])) for v in placements]
+    # Reflect only the placement calculation; macro orientation is unchanged.
+    # This makes the same ordered gap propagation apply to either core edge.
+    def reflect(value):
+        return args.core_left+args.core_right-width-value
+    old = [reflect(v) if args.edge == 'left' else v for v in physical_old]
     y = [D(str(v['y'])) for v in placements]
     x = old.copy()
     pairs = []
@@ -82,18 +88,20 @@ def main():
         raise ValueError('placement propagation did not converge')
     if any(v < args.core_left for v in x):
         raise ValueError('insufficient core width for requested channel')
+    x = [reflect(v) if args.edge == 'left' else v for v in x]
     changes = []
     for i, item in enumerate(placements):
-        if x[i] != old[i]:
-            changes.append({'instance': item['instance'], 'before_x': str(old[i]),
-                            'after_x': str(x[i]), 'shift': str(x[i]-old[i])})
+        if x[i] != physical_old[i]:
+            changes.append({'instance': item['instance'], 'before_x': str(physical_old[i]),
+                            'after_x': str(x[i]), 'shift': str(x[i]-physical_old[i])})
         item['x'] = float(x[i])
     record = {'scope': 'candidate placement; full ECC revalidation required',
               'inputs': {str(v): sha(v) for v in [manifest, args.placements, lef, tech]},
               'script_sha256': sha(Path(__file__)), 'macro_size_um': [str(width), str(height)],
               'core_x_um': [str(args.core_left), str(args.core_right)], 'channel_um': str(args.channel),
+              'edge': args.edge,
               'track_pitch_um': str(pitch), 'changes': changes,
-              'method': 'Integer MET2 pitch shifts; propagate left while preserving min(original gap,6um) between Y-overlapping macros. Y and orientation unchanged.'}
+              'method': 'Integer MET2 pitch shifts away from the chosen edge; preserve min(original gap,6um) between Y-overlapping macros. Y and orientation unchanged.'}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('x') as f:
         f.write(json.dumps(placements, separators=(',', ':'))+'\n')

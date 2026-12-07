@@ -1,0 +1,17 @@
+{
+  "scope": "Actual-artifact validation of selected-case reporting; not implementation acceptance",
+  "collector": {
+    "path": "backend/ecc/summarize_results.py",
+    "sha256": "ce6a29e483fc3e3803aae49d6e25324d4bfc18f28a1c299be38ee04dcad824fb"
+  },
+  "evidence": {
+    "path": "build/ecc/diagnostics/result-collector-validation/summary.json",
+    "sha256": "9638247af82ab472f71f84bd62ef8b02312060f047838cf4f335eb649cdbfe85"
+  },
+  "checks": {
+    "micro_native_drc_lvs_sta_pass_preserved": true,
+    "real_wdg_hold_drv_failures_preserved": true,
+    "incomplete_timer_has_no_zero_metrics": true,
+    "none_granted_tapeout_approval": true
+  }
+}

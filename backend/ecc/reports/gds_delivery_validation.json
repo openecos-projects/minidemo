@@ -13,16 +13,6 @@
     "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/22_harden_ecc/checklist.json",
     "sha256": "7a6463eabd541ba1d70bdad017505a58e5fb9973964c768af623b8349c547c34"
   },
-  "scripts": [
-    {
-      "path": "backend/ecc/audit_hardened_gds.py",
-      "sha256": "534353bdae879a95df4d9caf16c718f6e0dd477408b576dac570063ee4bfdbea"
-    },
-    {
-      "path": "backend/ecc/diagnostics/restore_gds_masters.py",
-      "sha256": "b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a"
-    }
-  ],
   "cases": [
     {
       "diagnostic": "bonded-soft-gds-delivery",
@@ -106,8 +96,71 @@
     "reason": "retained unreferenced old helper definitions become extra GDS top cells; corrected candidate exports only design hierarchy"
   },
   "limitations": [
-    "Counts and per-master polygons are checked; instance placement and electrical top-level GDS connectivity are not proven by this audit",
+    "Counts, placement/orientation, per-master polygons and preservation of native routing hierarchy are checked; original top-level electrical GDS connectivity is not proven by this audit",
     "Published Calibre full-layer DRC/LVS/antenna decks remain unexecuted in ECC",
     "Original ECC export and signoff package are not silently replaced by external repaired candidates"
-  ]
+  ],
+  "historical_scripts": [
+    {
+      "path": "backend/ecc/audit_hardened_gds.py",
+      "sha256": "534353bdae879a95df4d9caf16c718f6e0dd477408b576dac570063ee4bfdbea",
+      "note": "Checker SHA for initial count and master-XOR checks; historical record, see current revalidation below.",
+      "git_revision": "027808e"
+    },
+    {
+      "path": "backend/ecc/diagnostics/restore_gds_masters.py",
+      "sha256": "b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a",
+      "git_revision": "027808e"
+    }
+  ],
+  "integrity_revalidation": {
+    "checker": {
+      "path": "backend/ecc/audit_hardened_gds.py",
+      "sha256": "a34934bf91ed514a215475b0e26778d443db418038de5b91258cc39ccdcf6282"
+    },
+    "scope": "DEF master counts and placement transforms, released-master layer XOR, serialized non-master hierarchy preservation; not electrical GDS LVS",
+    "positive_cases": [
+      {
+        "evidence": {
+          "path": "build/ecc/diagnostics/bonded-restored-gds-integrity/result.json",
+          "sha256": "f55b4d0b27630f6022e57d7d5d89f96319e1c606cad4015a44e14c57ad388bca"
+        },
+        "instances": 12241,
+        "master_count": 32,
+        "placement_orientations": {
+          "FS": 6077,
+          "N": 6066,
+          "S": 33,
+          "E": 32,
+          "W": 33
+        },
+        "native_route_cells_checked": 49,
+        "changed_route_cells": [],
+        "acceptance": "PASS_DELIVERY_GEOMETRY_NOT_SIGNOFF"
+      },
+      {
+        "evidence": {
+          "path": "build/ecc/diagnostics/sram-restored-gds-integrity/result.json",
+          "sha256": "a568d8730d211ba90f38010b8bb34d1768c12979d72a1345cc479658a1b2d8b2"
+        },
+        "instances": 3206,
+        "master_count": 37,
+        "placement_orientations": {
+          "N": 1597,
+          "FS": 1609
+        },
+        "native_route_cells_checked": 330,
+        "changed_route_cells": [],
+        "acceptance": "PASS_DELIVERY_GEOMETRY_NOT_SIGNOFF"
+      }
+    ],
+    "negative_controls": {
+      "path": "build/ecc/diagnostics/bonded-gds-integrity-negative-controls/result.json",
+      "sha256": "f019612a8c4e3b853e42043e04bd6303105be4d0e581905394a702ec36f9a08c"
+    },
+    "native_export_control": {
+      "path": "build/ecc/diagnostics/bonded-native-gds-integrity/result.json",
+      "sha256": "df142f1ff6e0a6d1b126b654078039d561d840239491758d29aefd1a6e4e2ea3"
+    }
+  }
 }
