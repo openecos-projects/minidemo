@@ -1,6 +1,6 @@
 # RV32 SoC 验证
 
-> 当前 Timer/PWM 接入的专项结果见 [集成验收](../../docs/PWM_INTEGRATION.md)。
+> 当前 WDG/复位管理接入的专项结果见 [集成验收](../../docs/WDG_INTEGRATION.md)。
 > 本文列出完整回归流程；历史 CPU 证明的复测边界见 [验证说明](../../docs/VERIFICATION.md)。
 
 
@@ -134,3 +134,7 @@ RVFI 和完整 CSR 四元组审计，并检查七角核级、五角内部 SoC �
 当前验收要求全部已配置 RVFI 指令、一致性与 CSR 退休义务通过；超时不计为通过。
 `--allow-incomplete-rvfi` 仅用于开发中的部分进度报告，不能作为发布验收。
 `PASS_DEVELOPMENT` 只代表该开发检查范围，不代表完整特权认证或物理签核。
+
+WDG 回归在正常外设自检前执行喂狗、超时重启和软件复位；每次从 Flash 启动，
+检查冷复位/WDG/软件原因与 W1C。复位控制器的独立语义与验证见
+[WDG](../../ip/wdg/README.md)，当前整机验收使用 `ip_acceptance.py --ip wdg`。

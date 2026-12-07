@@ -11,3 +11,9 @@
 # export CX55_STD_LIB=/path/to/cx55/std/lib/selected.lib
 # export CX55_IO_LIB=/path/to/cx55/io/selected.lib
 # export MEMORY_COMPILER_URL=https://memory-compiler.example.org
+
+# Optional OpenROAD physical trial; use authorized local CX55 inputs.
+# export OPENROAD=/path/to/openroad
+# export CX55_TECH_LEF=/path/to/N551P6M.lef
+# export CX55_STD_LEF=/path/to/ics55_LLSC_H7CR.lef
+# export CX55_CAP_TABLE=/path/to/typical.captbl

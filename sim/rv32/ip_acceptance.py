@@ -11,8 +11,8 @@ def current(mapping):
   assert sha(p)==h,n
 
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--ip',choices=['timer','pwm'],required=True);a=parser.parse_args()
- ips=['i2c','plic','gpio','timer']+(['pwm'] if a.ip=='pwm' else [])
+ parser=argparse.ArgumentParser();parser.add_argument('--ip',choices=['timer','pwm','wdg'],required=True);a=parser.parse_args()
+ ips=['i2c','plic','gpio','timer']+(['pwm'] if a.ip in ['pwm','wdg'] else [])+(['wdg'] if a.ip=='wdg' else [])
  reports={}
  def report(name):
   path=ROOT/name;reports[name]=sha(path);return json.loads(path.read_text())
@@ -54,9 +54,19 @@ def main():
   for row in d['tests']:
    log=(ROOT/f'build/rv32_soc/frequency/{profile}'/f"{row['configuration']['half_period_ps']}_{row['flash_input_delay_ps']}.log").read_text()
    assert 'APB Timer and capture PASS' in log
-   if a.ip=='pwm':assert 'PWM capture loopback PASS' in log
+   if a.ip in ['pwm','wdg']:assert 'PWM capture loopback PASS' in log
+   if a.ip=='wdg':
+    for marker in ['WDG feed PASS','WDG reboot PASS','Software reboot PASS']:assert marker in log
  subprocess.run([sys.executable,'sim/rv32/peripheral_audit.py'],cwd=ROOT,check=True)
  d=report('build/rv32_soc/peripheral_acceptance.json');assert d['status']=='PASS'
+ if a.ip=='wdg':
+  for profile,periods in [('rtl',{5000,3333}),('gate',{3333})]:
+   d=report(f'build/wdg/reset_stress/{profile}/results.json');current(d['inputs']);current(d['system_sources'])
+   assert d['status']=='PASS' and {r['half_period_ps'] for r in d['tests']}==periods
+   for row in d['tests']:
+    directory=ROOT/f'build/wdg/reset_stress/{profile}';half=row['half_period_ps']
+    for file,key in [(f'{half}.log','log_sha256'),(f'firmware_{half}.bin','image_sha256'),(f'firmware_{half}.elf','elf_sha256')]:assert sha(directory/file)==row[key]
+    assert 'FLASH_ABORT_COVERED count=1' in (directory/f'{half}.log').read_text()
  result=dict(status='PASS_'+a.ip.upper()+'_SOC',reports=reports,validator_sha256=sha(__file__),
   source_head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
   frequency_tests=26,negative_tests=3,soc_sta_views=15,chip_sta_views=len(IOVIEWS),io_corners=list(IOVIEWS),

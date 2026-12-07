@@ -39,8 +39,8 @@ python3 sim/rv32/ip_acceptance.py --ip pwm
 [后端说明](../backend/rv32/README.md)。当前 IO 采用 TT 角、原始电气规则无违例，接口条件见
 [pad 时序](GPIO_PAD_TIMING.md)；仿真及预布局 STA 不代替布线后签核。
 
-当前源绑定验收结果为 `PWM_SOC_ACCEPTANCE_PASS`：26 组整机功能测试、3 项负向测试、
-15 个内部 SoC STA 视图、1 个芯片 TT 基准视图及 4 个带 IO 的 TT 频率视图通过其声明的检查。
-完整网表在 125/150 MHz、8.1 ns Flash 输入预算下通过，执行周期与 RTL 一致；
-PWM MMIO 检查 33,023 次请求和 198,833 个响应背压周期。默认基础运行 100 MHz，
-开发推荐 125 MHz，150 MHz 仅作探索，带 IO 的 TT 结果不代表完整 PVT 或物理签核。
+当前整机包含后续加入的 WDG/复位管理；使用
+[WDG 接入验收](WDG_INTEGRATION.md) 的完整入口核对当前源。
+PWM MMIO 专项仍检查 33,023 次请求和 198,833 个响应背压周期。
+默认基础运行 100 MHz，开发推荐 125 MHz，150 MHz 仅作探索；带 IO 的 TT 结果
+不代表完整 PVT 或物理签核。

@@ -23,3 +23,5 @@ rtl/rv32_soc.sv
 ip/gpio/rtl/ecos_gpio.sv
 ip/timer/rtl/ecos_timer.sv
 ip/pwm/rtl/ecos_pwm.sv
+ip/wdg/rtl/ecos_wdg.sv
+ip/wdg/rtl/ecos_reset_ctrl.sv

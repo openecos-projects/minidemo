@@ -8,7 +8,7 @@ out=ROOT/'build/wdg/reset'/str(a.hold);out=out.with_name(out.name+('_fault' if a
 rtl=IP/'rtl/ecos_reset_ctrl.sv';inputs=[rtl,IP/'sim/reset.cpp',Path(__file__).resolve(),IP/'eval/common.py']
 if a.fault:
  q=out/'mutant.sv';s=rtl.read_text();assert "remaining<=W'(HOLD_CYCLES);" in s
- s=s.replace("if(wdg_req||sw_req)remaining<=W'(HOLD_CYCLES);","if(wdg_req||sw_req)remaining<=1;")
+ s=s.replace("if(wdg_req||sw_req)begin remaining<=W'(HOLD_CYCLES);active<=1;end","if(wdg_req||sw_req)begin remaining<=1;active<=1;end")
  q.write_text(s);rtl=q;inputs.append(q)
 hashes={str(p):sha(p) for p in inputs}
 run([tool('verilator'),'--cc','--exe','--build','-j','4','--top-module','ecos_reset_ctrl','--assert','-Wno-fatal',f'-GHOLD_CYCLES={a.hold}','-CFLAGS',f'-std=c++17 -DHOLD={a.hold}','--Mdir',out/'obj',rtl,IP/'sim/reset.cpp'],out/'build.log')

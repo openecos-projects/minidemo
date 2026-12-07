@@ -1,6 +1,6 @@
 # RV32 架构与后续开发
 
-当前实现为 RV32IMC_Zicsr_Zifencei、M 模式、五级顺序流水，配套 SRAM、UART、I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、
+当前实现为 RV32IMC_Zicsr_Zifencei、M 模式、五级顺序流水，配套 SRAM、UART、I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理、
 SPI Flash 启动、机器定时器及中断。ISA 和接口契约见 [SPEC](../ip/rv32_core/SPEC.md)，
 已完成验证见 [验证说明](VERIFICATION.md)，交付边界见 [开发交接](RV32_HANDOFF.md)。
 
@@ -15,6 +15,8 @@ SPI Flash 启动、机器定时器及中断。ISA 和接口契约见 [SPEC](../i
 | 0x10002000..0x1000203f | 8 位 GPIO/PINMUX 和中断寄存器 |
 | 0x10003000..0x1000303f | 通用 Timer、外部计数、输入捕获，PLIC ID 4 |
 | 0x10004000..0x1000403f | 四路 PWM，GPIO1..4 复用输出，PLIC ID 5 |
+| 0x10005000..0x1000503f | WDG，GPIO5 可选外部 tick，超时整机复位 |
+| 0x10006000..0x1000603f | 复位原因 W1C、软件复位命令、ID |
 | 0x0c000000..0x0fffffff | PLIC 窗口；实现寄存器见 IP 文档，未实现地址返回错误 |
 | 0x02000000..0x02000010 | mtime、mtimecmp 的低/高字及 msip，间隔 4 字节 |
 

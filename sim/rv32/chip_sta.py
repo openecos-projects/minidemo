@@ -63,6 +63,10 @@ def main():
         assert isinstance(meta['connections']['D'][0],int)
     library_inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in
         [IODIR/("ICSIOA_N55_3P3_"+v+".lib") for v in IOVIEWS.values()]}
+    meta=model['cells']['u_soc.wdg_rtc_meta']
+    sync=model['cells']['u_soc.wdg_rtc_sync']
+    assert unbuffer(sync['connections']['D'][0])==unbuffer(meta['connections']['Q'][0])
+    assert isinstance(meta['connections']['D'][0],int)
     rows=[]
     for corner,memcorner in PAIRS.items():
         tcl=CHIP/(corner+'.tcl')

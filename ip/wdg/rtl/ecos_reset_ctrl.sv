@@ -5,12 +5,13 @@ module ecos_reset_ctrl #(parameter integer HOLD_CYCLES=16)(
 );
  localparam integer W=$clog2(HOLD_CYCLES+1);
  reg [W-1:0] remaining;
- assign sys_reset=cold_reset || (remaining!=0);
+ reg active;
+ assign sys_reset=cold_reset || active;
  always @(posedge clk or posedge cold_reset)begin
-  if(cold_reset)begin remaining<=W'(HOLD_CYCLES);cause<=3'b001;end
+  if(cold_reset)begin remaining<=W'(HOLD_CYCLES);active<=1;cause<=3'b001;end
   else begin
-   if(wdg_req||sw_req)remaining<=W'(HOLD_CYCLES);
-   else if(remaining!=0)remaining<=remaining-1'b1;
+   if(wdg_req||sw_req)begin remaining<=W'(HOLD_CYCLES);active<=1;end
+   else if(remaining!=0)begin remaining<=remaining-1'b1;if(remaining==1)active<=0;end
    cause<=(cause&~clear_cause)|{sw_req,wdg_req,1'b0};
   end
  end

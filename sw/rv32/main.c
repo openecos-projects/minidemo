@@ -5,6 +5,8 @@
 #define UART_DLL 54
 #endif
 #define UART ((volatile uint8_t *)0x10000000u)
+#define WDG ((volatile uint32_t *)0x10005000u)
+#define RESET_CTRL ((volatile uint32_t *)0x10006000u)
 #define PWM ((volatile uint32_t *)0x10004000u)
 #define GPTIMER ((volatile uint32_t *)0x10003000u)
 #define GPIO ((volatile uint32_t *)0x10002000u)
@@ -135,8 +137,33 @@ static uint32_t crc32(const uint8_t *data,unsigned count) {
     return ~crc;
 }
 
+static void wdg_write(unsigned index,uint32_t value) {WDG[5]=0x5f3759df;WDG[index]=value;}
+static void check_reset_sequence(void) {
+    uint32_t cause=RESET_CTRL[0];
+    if(RESET_CTRL[2]!=0x52535401)fail();
+    if(cause==1) {
+        wdg_write(1,31);wdg_write(3,4096);wdg_write(0,5);
+        for(unsigned i=0;i<16;++i) {
+            for(volatile unsigned wait=0;wait<128;++wait){}
+            wdg_write(6,1);
+            if(WDG[4])fail();
+        }
+        wdg_write(0,0);
+        puts_uart("WDG feed PASS\nWDG timeout armed\n");while(!(UART[5]&0x40)){}
+        wdg_write(1,0);wdg_write(3,128);wdg_write(0,5);
+        for(;;){}
+    } else if(cause==3) {
+        puts_uart("WDG reboot PASS\nSoftware reset armed\n");while(!(UART[5]&0x40)){}
+        RESET_CTRL[1]=0x52535421;for(;;){}
+    } else if(cause==7) {
+        RESET_CTRL[0]=7;if(RESET_CTRL[0])fail();
+        puts_uart("Software reboot PASS\n");
+    } else fail();
+}
+
 int main(void) {
     UART[3]=0x80;UART[0]=UART_DLL;UART[1]=0;UART[3]=3;UART[2]=7;
+    check_reset_sequence();
     puts_uart("hello ecos rv32\n");
     if(initialized!=0x12345678 || timer_count || software_count || rx_count)fail();
     for(unsigned i=0;i<2048;++i)buffer[i]=i^0xa5a55a5a;
