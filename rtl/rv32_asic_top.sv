@@ -22,16 +22,16 @@ module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
         (.pad(uart_rx_pad_net), .c2p(1'b0), .c2p_en(1'b0), .p2c(core_uart_rx));
     tc_io_tri_pad u_spi_miso_pad
         (.pad(spi_miso_pad_net), .c2p(1'b0), .c2p_en(1'b0), .p2c(core_spi_miso));
-    tc_io_tri_pad u_uart_tx_pad
-        (.pad(uart_tx), .c2p(core_uart_tx), .c2p_en(1'b1), .p2c());
-    tc_io_tri_pad u_spi_cs_pad
-        (.pad(spi_cs_n), .c2p(core_spi_cs_n), .c2p_en(1'b1), .p2c());
-    tc_io_tri_pad u_spi_sck_pad
-        (.pad(spi_sck), .c2p(core_spi_sck), .c2p_en(1'b1), .p2c());
-    tc_io_tri_pad u_spi_mosi_pad
-        (.pad(spi_mosi), .c2p(core_spi_mosi), .c2p_en(1'b1), .p2c());
-    tc_io_tri_pad u_fault_pad
-        (.pad(fault), .c2p(core_fault), .c2p_en(1'b1), .p2c());
+    tc_io_out_pad u_uart_tx_pad
+        (.pad(uart_tx), .c2p(core_uart_tx));
+    tc_io_out_pad u_spi_cs_pad
+        (.pad(spi_cs_n), .c2p(core_spi_cs_n));
+    tc_io_out_pad u_spi_sck_pad
+        (.pad(spi_sck), .c2p(core_spi_sck));
+    tc_io_out_pad u_spi_mosi_pad
+        (.pad(spi_mosi), .c2p(core_spi_mosi));
+    tc_io_out_pad u_fault_pad
+        (.pad(fault), .c2p(core_fault));
 
     // Capture asynchronous assertion; release after two SYS rising edges.
     // Keep SYS running throughout reset so spi_fast can stop SCK safely.

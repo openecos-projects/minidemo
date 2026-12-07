@@ -88,6 +88,15 @@ module tc_io_out_pad (
       .pad(pad),
       .c2p(c2p)
   );
+`elsif PDK_CX55_CDG
+  // Fixed output: the disabled receiver has no core connection.
+  // Leave C open at the cell boundary so flattening cannot retain a dummy net.
+  (* keep *) (* dont_touch = "true" *)
+  PDBSDU u_PDBSDU (
+      .PAD(pad), .OE(1'b1), .IE(1'b0), .C(), .A(c2p),
+      .PU(1'b0), .PD(1'b0), .ST(1'b0),
+      .S0(1'b1), .S1(1'b1), .S2(1'b0)
+  );
 `endif
 endmodule
 
