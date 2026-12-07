@@ -13,7 +13,7 @@ v0.1.0-rv32imc-dev 对应 M 扩展、CSR 退休及机器控制证明闭合的开
   除法 1/4/22 沿。核发射/退休及数据依赖另有开销。
 - 64 KiB CX55 SRAM：程序/数据各 32 KiB，32 个 `512x32 mux4` 原厂宏。
 - 优化 UART、只读连续映射 `spi_fast`、I²C 主控制器、PLIC、GPIO/PINMUX、机器定时器、软件与外部中断。
-- 芯片信号边界为十九个 `icsIOA_N55_3P3` 信号 IO，含八个 GPIO/PINMUX pad，异步复位置位、两级同步释放。
+- 芯片信号边界为十九个 `PDBSDU` CDG 信号 IO，含八个 GPIO/PINMUX pad，异步复位置位、两级同步释放。
 
 ISA、总线契约、CSR 与异常定义见 [核说明](../ip/rv32_core/README.md)。
 地址映射与后续工作见 [实施计划](RV32_PLAN.md)。SRAM 原厂模型、Liberty、
@@ -50,6 +50,9 @@ LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 宣称无条件活性。官方选集通过不等于取得官方认证；条件编译为空的测试单列。
 
 ## 推荐配置与性能界限
+
+本节历史物理数据对应 N55 IO/H7CR 标准单元；当前 CDG/9T 尚需独立 ECC 验收，
+不能继承该版本的频率和时序通过结论。
 
 开发推荐 SYS 125 MHz、SPI 62.5 MHz；115200 baud 的 UART 除数为 68。
 默认约束/基础固件仍使用 SYS 100 MHz、除数 54；改变主频必须重编匹配固件。

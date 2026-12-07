@@ -1,4 +1,4 @@
-// CX55 N55 package signal boundary. External clock; active-high reset.
+// ICS55 CDG package signal boundary. External clock; active-high reset.
 // Power pads, ESD clamps, corners and fillers are inserted by physical design.
 module rv32_asic_top #(parameter bit SRAM_SIM_MODEL=0) (
     input wire clk, reset, uart_rx,
