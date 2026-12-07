@@ -47,7 +47,7 @@ make rv32-vendor-test rv32-chip-test
 | WDG/复位管理 | 单次喂狗、超时/软件重启、复位原因保持 | [WDG](ip/wdg/README.md) |
 | PWM | 四路边沿对齐、16 位分频/周期/阈值、IRQ、GPIO 复用 | [PWM](ip/pwm/README.md) |
 | 通用 Timer | 周期 IRQ、外部边沿计数、period/high 捕获 | [Timer](ip/timer/README.md) |
-| GPIO/PINMUX | 8 位 GPIO/PINMUX、N55 双向 IO | [GPIO 集成](docs/GPIO_INTEGRATION.md) |
+| GPIO/PINMUX | 8 位 GPIO/PINMUX、CDG 双向 IO | [GPIO 集成](docs/GPIO_INTEGRATION.md) |
 | 系统 IO | 复位同步释放、其余外设信号 IO | [后端交接](docs/RV32_HANDOFF.md) |
 
 RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接入主线 SoC。

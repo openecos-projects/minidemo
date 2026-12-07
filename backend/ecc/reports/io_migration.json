@@ -1,0 +1,141 @@
+{
+  "scope": "digital pad migration and branch-specific SoC regression; no analog/physical signoff",
+  "branches": [
+    {
+      "branch": "master",
+      "sha": "63d5fef03d3213f718e6b49e299ce56f4fb62b1d",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=2534588 flash_words=11712 commands=3546 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1101427",
+      "inputs": {
+        "rtl/rv32_chip.f": "1bb6a84370eeafd468bca33357b4e8080311258f72f9cded7ab382008ecdb60b",
+        "rtl/rv32_asic_top.sv": "ebcb312a139b02769c973f6d03f56488b36e72ae2a2053833ad3a860cd00d39a",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "7234dd3e25e1ec7884f9a106d759f2f7b8971bdec80508c9675b043eac48ed78",
+        "sim/rv32/main.cpp": "6cddf2031af919261cc151078571c27bd49370388b67383464c2f3ae50fe2288",
+        "sw/rv32/main.c": "e7706c5c729c0d06f41d51334cd271a540b90a7beeb18f2a6ac799d3f3367ed8",
+        "build/rv32_soc/firmware.bin": "b15727f75bececd593e9e500dbb2d62a03decfc10b743ee2ff603266549d17c4"
+      },
+      "log_sha256": "8bf5d777106aa195b277559fdbed7ff35d19c3eaece57ca956ed0991205a6c99"
+    },
+    {
+      "branch": "feat/i2c-integration",
+      "sha": "1f0e51f900eb466b0c8c473d33e357cb867d9260",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=3107758 flash_words=12497 commands=3881 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1183629",
+      "inputs": {
+        "rtl/rv32_chip.f": "9b6306097895e5ea24a8123f1023476048c94b7f36c0bada24a005c29240105f",
+        "rtl/rv32_asic_top.sv": "834a55754390359f339830116d7ace04236854fa645816fe7034d367519ff56b",
+        "rtl/i2c_pad.sv": "76c74d068b26d05e6ab646902299b15f1cf22c16e7edace13bf70d4d714013f6",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "9f31a20b78e2e6798eab35b1d81b3e0e11e7dc1388bedab6401edcc5b065a077",
+        "sim/rv32/main.cpp": "53538200bf94557aac3618ea51169e91facfcef69b6e4e9076487a11421b353a",
+        "sw/rv32/main.c": "7d348a26021c1d58f36ea33e8ef401daccd7bef92db6c7ff6e817da668484c82",
+        "build/rv32_soc/firmware.bin": "c36835a167a0fbe55c7b4e5f6337d3132904a4012434dc9397f89d94cf3e37a0"
+      },
+      "log_sha256": "1f17ef5bb46befc849a154f8d38b77cc6dfc0d6ba27a811c446f631e0306c5da"
+    },
+    {
+      "branch": "feat/plic-integration",
+      "sha": "07f1627a2a849d88394ca9de3ff8dd26211900c7",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=3113684 flash_words=12553 commands=3905 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1189501",
+      "inputs": {
+        "rtl/rv32_chip.f": "9b6306097895e5ea24a8123f1023476048c94b7f36c0bada24a005c29240105f",
+        "rtl/rv32_asic_top.sv": "834a55754390359f339830116d7ace04236854fa645816fe7034d367519ff56b",
+        "rtl/i2c_pad.sv": "76c74d068b26d05e6ab646902299b15f1cf22c16e7edace13bf70d4d714013f6",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "c4a1933dccf753d11b981b17b8be793fbd9629046c166a078c49b3d24aada8f6",
+        "sim/rv32/main.cpp": "53538200bf94557aac3618ea51169e91facfcef69b6e4e9076487a11421b353a",
+        "sw/rv32/main.c": "6e360aa06e7cb940c1f58b7e23fbef6ea88cfd2c46af114cf8a1966de0823ec9",
+        "build/rv32_soc/firmware.bin": "6cee7d9bc89ae87cab5924d85dff835e764ee4a9962d1262ad476ec2a1e86231"
+      },
+      "log_sha256": "3ea8e9a6dc7253b25eeb6e7505e8ca80ecb7d230742d15a733bc9338976ca77e"
+    },
+    {
+      "branch": "feat/gpio-integration",
+      "sha": "f6bebc41dca033fc1c78811c9ef8de99f6006e5c",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=3515216 flash_words=13583 commands=4345 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1297381",
+      "inputs": {
+        "rtl/rv32_chip.f": "7a39c542957ea53682287af178c6256969130eceab61c443d74215771b0b34b3",
+        "rtl/rv32_asic_top.sv": "b0c5ad05049bcf4487e88fbe4ae6d06ee93c64810c76bb521300598fd59dfa48",
+        "rtl/i2c_pad.sv": "76c74d068b26d05e6ab646902299b15f1cf22c16e7edace13bf70d4d714013f6",
+        "rtl/gpio_pad.sv": "ec0756f53b328e2af8b0e3e6c9dc8ef54040dc13485d98356bfaf5f63afb2823",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "6f6db2e4d713e6e450ed16d04e73e23e7bd8ce1fc8ef44f361085d9d7a61f7f8",
+        "sim/rv32/main.cpp": "eb0d37354304ff6efba6810bb83dad2ece8da19f7887aabae37e21aa02b40393",
+        "sw/rv32/main.c": "c666f4949c331f7216d9d21453f0e41735ab04a3cfe0837ba3172eff09d6e032",
+        "build/rv32_soc/firmware.bin": "8fc345d5f4c318601e0fe6253d9527015ec946f270330202e9fdc78c8fb0cb2b"
+      },
+      "log_sha256": "3bac5671d1e2d050899eee5ee5b6be6b069bbd6232e8396c5e73daf496f46564"
+    },
+    {
+      "branch": "feat/timer-integration",
+      "sha": "07a5a66bea7be2dbb1554be384bb729150da32e9",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=3983032 flash_words=14158 commands=4590 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1357551",
+      "inputs": {
+        "rtl/rv32_chip.f": "7a39c542957ea53682287af178c6256969130eceab61c443d74215771b0b34b3",
+        "rtl/rv32_asic_top.sv": "b0c5ad05049bcf4487e88fbe4ae6d06ee93c64810c76bb521300598fd59dfa48",
+        "rtl/i2c_pad.sv": "76c74d068b26d05e6ab646902299b15f1cf22c16e7edace13bf70d4d714013f6",
+        "rtl/gpio_pad.sv": "ec0756f53b328e2af8b0e3e6c9dc8ef54040dc13485d98356bfaf5f63afb2823",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "33ea5f2e4a0b565013bcef01e31327cbd7f74af47d7c16d1e28a435483bf45f0",
+        "sim/rv32/main.cpp": "2fc41db1656a1413850e351488caff41edb5cbde73b8fe80d1e154bd173637a0",
+        "sw/rv32/main.c": "7cc79027d15981698e095824d494ce816e9fd936644b3c887e41a59302db1c39",
+        "build/rv32_soc/firmware.bin": "fc640567d022f314e0f226da48802a3844f828d1e580fdfdce34c1f155168e4f"
+      },
+      "log_sha256": "284c7566ff7ae8bd38afa5c65e2b29a53190da565443d6277c33b8fbab93d084"
+    },
+    {
+      "branch": "feat/pwm-integration",
+      "sha": "25aba3edfa11a184eebd0253cab7d2b079d16b50",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=4428770 flash_words=14782 commands=4856 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1422859",
+      "inputs": {
+        "rtl/rv32_chip.f": "7a39c542957ea53682287af178c6256969130eceab61c443d74215771b0b34b3",
+        "rtl/rv32_asic_top.sv": "b0c5ad05049bcf4487e88fbe4ae6d06ee93c64810c76bb521300598fd59dfa48",
+        "rtl/i2c_pad.sv": "76c74d068b26d05e6ab646902299b15f1cf22c16e7edace13bf70d4d714013f6",
+        "rtl/gpio_pad.sv": "ec0756f53b328e2af8b0e3e6c9dc8ef54040dc13485d98356bfaf5f63afb2823",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "9cb51842b01983e04acd9327326f0c7db2d23a0d80012d90436b92ac901cab12",
+        "sim/rv32/main.cpp": "7b766c2a1e13c6ba039346cba91b1596f96eba03db8fb08a790060daf3add292",
+        "sw/rv32/main.c": "1edbc4544cca326b3a621271c5ec4c4c9a46466ff721941acf41bdf173b97a12",
+        "build/rv32_soc/firmware.bin": "3999425f53bb5c71663182c44918de17279975049008015a5913defc2f722b55"
+      },
+      "log_sha256": "6efd47d46b31f46245987ac8c843ae78ea3ad386aa346241090381779583eb92"
+    },
+    {
+      "branch": "feat/wdg-integration",
+      "sha": "8aa0a50d7ce4d176e0d112372059a0983d1fb650",
+      "result": "PASS",
+      "test": "make rv32-chip-test",
+      "result_line": "SOC_RV32_PASS cycles=8317956 flash_words=46465 commands=15475 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1526115",
+      "inputs": {
+        "rtl/rv32_chip.f": "7a39c542957ea53682287af178c6256969130eceab61c443d74215771b0b34b3",
+        "rtl/rv32_asic_top.sv": "b0c5ad05049bcf4487e88fbe4ae6d06ee93c64810c76bb521300598fd59dfa48",
+        "rtl/i2c_pad.sv": "76c74d068b26d05e6ab646902299b15f1cf22c16e7edace13bf70d4d714013f6",
+        "rtl/gpio_pad.sv": "ec0756f53b328e2af8b0e3e6c9dc8ef54040dc13485d98356bfaf5f63afb2823",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "sim/rv32/Makefile": "c64d17fc0b32130c4688ab97cc696d11d6c5124b221add8b363b9f1a55feeff7",
+        "sim/rv32/main.cpp": "995ec55da28fafe72c6b3dc07752e93898fcd0304403acf448da54bbb48aa379",
+        "sw/rv32/main.c": "7d96bb9689cda47b980d0d41b9e7a825d4a6eab85661d9a9310058280bd37536",
+        "build/rv32_soc/firmware.bin": "5ec9dcf35bfef28ed848cf68dbcadfc8af3634c55ffd6007b372271b5bedcfb1"
+      },
+      "log_sha256": "1f9a333596a2656c3e011d21fc4a24c19ec5df9087ab61e90839b0fcfe5d314e"
+    }
+  ]
+}

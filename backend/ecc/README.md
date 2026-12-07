@@ -45,3 +45,20 @@ ECC 自身调用的综合、实现和检查组件也必须记录版本；使用 
 原快照与修正版分开；不同工具、PDK、顶层和 RC 方法的结果不作纯工具性能归因。
 
 安装与输入审计见 [审计记录](reports/INPUT_AUDIT.md)。
+工具问题与约束覆盖见 [工具记录](reports/TOOL_FINDINGS.md)，
+CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.json)。
+
+## 运行入口
+
+```sh
+# ECC 由官方 ecos-installer 安装；PDK_ROOT 指向固定 main 提交且已校验资产的检出目录。
+python3 backend/ecc/prepare.py wdg --case core-clock-input-100 \
+    --pdk "$PDK_ROOT" --generated-clock-in-io
+python3 backend/ecc/run_case.py build/ecc/projects/wdg/core-clock-input-100 \
+    --ecc "$ECC_BIN" --cpus 64-79
+```
+
+prepare 使用 `campaign.json` 的不可变源快照；`--source` 可指定已提交的修正版，
+产物会记录实际 SHA。每次新参数使用新 case 名称，拒绝覆盖已存在的案例。
+run 保存命令、退出状态、资源用量，随后调用 ECC 原生 report/signoff inspect/export；
+最终结论必须审核证据，不能由退出码自动生成 tapeout PASS。

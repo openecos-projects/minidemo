@@ -128,5 +128,10 @@
       "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_tt_v1p2_85c_basic_nldm.lib": "d4b4ba4932378a9fcbba90e121f0b45438b2fdc41a1fa500a038c68b8b81d680"
     }
   },
-  "note": "Installed bundle embeds v1 PDK; all campaign projects explicitly select the main v2 checkout. Runtime package version and dated build identity both retained."
+  "note": "Installed bundle embeds v1 PDK; all campaign projects explicitly select the main v2 checkout. Runtime package version and dated build identity both retained.",
+  "executable_sha256": {
+    ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/ecc": "30a989ebdf417d94ed39f51eb2aa3e560e5f7739e8305ea399494792e81b9e1a",
+    ".local/ecc_campaign/bin/ecc": "7a015345058866496e4a85afadf6fcd83e45dbd713503e4d5992deb3f564ceec",
+    ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler/_build_info.py": "c5f1e4d4ed7679969b4abde680aa4ab68071ae0acf6cee93198b75eaea0a5fa4"
+  }
 }

@@ -105,6 +105,8 @@ def main():
     parser.add_argument("--utilization", type=float, default=0.4)
     parser.add_argument("--density", type=float, default=0.4)
     parser.add_argument("--padding", type=int, default=1)
+    parser.add_argument("--generated-clock-in-io", action="store_true",
+                        help="Keep identical generated-clock SDC in the IO field; avoid ECC's unsupported collection loop")
     args = parser.parse_args()
     if not (0.01 <= args.utilization <= 1 and 0.1 <= args.density <= 1):
         parser.error("invalid utilization/density")
@@ -161,6 +163,9 @@ def main():
     sdc += sdc_source.read_text()
     (project / "constraints.sdc").write_text(sdc)
     timing = timing_fields(sdc, args.frequency)
+    if args.generated_clock_in_io:
+        timing["io_constraints"] = timing["generated_clocks"] + "\n" + timing["io_constraints"]
+        timing["generated_clocks"] = ""
     (project / "timing_inputs.toml").write_text(
         "# ECC five-field input; source commands retained, generated additions require audit.\n" +
         "\n\n".join(k + " = " + value(v) for k, v in timing.items()) + "\n")
