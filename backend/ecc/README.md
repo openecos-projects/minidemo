@@ -54,9 +54,9 @@ CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.
 
 ```sh
 # ECC 由官方 ecos-installer 安装；PDK_ROOT 指向固定 main 提交且已校验资产的检出目录。
-python3 backend/ecc/prepare.py wdg --case core-clock-input-100 \
-    --pdk "$PDK_ROOT" --generated-clock-in-io
-python3 backend/ecc/run_case.py build/ecc/projects/wdg/core-clock-input-100 \
+python3 backend/ecc/prepare.py wdg --case core-contract-100 \
+    --pdk "$PDK_ROOT" --frozen-sdc
+python3 backend/ecc/run_case.py build/ecc/projects/wdg/core-contract-100 \
     --ecc "$ECC_BIN" --cpus 64-79
 ```
 
@@ -69,3 +69,8 @@ run 保存命令、退出状态、资源用量，随后调用 ECC 原生 report/
 已有运行使用 `--resume` 明确续跑，或通过 `fork_case.py` 从指定步骤创建参数实验，
 避免批量调度覆盖已经执行的案例。`audit_geometry.py` 与 `audit_padframe.py` 是
 补充证据审计，分别检查实例占地面积和 CDG 环的抽象连接，不替代 ECC 或 foundry 签核。
+
+SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部 32 个宏位置，
+并通过 `--pg-access-lef` 指定经 GDS 覆盖检查的保守 M4 电源接入视图。原厂宏文件保持
+不变，适配视图仅减少 PG 接入层，不删除阻挡。单宏正反对照及原厂 LEF 独立复查见
+[宏接入验证](reports/macro_access_validation.json)；这些诊断不能代替分支整机评估。

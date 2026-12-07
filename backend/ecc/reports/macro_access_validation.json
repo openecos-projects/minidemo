@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "toolchain_lock": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "cases": [
+    {
+      "case": "sram-clock-m45",
+      "workspace": "aligned-macro",
+      "input_manifest": {
+        "path": "build/ecc/diagnostics/sram-clock-m45/inputs.json",
+        "sha256": "36f2ab5650dfe8c5ce6d9080fb610596301f2de2735812dc51b70f3700e104c4"
+      },
+      "workflow_drc": {
+        "number": 588,
+        "distribution": {
+          "cut_short": {
+            "layers": {
+              "MET1": {
+                "number": 196
+              },
+              "MET2": {
+                "number": 196
+              },
+              "MET3": {
+                "number": 196
+              }
+            }
+          }
+        }
+      },
+      "workflow_drc_evidence": {
+        "path": "build/ecc/diagnostics/sram-clock-m45/aligned-macro/15_drc_ecc/feature/drc.step.json",
+        "sha256": "25947e743d400e52d6dba36689ae6bea8248d233fef92e851f3b880dc3922edf"
+      },
+      "original_lef_drc_count": 588,
+      "original_lef_drc_evidence": {
+        "path": "build/ecc/diagnostics/sram-clock-m45/original-lef-drc/result.json",
+        "sha256": "5c28e23152a2b34d0072ba2b993c48d854baa5fafc33c1a32b2ab2af7d9e2286"
+      },
+      "sta": {
+        "corner_count": 17,
+        "expected_corner_count": 17,
+        "missing_corner_count": 0,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "sta_max_transition_violation_count": 0,
+        "sta_max_capacitance_violation_count": 0,
+        "sta_max_fanout_violation_count": 0,
+        "loaded_corners": [
+          "MAX_125/Cbest",
+          "MAX_125/Cworst",
+          "MAX_125/RCbest",
+          "MAX_125/RCworst",
+          "MIN_m40/Cbest",
+          "MIN_m40/Cworst",
+          "MIN_m40/RCbest",
+          "MIN_m40/RCworst",
+          "ML_125/Cbest",
+          "ML_125/Cworst",
+          "ML_125/RCbest",
+          "ML_125/RCworst",
+          "TYP_25/TYPICAL",
+          "WCL_m40/Cbest",
+          "WCL_m40/Cworst",
+          "WCL_m40/RCbest",
+          "WCL_m40/RCworst"
+        ],
+        "missing_corners": []
+      },
+      "sta_evidence": {
+        "path": "build/ecc/diagnostics/sram-clock-m45/aligned-macro/19_sta_ecc/feature/sta.step.json",
+        "sha256": "ae373be70cf7d79a34dbf00dad19c0741dd9a445516bbb52765af4f474f7a589"
+      },
+      "lec_checklist": {
+        "path": "build/ecc/diagnostics/sram-clock-m45/aligned-macro/17_post_route_lec_kepler_formal/checklist.json",
+        "sha256": "7d35778920173ef49f1599ba1f8cb950af3c4488538f46748615ff7df2ea6d9f"
+      },
+      "scope": "single-SRAM diagnostic; not any SoC branch or full-chip tapeout result"
+    },
+    {
+      "case": "sram-pg-m4-aligned",
+      "workspace": "full",
+      "input_manifest": {
+        "path": "build/ecc/diagnostics/sram-pg-m4-aligned/inputs.json",
+        "sha256": "2e5905071f4b54562da8a0b7ba87f55f9e9c743fd7500a416e3397f9914e2bfb"
+      },
+      "workflow_drc": {
+        "number": 0,
+        "distribution": {}
+      },
+      "workflow_drc_evidence": {
+        "path": "build/ecc/diagnostics/sram-pg-m4-aligned/full/15_drc_ecc/feature/drc.step.json",
+        "sha256": "8d4a0105b770cf4065e4e5ae7f3b3577939ec81a5ce56c1312177a32193b4513"
+      },
+      "original_lef_drc_count": 0,
+      "original_lef_drc_evidence": {
+        "path": "build/ecc/diagnostics/sram-pg-m4-aligned/original-lef-drc/result.json",
+        "sha256": "e372647d79dc6029df8a7ee63d22cda3895ec2ed73802fe946ef1208d9fda0a8"
+      },
+      "sta": {
+        "corner_count": 17,
+        "expected_corner_count": 17,
+        "missing_corner_count": 0,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "sta_max_transition_violation_count": 0,
+        "sta_max_capacitance_violation_count": 0,
+        "sta_max_fanout_violation_count": 0,
+        "loaded_corners": [
+          "MAX_125/Cbest",
+          "MAX_125/Cworst",
+          "MAX_125/RCbest",
+          "MAX_125/RCworst",
+          "MIN_m40/Cbest",
+          "MIN_m40/Cworst",
+          "MIN_m40/RCbest",
+          "MIN_m40/RCworst",
+          "ML_125/Cbest",
+          "ML_125/Cworst",
+          "ML_125/RCbest",
+          "ML_125/RCworst",
+          "TYP_25/TYPICAL",
+          "WCL_m40/Cbest",
+          "WCL_m40/Cworst",
+          "WCL_m40/RCbest",
+          "WCL_m40/RCworst"
+        ],
+        "missing_corners": []
+      },
+      "sta_evidence": {
+        "path": "build/ecc/diagnostics/sram-pg-m4-aligned/full/19_sta_ecc/feature/sta.step.json",
+        "sha256": "c517b23c8845fab60d7e6a50f70ae2d793fe14a31d2aca90f67698eeb6277502"
+      },
+      "lec_checklist": {
+        "path": "build/ecc/diagnostics/sram-pg-m4-aligned/full/17_post_route_lec_kepler_formal/checklist.json",
+        "sha256": "928b17baf946638256ca5350b974a7f44a70885c16525c2c149debaded004f8a"
+      },
+      "scope": "single-SRAM diagnostic; not any SoC branch or full-chip tapeout result"
+    }
+  ],
+  "pg_adapter": {
+    "scope": "conservative PG routing access adapter; not a signoff verdict",
+    "original_lef_sha256": "e733a4364d47667ce1e1d6560983e5073212bac55504d2c2cd5751da71682ba4",
+    "original_gds_sha256": "6484eb8153a7292caa9778e9981364bb9a8c6a7bb721faf224a2da51d3556c71",
+    "layermap_sha256": "513a9aefb48de2b3eadec1dd2fa1fb1c84bb0460cf40bf32cc56797b86a8b05d",
+    "script_sha256": "2c751a56bf01be4e6e1e1ab960fb909f1705a7e08a00ce4358b214f510030b18",
+    "derived_lef_sha256": "b490c47afcb69ec7524f1fe0e02750985ecc092637b1f2a8de5ef976634d50e8",
+    "master": "ics55_ecos_sram_512x32_m4_vt2_ports",
+    "pins": {
+      "VDD": {
+        "retained_met4_rectangles": 364,
+        "gds_uncovered_area_dbu2": 0,
+        "removed_access_layers": [
+          "MET1",
+          "MET2",
+          "MET3"
+        ]
+      },
+      "VSS": {
+        "retained_met4_rectangles": 357,
+        "gds_uncovered_area_dbu2": 0,
+        "removed_access_layers": [
+          "MET1",
+          "MET2",
+          "MET3"
+        ]
+      }
+    },
+    "klayout_version": "0.30.2",
+    "non_pg_content_identical": true,
+    "final_review": "Recheck routed DEF against original vendor LEF as an independent control."
+  },
+  "pg_adapter_evidence": {
+    "path": "build/ecc/derived_views/sram-pg-m4/ics55_ecos_sram_512x32_m4_vt2_ports.audit.json",
+    "sha256": "da4939678b31f089aa95861571ac3471fb87f17b19b3a3fd834f76ba2045e187"
+  },
+  "lvs_negative_control": {
+    "baseline_preserved": true,
+    "mutation": {
+      "instance": "address_q_0__reg_p",
+      "pin": "D",
+      "old_net": "net28",
+      "new_net": "net27",
+      "mutated_netlist_sha256": "9896eac6b15ba2dd03bb7b5533e821885b53fd13e99becd209aa8545001f623f"
+    },
+    "gate_state": "failed",
+    "gate_summary": "lvs_count=2 (required == 0)",
+    "evidence": {
+      "path": "build/ecc/diagnostics/sram-clock-m45/experiments/lvs-reference-negative-control/result.json",
+      "sha256": "889ce87ba72c5b950e9b0888274c251c77e9285b568c1d4edc2ea5876b2a2e1b"
+    }
+  },
+  "limitations": [
+    "Native DRC uses tech LEF rules, not a foundry full GDS deck.",
+    "LVS is DEF/connectivity versus Verilog, not GDS/CDL transistor LVS.",
+    "EMIR lacks real process and package input; no tapeout acceptance."
+  ]
+}

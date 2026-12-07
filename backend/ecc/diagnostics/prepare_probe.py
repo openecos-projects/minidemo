@@ -21,10 +21,26 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--reference", type=Path, required=True)
     p.add_argument("--case", default="sram-clock-m45")
+    p.add_argument("--pg-access-lef", type=Path, help="Verified conservative PG access adapter")
+    p.add_argument("--macro-placement", type=Path, help="JSON placements for the single macro")
     args = p.parse_args()
     reference = args.reference.resolve()
     inputs = json.loads((reference / "inputs.json").read_text())
     config = tomllib.loads((reference / "ecc.toml").read_text())
+    adapter = None
+    if args.pg_access_lef:
+        derived = args.pg_access_lef.resolve()
+        audit = derived.with_suffix('.audit.json')
+        adapter = json.loads(audit.read_text())
+        original = [Path(f) for f in config['pdk']['overrides']['lefs'] if f.endswith('_ports.lef')]
+        if len(original) != 1 or sha(original[0]) != adapter['original_lef_sha256']:
+            raise ValueError('PG adapter does not match original macro LEF')
+        if sha(derived) != adapter['derived_lef_sha256'] or not adapter['non_pg_content_identical']:
+            raise ValueError('PG adapter audit mismatch')
+        config['pdk']['overrides']['lefs'] = [str(derived) if f == str(original[0]) else f
+                                              for f in config['pdk']['overrides']['lefs']]
+        inputs['view_sha256'][str(derived)] = sha(derived)
+        inputs['view_sha256'][str(audit)] = sha(audit)
     project = ROOT / "build/ecc/diagnostics" / args.case
     project.mkdir(parents=True, exist_ok=False)
     rtl = ROOT / "backend/ecc/diagnostics/sram_clock_probe.sv"
@@ -35,6 +51,11 @@ def main():
                 "params.floorplan":config["params"]["floorplan"],
                 "params.step.placement.place":config["params"]["step"]["placement"]["place"],
                 "params.sta":config["params"]["sta"], "params.cts":{"root_input_slew":"0.1"}}
+    if args.macro_placement:
+        placements = json.loads(args.macro_placement.read_text())
+        if len(placements) != 1 or placements[0]['instance'] != 'memory':
+            raise ValueError('expected one memory placement')
+        sections['params.macro'] = {'placements': placements}
     text="\n\n".join('['+k+']\n'+'\n'.join(f'{key} = {value(v)}' for key,v in obj.items()) for k,obj in sections.items())+'\n'
     (project / "ecc.toml").write_text(text)
     sdc = '''create_clock -name SYS -period 10 [get_ports clk]
@@ -71,6 +92,10 @@ set_case_analysis 1 [get_pins -hierarchical {*/MAR[3]}]
                   constraint_sha256=sha(project/'constraints.sdc'),
                   mapped_constraint_sha256=sha(project/'mapped_constraints.sdc'),
                   preparer_sha256=sha(Path(__file__)))
+    if adapter:
+        inputs['pg_access_adapter'] = adapter
+    if args.macro_placement:
+        inputs['macro_placement_input_sha256'] = sha(args.macro_placement)
     (project/'inputs.json').write_text(json.dumps(inputs,indent=2)+'\n')
     print(project)
 

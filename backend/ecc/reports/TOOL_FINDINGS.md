@@ -85,7 +85,19 @@ M2/M3 与 0.1 ns 根输入 slew；master 另试 M3/M4。两者均在 SRAM CLK �
 74 个 RTL 寄存器和一个 SYS 时钟，无 SPI、无 generated clock、无 false/multicycle
 例外。指定宏位置后，它仍在 `memory/CLK` 重现同类 CTS 错误。默认自动宏放置还曾因
 0.009 > 0.008 overflow 门限未收敛；该失败与后续手动放置结果分别保留。
-这说明当前阻塞无需达到整机规模就会发生。宏 R90 方向仍在探索。
+这说明当前阻塞无需达到整机规模就会发生。宏 R90 方向也复现失败。
+
+单宏 `aligned-macro` 实验将 R0 宏的 x 从 50.00 调整为 50.12 µm，已通过
+CTS、合法化和时序优化并进入布线。其余宏视图、时钟、阻挡和检查保持原值。
+宏 CLK 的 M2 引脚中心相对 x=80.780 µm，而轨道 offset=0.100、pitch=0.200 µm；
+原位置使中心偏离竖向轨道 0.080 µm。源码 `FastSTAClockWireAccess.cc` 先按半线宽
+收缩接入矩形，再选轨道和接入路径；原位置不能容纳合法 M2 轨道中心。
+此实验支持宏引脚接入与轨道对齐是该微型案例的阻塞原因，不能提前推广为整机通过。
+
+`diagnostics/align_macro_clocks.py` 从实际 LEF/DEF 计算最小平移，检查输入哈希、
+宏数量和 R0 方向，生成独立的 `macro.placements` 参数。WDG 完整约束案例的
+32 个宏均需 x 平移 −0.080 µm；已建立 `clk-track-aligned` 分叉，从宏放置重新运行
+所有后续阶段。原始失败保留，不改 PDK 引脚/阻挡、不屏蔽 RC 错误。
 
 ## F08：CDG 时钟输出 pad 的关闭回读弧进入 FastSTA 混合域分析
 
@@ -96,8 +108,43 @@ WDG `chip-cdg-100` 完成 diff_sizing，但 CTS 初始化报
 从网表追溯验证了 9 个固定方向 pad 共 18 个 IE/OE 引脚的 tie 值。
 
 `chip-static-modes-100` 只显式声明这些 RTL 固定模式，保留所有有效数据弧和
-GPIO/I2C 动态方向检查；正在验证能否消除此阻塞。不能以删除 SPI 时钟或屏蔽整个
-IO 时序作为修复。
+GPIO/I2C 动态方向检查；实测仍在相同 PAD→C 边失败。固定版本的
+`FastSTALogicAnalysis.cc` 在建立逻辑拓扑顺序时计入来自非逻辑时钟节点的入边，
+但只将逻辑节点入队；该拓扑步骤未按固定模式过滤这条回读弧，因此不能靠
+IE/OE case analysis 解除阻塞。公开 CTS 参数没有更换该分析后端的选项。
+不能以删除 SPI 时钟或屏蔽整个 IO 时序作为修复。
+
+## F09：单宏案例的 PDN 过孔侵入 SRAM cut 阻挡
+
+`sram-clock-m45/aligned-macro` 通过布线、连通 LVS、布线后等价检查及 17 组
+PVT/RC STA；STA 汇总 setup/hold、transition/capacitance/fanout 均为零违例。
+但最终 DRC 为 588 条 `cut_short`，不是 DRC clean。它们均为 SRAM 电源过孔与
+宏 OBS 的交叠；原厂 LEF 在宏范围内保留 VIA1/VIA2/VIA3 阻挡。原始报告的
+`original_layer` 将这些 cut 项分别列在 MET1/MET2/MET3，不能直接当作布线金属短路分类。
+
+`sram-pg-m4-aligned` 诊断使用保守的 PG 接入视图：只保留 VDD/VSS 已有的 M4
+接入矩形，减少接入选择，所有 signal pin、宏尺寸及 OBS 文本保持原值。
+原厂 LEF/GDS/Liberty 未修改。ECC 自带 KLayout 对 GDS 验证了保留的
+364 个 VDD 和 357 个 VSS 矩形均被 M4 金属完全覆盖。后续须对布线结果重新使用
+原厂 LEF 检查，不能仅依据适配视图宣布通过。生成与审计脚本为
+`diagnostics/restrict_pg_access.py`，产物和哈希位于 `build/ecc/derived_views/`。
+
+该 M4 接入案例现已获得 ECC 原生 DRC=0、LVS=0、布线后等价通过，以及
+17 组 PVT/RC 的 STA 通过（setup 最差 slack 6.764 ns，hold 0.120 ns）。
+`native_drc_check.py` 从最终 DEF 独立重新加载**原厂完整 LEF**，仍为 0；
+相同重载方式对未限制 PG 接入的对照案例准确复现 588 条 cut_short。
+相关哈希与检查范围见 [macro_access_validation.json](macro_access_validation.json)。
+这只证明该单宏诊断在上述原生检查范围内收敛；EMIR 仍缺真实输入，不能等同流片签核。
+七分支的 `core-aligned-pg-m4-100` 使用同一适配原则分别重跑完整约束流程。
+
+## LVS 独立输入负向控制
+
+对单宏布线后的正向案例，ECC LVS 为 0 错误。在独立工作区只将参考 Verilog 中
+`address_q_0__reg_p/D` 从 net28 接到 net27，保持 DEF、实例数和网络总数不变。
+ECC 检出两处 Net 差异，分别准确指向参考网表和 DEF 的该 D 引脚，并阻止 clean
+质量门通过。脚本确认原始正向网表及 DEF 哈希未变。此结果验证了独立参考网表
+确实参与比较；它仍不是晶体管级 GDS/CDL LVS。复现入口为
+`diagnostics/check_lvs_independence.py`。
 
 ## 约束适配后的独立案例
 

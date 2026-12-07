@@ -158,6 +158,10 @@ def main():
                         help="Explicitly constrain only the nine RTL-fixed CDG IE/OE mode pairs")
     parser.add_argument("--generated-clock-in-io", action="store_true",
                         help="Keep identical generated-clock SDC in the IO field; avoid ECC's unsupported collection loop")
+    parser.add_argument("--pg-access-lef", type=Path,
+                        help="Conservative SRAM PG access LEF with a matching GDS coverage audit")
+    parser.add_argument("--macro-placements", type=Path,
+                        help="JSON with all 32 fixed macro placements for a distinct experiment")
     args = parser.parse_args()
     if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--static-io-cases requires --boundary chip --frozen-sdc")
@@ -194,6 +198,20 @@ def main():
     macro = source / "lib/sram" / MACRO
     lefs.append(macro / f"{MACRO}.lef")
     gds.append(macro / f"{MACRO}.gds")
+    pg_access_audit = None
+    adapter_views = []
+    if args.pg_access_lef:
+        derived = args.pg_access_lef.resolve()
+        audit = derived.with_suffix('.audit.json')
+        pg_access_audit = json.loads(audit.read_text())
+        original = macro / f"{MACRO}.lef"
+        if (sha256(original) != pg_access_audit['original_lef_sha256'] or
+                sha256(macro / f"{MACRO}.gds") != pg_access_audit['original_gds_sha256'] or
+                sha256(derived) != pg_access_audit['derived_lef_sha256'] or
+                not pg_access_audit['non_pg_content_identical']):
+            raise ValueError('PG access adapter does not match the frozen macro views')
+        lefs[-1] = derived
+        adapter_views = [original, audit]
     if chip:
         for leaf in ["IC055L_GPIO3P3V_CDG_6M.lef", "IC055L_PAD_1P6M_5IM_T4M2.lef"]:
             lefs.append(pdk / "IP/IO/lef" / leaf)
@@ -217,7 +235,7 @@ def main():
                          "ML": "ff_v1p32_v3p63_125c"}[name]
             paths.append(pdk / "IP/IO/liberty" / f"ic055l_gpio3p3v_cdg_{io_suffix}_nldm.lib")
         liberties.append({"corner": name, "temperature": temperature, "path": list(map(str, paths))})
-    views = lefs + gds + [Path(p) for corner in liberties for p in corner["path"]]
+    views = lefs + gds + adapter_views + [Path(p) for corner in liberties for p in corner["path"]]
     views += [pdk / "prtech/techLEF/N551P6M_ecos.lef", pdk / "techfile/icsprout55.layermap"]
     views += sorted((pdk / "techfile").glob("*.tech")) + sorted((pdk / "techfile").glob("*.captab"))
     # Fail before creating a project when a required physical/timing view is absent.
@@ -252,6 +270,13 @@ def main():
                                          "cell_padding_sites": args.padding, "num_threads": 16},
         "params.sta": {"liberty": liberties, "signoff": [signoff], "max_parallel_corners": 2},
     }
+    if args.macro_placements:
+        placements = json.loads(args.macro_placements.read_text())
+        if len(placements) != 32 or len({x['instance'] for x in placements}) != 32:
+            raise ValueError('expected all 32 distinct macro placements')
+        if any(x['x'] < 0 or x['y'] < 0 for x in placements):
+            raise ValueError('negative macro coordinate')
+        sections['params.macro'] = {'placements': placements}
     if chip:
         io_def = {
             "corner": {"master": "PCORNER"}, "signal_masters": ["PDBSDU"],
@@ -284,7 +309,7 @@ def main():
     (project / "ecc.toml").write_text(config)
     record = {"schema": 1, "branch": branch, "source_sha": actual_sha,
               "source_files": evidence, "pdk": campaign["pdk"], "view_sha256": view_hashes,
-              "parameters": vars(args) | {"pdk": str(pdk), "source": str(source)},
+              "parameters": {k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()} | {"pdk": str(pdk), "source": str(source)},
               "design_boundary": "chip_signal_io_with_padframe_exploration" if chip else "internal_soc_not_full_chip",
               "macro_count_expected": 32,
               "io_count_expected": (9 if args.branch == "base" else 11 if args.branch in ["i2c", "plic"] else 19) if chip else 0,
@@ -293,6 +318,10 @@ def main():
               "timing_input_sha256": sha256(project / "timing_inputs.toml"),
               "constraint_sha256": sha256(project / "constraints.sdc")}
     record["preparer_sha256"] = sha256(Path(__file__).resolve())
+    if pg_access_audit:
+        record['pg_access_adapter'] = pg_access_audit
+    if args.macro_placements:
+        record['macro_placements_sha256'] = sha256(args.macro_placements)
     if args.frozen_sdc:
         record["mapped_constraint_sha256"] = sha256(project / "mapped_constraints.sdc")
         record["constraint_method"] = "frozen full SDC through recorded workspace adapter; no auto IO budgets or multicycles"
