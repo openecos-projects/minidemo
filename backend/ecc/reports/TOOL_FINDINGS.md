@@ -66,6 +66,19 @@ WDG `chip-cdg-100` 已完成 post_floorplan：19 个 PDBSDU、4 个 PCORNER、
 两例 SRAM 两两包围框重叠为 0。此检查不是完整 DRC，面积也不是最终布线面积。
 工具原报告保留不改写；源码摘录与复算记录在 `build/ecc/bootstrap/`、`build/ecc/geometry/`。
 
+## F07：CTS 在 SRAM 时钟接入处无法建立 RC 路径
+
+master 与 WDG `core-clock-input-100` 均完成 diff_sizing，CTS 构建了 SYS 树但报
+`unified_opt_initial_checkpoint_unavailable`，没有发布合格 CTS 输出。
+更深原因是 `clock_route_rc_tree_invalid` / `layered_assignment_unavailable`，
+分别定位 SRAM bank 7、bank 4 的 CLK 接入点。默认 CTS 层为 M4/M5，宏 CLK
+LEF 提供 M1/M2/M3 形状。当前不能据此认定 RTL 时钟逻辑错误。
+
+WDG 已通过 ECC 原生 workspace fork 保留前序产物，在 `cts-layer23` 工作区尝试
+M2/M3 与 0.1 ns 根输入 slew。原始失败保留；fork/参数命令及哈希见
+`build/ecc/experiments/cts-layer23/`。另有完整约束下的 0.40/1-site 与
+0.32/2-site 布局利用率/密度/留白案例在运行，不能预先声称已解决。
+
 ## 约束适配后的独立案例
 
 `--frozen-sdc` 先调用 ECC 创建工作区，再仅将 `config/db_ecc.json` 的
@@ -75,8 +88,10 @@ WDG `chip-cdg-100` 已完成 post_floorplan：19 个 PDBSDU、4 个 PCORNER、
 完整流程仍需逐阶段确认冻结约束被沿用；不能提前标记时序通过。
 
 ECC 原生 DRC 使用 tech LEF 规则，覆盖范围不等同 foundry 全层 GDS DRC。
-LVS 的独立网表读取已在当前 Python 调用链中确认，但其原生比较边界仍需核对实际运行；
-不能仅根据仓库中关于临时共享 DEF 视图的旧 README 下结论。
+LVS 的独立网表读取已在当前 Python 调用链中确认；同版 `idm.h` 返回独立的
+Verilog service 与 DEF service，LVSInterface 分别读取两者。仓库 README 关于临时
+共享 DEF 的描述已过时。实际运行仍需核对其输入，并进行错误注入验证检查能力；
+DEF/LEF 连通检查并不等于晶体管级 GDS/CDL LVS。
 
 ## 检查结果的解释
 

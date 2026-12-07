@@ -32,10 +32,26 @@ WDG 原始源 `2de554b` 的旧流程产物位于 `build/physical/wdg_detail_chec
 
 ## 当前未闭合事项
 
-工具安装、PDK 资产校验、宏视图一致性、完整约束接入、ECC 签核检查覆盖均待执行。
+工具安装、PDK 资产校验和七分支 CDG 数字回归已完成。宏物理视图、完整约束接入、
+ECC 签核覆盖及完整 padframe 的审计仍在进行。
 
 当前源码的 v2 默认 STA signoff 仅 TYP/MIN；本项目显式配置五 PVT 角、17 组 PVT/RC 组合，
 并为每角加载相应 SRAM 模型。首个尝试证实完整 SDC 即使通过 `pdk.overrides.sdc` 指定也被工作区创建拒绝。
 后续尝试按五字段格式保留原始命令；ECC 自动追加的虚拟时钟、IO 预算、multicycle、
 slew/fanout 和 OCV 仍需逐项审核，不把生成脚本当作源约束等价的证明。原始分支已分别建立不可移动的 detached worktree。
 目前没有任何分支的 ECC DRC clean 或 signoff 通过结论。
+
+## CDG 物理手册与键合 pad
+
+main 提供的 IO 用户手册 SHA256：
+`49bc8634dc4ac6fd6cdda64d149fdf47b0ad44943f4b0eae3a80a6dc6daa19b8`。
+其中要求在布线前放置 bonding PAD，并引用
+`ICsprout_CMOS055_PAD_Libray_ReleaseNote_v1.1a.pdf`；当前 main 的文档资产中未找到该文件。
+已有 PAD LEF/GDS 不能直接省略。比如 `PAD_P50_DUP_LINE_B` 的抽象 SIZE 为 30×119.5 µm，
+实际 OBS 横向范围为 −6..36 µm；在连续 30 µm 的 IO pitch 上给每个 IO 简单叠放会造成重叠。
+需要带间隔或合法交错的放置策略，并验证最终几何及封装要求。
+
+`audit_padframe.py` 对 WDG post_floorplan 检查 360 个环单元的 VDD/VSS/VDDD/VSSD/POC
+同层引脚边界接触：各网络都是一个闭合连通分量，电源 pad 数满足每边至少两组，
+POC 只有一个驱动单元且没有交叉全局绑定。删除 POC、移除 POC 绑定、断开 filler 的
+负向控制均能使审计失败。此为 LEF/DEF 抽象审计，不能替代 GDS LVS/ESD。

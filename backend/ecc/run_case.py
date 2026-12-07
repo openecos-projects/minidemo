@@ -59,6 +59,7 @@ def main():
     p.add_argument("--ecc", type=Path, default=ROOT / ".local/ecc_campaign/bin/ecc")
     p.add_argument("--cpus", default="64-79")
     p.add_argument("--workspace", default="full")
+    p.add_argument("--resume", action="store_true", help="Continue a recorded ECC fork or failed workspace from its first incomplete step")
     args = p.parse_args()
     project = args.project.resolve()
     inputs = json.loads((project / "inputs.json").read_text())
@@ -86,13 +87,20 @@ def main():
               "runner_sha256": digest(Path(__file__).resolve()),
               "toolchain_lock_sha256": digest(ROOT / "backend/ecc/toolchain.lock.json"),
               "cpus": args.cpus, "workspace": args.workspace, "commands": []}
+    workspace = project / args.workspace
+    record["persisted_workspace_inputs"] = {
+        str(f.relative_to(workspace)): digest(f)
+        for f in [workspace / "home/params.toml", workspace / "home/flow.json", *workspace.glob("config/*.json")]
+        if f.is_file()}
+    if (project / "project.json").exists():
+        record["project_registry_sha256"] = digest(project / "project.json")
     (out / "started.json").write_text(json.dumps(record, indent=2) + "\n")
     env = dict(os.environ, OMP_NUM_THREADS="16", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="16")
     ecc = str(args.ecc.resolve())
     commands = [
         ("version", [ecc, "version"]),
         ("run", ["taskset", "-c", args.cpus, ecc, "run", "--project", str(project),
-                 "--workspace", args.workspace, "--plain"]),
+                 "--workspace", args.workspace, "--plain", *(["--resume"] if args.resume else [])]),
         ("status", [ecc, "status", "--project", str(project), "--workspace", args.workspace, "--plain"]),
         ("signoff_inspect", [ecc, "signoff", "inspect", "--project", str(project),
                              "--workspace", args.workspace, "--json"]),
