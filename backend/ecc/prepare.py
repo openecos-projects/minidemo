@@ -95,6 +95,41 @@ def timing_fields(sdc, frequency):
             "timing_exceptions": body[divider:]}
 
 
+def mapped_constraints(sdc, branch, chip):
+    """Translate legacy-flow register aliases to ECC's preserved RTL names.
+
+    Counts are checked by STA after linking. Never silently accept an empty
+    synchronizer exception. These patterns refer only to first-stage D pins.
+    """
+    checks = []
+    if chip and branch in ["gpio", "timer", "pwm", "wdg"]:
+        old = "set_false_path -to [get_pins -hierarchical u_soc.gpio_*_meta/D]"
+        new = "set_false_path -from [get_ports gpio*] -to $ecc_gpio_meta"
+        if old not in sdc:
+            raise ValueError("unreviewed GPIO exception")
+        checks.append(("gpio_meta", "*gpio.sync_meta_*_reg_p/D", 8))
+        sdc = sdc.replace(old, new)
+    if branch in ["timer", "pwm", "wdg"]:
+        for prefix in ("u_soc.", ""):
+            old = f"[get_pins -hierarchical {{{prefix}gptimer_ext_meta/D {prefix}gptimer_cap_meta/D}}]"
+            sdc = sdc.replace(old, "$ecc_timer_meta")
+        checks.append(("timer_meta", "*gptimer.ext_meta_reg_p/D *gptimer.cap_meta_reg_p/D", 2))
+    if branch == "wdg":
+        for prefix in ("u_soc.", ""):
+            sdc = sdc.replace(f"[get_pins -hierarchical {prefix}wdg_rtc_meta/D]", "$ecc_wdg_meta")
+        # Only GPIO bit 5 reaches this first-stage D. Using the port bus avoids
+        # Tcl glob ambiguity for a literal bracket in a scalar bit name.
+        sdc = sdc.replace("[get_ports {gpio[5]}]", "[get_ports gpio*]")
+        sdc = sdc.replace("[get_ports {gpio_i[5]}]", "[get_ports gpio_i*]")
+        checks.append(("wdg_meta", "*wdg.rtc_meta_reg_p/D", 1))
+    preamble = ["# ECC mapped-name adapter; fail closed on missing synchronizers."]
+    for label, pattern, count in checks:
+        preamble += [f"set ecc_{label} [get_pins -hierarchical {{{pattern}}}]",
+                     f'if {{[llength $ecc_{label}] != {count}}} {{error "ECC {label}: expected {count} first-stage D pins"}}',
+                     f'puts "ECC_CONSTRAINT_MATCH {label} [llength $ecc_{label}]"']
+    return "\n".join(preamble) + "\n" + sdc.replace("set_propagated_clock [all_clocks]", "# Clock propagation is selected by ECC for each physical phase.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch")
@@ -106,6 +141,8 @@ def main():
     parser.add_argument("--utilization", type=float, default=0.4)
     parser.add_argument("--density", type=float, default=0.4)
     parser.add_argument("--padding", type=int, default=1)
+    parser.add_argument("--frozen-sdc", action="store_true",
+                        help="Use ECC's existing-workspace full-SDC loader via a recorded workspace input adapter")
     parser.add_argument("--generated-clock-in-io", action="store_true",
                         help="Keep identical generated-clock SDC in the IO field; avoid ECC's unsupported collection loop")
     args = parser.parse_args()
@@ -177,6 +214,8 @@ def main():
     sdc = f"# Source-bound ECC constraints; {actual_sha}\nset SYS_PERIOD_NS {1000 / args.frequency:.12g}\n"
     sdc += sdc_source.read_text()
     (project / "constraints.sdc").write_text(sdc)
+    if args.frozen_sdc:
+        (project / "mapped_constraints.sdc").write_text(mapped_constraints(sdc, args.branch, chip))
     timing = timing_fields(sdc, args.frequency)
     if args.generated_clock_in_io:
         timing["io_constraints"] = timing["generated_clocks"] + "\n" + timing["io_constraints"]
@@ -238,6 +277,10 @@ def main():
               "config_sha256": sha256(project / "ecc.toml"),
               "timing_input_sha256": sha256(project / "timing_inputs.toml"),
               "constraint_sha256": sha256(project / "constraints.sdc")}
+    record["preparer_sha256"] = sha256(Path(__file__).resolve())
+    if args.frozen_sdc:
+        record["mapped_constraint_sha256"] = sha256(project / "mapped_constraints.sdc")
+        record["constraint_method"] = "frozen full SDC through recorded workspace adapter; no auto IO budgets or multicycles"
     if chip:
         record["io_definition_sha256"] = sha256(project / "io.json")
         record["physical_open_items"] = ["bonding PAD overlay not yet inserted", "POC/PG connectivity requires audit",

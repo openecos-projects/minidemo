@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import resource
+import shutil
 import subprocess
 import time
 
@@ -15,6 +16,41 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def bind_frozen_sdc(project, workspace_name, record):
+    """Use ECC's persisted full-SDC compatibility path without changing ECC.
+
+    Fresh projects accept only the five-field template. The workspace loader
+    explicitly supports a full SDC in db.INPUT.sdc_path. Record this bridge as
+    an input adaptation, separate from unmodified template-flow results.
+    """
+    workspace = project / workspace_name
+    source = project / "mapped_constraints.sdc"
+    target = workspace / "origin" / "minidemo_contract.sdc"
+    db_path = workspace / "config/db_ecc.json"
+    db = json.loads(db_path.read_text())
+    adapter_path = project / "workspace_adapter.json"
+    if adapter_path.exists():
+        previous = json.loads(adapter_path.read_text())
+        if digest(target) != previous["sdc_sha256"] or db["INPUT"]["sdc_path"] != str(target):
+            raise ValueError("frozen timing workspace was modified; create a new case")
+        record["workspace_adapter"] = previous
+        return
+    if not source.is_file():
+        raise ValueError("missing mapped full SDC")
+    original = db_path.read_bytes()
+    (project / "db_before_sdc_adapter.json").write_bytes(original)
+    shutil.copyfile(source, target)
+    db["INPUT"]["sdc_path"] = str(target)
+    db_path.write_text(json.dumps(db, indent=2) + "\n")
+    adapter = {"method": "ECC existing-workspace full-SDC compatibility loader",
+               "tool_modified": False, "sdc_sha256": digest(target),
+               "db_before_sha256": hashlib.sha256(original).hexdigest(),
+               "db_after_sha256": digest(db_path), "path": str(target),
+               "scope": "Only INPUT.sdc_path changed; clocks/IO budgets/exceptions remain source-controlled"}
+    adapter_path.write_text(json.dumps(adapter, indent=2) + "\n")
+    record["workspace_adapter"] = adapter
 
 
 def main():
@@ -28,6 +64,15 @@ def main():
     inputs = json.loads((project / "inputs.json").read_text())
     if digest(project / "ecc.toml") != inputs["config_sha256"]:
         raise ValueError("project changed after preparation; use a new source-bound case")
+    for filename, key in [("timing_inputs.toml", "timing_input_sha256"),
+                          ("constraints.sdc", "constraint_sha256"),
+                          ("mapped_constraints.sdc", "mapped_constraint_sha256"),
+                          ("io.json", "io_definition_sha256")]:
+        if key in inputs and digest(project / filename) != inputs[key]:
+            raise ValueError(f"prepared input changed: {filename}")
+    for relative, expected in inputs["source_files"].items():
+        if digest(Path(inputs["parameters"]["source"]) / relative) != expected:
+            raise ValueError(f"source changed after preparation: {relative}")
     attempts = project / "attempts"
     attempts.mkdir(exist_ok=True)
     i = 1
@@ -52,12 +97,18 @@ def main():
         ("signoff_inspect", [ecc, "signoff", "inspect", "--project", str(project),
                              "--workspace", args.workspace, "--json"]),
     ]
+    frozen_sdc = inputs["parameters"].get("frozen_sdc", False)
+    if frozen_sdc and not (project / args.workspace).exists():
+        commands.insert(1, ("workspace_create", [ecc, "workspace", "create", args.workspace,
+                                               "--project", str(project), "--plain"]))
     for kind in ("summary", "qor", "checklist"):
         commands.append(("report_" + kind, [ecc, "report", kind, "--project", str(project),
                                             "--workspace", args.workspace, "--plain"]))
     commands.append(("signoff_export", [ecc, "signoff", "export", "--project", str(project),
                                         "--workspace", args.workspace, "-o", str(out / "signoff.tar.gz"), "--plain"]))
     for name, command in commands:
+        if name == "run" and frozen_sdc:
+            bind_frozen_sdc(project, args.workspace, record)
         print(f"ECC {name}: {project.name} attempt={i}", flush=True)
         start = time.monotonic()
         with (out / f"{name}.log").open("w") as log:
