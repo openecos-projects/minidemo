@@ -30,7 +30,7 @@ def bind_frozen_sdc(project, workspace_name, record):
     target = workspace / "origin" / "minidemo_contract.sdc"
     db_path = workspace / "config/db_ecc.json"
     db = json.loads(db_path.read_text())
-    adapter_path = project / "workspace_adapter.json"
+    adapter_path = workspace / "minidemo_workspace_adapter.json"
     if adapter_path.exists():
         previous = json.loads(adapter_path.read_text())
         if digest(target) != previous["sdc_sha256"] or db["INPUT"]["sdc_path"] != str(target):
