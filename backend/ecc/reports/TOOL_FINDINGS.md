@@ -44,6 +44,40 @@ PDK main 的 IO 手册要求 POC、电源/地 pad、键合 pad 和 ESD 布置。
 逻辑迁移已在七个分支回归通过，见 `io_migration.json`；这不覆盖模拟迟滞、
 上电保护、ESD 或电源物理连通性。后续需按实际 IO 手册完成物理集成。
 
+WDG `chip-cdg-100` 已完成 post_floorplan：19 个 PDBSDU、4 个 PCORNER、
+每种 PVDD1/PVSS1/PVDD2/PVSS2 各 19 个（下/右/上/左分别 5/5/5/4），
+1 个 PVDDPOC。DEF 的 VDD/VSS/VDDD/VSSD/POC 分网保留，POC 无额外网格走线。
+这些是实例/网络结构检查，尚不证明环形电源物理连续或键合 pad 完整。
+
+## F06：大宏面积统计发生 uint32 乘法溢出
+
+原版 `core-clock-input-100` 的 placement.db.json 将 32 个 SRAM 统计为
+68,540.952384 µm²；真实 LEF 与 Liberty 都给出单宏 165.030 × 91.055 =
+15,026.806650 µm²，合计 480,857.812800 µm²。
+
+固定源码 `ecc-tools@b45271fbea77976aff2313aab86bc10badae15d2` 的
+`IdbInstance.cpp:850` 等面积函数将两个 uint32 宽高相乘后才赋给 uint64。
+以 1000 DBU/µm 计算，`(165030 * 91055) mod 2^32 = 2141904762`，
+乘 32 并换算单位正好复现错误值。不能把原生汇总面积当作优化收益。
+
+独立审计工具 `audit_geometry.py` 按 DEF 实例和 LEF 尺寸重新求和，并绑定输入哈希。
+本次布局阶段 master 为 48,453 个实例、649,585.132800 µm²；WDG 为
+55,865 个实例、680,700.292800 µm²，包含 32 个 SRAM 及已插入的物理单元。
+两例 SRAM 两两包围框重叠为 0。此检查不是完整 DRC，面积也不是最终布线面积。
+工具原报告保留不改写；源码摘录与复算记录在 `build/ecc/bootstrap/`、`build/ecc/geometry/`。
+
+## 约束适配后的独立案例
+
+`--frozen-sdc` 先调用 ECC 创建工作区，再仅将 `config/db_ecc.json` 的
+`INPUT.sdc_path` 指向冻结的完整 SDC。使用的是 ECC 已有的完整 SDC 兼容加载分支，
+未改工具代码；修改前后哈希在 `workspace_adapter.json` 中。与五字段案例分开。
+`core-contract-100` 的综合 STA 已确认 Timer 两个、WDG 一个首级同步器 D 引脚匹配。
+完整流程仍需逐阶段确认冻结约束被沿用；不能提前标记时序通过。
+
+ECC 原生 DRC 使用 tech LEF 规则，覆盖范围不等同 foundry 全层 GDS DRC。
+LVS 的独立网表读取已在当前 Python 调用链中确认，但其原生比较边界仍需核对实际运行；
+不能仅根据仓库中关于临时共享 DEF 视图的旧 README 下结论。
+
 ## 检查结果的解释
 
 首轮失败时 `signoff inspect` 返回命令成功，但实际状态为 `blocked`；
