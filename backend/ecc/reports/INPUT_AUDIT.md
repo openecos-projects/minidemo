@@ -28,7 +28,11 @@ ECC 官方工作流包含其管理的 Yosys、ECC-DreamPlace、ECC-Tools 和 KLa
 WDG 原始源 `2de554b` 的旧流程产物位于 `build/physical/wdg_detail_checked`。
 旧结论为内部 `rv32_soc`、TT、全局布线 RC 估计，独立重新加载检查仍有 18 条 MetalSpacing，
 没有整芯片 IO/PG 签核和寄生提取；不属于已流片签核通过的基线。
-其余分支的历史数据将在逐分支审计时提取，保留原报告及条件。
+七分支各自固定源提交中的预布局报告已逐字节核对 Git blob，并提取到
+[legacy_reference.json](legacy_reference.json)。它们属于 H7CR 7T、五个标准单元/SRAM
+角、预布局缓冲修复结果；以历史报告证据标记，不冒充重新执行的原始签核包。
+WDG 的详细布线原始 inputs、acceptance、网表、DEF、独立 DRC 和等价报告另有哈希。
+ECC 的 9T/CDG、多 RC 提取及不同实现边界不适合直接算作同条件 PPA 提升百分比。
 
 ## 当前未闭合事项
 
@@ -39,7 +43,9 @@ ECC 签核覆盖及完整 padframe 的审计仍在进行。
 并为每角加载相应 SRAM 模型。首个尝试证实完整 SDC 即使通过 `pdk.overrides.sdc` 指定也被工作区创建拒绝。
 后续尝试按五字段格式保留原始命令；ECC 自动追加的虚拟时钟、IO 预算、multicycle、
 slew/fanout 和 OCV 仍需逐项审核，不把生成脚本当作源约束等价的证明。原始分支已分别建立不可移动的 detached worktree。
-目前没有任何分支的 ECC DRC clean 或 signoff 通过结论。
+完整内部 I2C SoC 已通过 ECC 原生 DRC/LVS 和原厂 SRAM LEF 复查，但时序未闭合；
+其他物理案例的边界及失败项见 `physical_validation.json`。目前没有任何分支的
+整芯片流片 signoff 通过结论。
 
 ## CDG 物理手册与键合 pad
 
@@ -64,5 +70,15 @@ POC 只有一个驱动单元且没有交叉全局绑定。删除 POC、移除 PO
 `diagnostics/propose_bondpads.py` 已根据 WDG 的实际环位置生成 95 个交错 PAD
 提案（19 个信号、76 个电源/地）：49 个 `PAD_P55_DUP_LINE_STAG_B` 和 46 个
 `PAD_P55_DUP_STAG_T`。ECC 自带 KLayout 检查全部 M4 landing 均被覆盖，
-PAD 之间同层金属交叠为零。该提案尚未接入任何正式布线案例，也没有证明最小间距、
-IO 内部连通、键合工艺或封装要求；产物独立标记为 `CDG_BONDING_PROPOSAL_NOT_SIGNOFF`。
+PAD 之间同层金属交叠为零。微型案例现已实际插入 19 个 PAD 并通过原生物理和时序
+检查；七分支整芯片案例按相同几何审计流程接入各自 PAD，仍在运行。
+提案审计不证明全部最小间距、IO 器件级连通、键合工艺或封装要求；
+提案自身保持 `CDG_BONDING_PROPOSAL_NOT_SIGNOFF` 分类。
+
+## 已发布规则与执行覆盖
+
+main 的 `pv/DRC/` 提供 DRC 和天线 TVF deck，`pv/LVS/` 提供 LVS/ERC deck。
+它们是已有输入，固定 ECC 的原生 LEF/DEF 检查没有执行这些 Calibre 格式规则。
+因此全层 GDS DRC、密度、latch-up、器件级 LVS/ERC 等缺口属于工具执行/覆盖限制，
+不属于没有 PDK 规则。详细分类和文件 SHA 见
+[签核覆盖审计](signoff_coverage.json)。没有仓库外资料的约定不会把这一缺口改为通过。

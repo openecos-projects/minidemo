@@ -21,6 +21,7 @@ def main():
     p.add_argument('--reference',type=Path,required=True)
     p.add_argument('--case',default='cdg-related-clock')
     p.add_argument('--connected-receiver',action='store_true',help='Retain a dangling C receiver net as a negative control')
+    p.add_argument('--m2-rail-legalization',action='store_true')
     args=p.parse_args();reference=args.reference.resolve()
     inputs=json.loads((reference/'inputs.json').read_text());config=tomllib.loads((reference/'ecc.toml').read_text())
     project=ROOT/'build/ecc/diagnostics'/args.case;project.mkdir(parents=True,exist_ok=False)
@@ -60,7 +61,9 @@ set_load 5.0 [get_ports spi_sck]
     (project/'timing_inputs.toml').write_text('\n'.join(k+' = '+value(v) for k,v in fields.items())+'\n')
     inputs.update(branch={'id':'diagnostic','name':'CDG related output clock'},
                   source_sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
-                  source_files={str(rtl.relative_to(ROOT)):sha(rtl)},parameters={'source':str(ROOT),'frozen_sdc':True},
+                  source_files={str(rtl.relative_to(ROOT)):sha(rtl)},
+                  parameters={'source':str(ROOT),'frozen_sdc':True,
+                              'm2_rail_legalization':args.m2_rail_legalization},
                   macro_count_expected=0,io_count_expected=3,design_boundary='TOOL_DIAGNOSTIC_NOT_A_SOC_BRANCH',
                   constraint_method='two related clocks; explicit RTL-fixed CDG IE/OE; no false/multicycle exceptions',
                   config_sha256=sha(project/'ecc.toml'),timing_input_sha256=sha(project/'timing_inputs.toml'),

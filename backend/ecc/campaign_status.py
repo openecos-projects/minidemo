@@ -42,6 +42,20 @@ def collect(base, manifest_pattern):
                                                           "RuntimeError:", "invalid command name", "dreamplace failed"])]
                     reasons.append({"log":str(log.relative_to(ROOT)),"sha256":digest(log),"diagnostics":selected[-4:]})
             execution = "RUNNING" if active else "INCOMPLETE" if failed else "FINISHED" if all(s["state"]=="Success" for s in steps) else "NOT_FINISHED"
+            if execution == 'NOT_FINISHED':
+                # A deliberately bounded floorplan run is a complete checkpoint,
+                # not a failed attempt at the entire implementation flow.
+                checkpoints = []
+                for result in project.glob('attempts/*/result.json'):
+                    attempt = json.loads(result.read_text())
+                    if attempt.get('workspace') == workspace.name and attempt.get('checkpoint_only'):
+                        checkpoints.append(attempt)
+                names = [s['name'] for s in steps]
+                if checkpoints and 'post_floorplan' in names:
+                    boundary = names.index('post_floorplan')+1
+                    if (all(s['state'] == 'Success' for s in steps[:boundary])
+                            and all(s['state'] == 'Unstart' for s in steps[boundary:])):
+                        execution = 'FLOORPLAN_CHECKPOINT_COMPLETE'
             rows.append({"project":str(project.relative_to(ROOT)),"workspace":workspace.name,
                          "source_sha":inputs["source_sha"],"input_manifest_sha256":digest(manifest),
                          "boundary":inputs["design_boundary"],"macro_count_expected":inputs["macro_count_expected"],

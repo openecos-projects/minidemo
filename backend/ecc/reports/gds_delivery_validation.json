@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scope": "Native GDS delivery geometry audit and isolated released-master restoration, not foundry signoff",
+  "toolchain_lock": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "native_merge_source": {
+    "path": ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler/tools/ecc/gds_merge.py",
+    "sha256": "382abe2138a306d35865ab48ab326200d6a2c3a5f2092bf9740531575477d995"
+  },
+  "native_harden_checklist": {
+    "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/22_harden_ecc/checklist.json",
+    "sha256": "7a6463eabd541ba1d70bdad017505a58e5fb9973964c768af623b8349c547c34"
+  },
+  "scripts": [
+    {
+      "path": "backend/ecc/audit_hardened_gds.py",
+      "sha256": "534353bdae879a95df4d9caf16c718f6e0dd477408b576dac570063ee4bfdbea"
+    },
+    {
+      "path": "backend/ecc/diagnostics/restore_gds_masters.py",
+      "sha256": "b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a"
+    }
+  ],
+  "cases": [
+    {
+      "diagnostic": "bonded-soft-gds-delivery",
+      "source_sha": "4033dabc7ea2d53f31c9d33dd32751dcce24b93a",
+      "native_gds_acceptance": "FAIL_DELIVERY_GEOMETRY",
+      "master_count": 32,
+      "instance_count": 12241,
+      "different_masters": [
+        "PCORNER",
+        "PDBSDU",
+        "PFILL1",
+        "PFILL10",
+        "PVDD1",
+        "PVDD2",
+        "PVDDPOC",
+        "PVSS1",
+        "PVSS2"
+      ],
+      "native_evidence": {
+        "path": "build/ecc/diagnostics/bonded-soft-gds-delivery/result.json",
+        "sha256": "092b1bd2933beb0cb07932e2a60b79ba2dade699c87664e752bfa8c709f37d17"
+      },
+      "restoration_evidence": {
+        "path": "build/ecc/diagnostics/bonded-soft-gds-restored-root/record.json",
+        "sha256": "4257db6fb4e8a67067d7f1f15e707ea0f227c6871e4f2248ddc1bec95d9e80ac"
+      },
+      "independent_recheck": {
+        "path": "build/ecc/diagnostics/bonded-soft-gds-restored-root-check/result.json",
+        "sha256": "5b6c2ea7da03abf1c466cec24f19d8e5a816ecb978a3d7788225efe27990b774"
+      },
+      "restoration_master_count": 9,
+      "preserved_non_master_cells": 1901,
+      "added_area_dbu2_before": 64843688600,
+      "missing_area_dbu2_before": 0,
+      "candidate_acceptance": "PASS_MASTER_GEOMETRY_AND_COUNTS_ONLY",
+      "candidate_is_external_repair_not_native_ecc_result": true
+    },
+    {
+      "diagnostic": "sram-blocked-gds-delivery",
+      "source_sha": "f7f8e96f3f9efb9bfd9d9b03daad559b550e1b78",
+      "native_gds_acceptance": "FAIL_DELIVERY_GEOMETRY",
+      "master_count": 37,
+      "instance_count": 3206,
+      "different_masters": [
+        "ics55_ecos_sram_512x32_m4_vt2_ports"
+      ],
+      "native_evidence": {
+        "path": "build/ecc/diagnostics/sram-blocked-gds-delivery/result.json",
+        "sha256": "4b0b6466127856ea752e9f1716a9910dcbf0a7454ae9631032565e0ce6d3f57d"
+      },
+      "restoration_evidence": {
+        "path": "build/ecc/diagnostics/sram-blocked-gds-restored/record.json",
+        "sha256": "4646bdcadf13f1d7c096a00057cd9298a1139004340b65b47eda6aece58d1df0"
+      },
+      "independent_recheck": {
+        "path": "build/ecc/diagnostics/sram-blocked-gds-restored-check/result.json",
+        "sha256": "5649956e8ce64aaec9e10ce90c9722e2e3ac6f889b7fb3a372982550a7d517c7"
+      },
+      "restoration_master_count": 1,
+      "preserved_non_master_cells": 792,
+      "added_area_dbu2_before": 28516779462,
+      "missing_area_dbu2_before": 0,
+      "candidate_acceptance": "PASS_MASTER_GEOMETRY_AND_COUNTS_ONLY",
+      "candidate_is_external_repair_not_native_ecc_result": true
+    }
+  ],
+  "io_metal_example": {
+    "path": "build/ecc/diagnostics/bonded-soft-gds-delivery/metal_regions.json",
+    "sha256": "b30392ec069a4c32becc5dc7d99394630963f9fadbc51d953cc6d067c20b15d8"
+  },
+  "negative_controls": {
+    "path": "build/ecc/diagnostics/bonded-gds-negative-controls/result.json",
+    "sha256": "e25d97c3706502727913a3ce95a5de215ba0ffd0f002284b680f5debcae852ff"
+  },
+  "first_restoration_attempt": {
+    "record": {
+      "path": "build/ecc/diagnostics/bonded-soft-gds-restored/record.json",
+      "sha256": "5a144702b1e127de1360533a22ce58195a4bb9322b27bb5bfd1e3d9f7ad3a7c6"
+    },
+    "accepted": false,
+    "reason": "retained unreferenced old helper definitions become extra GDS top cells; corrected candidate exports only design hierarchy"
+  },
+  "limitations": [
+    "Counts and per-master polygons are checked; instance placement and electrical top-level GDS connectivity are not proven by this audit",
+    "Published Calibre full-layer DRC/LVS/antenna decks remain unexecuted in ECC",
+    "Original ECC export and signoff package are not silently replaced by external repaired candidates"
+  ]
+}

@@ -10,6 +10,7 @@ import resource
 import shutil
 import subprocess
 import time
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -62,6 +63,49 @@ def bind_frozen_sdc(project, workspace_name, record):
     record["workspace_adapter"] = adapter
 
 
+def bind_rail_legalization(project, workspace_name, record):
+    """Set supported internal DreamPlace options without modifying the tool.
+
+    ECC's public parameter schema does not expose these two fields. Its
+    persisted workspace loader and DreamPlace builder accept this namespace.
+    Never overwrite an experiment's existing, different settings.
+    """
+    workspace = project/workspace_name
+    params = workspace/'home/params.toml'
+    source = params.read_text()
+    before = tomllib.loads(source)
+    expected = {'m2_pg_rail_legalization_blockage_flag': 1,
+                'm2_pg_rail_legalization_mode': 'soft'}
+    existing = before['params'].get('dreamplace')
+    adapter_path = workspace/'minidemo_rail_adapter.json'
+    if existing is not None:
+        if any(existing.get(k) != v for k, v in expected.items()):
+            raise ValueError('existing DreamPlace rail settings differ; fork a new experiment')
+        if not adapter_path.is_file():
+            raise ValueError('rail settings exist without their recorded input adapter')
+        record['rail_adapter'] = json.loads(adapter_path.read_text())
+        return
+    if adapter_path.exists():
+        raise ValueError('recorded rail settings were removed')
+    patched = source+'\n[params.dreamplace]\n'
+    patched += 'm2_pg_rail_legalization_blockage_flag = 1\n'
+    patched += 'm2_pg_rail_legalization_mode = "soft"\n'
+    desired = json.loads(json.dumps(before))
+    desired['params']['dreamplace'] = expected
+    if tomllib.loads(patched) != desired:
+        raise ValueError('rail input adapter changed unrelated parameters')
+    adapter = {'method': 'native persisted DreamPlace input options; no binary change',
+               'options': expected, 'params_before_sha256': digest(params),
+               'runner_sha256': digest(Path(__file__)),
+               'scope': 'M2 soft legalization enabled; requires final DRC/LVS/STA validation'}
+    temporary = params.with_suffix('.rail.tmp')
+    temporary.write_text(patched)
+    temporary.replace(params)
+    adapter['params_after_sha256'] = digest(params)
+    adapter_path.write_text(json.dumps(adapter, indent=2)+'\n')
+    record['rail_adapter'] = adapter
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("project", type=Path)
@@ -69,7 +113,11 @@ def main():
     p.add_argument("--cpus", default="64-79")
     p.add_argument("--workspace", default="full")
     p.add_argument("--resume", action="store_true", help="Continue a recorded ECC fork or failed workspace from its first incomplete step")
+    p.add_argument("--floorplan-only", action="store_true",
+                   help="Run synthesis through post_floorplan as a checkpoint for audited PAD insertion")
     args = p.parse_args()
+    if args.floorplan_only and args.resume:
+        p.error('--floorplan-only is for a fresh checkpoint, not a resumed implementation')
     project = args.project.resolve()
     inputs = json.loads((project / "inputs.json").read_text())
     if digest(project / "ecc.toml") != inputs["config_sha256"]:
@@ -83,6 +131,9 @@ def main():
     for relative, expected in inputs["source_files"].items():
         if digest(Path(inputs["parameters"]["source"]) / relative) != expected:
             raise ValueError(f"source changed after preparation: {relative}")
+    for path, expected in inputs['view_sha256'].items():
+        if digest(Path(path)) != expected:
+            raise ValueError(f'physical/timing view changed after preparation: {path}')
     attempts = project / "attempts"
     attempts.mkdir(exist_ok=True)
     if not args.resume:
@@ -101,7 +152,8 @@ def main():
               "config_sha256": inputs["config_sha256"], "input_manifest_sha256": digest(project / "inputs.json"),
               "runner_sha256": digest(Path(__file__).resolve()),
               "toolchain_lock_sha256": digest(ROOT / "backend/ecc/toolchain.lock.json"),
-              "cpus": args.cpus, "workspace": args.workspace, "commands": []}
+              "cpus": args.cpus, "workspace": args.workspace,
+              "checkpoint_only": args.floorplan_only, "commands": []}
     workspace = project / args.workspace
     record["persisted_workspace_inputs"] = {
         str(f.relative_to(workspace)): digest(f)
@@ -115,13 +167,15 @@ def main():
     commands = [
         ("version", [ecc, "version"]),
         ("run", ["taskset", "-c", args.cpus, ecc, "run", "--project", str(project),
-                 "--workspace", args.workspace, "--plain", *(["--resume"] if args.resume else [])]),
+                 "--workspace", args.workspace, "--plain", *(["--resume"] if args.resume else []),
+                 *(["--from", "synthesis", "--to", "post_floorplan"] if args.floorplan_only else [])]),
         ("status", [ecc, "status", "--project", str(project), "--workspace", args.workspace, "--plain"]),
         ("signoff_inspect", [ecc, "signoff", "inspect", "--project", str(project),
                              "--workspace", args.workspace, "--json"]),
     ]
     frozen_sdc = inputs["parameters"].get("frozen_sdc", False)
-    if frozen_sdc and not (project / args.workspace).exists():
+    rail_legalization = inputs['parameters'].get('m2_rail_legalization', False)
+    if (frozen_sdc or rail_legalization or args.floorplan_only) and not (project / args.workspace).exists():
         commands.insert(1, ("workspace_create", [ecc, "workspace", "create", args.workspace,
                                                "--project", str(project), "--plain"]))
     for kind in ("summary", "qor", "checklist"):
@@ -132,6 +186,8 @@ def main():
     for name, command in commands:
         if name == "run" and frozen_sdc:
             bind_frozen_sdc(project, args.workspace, record)
+        if name == 'run' and rail_legalization:
+            bind_rail_legalization(project, args.workspace, record)
         print(f"ECC {name}: {project.name} attempt={i}", flush=True)
         start = time.monotonic()
         with (out / f"{name}.log").open("w") as log:
@@ -143,7 +199,8 @@ def main():
     usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     record.update(end_utc=datetime.now(timezone.utc).isoformat(), max_child_rss_kib=usage.ru_maxrss,
                   user_cpu_seconds=usage.ru_utime, system_cpu_seconds=usage.ru_stime,
-                  verdict="REQUIRES_EVIDENCE_REVIEW_NOT_A_TAPEOUT_PASS")
+                  verdict=("FLOORPLAN_CHECKPOINT_ONLY_NOT_SIGNOFF" if args.floorplan_only
+                           else "REQUIRES_EVIDENCE_REVIEW_NOT_A_TAPEOUT_PASS"))
     (out / "result.json").write_text(json.dumps(record, indent=2) + "\n")
     print(out, flush=True)
 

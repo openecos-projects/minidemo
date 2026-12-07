@@ -166,6 +166,8 @@ def main():
                         help="Explicit JSON cell exclusion list, preserving baseline PDK exclusions")
     parser.add_argument("--io-core-pdn", type=Path,
                         help="JSON grid/connection parameters for an independently checked CDG PDN experiment")
+    parser.add_argument("--m2-rail-legalization", action="store_true",
+                        help="Enable native soft M2 power-rail legalization through a recorded workspace input adapter")
     args = parser.parse_args()
     if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--static-io-cases requires --boundary chip --frozen-sdc")

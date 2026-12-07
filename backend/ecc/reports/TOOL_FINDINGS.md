@@ -164,7 +164,9 @@ PVT/RC STA；STA 汇总 setup/hold、transition/capacitance/fanout 均为零违�
 signal pin 和 M4 PG 形状保持原值。新的 `sram-pg-m4-blocked-aligned` 已从头通过
 DRC=0、LVS=0、布线后等价和 17 组时序角（setup 6.764 ns、hold 0.121 ns、
 DRV 零违例）；最终 DEF 重载原厂 LEF 的 DRC 仍为 0。
-这验证了单宏范围的输入修正，完整 base/PLIC/Timer/WDG 候选仍在运行。
+这验证了单宏范围的输入修正。完整 Timer `core-pg-blocked-noicg-100` 随后也取得
+原生 DRC=0、最终 DEF 重载原厂 LEF=0，包含全部 32 个 SRAM；其时序尚在检查。
+其他完整 base/PLIC/WDG 候选仍在运行。
 所有最终案例仍须使用原厂 LEF 复查。
 同样的补强视图也已用于完整 WDG 芯片的 `chip-pg-blocked-noicg-100`。
 
@@ -241,7 +243,10 @@ base、I2C、GPIO 的 M4 PG 案例随后分别在 30m27s、27m03s、32m21s 完�
 WDG `core-aligned-pg-m4-noicg-100` 在综合中排除自动门控单元，CTS 报告
 5,444 个 sink、435 个 buffer、skew=0.043259 ns，达到 0.08 ns 目标，
 耗时 42m15s；后续工作流 DRC/LVS 为 0，但原厂 SRAM 视图发现 1 个短路，见 F09；
-完整 STA 仍在检查。组合该策略与修正供电参数的
+完整 17 角 STA 已结束：setup 最差 1.005 ns，hold 最差 −0.324 ns，
+hold 12 项、transition 77 项、capacitance 5 项。12 个负 hold 报告均为
+MISO→miso_sample，受 F12 影响；电气违例仍须修复。该候选仍因原厂视图短路
+和时序质量门失败而不合格。组合该策略与修正供电参数的
 整芯片实验为 `chip-pdn-noicg-100`，不能把 CTS 达标提前当作布线后闭合。
 
 `check_routed_sta.py` 对相同 ECC 布线比较网表、原厂库、SPEF 和完整 SDC 做了
@@ -250,10 +255,19 @@ MIN/−40°C/Cbest 的 Flash reset_pipe[2]→reset_pipe[3]，ECC hold 为
 −0.019079778 ns，独立结果为 −0.019291790 ns；这条真实短路径需要物理修复。
 MAX/125°C/Cbest 也复现 11 条 slew 和 3 条 capacitance 违例，涉及乘法器、
 APB 返回数据和 GPTimer 驱动单元，不能归入 F12 的输入时钟语义问题。
-运行无 Tcl 错误；39 条 SPEF 别名警告、48 条库/LEF 引脚警告和 1 条旧 LEF 语法
+运行无 Tcl 错误；39 条 SPEF 网名警告、48 条库/LEF 引脚警告和 1 条旧 LEF 语法
 警告均保留，故此交叉诊断不替代完整签核。证据与输入哈希在
 `build/ecc/diagnostics/wdg-routed-sta-recorded-{min,max}/`。库/LEF 警告涉及的
-master 没有在此网表中实例化；SPEF 别名警告仍需单独处理。
+master 没有在此网表中实例化。
+
+进一步读取实际 filler 网表，确认 `cpu.aligner.errors[0]`、`[1]` 是存在的
+转义标量 wire，不能解释为缺失或被合并的别名。SPEF 的两个 NAME_MAP 项未转义
+方括号；独立副本只为这两个标量名称补充转义后，39 条 SPEF 警告全部消失。
+所有 NAME_MAP 以外内容和未选择的名称逐字节不变，RC 数值和连接不变。
+`escape_spef_scalars.py` 必须核对网表标量声明；用真正 vector 的 bit 冒充标量的
+负向输入会被拒绝。正式 MIN/MAX 诊断仍分别得到 hold −0.019291790/0.119003922 ns、
+setup 4.272908211/1.986408472 ns，无 SPEF 或 Tcl 错误；库/LEF 的 49 条警告保留。
+原 ECC 产物未修改，读入兼容诊断见 `wdg-routed-sta-scalar-{min,max}`。
 
 ## F12：生成时钟输入延迟缺少物理参考延迟
 
@@ -321,7 +335,46 @@ PAD 伪装成 filler，也没有删掉物理网表中的 PAD 来绕过检查。
 首例 `bonded-m2-hard` 被明确拒绝为需要 `detailed_place_flag=0`；独立分叉
 `bonded-m2-hard-no-detail` 的参数应用又被拒绝为缺少 placement 阶段范围。
 `fork_case.py --parameter-step placement` 记录并应用这一原生参数要求，
-`bonded-m2-hard-placement` 继续验证该组合，尚无物理验收结论。
+`bonded-m2-hard-placement` 通过 placement、CTS 和 legalization，但在 Sizer
+timing_optimization 的内部 TIMING_DRIVEN_DP 失败：此模式强制 detailed placement，
+与 hard 轨道避让不兼容。没有跳过该阶段或关闭错误检查。
+
+`bonded-hard-then-soft` 在 timing_optimization 前切换到 soft，完成 DRC=0、LVS=0、
+布线后等价及 17 角时序，setup/hold 最差 8.117/0.221 ns，DRV=0。
+更简单的 `bonded-m2-soft` 从 placement 起全程使用 soft、保留默认 detailed placement，
+也达到 DRC=0、LVS=0、等价和 17 角时序通过，最差 8.116/0.199 ns，DRV=0。
+这是带 19 个键合 PAD 的微型案例；不能外推为整颗 SoC 或真实 EMIR 通过。
+
+七分支 `chip-bonded-rail-100` 已冻结统一候选：100 MHz 完整 SDC、补强 SRAM
+低层 PG 阻挡、24 µm 右侧宏电源通道、逐层 PDN、排除自动 CKGT 单元、M2 soft 避让。
+`run_bonded_case.py` 先运行至 post_floorplan，检查严格 IO 电源连接，再在独立
+工作区插入经过 GDS/LEF 几何审计的 PAD，执行剩余完整 ECC 流程并用原厂 SRAM
+LEF 复查最终 DRC。运行记录和之前的无 PAD/其他参数案例分别保存。
+
+## F13：harden 的原厂 GDS 合并保留了抽象金属
+
+`audit_hardened_gds.py` 对 `bonded-m2-soft` 最终 GDS 核对了全部 12,241 个
+实例和 32 类 master。实例计数一致，但 9 类 IO 的 MET1..MET4 drawing 层
+与原厂 GDS 不同，差异均为额外金属，原厂图形没有缺失。比如 PFILL10 的
+MET4 从原厂 24 个分离区域变为一个面积 1,195 µm² 的整块区域，比原厂多
+385 µm²。这些是实际 drawing 层图形，不能当作不影响制造的边界标记。
+单 SRAM 的 `sram-pg-m4-blocked-aligned` 也在 SRAM master 的四层金属上复现此问题。
+
+固定版本 `gds_merge.py` 明确保留 `Master_*` 的原有抽象 shapes，再调用
+`copy_tree` 加入原厂图形。原生 DRC/LVS 检查的是 DEF/LEF 数据库，发生在此
+GDS 合并之前，因此零原生 DRC/LVS 没有覆盖这个导出错误。此前微型案例的
+LEF 物理检查与时序通过结论仍限定于其检查范围；原生 GDS 交付判为失败。
+
+`diagnostics/restore_gds_masters.py` 在独立 GDS 副本中用原厂图形替换有差异的
+master，保留原生文件。它核对顶层引用和所有非 master 的直接图形/引用不变，
+仅导出设计可达层级，避免替换后无引用的旧库辅助 cell 成为额外顶层。
+微型带 PAD 案例的修正文件经独立重新读取，32 类 master 逐层 XOR 为零、
+12,241 个实例与 DEF 相符；单 SRAM 修正文件的 37 类 master、3,206 个实例
+也通过同样检查。故意删除一个 PAD、在单元内增加金属的两项负向
+检查分别被实例计数和图形比较检出。
+这是**外部交付修正实验**，不是 ECC 原生 GDS 正确或全层 DRC/LVS 通过；
+实例位置、顶层 GDS 连通和工艺规则仍需另行检查。证据及输入/工具哈希见
+[gds_delivery_validation.json](gds_delivery_validation.json)。七分支最终文件将接受同样检查。
 
 ## 局部布线修正实验
 
@@ -334,8 +387,8 @@ SRAM WEB 总线过孔到 Q[0] 引出线只有 65 nm，tech LEF 要求 100 nm。
 `apply_layout_eco.py` 验证原始/候选哈希、单网几何差分和端点不变，并在新工作区
 重跑 LVS、DRC、LEC、RCX、STA 等后续检查。故意改变一个 WEB 端点的负向输入
 已在创建工作区前被拒绝。正式 `macro-escape-50nm` 已通过原生 DRC=0、LVS=0、
-布线后等价检查，RCX/17 角 STA 继续运行。原案例 STA 最差 setup 0.885 ns、
-hold −0.383 ns，跨角 transition/capacitance 违例 903/70 项；修正一条走线不能
+布线后等价检查；RCX/17 角 STA 已完成。ECO 与原案例汇总相同：最差 setup
+0.885 ns、hold −0.383 ns，hold 16 项，跨角 transition/capacitance 违例 903/70 项；修正一条走线不能
 替代这些时序检查。这是外部几何 ECO，不计为 ECC 自动布线达到 clean。
 
 ## LVS 独立输入负向控制
@@ -368,4 +421,15 @@ DEF/LEF 连通检查并不等于晶体管级 GDS/CDL LVS。
 单宏 M4 接入案例完成 harden 后，`signoff inspect` 为 `attention`，尽管 EMIR
 仍为 `Incomplete`，ECC 允许导出 `signoff.tar.gz`：该版本将 EMIR 作为 advisory。
 因此包导出成功也不能等同流片签核通过，需同时查看检查状态和覆盖范围。
-完整 signoff 检查范围、天线覆盖、LVS 的比较边界和 foundry DRC 规则覆盖仍在审计。
+PDK main **已发布** Calibre TVF/SVRF 格式的 DRC、LVS 和天线 deck，不能把它们
+列为缺少的 PDK 数据。固定 ECC runner 使用 iDRC 的 LEF/DEF 规则、iLVS 的
+独立 Verilog/DEF 连通比较，以及 iMJ 的 LEF 天线属性；实际配置未加载这些 deck。
+全层 GDS DRC、器件级 LVS/ERC、密度和 latch-up 等检查属于当前工作流覆盖限制，
+并没有取得等价 deck 执行证据。规则文件 SHA、runner 和实际案例输入见
+[signoff_coverage.json](signoff_coverage.json)。
+
+原生天线检查确有覆盖：微型带 PAD 案例检查 39 个网、40 个 gate pin；WDG
+no-ICG 内部 SoC 检查 45,546 个网、107,724 个 gate pin，均为零违例，
+skipped_segments、partial_areas_dropped、pins_missing_antenna_info 均为零。
+这证明原生 LEF 检查执行成功，尚未证明与发布的完整 Calibre deck 等价。
+真实 EMIR、缺失 PAD 使用说明和封装批准仍单独列为缺失输入。

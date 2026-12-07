@@ -12,6 +12,8 @@ import re
 import subprocess
 import tomllib
 
+from escape_spef_scalars import escape_scalars
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -33,6 +35,10 @@ def main():
     p.add_argument('--cpus', required=True)
     p.add_argument('--to-pin', action='append', default=[])
     p.add_argument('--from-port', action='append', default=[])
+    p.add_argument('--netlist-kind', choices=['lec', 'filler'], default='lec',
+                   help='LEC comparison netlist or the original post-filler Verilog')
+    p.add_argument('--escape-spef-scalar', action='append', default=[],
+                   help='Explicit escaped scalar wire name for an isolated SPEF reader compatibility probe')
     p.add_argument('--output', type=Path, required=True)
     args = p.parse_args()
     project = args.project.resolve()
@@ -50,9 +56,12 @@ def main():
     for view in libs+lefs:
         if sha(view) != inputs['view_sha256'][str(view)]:
             raise ValueError('view changed: '+str(view))
-    top = tomllib.loads((project/'ecc.toml').read_text())['design']['top']
+    design = tomllib.loads((project/'ecc.toml').read_text())['design']
+    top = design['top']
     temp = str(corner['temperature']).replace('-', 'm')
-    net = ws/'17_post_route_lec_kepler_formal/data/gate_compare.v'
+    net = (ws/'17_post_route_lec_kepler_formal/data/gate_compare.v'
+           if args.netlist_kind == 'lec'
+           else ws/'13_filler_ecc/output'/f'{design["name"]}_filler.v.gz')
     spef = ws/'18_rcx_ecc/output'/f'{top}_{args.rc}_{temp}C.spef'
     sdcs = list((ws/'origin/post_CTS').glob('*.ecc.tcl'))
     if len(sdcs) != 1:
@@ -60,10 +69,15 @@ def main():
     sdc = sdcs[0]
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
+    read_spef = spef
+    name_adapter = None
+    if args.escape_spef_scalar:
+        read_spef = out/spef.name
+        name_adapter = escape_scalars(spef, net, args.escape_spef_scalar, read_spef)
     commands = ['read_lef '+quoted(v) for v in lefs]
     commands += ['read_liberty '+quoted(v) for v in libs]
     commands += ['read_verilog '+quoted(net), 'link_design '+quoted(top),
-                 'read_spef '+quoted(spef), 'source '+quoted(sdc)]
+                 'read_spef '+quoted(read_spef), 'source '+quoted(sdc)]
     for option, names, selector in [('to', args.to_pin, 'get_pins'), ('from', args.from_port, 'get_ports')]:
         for i, name in enumerate(names):
             commands += [f'set target [{selector} {quoted(name)}]',
@@ -79,6 +93,8 @@ def main():
     paths = [manifest, ws/'config/db_ecc.json', ws/'config/sta_ecc.json', net, spef, sdc, *libs, *lefs, binary, script]
     record = {'scope': __doc__.strip(), 'source_sha': inputs['source_sha'],
               'script_sha256': sha(Path(__file__)), 'corner': args.corner,
+              'netlist_kind': args.netlist_kind,
+              'spef_name_adapter': name_adapter,
               'temperature': corner['temperature'], 'rc': args.rc,
               'inputs': {str(v): sha(v) for v in paths}, 'argv': argv,
               'tool_version': subprocess.check_output([str(binary), '-version'], text=True).strip()}

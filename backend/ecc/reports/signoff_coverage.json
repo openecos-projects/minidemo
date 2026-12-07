@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "scope": "Static audit of pinned installed ECC runners plus completed native check evidence; not a foundry acceptance claim",
+  "toolchain_lock": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "pdk_main_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+  "published_rules": [
+    {
+      "pdk_path": "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc",
+      "sha256": "e979fded0bef271f4635736163b03b7db2071569a88feb7cab211413feb7f1db",
+      "format": "Calibre TVF/SVRF",
+      "scope": "full-layer DRC including density/latchup/ESD switches",
+      "published": true,
+      "used_by_current_ecc_flow": false,
+      "classification": "TOOL_LIMITATION_NOT_MISSING_PDK_RULES"
+    },
+    {
+      "pdk_path": "pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.ant",
+      "sha256": "fc9f95aca4d9b81b99b1aba5b9789afd2f3a96e8435880c5158c177cc47f1f44",
+      "format": "Calibre TVF/SVRF",
+      "scope": "Calibre antenna deck",
+      "published": true,
+      "used_by_current_ecc_flow": false,
+      "classification": "TOOL_LIMITATION_NOT_MISSING_PDK_RULES"
+    },
+    {
+      "pdk_path": "pv/LVS/ICsprout_CalLVS_55LLULP1233_REV1_0_OS.lvs",
+      "sha256": "da10271332e64f12b0da845eaa9807f503c6279dd955e63727b53d8731ea7748",
+      "format": "Calibre TVF/SVRF",
+      "scope": "device-level LVS/ERC deck",
+      "published": true,
+      "used_by_current_ecc_flow": false,
+      "classification": "TOOL_LIMITATION_NOT_MISSING_PDK_RULES"
+    }
+  ],
+  "native_ecc": {
+    "drc": "tech LEF/cell LEF plus routed DEF geometry, iDRC",
+    "lvs": "independent reference Verilog versus DEF/LEF connectivity, iLVS",
+    "antenna": "iMJ routed geometry and LEF antenna attributes",
+    "drc_violation_enum": [
+      "kNone",
+      "kAdjacentCutSpacing",
+      "kCornerFillSpacing",
+      "kCornerSpacing",
+      "kCutEOLSpacing",
+      "kCutShort",
+      "kDifferentLayerCutSpacing",
+      "kEndOfLineSpacing",
+      "kEnclosure",
+      "kEnclosureEdge",
+      "kEnclosureParallel",
+      "kFloatingPatch",
+      "kJogToJogSpacing",
+      "kMacroObsSpacing",
+      "kMaximumWidth",
+      "kMaxViaStack",
+      "kMetalShort",
+      "kMinHole",
+      "kMinimumArea",
+      "kMinimumCut",
+      "kMinimumWidth",
+      "kMinStep",
+      "kNonsufficientMetalOverlap",
+      "kNotchSpacing",
+      "kOffGridOrWrongWay",
+      "kOutOfDie",
+      "kParallelRunLengthSpacing",
+      "kSameLayerCutSpacing"
+    ],
+    "source_evidence": [
+      {
+        "path": ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler/tools/ecc/runner.py",
+        "sha256": "07f4dee2fbcae63725801fdd17d160ec9c059ce72d973230b5d8902bad41659b"
+      },
+      {
+        "path": ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler/tools/ecc/antenna.py",
+        "sha256": "e1c329ca95807cd3e7e8b45a8f074c1363cc31f98fe9c0a1e5a3df2c342553fe"
+      },
+      {
+        "path": ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler/tools/ecc/signoff_checklist.py",
+        "sha256": "9890d44f7515b8367eb39dc91e69e876e125cb788d4f1fa34b388d0cb33e3c44"
+      },
+      {
+        "path": ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler/tools/klayout_tool/runner.py",
+        "sha256": "74cef3b9f6369d95070291d816d5b29cece4622437aa01895d493525018105d7"
+      },
+      {
+        "path": ".local/ecc_campaign/vendor/ecc-tools/src/operation/iDRC/source/data_manager/advance/ViolationType.hpp",
+        "sha256": "d79b4d14e4eddfc319c4d427f1b6b085dee98c019a07164725f0c3d5ef935546"
+      }
+    ],
+    "calibre_deck_entrypoint_search": {
+      "root": ".local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal/chipcompiler",
+      "regex": "calibre|svrf|rule_deck|drc_deck",
+      "python_files_searched": 419,
+      "matches": [],
+      "limit": "absence in installed Python entry points, corroborated by actual native runners/configs; not a claim about every possible future plugin"
+    }
+  },
+  "examples": [
+    {
+      "workspace": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft",
+      "antenna_coverage": {
+        "components_without_gate": 204,
+        "conductors_out_of_range": 0,
+        "partial_areas_dropped": 0,
+        "pins_missing_antenna_info": 0,
+        "pins_with_gate_area": 40,
+        "signal_net_count": 39,
+        "skipped_segments": 0,
+        "violation_count": 0
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/16_antenna_check_ecc/feature/antenna_check.step.json",
+        "sha256": "8352f0ea811c15627d908a729fee10c76afbc8fea4c05fab4d525ffab9be3a11"
+      },
+      "input_db": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/config/db_ecc.json",
+        "sha256": "b6d1c1325c7ad62f8972bfb3032cd01e9d59b6bb60ee0cc50c31dd194bd4f8f1"
+      },
+      "input_drc_config": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/config/drc_ecc.json",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    {
+      "workspace": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full",
+      "antenna_coverage": {
+        "components_without_gate": 200476,
+        "conductors_out_of_range": 0,
+        "partial_areas_dropped": 0,
+        "pins_missing_antenna_info": 0,
+        "pins_with_gate_area": 107724,
+        "signal_net_count": 45546,
+        "skipped_segments": 0,
+        "violation_count": 0
+      },
+      "evidence": {
+        "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full/16_antenna_check_ecc/feature/antenna_check.step.json",
+        "sha256": "871def2522ead6d5ba50c347fb231fb257fc398c9364386c6b91417a6c376176"
+      },
+      "input_db": {
+        "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full/config/db_ecc.json",
+        "sha256": "2c54d22eb8587ea6be3517a21717d93d212444e070643b461cf74b16096d2700"
+      },
+      "input_drc_config": {
+        "path": "build/ecc/projects/wdg/core-aligned-pg-m4-noicg-100/full/config/drc_ecc.json",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    }
+  ],
+  "remaining_coverage": [
+    {
+      "item": "native harden master geometry fidelity",
+      "status": "FAIL",
+      "reason": "F13: abstract master metal retained when merging released GDS; isolated restoration is an external repair, not a native pass",
+      "evidence": {
+        "path": "backend/ecc/reports/gds_delivery_validation.json",
+        "sha256": "f252036cb2b83d17bf5abf6362f02f57def489409f10a46c00203319f72acb72"
+      }
+    },
+    {
+      "item": "GDS full-layer DRC, density, latch-up and device-level LVS/ERC using published decks",
+      "status": "TOOL_LIMITATION",
+      "reason": "not executed by the pinned ECC pipeline; no equivalent deck translation has been independently validated"
+    },
+    {
+      "item": "complete foundry antenna equivalence",
+      "status": "TOOL_LIMITATION",
+      "reason": "native LEF check ran with nonzero coverage; equivalence to published Calibre TVF deck is not established"
+    },
+    {
+      "item": "process/package-qualified IR and EM limits, supply impedance and load activity",
+      "status": "MISSING_INPUT",
+      "reason": "ECC synthetic technology file is test data; repository-only scope provides no qualified replacement"
+    },
+    {
+      "item": "referenced PAD release note, bond/package and complete ESD approval",
+      "status": "MISSING_INPUT",
+      "reason": "referenced PAD document is absent; geometric overlay audit does not prove package or ESD acceptance"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "purpose": "Read-only preservation of legacy comparison references; excluded from ECC acceptance",
+  "campaign": {
+    "path": "backend/ecc/campaign.json",
+    "sha256": "affa693b4c2a81d12889a32fdebebb6c704612a147ba81a534021db86218a77c"
+  },
+  "pre_layout_branch_reports": [
+    {
+      "branch": "master",
+      "id": "base",
+      "source_sha": "32057efef01795abaed60fe6611773fb8dd4902c",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "6ed7c5438b2a569a10c46c5458e8996df0437789803233cfe05d259046ab31c9",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.591859,
+        "instances_including_32_sram": 63588,
+        "worst_setup_ns": 3.6624,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    },
+    {
+      "branch": "feat/i2c-integration",
+      "id": "i2c",
+      "source_sha": "38373e595370befd101025d2b4f3206c7098d709",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "dbdcec20076bd3c4f62f344affe9f0150f93c3ab681027bd32a8e3a13a92ffd3",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.593937,
+        "instances_including_32_sram": 64147,
+        "worst_setup_ns": 3.6239,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    },
+    {
+      "branch": "feat/plic-integration",
+      "id": "plic",
+      "source_sha": "63e7ca1ec66fbd74ae088f166ee915dd8bd4cc74",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "d9c452f8e7b250028a2d8a95bd339692d73bf73df977d3a28353cd5584301e23",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.600953,
+        "instances_including_32_sram": 67265,
+        "worst_setup_ns": 3.6326,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    },
+    {
+      "branch": "feat/gpio-integration",
+      "id": "gpio",
+      "source_sha": "dbdd60337bc8af0be00bbbad5b0af29370298147",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "02c218d4f7902da45526fe802ce46bd2c9ab784fcb52973889156a6fd2b1a0cc",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.602534,
+        "instances_including_32_sram": 68068,
+        "worst_setup_ns": 3.677,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    },
+    {
+      "branch": "feat/timer-integration",
+      "id": "timer",
+      "source_sha": "cff835290dcb6309200f08b3f2a706967007d866",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "e61feac9dbfed40c6e623c87abb736f31c079ca0f83985d09698c93cb2234104",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.608415,
+        "instances_including_32_sram": 71095,
+        "worst_setup_ns": 3.5816,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    },
+    {
+      "branch": "feat/pwm-integration",
+      "id": "pwm",
+      "source_sha": "3de11c7da8d9387b2b12269720a219d4b3a04e84",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "d1190a5f639176bd0f8b21d2ff247a0a6eb8ad2b9c481d93aacd84c611bf2966",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.611575,
+        "instances_including_32_sram": 72466,
+        "worst_setup_ns": 3.6391,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    },
+    {
+      "branch": "feat/wdg-integration",
+      "id": "wdg",
+      "source_sha": "2de554b28556f14a6d5c37a1de60493f265ffca3",
+      "evidence_kind": "source-committed historical report, not a new run or recovered complete raw signoff package",
+      "source_document": "backend/rv32/README.md",
+      "source_document_sha256": "c12f6185d4ed6e3b1936179aa6b68257d82394069de98883c41753cc0623252e",
+      "configuration": "CX55 H7CR 7T, internal SoC, pre-layout repaired netlist, five matching standard-cell/SRAM PVT corners, 100 MHz",
+      "documented_metrics": {
+        "instance_area_mm2": 0.614402,
+        "instances_including_32_sram": 73625,
+        "worst_setup_ns": 3.7539,
+        "worst_hold_ns": 0.025,
+        "transition_fanout_violations": 0
+      },
+      "not_comparable_as_same_pdk_ppa_delta": true
+    }
+  ],
+  "legacy_wdg_physical": {
+    "configuration": "H7CR 7T, internal rv32_soc, TT, detailed routing plus global-route estimated RC, no IO/PG signoff or detailed parasitic extraction",
+    "status": "NOT_CLOSED",
+    "router_drc_count": 0,
+    "independent_drc_count": 18,
+    "physical_instances": 47850,
+    "reported_instance_area_um2": 622412.0,
+    "nominal_100mhz": {
+      "period_ns": 10.0,
+      "rc_scale": 1.0,
+      "setup_ns": 3.6597,
+      "hold_ns": 0.048,
+      "violations": 0,
+      "log_sha256": "1b240d7b04b38d288c849fd43b4eb9754c9b1bef723a9475f29c32a0f1b66869",
+      "config_sha256": "f7836498fc8b0738fbffd311c5ee3d901be0e7554d3f24aa8baf667e9a4b428f"
+    },
+    "rc25_sensitivity_100mhz": {
+      "period_ns": 10.0,
+      "rc_scale": 1.25,
+      "setup_ns": 3.5232,
+      "hold_ns": 0.0523,
+      "violations": 184,
+      "log_sha256": "6a2630aadf09b6d627bd8f4caba9c75af577ae945beab00f65bc81ee743a6c4e",
+      "config_sha256": "c5b5410a709a45bb53c90edc19beb157429f8db5782a08c70aee28dd8cad5b37"
+    },
+    "evidence": [
+      {
+        "path": "build/physical/wdg_detail_checked/inputs.json",
+        "sha256": "ca575cbfccf7047b717c25023c1b057ad3ae7d82b90702cb177febb7291c952a"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/results.json",
+        "sha256": "ece34c87b34071f3f96bca526b8a1d90e3512fa69556adc6a2e4a528f969f5b0"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/acceptance.json",
+        "sha256": "8e4ef0c32ea090407a47243f7d85307de96f427c3b37516450df4411cf7d4c89"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/routed.v",
+        "sha256": "99c251e9994ba2d8e5f152f9034ce9d30eccdb3e04a4130416d4ec271d8d1954"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/routed.def",
+        "sha256": "ca1c5ce93b2cd52f19ce4354caab89f87792c8a59531eca900bdf2d8427712d7"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/post_route/results.json",
+        "sha256": "7b8047b6c7869afab8e44c522acda9522513fea4b495d2dfd9dd288b14f3f479"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/post_route/drc.rpt",
+        "sha256": "5c1ed8a4c52f4206d180f878e7e1c77bdbcc05e4af564249857d424ab116a238"
+      },
+      {
+        "path": "build/physical/wdg_detail_checked/equivalence/results.json",
+        "sha256": "13b5cd4f51dca04785821a85b601b9b50754a40ee9d461c0ffae0a90243c849e"
+      }
+    ]
+  },
+  "comparison_limit": "ECC uses 9T SVT/LVT/HVT, new CDG IO, extracted multi-RC timing and a different physical boundary. Numerical differences cannot isolate tool quality or RTL performance."
+}

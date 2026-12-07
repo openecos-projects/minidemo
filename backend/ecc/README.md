@@ -92,6 +92,21 @@ SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部
 `diagnostics/reserve_macro_edge_channel.py` 可为宏阵列预留右侧电源通道，保持宏
 CLK 轨道对齐并检查宏间重叠；它只生成候选位置，必须重新运行后续流程。
 
+带键合 PAD 的完整入口为：
+
+```sh
+# 先用 prepare.py 创建 boundary=chip 的独立候选，并冻结所需宏位置/PDN 参数。
+python3 backend/ecc/run_bonded_case.py build/ecc/projects/wdg/chip-bonded-rail-100 \
+    --ecc "$ECC_BIN" --cpus 64-79 \
+    --tool-python "$ECC_PYTHON" --tool-internal "$ECC_INTERNAL"
+```
+
+该入口先停在 post_floorplan 检查 IO 电源连通，审计并插入物理 PAD，再在 `bonded`
+工作区执行全部后续阶段及原厂宏 LEF DRC 复查；`full` 是保留的 floorplan 检查点。
+`prepare.py --m2-rail-legalization` 记录原生 DreamPlace 的 M2 soft 避让选项。
+工具公用参数 schema 未公开这两个字段，runner 通过有哈希记录的持久化输入设置；
+没有修改工具二进制。必须审核新案例的实际 DRC/LVS/STA，不能仅凭配置视为通过。
+
 已取得的微型 IO 环及完整内部 I2C SoC 的 DRC/LVS 证据见
 [物理检查记录](reports/physical_validation.json)。它们的设计边界和剩余检查明确分开，
 不代表其他分支通过。生成时钟的跨工具诊断单独放在 `build/ecc/diagnostics/`，
@@ -99,3 +114,16 @@ CLK 轨道对齐并检查宏间重叠；它只生成候选位置，必须重新�
 `diagnostics/check_routed_sta.py` 对指定 ECC 工作区和 PVT/RC 角执行独立 STA，
 绑定完全相同的网表、约束和寄生文件，记录命令错误与全部警告。该工具用于区分
 时序语义差异和真实的 hold/DRV 问题，结果仍保存在 ECC 诊断目录中。
+`--netlist-kind filler` 使用实际布线后网表。`--escape-spef-scalar` 仅用于显式选择
+并核对为标量的网名转义诊断，生成独立 SPEF 副本，保持全部寄生数值及连接不变。
+
+PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖区别见
+[签核覆盖审计](reports/signoff_coverage.json)。已发布但未执行的规则列为工具限制，
+真实 EMIR、封装及缺失 PAD 文档列为缺失输入；二者均不算流片通过。
+
+最终 GDS 还须运行 `audit_hardened_gds.py`，核对 DEF 实例数以及各 master
+与冻结原厂 GDS 的逐层图形。固定 ECC 版本存在保留抽象金属的导出问题；
+`diagnostics/restore_gds_masters.py` 仅在独立目录生成修正候选，原文件保留，
+随后必须使用 `audit_hardened_gds.py --gds-file <候选>` 重新验证。
+这些检查不等同于实例位置/顶层 GDS 连通或工艺 DRC/LVS，结果见
+[GDS 交付验证](reports/gds_delivery_validation.json)。
