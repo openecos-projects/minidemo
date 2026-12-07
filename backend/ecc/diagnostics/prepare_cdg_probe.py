@@ -20,10 +20,11 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--reference',type=Path,required=True)
     p.add_argument('--case',default='cdg-related-clock')
+    p.add_argument('--connected-receiver',action='store_true',help='Retain a dangling C receiver net as a negative control')
     args=p.parse_args();reference=args.reference.resolve()
     inputs=json.loads((reference/'inputs.json').read_text());config=tomllib.loads((reference/'ecc.toml').read_text())
     project=ROOT/'build/ecc/diagnostics'/args.case;project.mkdir(parents=True,exist_ok=False)
-    rtl=ROOT/'backend/ecc/diagnostics/cdg_clock_probe.sv'
+    rtl=ROOT/'backend/ecc/diagnostics'/('cdg_clock_dangling_probe.sv' if args.connected_receiver else 'cdg_clock_probe.sv')
     (project/'sources.f').write_text(str(rtl)+'\n')
     config['design'].update(name='cdg_clock_probe',top='cdg_clock_probe',rtl=['sources.f'])
     params=config['params']
