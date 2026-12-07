@@ -156,6 +156,31 @@ PVT/RC STA；STA 汇总 setup/hold、transition/capacitance/fanout 均为零违�
 这只证明该单宏诊断在上述原生检查范围内收敛；EMIR 仍缺真实输入，不能等同流片签核。
 七分支的 `core-aligned-pg-m4-100` 使用同一适配原则分别重跑完整约束流程。
 
+## F10：默认整芯片 PDN 未连接 IO 电源环和核心网格
+
+`cdg-related-clock/full` 的信号连通检查全部通过，但 LVS 质量门报告两组电源开路：
+VDD、VSS 各有 112 个 IO 环端子与核心网格分离。该案例的原生 DRC 为 0，
+布线后等价与 17 组时序角通过；这些结果不能抵消电源开路。
+`lvs` 阶段显示 `Success`，而 `quality.lvs.clean` 为 `failed`，必须读取质量门。
+
+该版本 `floorplan.pdn_generator.io_core_connect.enable` 默认 false。
+实验 `io-core-connected` 显式启用连接并设置 `fail_on_unresolved=true`，
+8 个目标端口中 6 个接通，右边 VDD 和左边 VSS 因 `FOREIGN_METAL_OR_OBS`
+无法直连，post_floorplan 如实失败。固定版本的 `PGIOCoreConnectConfig`
+只支持同层直连/直线桥接，不提供转弯或换层回退。
+正在以独立 `io-core-m3-m4` 实验增加 MET3 网格及其与 MET4 的连接，
+使用 IO 原厂已有的 MET3/MET4 电源引脚，保留严格的未连接报错。
+
+## F11：时序优化产物就绪不代表 hold 闭合
+
+完整 WDG `core-contract-100/clk-track-aligned` 的 Sizer 两轮分别插入
+1,897 和 22 个 hold buffer，最终估计 setup WNS 为 0.387 ns、hold WNS 为
+−0.020 ns，报告 `Unable to repair all hold checks within margin`。
+最差 hold 路径早期长期停留于 MISO 捕获端，随后改善；不能据早期日志判定死循环。
+固定 Sizer 源码 `0103e5a9` 的 `runHoldOnly()` 确认包含两轮修复，期间合法化并
+刷新 RC。最后仍有 hold 违例，但阶段 checklist 仅检查 DEF/Verilog 是否存在，
+因此显示 ready。该案例继续布线，以最终寄生和完整多角 STA 判定是否收敛。
+
 ## LVS 独立输入负向控制
 
 对单宏布线后的正向案例，ECC LVS 为 0 错误。在独立工作区只将参考 Verilog 中
