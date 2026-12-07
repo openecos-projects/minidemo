@@ -63,11 +63,11 @@ rv32-vendor-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/vendor/Vrv32_soc
 	python3 -c "from pathlib import Path; s=Path('$(RV32_OUT)/vendor_test.log').read_text(); assert 'SOC_RV32_PASS' in s and 'Error_Message' not in s and 'Warning_Message' not in s; print(s)"
 
 $(RV32_OUT)/chip/Vrv32_asic_test: $(RV32_RTL) rtl/rv32_asic_top.sv rtl/i2c_pad.sv rtl/gpio_pad.sv sim/rv32/chip_test_top.sv rtl/rv32_chip.f lib/tc_io.sv \
-        sim/asic/pbmux_functional.v sim/asic/lint.vlt sim/rv32/main.cpp ip/i2c/sim/i2c_bus.h | $(RV32_OUT)
+        sim/asic/cdg_functional.v sim/asic/lint.vlt sim/rv32/main.cpp ip/i2c/sim/i2c_bus.h | $(RV32_OUT)
 	$(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) --top-module rv32_asic_test \
 	    "-GSRAM_SIM_MODEL=1'b1" sim/asic/lint.vlt \
 	    --Mdir $(RV32_OUT)/chip -CFLAGS '-std=c++17 -DECOS_CHIP' \
-	    -f rtl/rv32_chip.f sim/rv32/chip_test_top.sv sim/asic/pbmux_functional.v ip/sram/sim/cx55_sram_model.sv \
+	    -f rtl/rv32_chip.f sim/rv32/chip_test_top.sv sim/asic/cdg_functional.v ip/sram/sim/cx55_sram_model.sv \
 	    $(abspath sim/rv32/main.cpp) > $(RV32_OUT)/chip_build.log 2>&1
 
 rv32-chip-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/chip/Vrv32_asic_test

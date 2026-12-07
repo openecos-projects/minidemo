@@ -24,7 +24,7 @@ python3 sim/rv32/frequency_audit.py
 
 SoC 回归检查真实 Flash 引脚事务、SRAM 字节数据、八条 M 指令、定时器/软件中断、
 I²C 读写/重复起始/延展/PLIC 外部中断、UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv32-vendor-test`
-使用原厂 SRAM 时序模型；`rv32-chip-test` 加入十九个 N55 IO Cell 的功能适配器。
+使用原厂 SRAM 时序模型；`rv32-chip-test` 加入十九个 CDG IO Cell 的功能适配器。
 `soc_gate.py` 使用实际 CX55 映射网表、同库标准单元逻辑模型和原厂 SRAM 模型，
 标准单元及互连不回标 SDF；功能仿真与 STA 分开验收。
 `soc_gate.py --build-only` 生成网表仿真二进制及输入摘要，`--test-only` 核对该摘要后
@@ -138,3 +138,6 @@ RVFI 和完整 CSR 四元组审计，并检查七角核级、五角内部 SoC �
 WDG 回归在正常外设自检前执行喂狗、超时重启和软件复位；每次从 Flash 启动，
 检查冷复位/WDG/软件原因与 W1C。复位控制器的独立语义与验证见
 [WDG](../../ip/wdg/README.md)，当前整机验收使用 `ip_acceptance.py --ip wdg`。
+
+CDG IO 数字模型专项验收：`python3 sim/asic/cdg_check.py`。
+旧 N55/H7CR 的门级、时序与频率报告仅对应原快照，当前 CDG 的物理验收由 ECC 独立记录。
