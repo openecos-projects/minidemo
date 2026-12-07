@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-07T08:54:02.773698+00:00",
+  "captured_utc": "2026-12-07T08:56:02.564431+00:00",
   "toolchain_lock_sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
   "cases": [
     {
@@ -888,11 +888,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "pre_floorplan"
+        "placement"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "6a9f6c972102026584800e6249afebcc3d03f5200cc6dcf388f33a52ee0b2625",
+      "flow_sha256": "e6d0fcd7f48d0557312733ea50113b76184ae03799d0233793c99d2000ebf190",
       "steps": [
         {
           "name": "synthesis",
@@ -918,35 +918,91 @@
         {
           "name": "pre_floorplan",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:12",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:15.174648Z"
+          }
         },
         {
           "name": "macro_placement",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:25",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:40.430249Z"
+          }
         },
         {
           "name": "post_floorplan",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:32",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:12.721508Z"
+          }
         },
         {
           "name": "preplace",
           "tool": "sizer",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:32",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "05_preplace_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:45.002640Z"
+          }
         },
         {
           "name": "placement",
           "tool": "dreamplace",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -1668,11 +1724,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "pre_floorplan"
+        "placement"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "14cfe80c884f6f725a4b0a363d8ca8964151a18be4c6f4d8c6990cd5dc2d969a",
+      "flow_sha256": "559eb3b28f3459159ab12bb3da9cba3799346327b438aa64c3a3bf5e3fba86a5",
       "steps": [
         {
           "name": "synthesis",
@@ -1698,35 +1754,91 @@
         {
           "name": "pre_floorplan",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:9",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:15.249827Z"
+          }
         },
         {
           "name": "macro_placement",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:24",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:39.512752Z"
+          }
         },
         {
           "name": "post_floorplan",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:29",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:08.883037Z"
+          }
         },
         {
           "name": "preplace",
           "tool": "sizer",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:31",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "05_preplace_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:40.228404Z"
+          }
         },
         {
           "name": "placement",
           "tool": "dreamplace",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -1854,51 +1966,121 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "synthesis"
+        "placement"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "54e48b8823fb56f251ccf9355ba7722cf9653c919688978d3500d2041ab61559",
+      "flow_sha256": "51fa16743c29601be03dc74ee805a954612ff918df4371d0fb1fc32ea2fed793",
       "steps": [
         {
           "name": "synthesis",
           "tool": "yosys",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:2:16",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "01_synthesis_yosys/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:08.675100Z"
+          }
         },
         {
           "name": "pre_floorplan",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:9",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:17.902483Z"
+          }
         },
         {
           "name": "macro_placement",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:26",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:44.166083Z"
+          }
         },
         {
           "name": "post_floorplan",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:32",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:16.542771Z"
+          }
         },
         {
           "name": "preplace",
           "tool": "sizer",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:34",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "05_preplace_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:50.860597Z"
+          }
         },
         {
           "name": "placement",
           "tool": "dreamplace",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -2644,44 +2826,100 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "synthesis"
+        "preplace"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "caa8d6fdbe74fd078f219dbc991b400cf9e0f780fd55c5f5cfe3444646194b9a",
+      "flow_sha256": "b16cad2f19f2eba581aaf9eaa99a542c30f6c1f4e42bc9941221f71136564018",
       "steps": [
         {
           "name": "synthesis",
           "tool": "yosys",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:8:0",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "01_synthesis_yosys/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:33.983573Z"
+          }
         },
         {
           "name": "pre_floorplan",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:12",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:54:46.237656Z"
+          }
         },
         {
           "name": "macro_placement",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:26",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:12.519548Z"
+          }
         },
         {
           "name": "post_floorplan",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:0:34",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T08:55:46.841370Z"
+          }
         },
         {
           "name": "preplace",
           "tool": "sizer",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -4070,7 +4308,7 @@
           "log": "build/ecc/projects/wdg/core-five-field-100/full/06_placement_dreamplace/log/placement.log",
           "sha256": "4e96746681d6613e3c14d747a2f8ebce90b2af21031d930023839a30053d7c91",
           "diagnostics": [
-            "[STA 20261207 16:06:14 00EqxzMD SdcReader.cpp:23 Warn readSdc] SDC command failed in '/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/wdg/core-five-field-100/full/origin/pre_CTS/TYP_25_TYPICAL.tcl' at line 181: invalid command name \"foreach_in_collection\""
+            "[STA 20261207 16:06:14 00EqxzMD SdcReader.cpp:23 Warn readSdc] SDC command failed in '${REPO_ROOT}/build/ecc/projects/wdg/core-five-field-100/full/origin/pre_CTS/TYP_25_TYPICAL.tcl' at line 181: invalid command name \"foreach_in_collection\""
           ]
         },
         {

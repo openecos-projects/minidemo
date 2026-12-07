@@ -35,7 +35,7 @@ def collect(base):
             for name in failed:
                 for log in workspace.glob(f"*_{name}_*/log/*.log"):
                     lines = log.read_text(errors="replace").splitlines()
-                    selected = [re.sub(r"\x1b\[[0-9;]*m", "", line) for line in lines
+                    selected = [re.sub(r"\x1b\[[0-9;]*m", "", line).replace(str(ROOT), "${REPO_ROOT}") for line in lines
                                 if any(v in line for v in ["checkpoint timing unavailable", "CTS failed:",
                                                           "RuntimeError:", "invalid command name", "dreamplace failed"])]
                     reasons.append({"log":str(log.relative_to(ROOT)),"sha256":digest(log),"diagnostics":selected[-4:]})
