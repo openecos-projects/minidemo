@@ -122,5 +122,5 @@ DRC/LVS、复位最小脉宽与封装/板级 SPI 时序确认。当前结果不�
 
 WDG 和软件复位由内部保持控制器接入，原因寄存器保留在冷复位域；
 接入与严格重启回归见 [WDG 接入](../../docs/WDG_INTEGRATION.md)。
-物理布局/CTS/布线试跑入口见 OpenROAD 流程 (introduced with the corresponding integration)，
+物理布局/CTS/布线试跑入口见 [OpenROAD 流程](../physical/README.md)，
 其结果与上面的预布局 STA 分开报告。

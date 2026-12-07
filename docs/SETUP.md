@@ -30,6 +30,9 @@ make rv32-test rv32-lint
 | CX55_STD_LIB_DIR | CX55 标准单元多角 Liberty 目录 |
 | CX55_IO_LIB_DIR | N55 IO 多角 Liberty 目录 |
 | CX55_STD_LIB、CX55_IO_LIB | 单角默认 Liberty 文件覆盖 |
+| OPENROAD | OpenROAD 可执行文件，用于物理试跑 |
+| CX55_TECH_LEF、CX55_STD_LEF | 匹配金属栈的 CX55 工艺/标准单元 LEF |
+| CX55_CAP_TABLE | CX55 典型角 captbl，用于初步布线 RC 估计 |
 | MEMORY_COMPILER_URL | SRAM 编译服务地址 |
 
 ## 综合、STA 与形式验证
