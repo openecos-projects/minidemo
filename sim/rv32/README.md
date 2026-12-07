@@ -24,7 +24,7 @@ python3 sim/rv32/frequency_audit.py
 
 SoC 回归检查真实 Flash 引脚事务、SRAM 字节数据、八条 M 指令、定时器/软件中断、
 I²C 读写/重复起始/延展/共享外部中断、UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv32-vendor-test`
-使用原厂 SRAM 时序模型；`rv32-chip-test` 加入十一个 N55 IO Cell 的功能适配器。
+使用原厂 SRAM 时序模型；`rv32-chip-test` 加入十一个 CDG IO Cell 的功能适配器。
 `soc_gate.py` 使用实际 CX55 映射网表、同库标准单元逻辑模型和原厂 SRAM 模型，
 标准单元及互连不回标 SDF；功能仿真与 STA 分开验收。
 `soc_gate.py --build-only` 生成网表仿真二进制及输入摘要，`--test-only` 核对该摘要后
@@ -134,3 +134,6 @@ RVFI 和完整 CSR 四元组审计，并检查七角核级与五角 SoC/IO 时�
 当前验收要求全部已配置 RVFI 指令、一致性与 CSR 退休义务通过；超时不计为通过。
 `--allow-incomplete-rvfi` 仅用于开发中的部分进度报告，不能作为发布验收。
 `PASS_DEVELOPMENT` 只代表该开发检查范围，不代表完整特权认证或物理签核。
+
+CDG IO 数字模型专项验收：`python3 sim/asic/cdg_check.py`。
+旧 N55/H7CR 的门级、时序与频率报告仅对应原快照，当前 CDG 的物理验收由 ECC 独立记录。

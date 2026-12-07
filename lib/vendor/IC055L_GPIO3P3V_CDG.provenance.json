@@ -1,0 +1,6 @@
+{
+  "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+  "commit": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+  "path": "IP/IO/verilog/IC055L_GPIO3P3V_CDG.v",
+  "sha256": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e"
+}
