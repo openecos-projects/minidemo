@@ -164,9 +164,13 @@ def main():
                         help="JSON with all 32 fixed macro placements for a distinct experiment")
     parser.add_argument("--dont-use-list", type=Path,
                         help="Explicit JSON cell exclusion list, preserving baseline PDK exclusions")
+    parser.add_argument("--io-core-pdn", type=Path,
+                        help="JSON grid/connection parameters for an independently checked CDG PDN experiment")
     args = parser.parse_args()
     if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--static-io-cases requires --boundary chip --frozen-sdc")
+    if args.io_core_pdn and args.boundary != "chip":
+        parser.error("--io-core-pdn requires --boundary chip")
     if not (0.01 <= args.utilization <= 1 and 0.1 <= args.density <= 1):
         parser.error("invalid utilization/density")
     if not (0 < args.frequency <= 10000 and 0 <= args.padding <= 64):
@@ -240,6 +244,16 @@ def main():
     views = lefs + gds + adapter_views + [Path(p) for corner in liberties for p in corner["path"]]
     views += [pdk / "prtech/techLEF/N551P6M_ecos.lef", pdk / "techfile/icsprout55.layermap"]
     views += sorted((pdk / "techfile").glob("*.tech")) + sorted((pdk / "techfile").glob("*.captab"))
+    io_core_pdn = None
+    if args.io_core_pdn:
+        pdn_path = args.io_core_pdn.resolve()
+        io_core_pdn = json.loads(pdn_path.read_text())
+        if set(io_core_pdn) != {'io_core_connect','stripe','connect_layers'}:
+            raise ValueError('PDN experiment may only specify connection policy, stripes and layer pairs')
+        policy = io_core_pdn['io_core_connect']
+        if policy.get('enable') is not True or policy.get('fail_on_unresolved') is not True:
+            raise ValueError('IO-to-core connection and unresolved-port failure must stay enabled')
+        views.append(pdn_path)
     # Fail before creating a project when a required physical/timing view is absent.
     view_hashes = {str(p): sha256(p) for p in views}
     sdc_source = source / "backend/rv32" / ("chip_sta.sdc" if chip else "sta.sdc")
@@ -310,6 +324,8 @@ def main():
                         {"net_name": "VSS", "instance_pin_name": "VPW", "is_power": False}]
         sections["params.floorplan.pdn_generator"] = {"core_power_net": "VDD", "core_ground_net": "VSS",
                                                       "global_connect": connections}
+        if io_core_pdn:
+            sections["params.floorplan.pdn_generator"].update(io_core_pdn)
     config = "\n\n".join("[" + k + "]\n" + "\n".join(f"{n} = {value(v)}" for n, v in d.items())
                             for k, d in sections.items()) + "\n"
     tomllib.loads(config)

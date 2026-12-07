@@ -168,8 +168,14 @@ VDD、VSS 各有 112 个 IO 环端子与核心网格分离。该案例的原生 
 8 个目标端口中 6 个接通，右边 VDD 和左边 VSS 因 `FOREIGN_METAL_OR_OBS`
 无法直连，post_floorplan 如实失败。固定版本的 `PGIOCoreConnectConfig`
 只支持同层直连/直线桥接，不提供转弯或换层回退。
-正在以独立 `io-core-m3-m4` 实验增加 MET3 网格及其与 MET4 的连接，
-使用 IO 原厂已有的 MET3/MET4 电源引脚，保留严格的未连接报错。
+独立 `io-core-m3-m4` 实验增加 MET3 网格后，8 个端口全部连接，但布线后
+LVS 检出短路，DRC 为 4,688（4,400 条 cut spacing、286 条 metal short、
+2 条 min hole），因此未采用。原 MET1→MET4 跨层叠孔与新增 MET3 网格不能
+直接组合。`io-core-m3-stack`、`io-core-m3-row-aligned` 将最低连接改为
+MET1→MET3，均有一个 IO 端口未接通；调整 offset 的 `io-core-m3-offset1095`
+接通全部 IO 端口，但原生检查拒绝 178 段未连接的 MET1 行电源轨。
+`io-core-adjacent-layers` 继续探索 MET2 竖向网格与逐层过孔连接。
+所有实验保留 `fail_on_unresolved=true`，尚无合格整芯片供电配置。
 
 ## F11：时序优化产物就绪不代表 hold 闭合
 
@@ -180,6 +186,29 @@ VDD、VSS 各有 112 个 IO 环端子与核心网格分离。该案例的原生 
 固定 Sizer 源码 `0103e5a9` 的 `runHoldOnly()` 确认包含两轮修复，期间合法化并
 刷新 RC。最后仍有 hold 违例，但阶段 checklist 仅检查 DEF/Verilog 是否存在，
 因此显示 ready。该案例继续布线，以最终寄生和完整多角 STA 判定是否收敛。
+
+该完整 WDG 案例已完成布线，LVS=0、布线后等价通过，DRC 为 5,964 条
+`cut_short`。它使用原始宏 PG 接入方式，与单宏已定位的问题同类；完整多角 STA
+仍在运行。使用保守 M4 PG 接入的 WDG 重跑在 CTS 中持续计算超过 1,800 s，
+该工作进程在 1,824.8 s 被显式 SIGTERM 停止，以便分叉探索参数。
+这不是工具自发崩溃或死锁结论，原日志及终止原因单独留存在
+`core-aligned-pg-m4-100/experiments/cts-runtime-observation/`。
+`cts-m23-slew100ps` 与 `cts-m45-slew100ps` 使用相同 0.1 ns 根输入 slew，
+分别测试 M2/M3、M4/M5 时钟布线层；其他六分支原案例继续运行。
+
+## 键合 PAD 输入适配实验
+
+几何提案增加 PAD 与所有 IO 实例的同层金属交叠检查。只允许接触目标信号引脚，
+或对应的同名全局电源引脚。WDG 的 95 个 PAD、微型 CDG 的 19 个 PAD 均没有
+目标接触区缺失、PAD 之间金属交叠、或目标引脚范围外的 PAD-to-IO 金属接触。
+这不证明器件级连通、封装键合规则或 foundry DRC。
+
+ECC `place_instance` 的 PAD 包围框重叠检查拒绝原厂 IO+PAD 叠放。诊断脚本
+`insert_bondpads.py` 在独立工作区使用原生 `create_inst` 建立经过上述几何审计的
+物理单元，并记录替换前后 DEF、工具、提案及脚本哈希；原始工作区保持不变。
+19 个 PAD 已插入 `bonded-native-input`，从 preplace 重跑后续流程，DRC/LVS
+检查保持开启。其源工作区 `io-core-m3-m4` 本来就有供电短路，因此该实验只能
+用于验证物理 PAD 数据交接，不能作为供电修正的合格案例。
 
 ## LVS 独立输入负向控制
 

@@ -93,6 +93,30 @@ def main():
                 if not overlap.is_empty():
                     intersections.append({'a':proposals[i]['instance'],'b':proposals[j]['instance'],'layer':layer,
                                           'area_um2':float(D(overlap.area())*dbu*dbu)})
+    # Conservative contact check: any PAD-to-IO metal intersection must lie
+    # within the intended LEF pin. Global PG nets may contact their matching
+    # pin on adjacent IOs; a signal may contact only its own PAD pin.
+    io_metal={name:{layer:db.Region(layout.cell(name).begin_shapes_rec(index)).merged()
+                   for layer,index in layers.items()} for name in {v['master'] for v in io}}
+    forbidden_contacts=[]
+    pg_names={'VDD','VSS','VDDD','VSSD'}
+    for v,regions in zip(proposals,metal):
+        for item in io:
+            for layer,region in regions.items():
+                other=io_metal[item['master']][layer].transformed(trans(item))
+                if region.is_empty() or other.is_empty() or not region.bbox().overlaps(other.bbox()):continue
+                overlap=region & other
+                if overlap.is_empty():continue
+                allowed=db.Region()
+                if v['pin'] in pg_names or item['instance']==v['instance']:
+                    for pin_layer,rect in cells[item['master']]['pins'].get(v['pin'],[]):
+                        if pin_layer==layer:
+                            absolute=transform(rect,cells[item['master']]['size'],item['placement'])
+                            allowed.insert(db.Box(*(round(z/dbu) for z in absolute)))
+                remaining=overlap-allowed
+                if not remaining.is_empty():
+                    forbidden_contacts.append({'pad':v['instance'],'io':item['instance'],'layer':layer,
+                                               'area_um2':float(D(remaining.area())*dbu*dbu)})
     out=args.output;out.mkdir(parents=True,exist_ok=False)
     gds=out/'bonding-proposal.gds';layout.write(str(gds))
     record={'scope':'geometric placement proposal; not yet inserted into any ECC candidate',
@@ -100,11 +124,13 @@ def main():
             'script_sha256':sha(Path(__file__)),'klayout_version':db.__version__,
             'count':len(proposals),'masters':dict(Counter(v['bond_master'] for v in proposals)),
             'missing_landings':missing_landing,'pad_metal_overlaps':intersections,'gds_sha256':sha(gds),
+            'pad_to_io_contacts_outside_intended_pins':forbidden_contacts,
             'placements':[{**v,'placement':[str(z) for z in v['placement']]} for v in proposals],
-            'not_checked':['foundry pad spacing/bonding rules','metal-to-IO internal geometry connectivity',
+            'not_checked':['foundry pad spacing/bonding rules','device-level IO connectivity and internal opens',
                            'package pad map and wire bonding','full GDS DRC/LVS','ESD/current capacity']}
     (out/'audit.json').write_text(json.dumps(record,indent=2)+'\n')
     print({k:record[k] for k in ['scope','count','masters','missing_landings','pad_metal_overlaps']})
+    print('PAD-to-IO contacts outside intended pins:',len(forbidden_contacts))
 
 
 if __name__=='__main__':main()

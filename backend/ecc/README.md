@@ -79,3 +79,8 @@ SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部
 并通过 `--pg-access-lef` 指定经 GDS 覆盖检查的保守 M4 电源接入视图。原厂宏文件保持
 不变，适配视图仅减少 PG 接入层，不删除阻挡。单宏正反对照及原厂 LEF 独立复查见
 [宏接入验证](reports/macro_access_validation.json)；这些诊断不能代替分支整机评估。
+
+`--io-core-pdn` 可冻结独立 JSON 中的 IO-to-core 连接策略、电源网格和层间连接，
+用于记录供电参数实验；必须启用连接并对未连接端口报错。配置通过输入检查不表示
+物理连接合格，仍须通过后续 PDN 连通检查、LVS 和 DRC。当前供电参数探索见
+[工具记录](reports/TOOL_FINDINGS.md)。
