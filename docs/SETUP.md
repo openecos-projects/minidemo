@@ -40,7 +40,7 @@ python3 tools/check_environment.py --formal
 ```
 
 从授权来源安装 CX55 库。未配置时，库默认位于 `.local/pdk/cx55/std/lib` 和
-`.local/pdk/cx55/io`。多角评估需要完整匹配角，不能仅提供 TT 文件。IO 使用
+`.local/pdk/cx55/io`。多角评估需要完整匹配角，不能仅提供 TT 文件。以上路径用于旧工作流复现，其 IO 使用
 icsIOA_N55_3P3 系列；库名、角与假设见 [后端说明](../backend/rv32/README.md)。
 
 形式验证使用相互兼容的 Yosys、SBY、求解器和见证回放工具。
@@ -48,6 +48,9 @@ OSS_CAD_SUITE_BIN 未设置时从 PATH 中的 sby 定位整套工具。
 固定参考模型及架构测试安装入口见 [核说明](../ip/rv32_core/README.md)、
 [RVFI 说明](../ip/rv32_core/rvfi/README.md) 与 `tools/bootstrap_*.py`。
 首次下载需要网络；缓存位于被忽略的 build 目录。
+
+当前 RV32 IO 改用 PDK main 的 CDG。旧工作流库路径不用于 ECC；ECC 项目显式绑定
+PDK main 的 SHA 和 IO/SRAM 视图。数字 IO 迁移验收见 [IO 说明](../lib/README.md)。
 
 ## SRAM
 

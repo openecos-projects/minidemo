@@ -1,27 +1,23 @@
-# CX55 N55 IO
+# ICS55 IO
 
-`tc_io.sv` 和 `vendor/icsIOA_N55_3P3.v` 逐字节复制自
-`ECOS_SoC2609/lib/`。源模型 SHA-256 为
-`4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f`；
-执行 `sha256sum -c lib/vendor/SHA256SUMS` 可检查副本。
+RV32 芯片入口 `rtl/rv32_chip.f` 使用 `PDK_CX55_CDG`，通过现有 `tc_io.sv`
+实例化 PDK main 的 `PDBSDU`。输入模式 OE=0、IE=1；输出模式 OE=1、IE=0；
+PU=PD=0，S2:S1:S0=011（8 mA）。普通输入 ST=0，复位输入 ST=1。
+外部时钟直接输入；本顶层不使用晶振或 PLL。
 
-芯片 filelist 定义 `PDK_CX55`，tc_io.sv 据此实例化真实 `P65_1233_PBMUX`。
-输入模式OE=0、IE=1；输出模式OE=1、IE=0；PU=PD=0；DS1:DS0=1:0（8mA）。
-普通输入使用CS=1（CMOS），外部复位输入使用CS=0（Schmitt）。时钟由外部提供，
-本顶层不需要晶振或PLL单元。
+原厂模型 `vendor/IC055L_GPIO3P3V_CDG.v` 保持原文，来源 SHA 与文件校验和见
+[来源记录](vendor/IC055L_GPIO3P3V_CDG.provenance.json)。它来自
+`openecos-projects/icsprout55-pdk` main 提交 `daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e`。
 
-原厂四态零延迟模型是 `vendor/icsIOA_N55_3P3.v`。其中 `pmos/nmos/rtran`
-不能由当前Verilator 5.034解析；Icarus验收直接编译原模型。Verilator使用
-`sim/asic/pbmux_functional.v`，它固定支持本工程的推挽、关闭上下拉和8mA配置。
-适配器针对原模型进行了X/Z、输入/输出、CMOS/Schmitt四态逐例对照。
+Verilator 使用 `sim/asic/cdg_functional.v`；Icarus 直接运行原厂开关级模型。
+执行 `python3 sim/asic/cdg_check.py` 对照原厂模型、数字适配器和旧 N55 的
+已用配置，包含 528 组四态用例、开漏线释放/外部拉低读回及两个必须失败的负向控制。
+此验证覆盖数字行为，不验证模拟迟滞、驱动强度、ESD 或电源可靠性。
 
-综合读取 `tc_io.sv`，通过 N55 IO Liberty 链接 P65_1233_PBMUX；不能综合仿真模型，
-也不能使用 PDK_BEHAV 代替。与源模型配套的库文件为：
+综合必须使用实际 IO Liberty/LEF/GDS，不能综合功能适配器，也不能用
+PDK_BEHAV 替代物理 IO。核电源 1.2 V、IO 电源 3.3 V；PG、POC、ESD、角单元、
+电源 pad、填充及封装连接由后端按 CDG 视图构建并检查。
 
-```
-${CX55_IO_LIB_DIR}/ICSIOA_N55_3P3_tt_1p2_3p3_25c.lib
-```
-
-IO电源为3.3V、核电源为1.2V。IO库的PG pin为VDD、VDDIO、VSS、VSSIO；
-Verilog信号模型没有显式引出PG连接，后端需使用匹配的LEF/GDS/Liberty完成
-供电网络、POC/ESD和封装连接。
+`vendor/icsIOA_N55_3P3.v` 和 `sim/asic/pbmux_functional.v` 保留用于旧 simple-core
+演示及迁移对照；其源自 ECOS_SoC2609 的 SHA256 仍见 `vendor/SHA256SUMS`。
+旧 N55/H7CR 后端结果不构成当前 CDG/9T 的时序或流片验收。
