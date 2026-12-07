@@ -156,6 +156,14 @@ PVT/RC STA；STA 汇总 setup/hold、transition/capacitance/fanout 均为零违�
 这只证明该单宏诊断在上述原生检查范围内收敛；EMIR 仍缺真实输入，不能等同流片签核。
 七分支的 `core-aligned-pg-m4-100` 使用同一适配原则分别重跑完整约束流程。
 
+原厂视图复查是必要条件，不能从单宏或 I2C 通过推广至其他分支。Timer 案例
+工作流 DRC=0，但重载原厂 LEF 后检出 2 条 MET3 spacing，都是 `net484__buffer`
+靠近 SRAM VSS 金属。仅删除低层 PG 接入形状会让部分真实金属不再参与布线避让，
+即使原有 OBS 未变也存在覆盖缺口。`--block-removed-metal` 在新适配视图中
+将移除的 MET1/2/3 PG 形状保留为额外 OBS，每层 721 个矩形；所有原始 OBS、
+signal pin 和 M4 PG 形状保持原值。新的 `sram-pg-m4-blocked-aligned` 从头验证，
+在其通过前不声称补强视图已验收。所有最终案例仍须使用原厂 LEF 复查。
+
 ## F10：默认整芯片 PDN 未连接 IO 电源环和核心网格
 
 `cdg-related-clock/full` 的信号连通检查全部通过，但 LVS 质量门报告两组电源开路：
@@ -268,6 +276,24 @@ LEF 严格审计生成的零端口 Liberty 声明；有任何 PIN/PG_PIN 的单�
 库，触发 `STA-1112`。`bonded-physical-models` 补齐持久化 DB、PDK 和 STA
 库列表后重新运行。物理网表、独立参考网表及 DRC/LVS 检查保持完整；没有将
 PAD 伪装成 filler，也没有删掉物理网表中的 PAD 来绕过检查。
+
+`bonded-physical-models` 的原生 LVS=0、布线后等价通过，17 角 setup/hold/DRV
+通过（最差 8.196 ns/0.194 ns），说明零端口声明已被各阶段正确加载。
+物理 DRC 仍有 2 条 MET2 spacing，分别为 `u_reset_pad_A`、`u_reset_pad_ST`
+与 VSS 网格的距离不足，不能标为 clean；键合/ESD 覆盖缺口仍然保留。
+
+## 局部布线修正实验
+
+GPIO 内部 SoC 原生布线和独立原厂 LEF 检查均发现 1 条 MET2 spacing：
+SRAM WEB 总线过孔到 Q[0] 引出线只有 65 nm，tech LEF 要求 100 nm。
+在独立 DEF 副本将 WEB 的 MET3 总线及相接的过孔坐标上移 50 nm 后，
+原厂 LEF 重载 DRC=0；电气端点列表与所有其他网络保持不变。
+200 nm 的试探增加了 181 条违例，25 nm 的试探仍剩 1 条，均保留而未采用。
+
+`apply_layout_eco.py` 验证原始/候选哈希、单网几何差分和端点不变，并在新工作区
+重跑 LVS、DRC、LEC、RCX、STA 等后续检查。故意改变一个 WEB 端点的负向输入
+已在创建工作区前被拒绝。正式 `macro-escape-50nm` 等待原案例时序采集结束，
+当前只能称候选 DRC 通过。这是外部几何 ECO，不计为 ECC 自动布线达到 clean。
 
 ## LVS 独立输入负向控制
 

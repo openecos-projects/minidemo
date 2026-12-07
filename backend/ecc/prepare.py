@@ -214,7 +214,9 @@ def main():
         if (sha256(original) != pg_access_audit['original_lef_sha256'] or
                 sha256(macro / f"{MACRO}.gds") != pg_access_audit['original_gds_sha256'] or
                 sha256(derived) != pg_access_audit['derived_lef_sha256'] or
-                not pg_access_audit['non_pg_content_identical']):
+                not (pg_access_audit['non_pg_content_identical'] or
+                     (pg_access_audit.get('signal_pins_and_original_obstructions_identical') and
+                      pg_access_audit.get('removed_pg_metal_preserved_as_obstructions')))):
             raise ValueError('PG access adapter does not match the frozen macro views')
         lefs[-1] = derived
         adapter_views = [original, audit]

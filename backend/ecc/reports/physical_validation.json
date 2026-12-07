@@ -268,6 +268,37 @@
           "sha256": "b2e6b6c7947fd95f5006f4ebdf8c898509bdf0c3ce2a1f8e021adf2bc74921b5"
         }
       ]
+    },
+    {
+      "case": "timer/core-aligned-pg-m4-100/full",
+      "scope": "complete internal Timer branch SoC with 32 SRAM macros; IO absent; native workflow DRC 0 but original macro LEF recheck finds 2 violations, so physical acceptance fails",
+      "inputs": {
+        "path": "build/ecc/projects/timer/core-aligned-pg-m4-100/inputs.json",
+        "sha256": "066757a0d2ae8ebf53c4334626c50f6fbc0780c45192a46e7ec02b5be39ec92a"
+      },
+      "drc": {
+        "number": 0,
+        "distribution": {}
+      },
+      "drc_evidence": {
+        "path": "build/ecc/projects/timer/core-aligned-pg-m4-100/full/15_drc_ecc/feature/drc.step.json",
+        "sha256": "29d6802b801b8358e44fe13a4cb6e35d5b71dcc4c9a4fbb313d2497b73fb1479"
+      },
+      "lvs_evidence": {
+        "path": "build/ecc/projects/timer/core-aligned-pg-m4-100/full/14_lvs_ecc/report/lvs.rpt",
+        "sha256": "239704af0469a2d895e05b6aa5d6efc3d64f32bbe2dd2c365f3e98716fc3bf63"
+      },
+      "lvs_count": 0,
+      "geometry": {
+        "path": "build/ecc/diagnostics/timer-core-final-geometry/audit.json",
+        "sha256": "73f77c189098e82940f414599e3d2ae41c9c9dfbf3c44b8401f6aa1961be5898"
+      },
+      "original_lef_drc_count": 2,
+      "original_lef_drc_evidence": {
+        "path": "build/ecc/diagnostics/timer-original-lef-drc/result.json",
+        "sha256": "149ab34302ad7b75bdc075a19a22484a646463ef632d43790f218932247ed3af"
+      },
+      "physical_acceptance": "FAIL_ORIGINAL_VIEW_DRC"
     }
   ],
   "wdg_original_pg_postroute": {
@@ -730,5 +761,250 @@
     "drc_count": 5964,
     "lvs_count": 0,
     "postroute_lec": "PASS"
+  },
+  "gpio_route_eco": {
+    "scope": "candidate only; original branch remains at 1 DRC; native downstream workflow queued",
+    "baseline_original_lef_drc": {
+      "path": "build/ecc/diagnostics/gpio-original-lef-drc/result.json",
+      "sha256": "a12c7a2ab07189a187014393182dba8931f022869298d7c1a5fa9f67b8f1b21f"
+    },
+    "candidate": {
+      "path": "build/ecc/diagnostics/gpio-macro-escape-50nm/candidate.json",
+      "sha256": "e612324a1a0a406f700c14af7e09d8650693cf45a65a5cc508bdb693ef060655"
+    },
+    "candidate_original_lef_drc": {
+      "path": "build/ecc/diagnostics/gpio-macro-escape-50nm/original-lef-drc/result.json",
+      "sha256": "ad334026dfc56812aa380c80f1fae68fc75e90c6d1c083bd6010d6ad0a6cef4e"
+    },
+    "candidate_drc_count": 0,
+    "endpoint_guard_negative_control": {
+      "path": "build/ecc/diagnostics/gpio-eco-negative-control/result.json",
+      "sha256": "e6cd8c6b1aa1ea6f5a2f5d8114abcd2f329c9d78923f0400090a5707f321a323"
+    },
+    "next_workspace": "gpio/core-aligned-pg-m4-100/macro-escape-50nm",
+    "required_remaining": [
+      "LVS",
+      "postroute LEC",
+      "RCX",
+      "17-corner STA",
+      "antenna",
+      "signoff inspection"
+    ],
+    "prior_trials": {
+      "25nm_shift_drc": 1,
+      "200nm_shift_drc": 181
+    }
+  },
+  "bonding_physical_models": {
+    "scope": "19 zero-pin bonding PAD overlays; geometry audit only for contacts; not package or ESD acceptance",
+    "adapter": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/experiments/bonded-physical-models/adapter.json",
+      "sha256": "ddea760f308656bfad28c4b6a435e33a5bd5a2c73c2353ad77afe7b9f5931300"
+    },
+    "drc_count": 2,
+    "drc_evidence": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/bonded-physical-models/15_drc_ecc/feature/drc.step.json",
+      "sha256": "003189151b264f12172068ad4dd9d730e9469eede61be07b9455bd9b6883a66a"
+    },
+    "lvs_count": 0,
+    "lvs_evidence": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/bonded-physical-models/14_lvs_ecc/report/lvs.rpt",
+      "sha256": "d2e9f02b2d0511732712b548bb8acc7875c1e3c5d254a69a5cb076f88ad06578"
+    },
+    "postroute_lec": "PASS",
+    "lec_checklist": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/bonded-physical-models/17_post_route_lec_kepler_formal/checklist.json",
+      "sha256": "60df063ad499031955afd2c89cd48a9768662f5f9f8a527dd025b650e4cf6c28"
+    },
+    "sta_gates": [
+      {
+        "id": "qor.sta.setup_closed",
+        "title": "STA setup closure",
+        "state": "pass",
+        "blocking": true,
+        "metrics": [
+          {
+            "id": "sta_setup_wns",
+            "actual": 8.196,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cworst/qor_summary.json",
+              "selector": "/summary/setup/wns"
+            }
+          },
+          {
+            "id": "sta_setup_tns",
+            "actual": 0,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cbest/qor_summary.json",
+              "selector": "/summary/setup/tns"
+            }
+          },
+          {
+            "id": "sta_setup_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/setup/violation_count"
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/Cworst/qor_summary.json",
+            "selector": "/summary/setup/wns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/Cbest/qor_summary.json",
+            "selector": "/summary/setup/tns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/setup/violation_count"
+          }
+        ]
+      },
+      {
+        "id": "qor.sta.hold_closed",
+        "title": "STA hold closure",
+        "state": "pass",
+        "blocking": true,
+        "metrics": [
+          {
+            "id": "sta_hold_wns",
+            "actual": 0.194,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MIN_m40/Cbest/qor_summary.json",
+              "selector": "/summary/hold/wns"
+            }
+          },
+          {
+            "id": "sta_hold_tns",
+            "actual": 0,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cbest/qor_summary.json",
+              "selector": "/summary/hold/tns"
+            }
+          },
+          {
+            "id": "sta_hold_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/hold/violation_count"
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "feature",
+            "path": "feature/MIN_m40/Cbest/qor_summary.json",
+            "selector": "/summary/hold/wns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/Cbest/qor_summary.json",
+            "selector": "/summary/hold/tns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/hold/violation_count"
+          }
+        ]
+      },
+      {
+        "id": "qor.sta.drv_clean",
+        "title": "STA max transition / capacitance / fanout",
+        "state": "pass",
+        "blocking": false,
+        "metrics": [
+          {
+            "id": "sta_max_transition_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_transition_violation_count"
+            }
+          },
+          {
+            "id": "sta_max_capacitance_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_capacitance_violation_count"
+            }
+          },
+          {
+            "id": "sta_max_fanout_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_fanout_violation_count"
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/drv/max_transition_violation_count"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/drv/max_capacitance_violation_count"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/drv/max_fanout_violation_count"
+          }
+        ]
+      }
+    ],
+    "sta_evidence": {
+      "path": "build/ecc/diagnostics/cdg-related-clock/bonded-physical-models/19_sta_ecc/feature/sta.step.json",
+      "sha256": "1bf26913cc61794a721c188ace023494cdf038918b18dc7bbde8f723bf6bb3c7"
+    }
+  },
+  "blocked_lower_pg_candidate": {
+    "scope": "new view under evaluation; no acceptance claim",
+    "audit": {
+      "path": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.audit.json",
+      "sha256": "39b9d51688511aff48eae409e1bf8e97fc0edb3bf90a24c8da5129515c20f958"
+    },
+    "reason": "Timer original-LEF recheck exposes two MET3 PG spacing violations hidden by access-only view",
+    "diagnostic_case": "sram-pg-m4-blocked-aligned",
+    "soc_candidate": "timer/core-pg-blocked-noicg-100"
   }
 }

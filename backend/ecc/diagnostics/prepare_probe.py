@@ -35,7 +35,10 @@ def main():
         original = [Path(f) for f in config['pdk']['overrides']['lefs'] if f.endswith('_ports.lef')]
         if len(original) != 1 or sha(original[0]) != adapter['original_lef_sha256']:
             raise ValueError('PG adapter does not match original macro LEF')
-        if sha(derived) != adapter['derived_lef_sha256'] or not adapter['non_pg_content_identical']:
+        preserved = adapter['non_pg_content_identical'] or (
+            adapter.get('signal_pins_and_original_obstructions_identical') and
+            adapter.get('removed_pg_metal_preserved_as_obstructions'))
+        if sha(derived) != adapter['derived_lef_sha256'] or not preserved:
             raise ValueError('PG adapter audit mismatch')
         config['pdk']['overrides']['lefs'] = [str(derived) if f == str(original[0]) else f
                                               for f in config['pdk']['overrides']['lefs']]

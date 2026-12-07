@@ -77,7 +77,9 @@ run 保存命令、退出状态、资源用量，随后调用 ECC 原生 report/
 
 SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部 32 个宏位置，
 并通过 `--pg-access-lef` 指定经 GDS 覆盖检查的保守 M4 电源接入视图。原厂宏文件保持
-不变，适配视图仅减少 PG 接入层，不删除阻挡。单宏正反对照及原厂 LEF 独立复查见
+不变，适配视图减少 PG 接入层，不删除原有阻挡；`restrict_pg_access.py` 的
+`--block-removed-metal` 还将被移除的低层 PG 金属保留为额外阻挡，避免信号线
+忽略真实金属。最终原厂 LEF 复查仍为必要条件。单宏正反对照及原厂 LEF 独立复查见
 [宏接入验证](reports/macro_access_validation.json)；这些诊断不能代替分支整机评估。
 
 `--io-core-pdn` 可冻结独立 JSON 中的 IO-to-core 连接策略、电源网格和层间连接，

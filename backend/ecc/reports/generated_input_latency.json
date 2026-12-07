@@ -125,5 +125,9 @@
       "path": "build/ecc/diagnostics/generated-input-driver-reference/result.json",
       "sha256": "9698b9038cc24403a09e5ff7e9c5598960c23bb3543e91920490547774ee11f6"
     }
+  },
+  "current_reproducer_execution": {
+    "path": "build/ecc/diagnostics/generated-input-recorded-propagation/result.json",
+    "sha256": "113996cf67a8d0c25a3feab4e34816c56d14ed75fd152f6359a14b2df86d0460"
   }
 }

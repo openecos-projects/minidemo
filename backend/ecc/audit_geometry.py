@@ -87,9 +87,14 @@ def main():
     p.add_argument("project", type=Path)
     p.add_argument("def_file", type=Path)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--workspace", help="Use the actual workspace LEFs, including a frozen access adapter")
     args = p.parse_args()
     inputs = json.loads((args.project / "inputs.json").read_text())
-    lefs = [Path(path) for path in inputs["view_sha256"] if path.endswith(".lef")]
+    if args.workspace:
+        config = json.loads((args.project / args.workspace / 'config/db_ecc.json').read_text())
+        lefs = [Path(v) for v in [config['INPUT']['tech_lef_path'], *config['INPUT']['lef_paths']]]
+    else:
+        lefs = [Path(path) for path in inputs["view_sha256"] if path.endswith(".lef")]
     for lef in lefs:
         if sha(lef) != inputs["view_sha256"][str(lef)]:
             raise ValueError(f"LEF changed: {lef}")
