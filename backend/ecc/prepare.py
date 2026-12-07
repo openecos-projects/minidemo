@@ -62,6 +62,39 @@ def filelist(source, path, evidence, stack=()):
     return result
 
 
+def timing_fields(sdc, frequency):
+    """Preserve commands in ECC's required five-field input, without weakening exceptions.
+
+    ECC adds its own automatic constraints around these groups. The generated
+    script must therefore be audited; this conversion alone is not acceptance.
+    """
+    primary, generated, remaining = [], [], []
+    pending = ""
+    for line in sdc.splitlines():
+        pending += line + "\n"
+        if line.rstrip().endswith("\\"):
+            continue
+        command = pending.strip()
+        if command.startswith("create_clock "):
+            if "-name SYS -period $SYS_PERIOD_NS" not in command:
+                raise ValueError("unreviewed primary clock form")
+            primary.append(command.replace("$SYS_PERIOD_NS", f"{1000 / frequency:.12g}"))
+        elif command.startswith("create_generated_clock "):
+            generated.append(command)
+        elif command.startswith("set_propagated_clock "):
+            pass  # ECC selects ideal or propagated clocks according to physical stage.
+        else:
+            remaining.append(pending.rstrip())
+        pending = ""
+    if pending or len(primary) != 1 or len(generated) != 1:
+        raise ValueError("unexpected clock count or unterminated continuation")
+    body = "\n".join(remaining)
+    divider = body.index("# Timing exception")
+    return {"primary_clocks": "\n".join(primary), "generated_clocks": "\n".join(generated),
+            "clock_groups": "", "io_constraints": body[:divider],
+            "timing_exceptions": body[divider:]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("branch")
@@ -127,14 +160,18 @@ def main():
     sdc = f"# Source-bound ECC constraints; {actual_sha}\nset SYS_PERIOD_NS {1000 / args.frequency:.12g}\n"
     sdc += sdc_source.read_text()
     (project / "constraints.sdc").write_text(sdc)
+    timing = timing_fields(sdc, args.frequency)
+    (project / "timing_inputs.toml").write_text(
+        "# ECC five-field input; source commands retained, generated additions require audit.\n" +
+        "\n\n".join(k + " = " + value(v) for k, v in timing.items()) + "\n")
     signoff = {c[0]: (["TYPICAL"] if c[0] == "TYP" else ["Cbest", "Cworst", "RCbest", "RCworst"])
                for c in corners}
     sections = {
         "design": {"name": f"minidemo_{args.branch}", "top": "rv32_soc", "rtl": ["sources.f"],
-                   "clock_port": "clk", "frequency_mhz": args.frequency},
+                   "clock_port": "clk", "frequency_mhz": args.frequency, "sdc": "timing_inputs.toml"},
         "pdk": {"name": "ics55", "root": str(pdk)},
         "pdk.overrides": {"lefs": list(map(str, lefs)), "libs": liberties[0]["path"],
-                          "gds": list(map(str, gds)), "sdc": str(project / "constraints.sdc")},
+                          "gds": list(map(str, gds))},
         "flow": {"preset": "rtl2gds", "skip_steps": [], "lec_engine": "kepler_formal"},
         "params.floorplan": {"core_util": args.utilization, "core_margin": [20.0, 20.0]},
         "params.step.placement.place": {"target_density": args.density,
@@ -149,8 +186,9 @@ def main():
               "source_files": evidence, "pdk": campaign["pdk"], "view_sha256": view_hashes,
               "parameters": vars(args) | {"pdk": str(pdk), "source": str(source)},
               "design_boundary": "internal_soc_not_full_chip", "macro_count_expected": 32,
-              "constraint_method": "pdk.overrides.sdc preserves complete source SDC; audit native support",
+              "constraint_method": "five-field input; preserves source commands but generated ECC additions require audit",
               "config_sha256": sha256(project / "ecc.toml"),
+              "timing_input_sha256": sha256(project / "timing_inputs.toml"),
               "constraint_sha256": sha256(project / "constraints.sdc")}
     (project / "inputs.json").write_text(json.dumps(record, indent=2) + "\n")
     print(project)

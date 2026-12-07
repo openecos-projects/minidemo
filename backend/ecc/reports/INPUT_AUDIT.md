@@ -7,7 +7,7 @@
 - PDK main：`daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e`，标识 `ics55-v2`。
 - PDK 大文件：Makefile 固定 `v2-2026.10.28`，通过仓库提供的 archive/file SHA256 验证。
 - 安装器仓库：`b37696e7895a487b1cea3f8c8be35415fa24bbcb`。
-- 安装通道：`v0.1.0-nightly.20261207`，安装与校验正在执行。
+- 安装通道：`v0.1.0-nightly.20261207`，安装完成；构建提交与各组件版本见 `../toolchain.lock.json`。
 - 分支原始 SHA 以 `../campaign.json` 为准；评估过程中不移动这些快照。
 
 ## 已确认的输入差异
@@ -35,6 +35,7 @@ WDG 原始源 `2de554b` 的旧流程产物位于 `build/physical/wdg_detail_chec
 工具安装、PDK 资产校验、宏视图一致性、完整约束接入、ECC 签核检查覆盖均待执行。
 
 当前源码的 v2 默认 STA signoff 仅 TYP/MIN；本项目显式配置五 PVT 角、17 组 PVT/RC 组合，
-并为每角加载相应 SRAM 模型。完整 SDC 通过 `pdk.overrides.sdc` 接入；其原生命令支持和
-实际约束覆盖尚须运行验证。原始分支已分别建立不可移动的 detached worktree。
+并为每角加载相应 SRAM 模型。首个尝试证实完整 SDC 即使通过 `pdk.overrides.sdc` 指定也被工作区创建拒绝。
+后续尝试按五字段格式保留原始命令；ECC 自动追加的虚拟时钟、IO 预算、multicycle、
+slew/fanout 和 OCV 仍需逐项审核，不把生成脚本当作源约束等价的证明。原始分支已分别建立不可移动的 detached worktree。
 目前没有任何分支的 ECC DRC clean 或 signoff 通过结论。
