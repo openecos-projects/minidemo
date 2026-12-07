@@ -123,6 +123,16 @@ GPIO/I2C 动态方向检查；实测仍在相同 PAD→C 边失败。固定版�
 IE/OE case analysis 解除阻塞。公开 CTS 参数没有更换该分析后端的选项。
 不能以删除 SPI 时钟或屏蔽整个 IO 时序作为修复。
 
+单寄存器 `cdg-related-clock` 诊断在 C 直接悬空时通过 CTS；与 SoC 综合网表
+对照发现，原通用 `tc_io_tri_pad` 包装在输出模式留下无负载的 `p2c` 网络，使
+关闭的 C 端仍作为一个图节点存在。现有 `tc_io_out_pad` 已增加 CDG 固定输出实现，
+五个输出实例改用该包装，C 在单元边界直接悬空；IE=0、OE=1、CMOS、8mA、
+pull-off 保持原设置，GPIO/I2C 接收器不受影响。
+该修正先落在 master，再传播至全部增量分支并核对祖先关系。七分支均通过两种模型
+各 512 次四态检查、两项负向控制、原 CDG 回归及完整芯片程序回归，见
+[fixed_output_validation.json](fixed_output_validation.json)。整芯片物理效果仍在验证；
+保留 C 无负载网络的最小负向诊断为 `cdg-clock-dangling`。
+
 ## F09：单宏案例的 PDN 过孔侵入 SRAM cut 阻挡
 
 `sram-clock-m45/aligned-macro` 通过布线、连通 LVS、布线后等价检查及 17 组

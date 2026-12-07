@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "scope": "fixed-output CDG connection cleanup; GPIO and I2C receivers stay enabled",
+  "checks": [
+    {
+      "branch": "base",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=2534588 flash_words=11712 commands=3546 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1101427",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/base",
+        "result_sha256": "68f4f48adc7009f34552df8f9fecf7843b097c3d6dbda94a035b2d4e1cab105f",
+        "chip_log_sha256": "d32b8ce5a12e4b9570a6803ea47ba199c5808158399ff02e7c68329593fccb10",
+        "fixed_output_results_sha256": "64e32d3270e3cef0d21271c61bc90515fe6003ce56a4056e98c473d57e04a2a8"
+      }
+    },
+    {
+      "branch": "i2c",
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=3107758 flash_words=12497 commands=3881 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1183629",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/i2c",
+        "result_sha256": "5f1a527d3132c1aaca4c30713a1d68a9c606ecd8eee95bba908db4d8635336c3",
+        "chip_log_sha256": "3f8e73985eed603655df9134e8cb2e9f23ae338f9e0a66a372660c2a6e23d583",
+        "fixed_output_results_sha256": "5889af0f460cf747f552bd1c9c8a6d8a1f22d7eb9f71c6d205b1f2eedd4dfd95"
+      }
+    },
+    {
+      "branch": "plic",
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=3113684 flash_words=12553 commands=3905 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1189501",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/plic",
+        "result_sha256": "083d2df4700a6d8b817303c98f2ce04deba0968233e731fdc626ad9b6447934d",
+        "chip_log_sha256": "9600af72c69d5995e2728c379c955b1b3def0718a3992e6a3d688dec90ca8816",
+        "fixed_output_results_sha256": "148aa2e0a9df73368ef22baeff0dda1ea520acdb546732b3673c3eef6403d603"
+      }
+    },
+    {
+      "branch": "gpio",
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=3515216 flash_words=13583 commands=4345 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1297381",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/gpio",
+        "result_sha256": "328ce58750261ee8da9a1c86b553e19edcd97d7847160950a156a04176cd38bd",
+        "chip_log_sha256": "f7b439792ef548daf1a05970503be0443985cc4c5b64a00eef514b50abe21a51",
+        "fixed_output_results_sha256": "8aacce0f0c9cc0cdf404a715205a85a0afa5e27b5c5fea76df4a389b46e5ce17"
+      }
+    },
+    {
+      "branch": "timer",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=3983032 flash_words=14158 commands=4590 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1357551",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/timer",
+        "result_sha256": "b5977919ebf5dbff1b477c5ed3a00ed29a12a7926aad8fd5e7dd6a53aca4a4e2",
+        "chip_log_sha256": "13805d5aeb90d624d8a93636e8c07bab7fc4a6205716bf8151ca1f9fca75aede",
+        "fixed_output_results_sha256": "5949d8e4a0caab8a9170ea834c26d43d1fb6c42d9709ba0afe6dc88ea098cfef"
+      }
+    },
+    {
+      "branch": "pwm",
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=4428770 flash_words=14782 commands=4856 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1422859",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/pwm",
+        "result_sha256": "ce48b6bf55e8a284ee94454cc350fb539ef154d7cb6a9f582db8e27a530b555b",
+        "chip_log_sha256": "0df4d3ac39689a376363de0ac99df51fccf1c2e2ee7cf963773a6259a41eb1a3",
+        "fixed_output_results_sha256": "8f7c1d56bd345b37b74eeb3708a850c31082003da7ffaf987172e05f567266ec"
+      }
+    },
+    {
+      "branch": "wdg",
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "result": "PASS",
+      "fixed_output_inputs": {
+        "lib/tc_io.sv": "8540d90f10217a6530bf5a1c1261edddeddb6df96ee8f7a3f23d53731e0c53cc",
+        "lib/vendor/IC055L_GPIO3P3V_CDG.v": "ec1250b8323278a95270f533dd628645cf3b95b855dc1c0345ab5bd835676b6e",
+        "lib/vendor/icsIOA_N55_3P3.v": "4f42f3b9ebfe9a424b6bdb3128c28b6eed5976f27d96cbf9dd7b156941635b8f",
+        "sim/asic/cdg_functional.v": "6f102d682e88e8fb36dbc1f7fe11624a75106ff8805c25522e957987cbbc661c",
+        "sim/asic/fixed_output_check.py": "015d0f9d80dc6c78c7805a75bc49bc8b10f6b5dc792d3c93056783b89f449ff2",
+        "sim/asic/fixed_output_tb.sv": "29685bad3e4e4a1f464d621c2b260af78ee8977804a2d3611f621888128aa2f0"
+      },
+      "four_state_checks_per_positive_model": 512,
+      "positive_models": 2,
+      "negative_controls": 2,
+      "chip_test": "SOC_RV32_PASS cycles=8317956 flash_words=46465 commands=15475 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=1526115",
+      "evidence": {
+        "path": "build/ecc/io_fixed_validation/wdg",
+        "result_sha256": "525154b0a1317922ba1dc7144664af78d8eaa2e2d506d5680aa0198fd2072fab",
+        "chip_log_sha256": "2e6a93bbb269e6916b178f7541bbb8bb875cf00066e919bf3d570392e0dc0506",
+        "fixed_output_results_sha256": "24f4cd32984b1371614e1baf392b06bc97aaca4189fb9a9997019aca7a87817e"
+      }
+    }
+  ],
+  "incremental_ancestry": [
+    {
+      "parent": "master",
+      "child": "feat/i2c-integration",
+      "verified": true
+    },
+    {
+      "parent": "feat/i2c-integration",
+      "child": "feat/plic-integration",
+      "verified": true
+    },
+    {
+      "parent": "feat/plic-integration",
+      "child": "feat/gpio-integration",
+      "verified": true
+    },
+    {
+      "parent": "feat/gpio-integration",
+      "child": "feat/timer-integration",
+      "verified": true
+    },
+    {
+      "parent": "feat/timer-integration",
+      "child": "feat/pwm-integration",
+      "verified": true
+    },
+    {
+      "parent": "feat/pwm-integration",
+      "child": "feat/wdg-integration",
+      "verified": true
+    }
+  ],
+  "physical_status": "ECC chip evaluation ongoing; functional acceptance does not imply signoff"
+}

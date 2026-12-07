@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import tomllib
 
 
 def sha(p):
@@ -31,7 +32,8 @@ def main():
     matches=[v for v in lefs if v.endswith('_ports.lef')]
     if len(matches)!=1:raise ValueError('expected one macro LEF')
     lefs=[str(original) if v==matches[0] else v for v in lefs]
-    design=workspace/'13_filler_ecc/output/sram_clock_probe_filler.def.gz'
+    design_name=tomllib.loads((project/'ecc.toml').read_text())['design']['name']
+    design=workspace/'13_filler_ecc/output'/f'{design_name}_filler.def.gz'
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     tech=Path(config['INPUT']['tech_lef_path'])
     for view in [tech]+[Path(v) for v in lefs]:
