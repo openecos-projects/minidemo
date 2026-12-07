@@ -35,6 +35,15 @@ def bind_frozen_sdc(project, workspace_name, record):
         previous = json.loads(adapter_path.read_text())
         if digest(target) != previous["sdc_sha256"] or db["INPUT"]["sdc_path"] != str(target):
             raise ValueError("frozen timing workspace was modified; create a new case")
+        if previous["path"] != str(target):
+            # ECC forks rebase db paths and copy the audit record. Preserve
+            # parent evidence while recording the verified child location.
+            inherited = adapter_path.with_suffix(".inherited.json")
+            shutil.copyfile(adapter_path, inherited)
+            previous = {**previous, "forked_from_path": previous["path"], "path": str(target),
+                        "inherited_record_sha256": digest(inherited),
+                        "db_before_sha256": digest(db_path), "db_after_sha256": digest(db_path)}
+            adapter_path.write_text(json.dumps(previous, indent=2) + "\n")
         record["workspace_adapter"] = previous
         return
     if not source.is_file():
@@ -76,6 +85,12 @@ def main():
             raise ValueError(f"source changed after preparation: {relative}")
     attempts = project / "attempts"
     attempts.mkdir(exist_ok=True)
+    if not args.resume:
+        for prior in attempts.glob("*/started.json"):
+            saved = json.loads(prior.read_text())
+            if saved.get("workspace") == args.workspace:
+                print(f"Workspace already attempted: {project.name}/{args.workspace}; use --resume or fork a new experiment", flush=True)
+                return
     i = 1
     while (attempts / str(i)).exists():
         i += 1

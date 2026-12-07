@@ -47,6 +47,8 @@ ECC 自身调用的综合、实现和检查组件也必须记录版本；使用 
 安装与输入审计见 [审计记录](reports/INPUT_AUDIT.md)。
 工具问题与约束覆盖见 [工具记录](reports/TOOL_FINDINGS.md)，
 CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.json)。
+已采集阶段状态见 [运行快照](reports/CAMPAIGN_STATUS.md)，由
+`python3 backend/ecc/campaign_status.py` 刷新；快照会标注采集时间。
 
 ## 运行入口
 
@@ -62,3 +64,8 @@ prepare 使用 `campaign.json` 的不可变源快照；`--source` 可指定已�
 产物会记录实际 SHA。每次新参数使用新 case 名称，拒绝覆盖已存在的案例。
 run 保存命令、退出状态、资源用量，随后调用 ECC 原生 report/signoff inspect/export；
 最终结论必须审核证据，不能由退出码自动生成 tapeout PASS。
+
+`--frozen-sdc` 使用有记录的完整 SDC 工作区适配；该模式与五字段模板案例分开。
+已有运行使用 `--resume` 明确续跑，或通过 `fork_case.py` 从指定步骤创建参数实验，
+避免批量调度覆盖已经执行的案例。`audit_geometry.py` 与 `audit_padframe.py` 是
+补充证据审计，分别检查实例占地面积和 CDG 环的抽象连接，不替代 ECC 或 foundry 签核。

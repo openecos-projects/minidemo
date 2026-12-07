@@ -36,7 +36,9 @@ def audit(def_path, lefs):
                 masters[name].update(width=Decimal(match[1]), height=Decimal(match[2]))
             match = re.match(r"\s*CLASS\s+([^;]+);", line)
             if match:
-                masters[name]["class"] = match[1].strip()
+                # A pad PIN/PORT may later contain CLASS CORE. The macro's
+                # initial CLASS remains the component classification.
+                masters[name].setdefault("class", match[1].strip())
             if line.strip() == "END " + name:
                 name = None
     text = gzip.open(def_path, "rt").read() if def_path.suffix == ".gz" else def_path.read_text()

@@ -75,9 +75,29 @@ master 与 WDG `core-clock-input-100` 均完成 diff_sizing，CTS 构建了 SYS 
 LEF 提供 M1/M2/M3 形状。当前不能据此认定 RTL 时钟逻辑错误。
 
 WDG 已通过 ECC 原生 workspace fork 保留前序产物，在 `cts-layer23` 工作区尝试
-M2/M3 与 0.1 ns 根输入 slew。原始失败保留；fork/参数命令及哈希见
-`build/ecc/experiments/cts-layer23/`。另有完整约束下的 0.40/1-site 与
-0.32/2-site 布局利用率/密度/留白案例在运行，不能预先声称已解决。
+M2/M3 与 0.1 ns 根输入 slew；master 另试 M3/M4。两者均在 SRAM CLK 复现同类失败，
+日志确认所设 routing layer 被工具实际读取。完整约束下的 0.40/1-site 与
+0.32/2-site 布局利用率/密度/留白也复现，不能归因于模板例外或单纯布局拥挤。
+原始失败和各参数实验保留；fork 命令及哈希见相应项目 `experiments/` 和
+`build/ecc/experiments/cts-layer23/`。
+
+补充诊断 `build/ecc/diagnostics/sram-clock-m45/manual-macro` 只有一个同款 SRAM、
+74 个 RTL 寄存器和一个 SYS 时钟，无 SPI、无 generated clock、无 false/multicycle
+例外。指定宏位置后，它仍在 `memory/CLK` 重现同类 CTS 错误。默认自动宏放置还曾因
+0.009 > 0.008 overflow 门限未收敛；该失败与后续手动放置结果分别保留。
+这说明当前阻塞无需达到整机规模就会发生。宏 R90 方向仍在探索。
+
+## F08：CDG 时钟输出 pad 的关闭回读弧进入 FastSTA 混合域分析
+
+WDG `chip-cdg-100` 完成 diff_sizing，但 CTS 初始化报
+`logic_ordering_stalled_on_mixed_domain_edges`，边为
+`u_spi_sck_pad.u_PDBSDU/PAD -> u_spi_sck_pad.u_PDBSDU/C`。
+真实映射网表的 IE 接 TIELO，且 Liberty 的 C 函数为 `PAD&IE`。
+从网表追溯验证了 9 个固定方向 pad 共 18 个 IE/OE 引脚的 tie 值。
+
+`chip-static-modes-100` 只显式声明这些 RTL 固定模式，保留所有有效数据弧和
+GPIO/I2C 动态方向检查；正在验证能否消除此阻塞。不能以删除 SPI 时钟或屏蔽整个
+IO 时序作为修复。
 
 ## 约束适配后的独立案例
 
