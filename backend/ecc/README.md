@@ -84,3 +84,8 @@ SRAM 接入实验使用 `--macro-placements` 指定经 CLK 轨道对齐的全部
 用于记录供电参数实验；必须启用连接并对未连接端口报错。配置通过输入检查不表示
 物理连接合格，仍须通过后续 PDN 连通检查、LVS 和 DRC。当前供电参数探索见
 [工具记录](reports/TOOL_FINDINGS.md)。
+
+已取得的微型 IO 环及完整内部 I2C SoC 的 DRC/LVS 证据见
+[物理检查记录](reports/physical_validation.json)。它们的设计边界和剩余检查明确分开，
+不代表其他分支通过。生成时钟的跨工具诊断单独放在 `build/ecc/diagnostics/`，
+只用于定位 ECC 时序语义，不替代 ECC 分支验收。

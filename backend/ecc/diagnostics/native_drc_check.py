@@ -23,6 +23,7 @@ def main():
     p.add_argument('--original-macro-lef',type=Path,required=True)
     p.add_argument('--tool-internal',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--def-file',type=Path,help='Explicit isolated layout candidate; original workflow is unchanged')
     args=p.parse_args(); project=args.project.resolve(); workspace=project/args.workspace
     inputs=json.loads((project/'inputs.json').read_text())
     original=args.original_macro_lef.resolve()
@@ -33,7 +34,7 @@ def main():
     if len(matches)!=1:raise ValueError('expected one macro LEF')
     lefs=[str(original) if v==matches[0] else v for v in lefs]
     design_name=tomllib.loads((project/'ecc.toml').read_text())['design']['name']
-    design=workspace/'13_filler_ecc/output'/f'{design_name}_filler.def.gz'
+    design=args.def_file.resolve() if args.def_file else workspace/'13_filler_ecc/output'/f'{design_name}_filler.def.gz'
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     tech=Path(config['INPUT']['tech_lef_path'])
     for view in [tech]+[Path(v) for v in lefs]:

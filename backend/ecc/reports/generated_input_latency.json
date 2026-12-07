@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "scope": "controlled STA differential diagnostic; not complete SoC timing acceptance",
+  "toolchain_lock": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "reproducer": "backend/ecc/diagnostics/check_generated_input_latency.py",
+  "cases": [
+    {
+      "case": "ideal",
+      "inputs": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/result.json",
+        "sha256": "12f78b673916f907823ff7c1abdac6a077adfc163c6d1eb0ed7e96bb18d2f4c6"
+      },
+      "sdc": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/ideal/constraints.sdc",
+        "sha256": "aa56d5fc06f5c5ed011d18e30204e750ec57609c9d07af6efd2246ba31348ca3"
+      },
+      "native_log": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/ideal/ecc.log",
+        "sha256": "056dd5a5d40f079521d2a71de3347b654f602309dfaead864d8d604fe05db4fa"
+      },
+      "opensta_log": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/ideal/opensta.log",
+        "sha256": "10da7c2f452f07adcf626dd2a3f4544937aa2f401b8cd153dec864a4f5a1b569"
+      },
+      "ecc": {
+        "report": {
+          "path": "build/ecc/diagnostics/generated-input-explicit-reference/ideal/native/timing_reporter/timing_min_in2reg.rpt",
+          "sha256": "a88baf9cbab769b837cdb2c85b42b1502a04422d6c3d065a93b7b0ca2579f385"
+        },
+        "hold_slack_ns": -0.2520448959
+      },
+      "opensta": {
+        "report": {
+          "path": "build/ecc/diagnostics/generated-input-explicit-reference/ideal/opensta.log",
+          "sha256": "10da7c2f452f07adcf626dd2a3f4544937aa2f401b8cd153dec864a4f5a1b569"
+        },
+        "hold_slack_ns": -0.252045512
+      },
+      "native_errors": []
+    },
+    {
+      "case": "propagated",
+      "inputs": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/result.json",
+        "sha256": "12f78b673916f907823ff7c1abdac6a077adfc163c6d1eb0ed7e96bb18d2f4c6"
+      },
+      "sdc": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/propagated/constraints.sdc",
+        "sha256": "c2cc5f5ef754ca0c0e6542b9a5deafc08bdd390001f960186f6ca182ea15f786"
+      },
+      "native_log": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/propagated/ecc.log",
+        "sha256": "c2ff9812da62583a9b9a25f64b17207ec300900882c953d2aa0fa64ae0f1049a"
+      },
+      "opensta_log": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/propagated/opensta.log",
+        "sha256": "5cc25a1d0c840b8966b1dd56b763b2c83914449f735e5c04296c35dbf6113f6e"
+      },
+      "ecc": {
+        "report": {
+          "path": "build/ecc/diagnostics/generated-input-explicit-reference/propagated/native/timing_reporter/timing_min_in2reg.rpt",
+          "sha256": "82aafd7a847a91042fd840226e1bf34d5e7afe3d28c3b5a61a4a951bc10e85b9"
+        },
+        "hold_slack_ns": -0.4298622041
+      },
+      "opensta": {
+        "report": {
+          "path": "build/ecc/diagnostics/generated-input-explicit-reference/propagated/opensta.log",
+          "sha256": "5cc25a1d0c840b8966b1dd56b763b2c83914449f735e5c04296c35dbf6113f6e"
+        },
+        "hold_slack_ns": 0.089478649
+      },
+      "native_errors": []
+    },
+    {
+      "case": "explicit_reference",
+      "inputs": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/result.json",
+        "sha256": "12f78b673916f907823ff7c1abdac6a077adfc163c6d1eb0ed7e96bb18d2f4c6"
+      },
+      "sdc": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/explicit_reference/constraints.sdc",
+        "sha256": "c95847ae0e8065901c1d9a4b6ac25c6d49f17d0b2ac39ba48816b7256e0c2c0a"
+      },
+      "native_log": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/explicit_reference/ecc.log",
+        "sha256": "0dab898417cd6ad794d147ff576a947366030c68f4f4d2ab67aecdefaf61f1ec"
+      },
+      "opensta_log": {
+        "path": "build/ecc/diagnostics/generated-input-explicit-reference/explicit_reference/opensta.log",
+        "sha256": "ecd4a909e30f0d4981cab3dbd284c82d3dda507ae03d78efc2f06d8e9a126b5d"
+      },
+      "opensta": {
+        "report": {
+          "path": "build/ecc/diagnostics/generated-input-explicit-reference/explicit_reference/opensta.log",
+          "sha256": "ecd4a909e30f0d4981cab3dbd284c82d3dda507ae03d78efc2f06d8e9a126b5d"
+        },
+        "hold_slack_ns": 0.089478649
+      },
+      "native_errors": [
+        "ValueError: I/O reference pin 'spi_sck' is not on the selected clock network 'SPI_SCK'"
+      ]
+    }
+  ],
+  "source_evidence": {
+    "path": "src/operation/iSTA/source/module/timing_propagator/data/StartpointInitializer.cpp",
+    "repository": "https://github.com/openecos-projects/ecc-tools",
+    "commit": "b45271fbea77976aff2313aab86bc10badae15d2",
+    "git_blob": "d132d6751f6968967f5ea162f3f7250506ad2149",
+    "local_copy": {
+      "path": "build/ecc/bootstrap/StartpointInitializer.cpp",
+      "sha256": "01a63237b526d8130d3eefefb350ebda8b6136bdfc482f1d2a4ffef3b0163166"
+    }
+  },
+  "verdict": "TOOL_LIMITATION: propagated generated-clock reference delay omitted from input timing; explicit reference rejected; no accepted workaround",
+  "additional_control": {
+    "case": "generated-input-driver-reference",
+    "result": "Both engines failed to report a usable input timing path; not an accepted constraint adaptation",
+    "native_error": "I/O reference pin sck_buffer:Y is not on the selected clock network SPI_SCK",
+    "opensta_result": "No paths found.",
+    "evidence": {
+      "path": "build/ecc/diagnostics/generated-input-driver-reference/result.json",
+      "sha256": "9698b9038cc24403a09e5ff7e9c5598960c23bb3543e91920490547774ee11f6"
+    }
+  }
+}

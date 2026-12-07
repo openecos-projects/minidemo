@@ -1,0 +1,734 @@
+{
+  "schema": 1,
+  "toolchain_lock": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "cases": [
+    {
+      "case": "cdg-related-clock/io-core-m2-narrow",
+      "scope": "three signal IO cells plus power/corner/filler ring; no bonding PAD overlays; not a SoC branch",
+      "inputs": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/inputs.json",
+        "sha256": "5b6adce2a8a0b6a88e3110ab89456b7de62e2ce8df493af83e05b20c9b3929a4"
+      },
+      "pdn_parameters": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/config/floorplan_ecc.json",
+        "sha256": "77a0f39fa21c50ba89dbed249fe9ef62ffce1a85ec595c8545757e999a00150d"
+      },
+      "drc": {
+        "number": 0,
+        "distribution": {}
+      },
+      "drc_evidence": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/15_drc_ecc/feature/drc.step.json",
+        "sha256": "c51d269af77126c89f53f801db84d262a1118d3be3bbc78aa6531cc346c241e9"
+      },
+      "lvs_evidence": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/14_lvs_ecc/report/lvs.rpt",
+        "sha256": "e044c7bb35b454fd24b60ffd433010cb87212a30506ce52c609c3758a10c8a94"
+      },
+      "lvs_count": 0,
+      "lec_checklist": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/17_post_route_lec_kepler_formal/checklist.json",
+        "sha256": "f8ce08cb745006d03308c9c1e690515c7b6cbb7ce7d6902bcd292f56762a7a3b"
+      },
+      "sta_evidence": {
+        "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/19_sta_ecc/feature/sta.step.json",
+        "sha256": "00b2cf535b52edd1f5a32556f023d866033478fc1f56049863b4fc67ca912ce3"
+      },
+      "sta_gates": [
+        {
+          "id": "qor.sta.setup_closed",
+          "title": "STA setup closure",
+          "state": "pass",
+          "blocking": true,
+          "metrics": [
+            {
+              "id": "sta_setup_wns",
+              "actual": 8.254,
+              "operator": ">=",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/MAX_125/Cworst/qor_summary.json",
+                "selector": "/summary/setup/wns"
+              }
+            },
+            {
+              "id": "sta_setup_tns",
+              "actual": 0,
+              "operator": ">=",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/MAX_125/Cbest/qor_summary.json",
+                "selector": "/summary/setup/tns"
+              }
+            },
+            {
+              "id": "sta_setup_violation_count",
+              "actual": 0,
+              "operator": "==",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/sta.step.json",
+                "selector": "/sta/signoff_metrics/setup/violation_count"
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cworst/qor_summary.json",
+              "selector": "/summary/setup/wns"
+            },
+            {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cbest/qor_summary.json",
+              "selector": "/summary/setup/tns"
+            },
+            {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/setup/violation_count"
+            }
+          ]
+        },
+        {
+          "id": "qor.sta.hold_closed",
+          "title": "STA hold closure",
+          "state": "pass",
+          "blocking": true,
+          "metrics": [
+            {
+              "id": "sta_hold_wns",
+              "actual": 0.211,
+              "operator": ">=",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/MIN_m40/Cbest/qor_summary.json",
+                "selector": "/summary/hold/wns"
+              }
+            },
+            {
+              "id": "sta_hold_tns",
+              "actual": 0,
+              "operator": ">=",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/MAX_125/Cbest/qor_summary.json",
+                "selector": "/summary/hold/tns"
+              }
+            },
+            {
+              "id": "sta_hold_violation_count",
+              "actual": 0,
+              "operator": "==",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/sta.step.json",
+                "selector": "/sta/signoff_metrics/hold/violation_count"
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "feature",
+              "path": "feature/MIN_m40/Cbest/qor_summary.json",
+              "selector": "/summary/hold/wns"
+            },
+            {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cbest/qor_summary.json",
+              "selector": "/summary/hold/tns"
+            },
+            {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/hold/violation_count"
+            }
+          ]
+        },
+        {
+          "id": "qor.sta.drv_clean",
+          "title": "STA max transition / capacitance / fanout",
+          "state": "pass",
+          "blocking": false,
+          "metrics": [
+            {
+              "id": "sta_max_transition_violation_count",
+              "actual": 0,
+              "operator": "==",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/sta.step.json",
+                "selector": "/sta/signoff_metrics/drv/max_transition_violation_count"
+              }
+            },
+            {
+              "id": "sta_max_capacitance_violation_count",
+              "actual": 0,
+              "operator": "==",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/sta.step.json",
+                "selector": "/sta/signoff_metrics/drv/max_capacitance_violation_count"
+              }
+            },
+            {
+              "id": "sta_max_fanout_violation_count",
+              "actual": 0,
+              "operator": "==",
+              "expected": 0,
+              "source": {
+                "kind": "feature",
+                "path": "feature/sta.step.json",
+                "selector": "/sta/signoff_metrics/drv/max_fanout_violation_count"
+              }
+            }
+          ],
+          "evidence": [
+            {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_transition_violation_count"
+            },
+            {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_capacitance_violation_count"
+            },
+            {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_fanout_violation_count"
+            }
+          ]
+        }
+      ],
+      "physical_outputs": [
+        {
+          "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/13_filler_ecc/output/cdg_clock_probe_filler.def.gz",
+          "sha256": "5dcae808b91f60bc40949404cbadb46ecc91de9c6e1ca8fc447a7aea6dad7e72"
+        },
+        {
+          "path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/13_filler_ecc/output/cdg_clock_probe_filler.v.gz",
+          "sha256": "1a67f762d970dbf62d35301ca7a948bbaf0b007a91d2806be913d904cbeb794d"
+        }
+      ],
+      "coverage_limits": [
+        "Native tech-LEF DRC is not a foundry GDS deck",
+        "Native independent DEF/netlist LVS is not transistor GDS/CDL LVS",
+        "Real EMIR and package/bonding acceptance unavailable from published repository inputs"
+      ]
+    },
+    {
+      "case": "i2c/core-aligned-pg-m4-100/full",
+      "scope": "complete internal I2C branch SoC, 32 SRAM macros; no IO ring; STA pending at capture",
+      "inputs": {
+        "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/inputs.json",
+        "sha256": "459d29d0d618f05cf6f4292cb0d7b23385019f05b226b0f12ee33a3b152d23ef"
+      },
+      "drc": {
+        "number": 0,
+        "distribution": {}
+      },
+      "drc_evidence": {
+        "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/15_drc_ecc/feature/drc.step.json",
+        "sha256": "49763a1526313d9d441d5da317c7be79f0f18166093c3fbd43246d9ae0e3df6e"
+      },
+      "lvs_count": 0,
+      "lvs_evidence": {
+        "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/14_lvs_ecc/report/lvs.rpt",
+        "sha256": "dd7e7c9e609624721bc68e77bb2fac139d502b595ade8a5795c9b2e43b470c4a"
+      },
+      "lec_checklist": {
+        "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/17_post_route_lec_kepler_formal/checklist.json",
+        "sha256": "fd72c65461d8fa075606bfc7a509d51c807ec47d379aae004df218fa0b67d1c9"
+      },
+      "original_lef_drc_count": 0,
+      "original_lef_drc_evidence": {
+        "path": "build/ecc/diagnostics/i2c-original-lef-drc/result.json",
+        "sha256": "a89b64be82a04e5668ef0271371cf2aab1a492b7b8541ff6fb0346ff644bba6b"
+      },
+      "physical_outputs": [
+        {
+          "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/13_filler_ecc/output/minidemo_i2c_filler.def.gz",
+          "sha256": "2667544ac5ca63476aba92618b44701b8273acebfed7e44548973f6f165ab3cd"
+        },
+        {
+          "path": "build/ecc/projects/i2c/core-aligned-pg-m4-100/full/13_filler_ecc/output/minidemo_i2c_filler.v.gz",
+          "sha256": "b2e6b6c7947fd95f5006f4ebdf8c898509bdf0c3ce2a1f8e021adf2bc74921b5"
+        }
+      ]
+    }
+  ],
+  "wdg_original_pg_postroute": {
+    "scope": "complete internal WDG SoC, original macro PG access; known DRC violations; generated-input timing semantic limitation",
+    "sta_evidence": {
+      "path": "build/ecc/projects/wdg/core-contract-100/clk-track-aligned/19_sta_ecc/feature/sta.step.json",
+      "sha256": "34055b21c7fbc7d76b2c991ef4fdbb33cb67b2227e7cf274ee29a5cf228d6904"
+    },
+    "sta": {
+      "corner_count": 17,
+      "expected_corner_count": 17,
+      "missing_corner_count": 0,
+      "setup_violation_count": 0,
+      "hold_violation_count": 25,
+      "sta_max_transition_violation_count": 208,
+      "sta_max_capacitance_violation_count": 27,
+      "sta_max_fanout_violation_count": 0,
+      "loaded_corners": [
+        "MAX_125/Cbest",
+        "MAX_125/Cworst",
+        "MAX_125/RCbest",
+        "MAX_125/RCworst",
+        "MIN_m40/Cbest",
+        "MIN_m40/Cworst",
+        "MIN_m40/RCbest",
+        "MIN_m40/RCworst",
+        "ML_125/Cbest",
+        "ML_125/Cworst",
+        "ML_125/RCbest",
+        "ML_125/RCworst",
+        "TYP_25/TYPICAL",
+        "WCL_m40/Cbest",
+        "WCL_m40/Cworst",
+        "WCL_m40/RCbest",
+        "WCL_m40/RCworst"
+      ],
+      "missing_corners": [],
+      "signoff_metrics": {
+        "schema_version": 1,
+        "coverage": {
+          "status": "pass",
+          "expected_count": 17,
+          "available_count": 17,
+          "missing_count": 0,
+          "unparseable_count": 0,
+          "missing_corners": [],
+          "unparseable_corners": []
+        },
+        "corners": [
+          {
+            "sta_corner": "MAX_125/Cbest",
+            "configured_role": "MAX",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "Cbest",
+            "label": "MAX - SS - voltage unknown - 125 C - Cbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MAX_125/Cbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "MAX_125/Cworst",
+            "configured_role": "MAX",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "Cworst",
+            "label": "MAX - SS - voltage unknown - 125 C - Cworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MAX_125/Cworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "MAX_125/RCbest",
+            "configured_role": "MAX",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "RCbest",
+            "label": "MAX - SS - voltage unknown - 125 C - RCbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MAX_125/RCbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "MAX_125/RCworst",
+            "configured_role": "MAX",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "RCworst",
+            "label": "MAX - SS - voltage unknown - 125 C - RCworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MAX_125/RCworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "WCL_m40/Cbest",
+            "configured_role": "WCL",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "Cbest",
+            "label": "WCL - SS - voltage unknown - -40 C - Cbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/WCL_m40/Cbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "WCL_m40/Cworst",
+            "configured_role": "WCL",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "Cworst",
+            "label": "WCL - SS - voltage unknown - -40 C - Cworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/WCL_m40/Cworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "WCL_m40/RCbest",
+            "configured_role": "WCL",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "RCbest",
+            "label": "WCL - SS - voltage unknown - -40 C - RCbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/WCL_m40/RCbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "WCL_m40/RCworst",
+            "configured_role": "WCL",
+            "process_corner": "SS",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "RCworst",
+            "label": "WCL - SS - voltage unknown - -40 C - RCworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/WCL_m40/RCworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "TYP_25/TYPICAL",
+            "configured_role": "TYP",
+            "process_corner": "TT",
+            "voltage_v": null,
+            "temperature_c": 25,
+            "rc_corner": "TYPICAL",
+            "label": "TYP - TT - voltage unknown - 25 C - TYPICAL",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/TYP_25/TYPICAL/qor_summary.json"
+          },
+          {
+            "sta_corner": "MIN_m40/Cbest",
+            "configured_role": "MIN",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "Cbest",
+            "label": "MIN - FF - voltage unknown - -40 C - Cbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MIN_m40/Cbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "MIN_m40/Cworst",
+            "configured_role": "MIN",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "Cworst",
+            "label": "MIN - FF - voltage unknown - -40 C - Cworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MIN_m40/Cworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "MIN_m40/RCbest",
+            "configured_role": "MIN",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "RCbest",
+            "label": "MIN - FF - voltage unknown - -40 C - RCbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MIN_m40/RCbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "MIN_m40/RCworst",
+            "configured_role": "MIN",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": -40,
+            "rc_corner": "RCworst",
+            "label": "MIN - FF - voltage unknown - -40 C - RCworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/MIN_m40/RCworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "ML_125/Cbest",
+            "configured_role": "ML",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "Cbest",
+            "label": "ML - FF - voltage unknown - 125 C - Cbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/ML_125/Cbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "ML_125/Cworst",
+            "configured_role": "ML",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "Cworst",
+            "label": "ML - FF - voltage unknown - 125 C - Cworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/ML_125/Cworst/qor_summary.json"
+          },
+          {
+            "sta_corner": "ML_125/RCbest",
+            "configured_role": "ML",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "RCbest",
+            "label": "ML - FF - voltage unknown - 125 C - RCbest",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/ML_125/RCbest/qor_summary.json"
+          },
+          {
+            "sta_corner": "ML_125/RCworst",
+            "configured_role": "ML",
+            "process_corner": "FF",
+            "voltage_v": null,
+            "temperature_c": 125,
+            "rc_corner": "RCworst",
+            "label": "ML - FF - voltage unknown - 125 C - RCworst",
+            "availability": "available",
+            "reason": null,
+            "summary_file": "feature/ML_125/RCworst/qor_summary.json"
+          }
+        ],
+        "setup": {
+          "status": "pass",
+          "worst_wns_ns": 0.506,
+          "worst_wns_corner": "MAX_125/Cworst",
+          "worst_tns_ns": 0.0,
+          "worst_tns_corner": "MAX_125/Cbest",
+          "violation_count": 0
+        },
+        "hold": {
+          "status": "blocked",
+          "worst_wns_ns": -0.602,
+          "worst_wns_corner": "MAX_125/RCworst",
+          "worst_tns_ns": -0.6,
+          "worst_tns_corner": "MAX_125/Cbest",
+          "violation_count": 25
+        },
+        "frequency": {
+          "status": "pass",
+          "minimum_mhz": 105,
+          "corner": "MAX_125/Cworst"
+        },
+        "drv": {
+          "status": "blocked",
+          "max_transition_violation_count": 208,
+          "max_capacitance_violation_count": 27,
+          "max_fanout_violation_count": 0
+        }
+      }
+    },
+    "sta_gates": [
+      {
+        "id": "qor.sta.setup_closed",
+        "title": "STA setup closure",
+        "state": "pass",
+        "blocking": true,
+        "metrics": [
+          {
+            "id": "sta_setup_wns",
+            "actual": 0.506,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cworst/qor_summary.json",
+              "selector": "/summary/setup/wns"
+            }
+          },
+          {
+            "id": "sta_setup_tns",
+            "actual": 0,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cbest/qor_summary.json",
+              "selector": "/summary/setup/tns"
+            }
+          },
+          {
+            "id": "sta_setup_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/setup/violation_count"
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/Cworst/qor_summary.json",
+            "selector": "/summary/setup/wns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/Cbest/qor_summary.json",
+            "selector": "/summary/setup/tns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/setup/violation_count"
+          }
+        ]
+      },
+      {
+        "id": "qor.sta.hold_closed",
+        "title": "STA hold closure",
+        "state": "failed",
+        "blocking": true,
+        "metrics": [
+          {
+            "id": "sta_hold_wns",
+            "actual": -0.602,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/RCworst/qor_summary.json",
+              "selector": "/summary/hold/wns"
+            }
+          },
+          {
+            "id": "sta_hold_tns",
+            "actual": -0.6,
+            "operator": ">=",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/MAX_125/Cbest/qor_summary.json",
+              "selector": "/summary/hold/tns"
+            }
+          },
+          {
+            "id": "sta_hold_violation_count",
+            "actual": 25,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/hold/violation_count"
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/RCworst/qor_summary.json",
+            "selector": "/summary/hold/wns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/MAX_125/Cbest/qor_summary.json",
+            "selector": "/summary/hold/tns"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/hold/violation_count"
+          }
+        ]
+      },
+      {
+        "id": "qor.sta.drv_clean",
+        "title": "STA max transition / capacitance / fanout",
+        "state": "failed",
+        "blocking": false,
+        "metrics": [
+          {
+            "id": "sta_max_transition_violation_count",
+            "actual": 208,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_transition_violation_count"
+            }
+          },
+          {
+            "id": "sta_max_capacitance_violation_count",
+            "actual": 27,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_capacitance_violation_count"
+            }
+          },
+          {
+            "id": "sta_max_fanout_violation_count",
+            "actual": 0,
+            "operator": "==",
+            "expected": 0,
+            "source": {
+              "kind": "feature",
+              "path": "feature/sta.step.json",
+              "selector": "/sta/signoff_metrics/drv/max_fanout_violation_count"
+            }
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/drv/max_transition_violation_count"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/drv/max_capacitance_violation_count"
+          },
+          {
+            "kind": "feature",
+            "path": "feature/sta.step.json",
+            "selector": "/sta/signoff_metrics/drv/max_fanout_violation_count"
+          }
+        ]
+      }
+    ],
+    "drc_count": 5964,
+    "lvs_count": 0,
+    "postroute_lec": "PASS"
+  }
+}

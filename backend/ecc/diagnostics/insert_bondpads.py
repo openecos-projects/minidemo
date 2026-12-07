@@ -29,6 +29,8 @@ def main():
     parser.add_argument('--workspace', default='bonded-pad-experiment')
     parser.add_argument('--proposal', type=Path, required=True)
     parser.add_argument('--tool-internal', type=Path, required=True)
+    parser.add_argument('--model-physical-pads', action='store_true',
+                        help='Declare strictly zero-pin PAD masters for native LEC/STA input coverage')
     parser.add_argument('--ecc', type=Path, default=ROOT/'.local/ecc_campaign/bin/ecc')
     args = parser.parse_args()
     project = args.project.resolve()
@@ -108,6 +110,83 @@ def main():
     record.update(inserted_pads=proposal['count'],derived_def_sha256=sha(target/relative),
                   baseline_preserved=True,reference_netlist_changed=False,
                   downstream_checks='NOT_RUN; resume this workspace from preplace')
+    if args.model_physical_pads:
+        # These are physical geometry declarations, not characterized IO models.
+        # Refuse any master with electrical pins; never abstract a real IO cell.
+        masters = sorted({item['bond_master'] for item in proposal['placements']})
+        declarations = {}
+        for lef in config['INPUT']['lef_paths']:
+            lef_text = Path(lef).read_text()
+            for master in masters:
+                blocks = re.findall(r'(?ms)^MACRO\s+' + re.escape(master) +
+                                    r'\s*$(.*?)^END\s+' + re.escape(master) + r'\s*$', lef_text)
+                for block in blocks:
+                    if master in declarations or re.search(r'\b(?:PIN|PG_PIN)\b', block):
+                        raise ValueError('PAD model is not uniquely zero-pin: ' + master)
+                    if not re.search(r'\bCLASS\s+PAD\s*;', block):
+                        raise ValueError('not a physical PAD master: ' + master)
+                    size = re.search(r'\bSIZE\s+([\d.]+)\s+BY\s+([\d.]+)\s*;', block)
+                    if not size:
+                        raise ValueError('PAD dimensions missing: ' + master)
+                    declarations[master] = {'lef': lef, 'lef_sha256': sha(Path(lef)),
+                                            'area': float(size[1]) * float(size[2]), 'pin_count': 0}
+        if set(declarations) != set(masters):
+            raise ValueError('some physical PAD masters have no released LEF')
+        model = out / 'physical_pads.lib'
+        lines = ['/* Geometry-only, zero-port declarations; no electrical/timing characterization. */',
+                 'library (minidemo_physical_pads) {', '  delay_model : table_lookup;',
+                 '  time_unit : "1ns";', '  voltage_unit : "1V";', '  current_unit : "1mA";',
+                 '  capacitive_load_unit (1,pf);']
+        for master, info in declarations.items():
+            lines += [f'  cell ({master}) {{', f'    area : {info["area"]};',
+                      '    dont_use : true;', '    dont_touch : true;', '  }']
+        model.write_text('\n'.join(lines + ['}', '']))
+        params = target / 'home/params.toml'
+        old = params.read_text()
+        parsed = tomllib.loads(old)
+        previous_libs = parsed['params']['pdk_overrides']['libs']
+        section = '[params.pdk_overrides]'
+        prefix, body = old.split(section, 1)
+        body, count = re.subn(r'(?m)^libs\s*=\s*\[',
+                             'libs = [\n    ' + json.dumps(str(model)) + ',', body, count=1)
+        if count != 1:
+            raise ValueError('no persisted PDK libraries')
+        new = prefix + section + body
+        new, corner_count = re.subn(r'(?m)^path\s*=\s*\[',
+                                  'path = [\n    ' + json.dumps(str(model)) + ',', new)
+        verify = tomllib.loads(new)
+        if verify['params']['pdk_overrides']['libs'] != [str(model), *previous_libs]:
+            raise ValueError('unexpected PDK library adaptation')
+        verify['params']['pdk_overrides']['libs'] = previous_libs
+        old_corners = parsed['params']['config_overrides']['sta']['liberty']
+        new_corners = verify['params']['config_overrides']['sta']['liberty']
+        if corner_count != len(old_corners):
+            raise ValueError('unexpected timing-library fields')
+        for old_corner, new_corner in zip(old_corners, new_corners, strict=True):
+            if new_corner['path'] != [str(model), *old_corner['path']]:
+                raise ValueError('unexpected timing-library adaptation')
+            new_corner['path'] = old_corner['path']
+        if verify != parsed:
+            raise ValueError('unrelated parameter changed')
+        before = sha(params)
+        params.write_text(new)
+        sta = target / 'config/sta_ecc.json'
+        sta_before = sha(sta)
+        sta_config = json.loads(sta.read_text())
+        for corner in sta_config['liberty']:
+            corner['path'].append(str(model))
+        sta.write_text(json.dumps(sta_config, indent=2) + '\n')
+        # Sizer obtains max libraries from the persisted DB input and min
+        # libraries from STA corners. Both must contain physical declarations.
+        persisted_db = json.loads(config_path.read_text())
+        db_before = sha(config_path)
+        persisted_db['INPUT']['lib_path'].insert(0, str(model))
+        config_path.write_text(json.dumps(persisted_db, indent=2) + '\n')
+        record['physical_models'] = {'scope': 'Zero-pin physical masters only; no functional cells abstracted',
+            'masters': declarations, 'path': str(model), 'sha256': sha(model),
+            'params_before_sha256': before, 'params_after_sha256': sha(params),
+            'sta_before_sha256': sta_before, 'sta_after_sha256': sha(sta),
+            'db_before_sha256': db_before, 'db_after_sha256': sha(config_path)}
     (out/'adapter.json').write_text(json.dumps(record,indent=2)+'\n')
     print('Inserted physical bonding pads:',proposal['count'],'into',args.workspace)
 

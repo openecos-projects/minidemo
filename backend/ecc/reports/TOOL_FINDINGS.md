@@ -174,8 +174,19 @@ LVS 检出短路，DRC 为 4,688（4,400 条 cut spacing、286 条 metal short�
 直接组合。`io-core-m3-stack`、`io-core-m3-row-aligned` 将最低连接改为
 MET1→MET3，均有一个 IO 端口未接通；调整 offset 的 `io-core-m3-offset1095`
 接通全部 IO 端口，但原生检查拒绝 178 段未连接的 MET1 行电源轨。
-`io-core-adjacent-layers` 继续探索 MET2 竖向网格与逐层过孔连接。
-所有实验保留 `fail_on_unresolved=true`，尚无合格整芯片供电配置。
+`io-core-adjacent-layers` 增加 MET2 竖向网格并改为逐层过孔后，电源网本身
+100% 连通，但出现 6 条信号与 MET2 电源条的 metal_short。
+`io-core-m2-narrow` 将 MET2 电源条由 1.0 µm 缩至 0.3 µm，保留 18 µm pitch、
+0.5 µm offset，其余参数不变，获得 DRC=0、LVS=0、布线后等价通过，
+17 组时序角通过（最差 setup 8.254 ns、hold 0.211 ns，DRV 零违例）。
+这仅是三个信号 IO 的微型芯片诊断，尚未包含键合 PAD 叠层；不据此证明完整 SoC
+或真实 EM/IR 合格。WDG 的 `chip-pdn-m2-narrow-100` 已使用该参数开始验证。
+所有供电实验保留 `fail_on_unresolved=true`。
+
+完整 I2C 分支的内部 SoC `core-aligned-pg-m4-100/full` 也已达到原生 DRC=0、
+LVS=0、布线后等价通过；最终 DEF 使用原厂完整 SRAM LEF 独立重载，DRC 仍为 0。
+它含全部 32 个 SRAM，但没有 IO 环，多角时序尚未完成。上述两项物理证据见
+[physical_validation.json](physical_validation.json)。
 
 ## F11：时序优化产物就绪不代表 hold 闭合
 
@@ -188,13 +199,51 @@ MET1→MET3，均有一个 IO 端口未接通；调整 offset 的 `io-core-m3-of
 因此显示 ready。该案例继续布线，以最终寄生和完整多角 STA 判定是否收敛。
 
 该完整 WDG 案例已完成布线，LVS=0、布线后等价通过，DRC 为 5,964 条
-`cut_short`。它使用原始宏 PG 接入方式，与单宏已定位的问题同类；完整多角 STA
-仍在运行。使用保守 M4 PG 接入的 WDG 重跑在 CTS 中持续计算超过 1,800 s，
+`cut_short`。它使用原始宏 PG 接入方式，与单宏已定位的问题同类。完整 17 角 STA
+已经结束：setup 最差 0.506 ns、hold 最差 −0.602 ns，跨角汇总 hold 25 项、
+transition 208 项、capacitance 27 项违例；不能把阶段 Success 当作时序通过。
+MISO 的生成时钟语义问题见 F12，其他违例仍须单独检查。
+使用保守 M4 PG 接入的 WDG 重跑在 CTS 中持续计算超过 1,800 s，
 该工作进程在 1,824.8 s 被显式 SIGTERM 停止，以便分叉探索参数。
 这不是工具自发崩溃或死锁结论，原日志及终止原因单独留存在
 `core-aligned-pg-m4-100/experiments/cts-runtime-observation/`。
 `cts-m23-slew100ps` 与 `cts-m45-slew100ps` 使用相同 0.1 ns 根输入 slew，
 分别测试 M2/M3、M4/M5 时钟布线层；其他六分支原案例继续运行。
+base、I2C、GPIO 的 M4 PG 案例随后分别在 30m27s、27m03s、32m21s 完成 CTS，
+报告 skew 分别为 0.919225、0.854356、1.049453 ns，均未达到 0.08 ns 的目标。
+这说明运行时间长与质量不达标需要分别记录，不能把前者直接归为死锁。
+WDG `core-aligned-pg-m4-noicg-100` 在综合中排除自动门控单元，CTS 报告
+5,444 个 sink、435 个 buffer、skew=0.043259 ns，达到 0.08 ns 目标，
+耗时 42m15s；后续布线及完整 STA 仍在检查。组合该策略与修正供电参数的
+整芯片实验为 `chip-pdn-noicg-100`，不能把 CTS 达标提前当作布线后闭合。
+
+## F12：生成时钟输入延迟缺少物理参考延迟
+
+完整 WDG 布线后 MAX/125°C/Cbest 的 MISO hold 路径，ECC 报告 SPI_SCK
+launch network delay=0、SYS capture network delay=0.992401 ns、slack=−0.591544 ns。
+使用同一 ECC 比较网表、同一组 Liberty、同一 SPEF/SDC 的 OpenSTA 2.0.17
+独立诊断报告 SPI_SCK insertion=1.708264 ns、hold slack=1.146962 ns。
+该诊断不是旧后端结果，位于 `build/ecc/diagnostics/wdg-postroute-opensta-crosscheck/`；
+SPEF 对两个已合并 CPU error 别名存在未匹配警告，所以不能仅靠整机差异确定根因。
+
+`check_generated_input_latency.py` 进一步构建两个触发器、五个时钟/反相单元的
+相同小网表，去掉寄生命名因素，库和约束保持一致。理想时钟下两者 hold 都约为
+−0.252045 ns；传播时钟下，OpenSTA 插入延迟 0.519340 ns、hold=0.089479 ns，
+ECC 插入延迟仍为 0、hold=−0.429862 ns。二者 capture clock delay 约为
+0.218893 ns，差异集中于输入参考时钟路径。该微型证据位于
+`build/ecc/diagnostics/generated-input-latency-cell-only/`。
+
+固定 ecc-tools 的 `StartpointInitializer::getInputDelayClockTime()` 在没有
+`-reference_pin` 时只添加显式 source latency，并只对 ideal clock 添加 network
+latency，未取生成时钟的物理源路径；设置 reference pin 时则会查询传播路径。
+源码 Git blob `d132d6751f6968967f5ea162f3f7250506ad2149` 已验证。
+显式 `-reference_pin` 指向输出端口或它的驱动单元输出的两个实验都被 ECC
+拒绝为“不在指定时钟网络”，OpenSTA 的目标端口写法保持原结果。
+因此目前没有通过验证的输入适配。原始失败和小网表保留在
+`generated-input-explicit-reference/`、`generated-input-driver-reference/`。
+不改变 Flash 外部预算，不以添加人工 latency 或 false path 消除违例。
+在该问题解决前，相关 ECC 时序结果保留工具语义限制，不能作为整机 hold 签核。
+哈希绑定的诊断摘要见 [generated_input_latency.json](generated_input_latency.json)。
 
 ## 键合 PAD 输入适配实验
 
@@ -209,6 +258,16 @@ ECC `place_instance` 的 PAD 包围框重叠检查拒绝原厂 IO+PAD 叠放。�
 19 个 PAD 已插入 `bonded-native-input`，从 preplace 重跑后续流程，DRC/LVS
 检查保持开启。其源工作区 `io-core-m3-m4` 本来就有供电短路，因此该实验只能
 用于验证物理 PAD 数据交接，不能作为供电修正的合格案例。
+该实验 DRC/LVS 与原供电短路案例一致，但 LEC 无法识别
+`PAD_P55_DUP_LINE_STAG_B`：原生 LEC 的物理单元分类未覆盖这个零引脚 CLASS PAD。
+这是模型输入覆盖失败，不是功能不等价结论。
+`bonded-clean-pdn` 在已通过供电检查的微型案例上插入 19 个 PAD，并添加由原厂
+LEF 严格审计生成的零端口 Liberty 声明；有任何 PIN/PG_PIN 的单元均拒绝适配。
+声明只有面积和禁用映射属性，没有虚构电气参数，功能 IO 仍使用原厂 Liberty。
+该首个模型输入实验在 Sizer hold 阶段失败：模型仅进入 MIN 库，未进入其 max
+库，触发 `STA-1112`。`bonded-physical-models` 补齐持久化 DB、PDK 和 STA
+库列表后重新运行。物理网表、独立参考网表及 DRC/LVS 检查保持完整；没有将
+PAD 伪装成 filler，也没有删掉物理网表中的 PAD 来绕过检查。
 
 ## LVS 独立输入负向控制
 
