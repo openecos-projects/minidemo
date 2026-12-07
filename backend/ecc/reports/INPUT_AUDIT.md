@@ -1,0 +1,40 @@
+# ECC 输入审计
+
+状态：进行中。此文件不是实现通过报告。
+
+## 固定输入
+
+- PDK main：`daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e`，标识 `ics55-v2`。
+- PDK 大文件：Makefile 固定 `v2-2026.10.28`，通过仓库提供的 archive/file SHA256 验证。
+- 安装器仓库：`b37696e7895a487b1cea3f8c8be35415fa24bbcb`。
+- 安装通道：`v0.1.0-nightly.20261207`，安装与校验正在执行。
+- 分支原始 SHA 以 `../campaign.json` 为准；评估过程中不移动这些快照。
+
+## 已确认的输入差异
+
+| 项目 | 当前设计/旧流程 | PDK main / ECC 要求 | 处理 |
+|---|---|---|---|
+| 标准单元 | CX55 H7CR 7T | ICS55 v2，9T SVT/LVT/HVT | 重新综合映射，不能复用旧网表或声称同库比较 |
+| IO | N55 `P65_1233_PBMUX` | main 提供 CDG 库，无该宏 | 用户确认迁移 main 配套 CDG；先验证 IO 行为，再按所属分支传播 |
+| SRAM | 32 × 512×32，仓库内宏视图 | PDK main 没有该宏 | 显式声明附加宏，审计 LEF/GDS/Lib/CDL 和层映射 |
+| 约束 | SYS 与相关 SPI_SCK，异步同步器、multicycle、IO 预算 | ECC 文档要求 timing template 输入 | 审计实际 SDC 支持；五字段模板不能替代完整约束 |
+| 芯片边界 | 信号 IO 包装，电源/角单元等由后端补齐 | 完整芯片签核需要电源与 IO 物理闭合 | 内部 SoC 与整芯片状态分开记录 |
+
+ECC 官方工作流包含其管理的 Yosys、ECC-DreamPlace、ECC-Tools 和 KLayout。
+本任务替换的是工作流与证据链，并不声称 ECC 不依赖这些组件。
+
+## 旧流程对比保留
+
+WDG 原始源 `2de554b` 的旧流程产物位于 `build/physical/wdg_detail_checked`。
+旧结论为内部 `rv32_soc`、TT、全局布线 RC 估计，独立重新加载检查仍有 18 条 MetalSpacing，
+没有整芯片 IO/PG 签核和寄生提取；不属于已流片签核通过的基线。
+其余分支的历史数据将在逐分支审计时提取，保留原报告及条件。
+
+## 当前未闭合事项
+
+工具安装、PDK 资产校验、宏视图一致性、完整约束接入、ECC 签核检查覆盖均待执行。
+
+当前源码的 v2 默认 STA signoff 仅 TYP/MIN；本项目显式配置五 PVT 角、17 组 PVT/RC 组合，
+并为每角加载相应 SRAM 模型。完整 SDC 通过 `pdk.overrides.sdc` 接入；其原生命令支持和
+实际约束覆盖尚须运行验证。原始分支已分别建立不可移动的 detached worktree。
+目前没有任何分支的 ECC DRC clean 或 signoff 通过结论。

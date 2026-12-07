@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "campaign": "ecc-ics55-main-20261207",
+  "scope": [
+    {
+      "id": "base",
+      "branch": "master",
+      "source_sha": "32057efef01795abaed60fe6611773fb8dd4902c",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": []
+    },
+    {
+      "id": "i2c",
+      "branch": "feat/i2c-integration",
+      "source_sha": "38373e595370befd101025d2b4f3206c7098d709",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": [
+        "i2c"
+      ]
+    },
+    {
+      "id": "plic",
+      "branch": "feat/plic-integration",
+      "source_sha": "63e7ca1ec66fbd74ae088f166ee915dd8bd4cc74",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": [
+        "i2c",
+        "plic"
+      ]
+    },
+    {
+      "id": "gpio",
+      "branch": "feat/gpio-integration",
+      "source_sha": "dbdd60337bc8af0be00bbbad5b0af29370298147",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": [
+        "i2c",
+        "plic",
+        "gpio"
+      ]
+    },
+    {
+      "id": "timer",
+      "branch": "feat/timer-integration",
+      "source_sha": "cff835290dcb6309200f08b3f2a706967007d866",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": [
+        "i2c",
+        "plic",
+        "gpio",
+        "timer"
+      ]
+    },
+    {
+      "id": "pwm",
+      "branch": "feat/pwm-integration",
+      "source_sha": "3de11c7da8d9387b2b12269720a219d4b3a04e84",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": [
+        "i2c",
+        "plic",
+        "gpio",
+        "timer",
+        "pwm"
+      ]
+    },
+    {
+      "id": "wdg",
+      "branch": "feat/wdg-integration",
+      "source_sha": "2de554b28556f14a6d5c37a1de60493f265ffca3",
+      "top": "rv32_soc",
+      "chip_top": "rv32_asic_top",
+      "base_ips": [
+        "rv32imc",
+        "sram64k",
+        "uart",
+        "spi_fast",
+        "mtime"
+      ],
+      "incremental_ips": [
+        "i2c",
+        "plic",
+        "gpio",
+        "timer",
+        "pwm",
+        "wdg"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "ref": "v0.0.0-oldip",
+      "sha": "ea4f193521d5450755016abd9b77f35feb32a8a0",
+      "reason": "original simple-core UART + Flash release"
+    }
+  ],
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "installer": {
+    "repository": "https://github.com/openecos-projects/ecos-installer",
+    "sha": "b37696e7895a487b1cea3f8c8be35415fa24bbcb",
+    "download_url": "https://release.openecos.com/installers/ecc/latest/ecc-installer.sh",
+    "script_sha256": "fe869f19b53cfcee5508c45d5208c6fd3bf973eb9703a79574cd8a48e6b90315",
+    "requested_channel": "nightly",
+    "resolved_tag": "v0.1.0-nightly.20261207"
+  },
+  "legacy_workflow": "backend/physical",
+  "legacy_artifacts": "build/physical",
+  "ecc_artifacts": "build/ecc",
+  "git_policy": "local only; no push; original snapshots immutable",
+  "scope_revision": "Updated goal includes all development branches; master included."
+}

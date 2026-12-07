@@ -62,6 +62,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 | `sw/rv32/`、`sim/rv32/` | 主线固件与集成验证 |
 | `lib/`、`sim/vendor/`、`rtl/vendor/` | 原厂宏、仿真模型和来源/哈希说明 |
 | `backend/physical/` | OpenROAD 布局、CTS、布线试跑 |
+| `backend/ecc/` | ECC 独立实现、签核评估计划、锁定输入与报告 |
 | `backend/rv32/` | RV32 综合和 STA 约束 |
 | `tools/` | 固定参考工具构建、环境配置及仓库检查 |
 | `docs/` | 环境、版本、验证、交接和贡献流程 |
@@ -86,6 +87,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 - [IP 开发流程](docs/IP_WORKFLOW.md)：先独立优化验收，再接入整机。
 - [WDG 接入](docs/WDG_INTEGRATION.md)：看门狗、复位管理及重启验证。
 - [物理实现](backend/physical/README.md)：CX55 OpenROAD 试跑与交付边界。
+- [ECC 评估](backend/ecc/README.md)：ICS55 main 的七开发分支实现、参数探索与签核证据。
 - [PWM 接入](docs/PWM_INTEGRATION.md)：独立优化、引脚回环与整机验收。
 - [Timer 接入](docs/TIMER_INTEGRATION.md)：独立优化及整机验证。
 - [GPIO/PINMUX 接入](docs/GPIO_INTEGRATION.md)：软件寄存器、引脚、验证和性能。
