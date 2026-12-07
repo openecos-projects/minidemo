@@ -42,14 +42,20 @@ def main():
                 stages[stage.lower()] = dict(setup_ns=float(slacks[0]), hold_ns=float(slacks[1]))
     congestion = re.findall(r'^Total\s+\d+\s+\d+\s+[\d.]+%\s+\d+\s*/\s*\d+\s*/\s*(\d+)', log, re.M)
     overflow = int(congestion[-1]) if congestion else None
+    cts_text = log.split('CTS_TIMING\n')[-1].split('GLOBAL_TIMING\n')[0] if 'CTS_TIMING\n' in log else ''
+    cts_rules = out / 'cts_rules.rpt'
+    cts_violations = cts_rules.read_text().count('(VIOLATED)') if cts_rules.exists() else None
+    if cts_rules.exists():
+        assert cts_rules.read_text().strip() in cts_text
     global_text = log.split('GLOBAL_TIMING\n')[-1] if 'GLOBAL_TIMING\n' in log else ''
     violations = len(re.findall(r'\(VIOLATED\)', global_text))
+    timing_warnings = [line for line in global_text.splitlines() if 'WARNING STA-' in line or 'ERROR' in line]
     complete = result['status'] == 'COMPLETE' and 'PHYSICAL_GLOBAL_COMPLETE' in log
     timing_ok = 'global' in stages and all(v >= 0 for v in stages['global'].values())
-    passed = complete and overflow == 0 and timing_ok and violations == 0
+    passed = complete and overflow == 0 and timing_ok and violations == 0 and cts_violations == 0 and not timing_warnings
     report = dict(status='PASS_GLOBAL_TRIAL' if passed else 'NOT_CLOSED',
-                  flow_complete=complete, stages=stages, global_overflow=overflow,
-                  global_reported_violations=violations, period_ns=inputs['period_ns'],
+                  flow_complete=complete, stages=stages, cts_rule_violations=cts_violations, global_overflow=overflow,
+                  global_reported_violations=violations, global_timing_warnings=timing_warnings, period_ns=inputs['period_ns'],
                   inputs_sha256=sha(out / 'inputs.json'), results_sha256=sha(out / 'results.json'),
                   validator_sha256=sha(__file__),
                   scope='Internal SoC TT trial with estimated routing RC and existing SDC; '

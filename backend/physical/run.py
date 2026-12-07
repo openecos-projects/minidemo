@@ -8,7 +8,7 @@ from project_env import std_lib,tool
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--tag',default='wdg');p.add_argument('--period',type=float,default=10);p.add_argument('--detail',action='store_true');p.add_argument('--density',type=float,default=.35);p.add_argument('--route-iterations',type=int,default=10);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--tag',default='wdg');p.add_argument('--period',type=float,default=10);p.add_argument('--detail',action='store_true');p.add_argument('--density',type=float,default=.35);p.add_argument('--route-iterations',type=int,default=10);p.add_argument('--resume-placed');a=p.parse_args()
  assert re.fullmatch(r'[A-Za-z0-9_-]+',a.tag), 'Tag must be a simple directory name'
  assert a.period>0 and .15<=a.density<=.9 and 0<=a.route_iterations<=100
  out=ROOT/'build/physical'/a.tag
@@ -22,6 +22,17 @@ def main():
  manifest=json.loads((ROOT/'build/rv32_soc/eval/manifest.json').read_text())
  assert all(sha(ROOT/n)==h for n,h in manifest['sources'].items()),'Resynthesize current SoC first'
  bound=ROOT/'build/rv32_soc/eval/bound.json';inputs['BOUND_NETLIST']=bound
+ if a.resume_placed:
+  assert re.fullmatch(r'[A-Za-z0-9_-]+',a.resume_placed)
+  parent=ROOT/'build/physical'/a.resume_placed;prior=json.loads((parent/'inputs.json').read_text())
+  assert prior['soc_sources']==manifest['sources'] and prior['period_ns']==a.period and prior['density']==a.density
+  for key in ['TECH_LEF','STD_LEF','SRAM_LEF','STD_LIB','SRAM_LIB','SDC','CAP_TABLE','BOUND_NETLIST']:
+   assert prior['inputs'][str(inputs[key])]==sha(inputs[key]), key
+  assert prior['tool_sha256']==sha(tool('openroad'))
+  inputs['PLACED_DB']=parent/'placed.odb';inputs['PARENT_INPUTS']=parent/'inputs.json'
+  parent_results=json.loads((parent/'results.json').read_text())
+  assert parent_results['inputs_sha256']==sha(parent/'inputs.json')
+  assert parent_results['artifacts']['placed.odb']==sha(inputs['PLACED_DB'])
  hashes={str(x):sha(x) for x in inputs.values()}
  subprocess.run([tool('yosys'),'-Q','-T','-p',f'read_json {bound}; write_verilog -noattr -simple-lhs {out}/input.v'],cwd=ROOT,stdout=(out/'netlist.log').open('w'),stderr=subprocess.STDOUT,check=True)
  # Interpolate the foundry typical Ctot table at each LEF width/nominal spacing.
@@ -50,9 +61,9 @@ def main():
  adapted,n=re.subn(r'NONDEFAULTRULE virtuosoDefaultTaper\n.*?END virtuosoDefaultTaper\n','',tech,flags=re.S)
  assert n==1 and 'USEVIARULE MET1_POLY' not in adapted
  (out/'tech.lef').write_text(adapted)
- values={**inputs,'TECH_LEF':out/'tech.lef','NETLIST':out/'input.v','RC_TCL':out/'rc.tcl','OUT':out,'PERIOD':a.period,'DETAIL':int(a.detail),'DENSITY':a.density,'ROUTE_ITERATIONS':a.route_iterations}
+ values={**inputs,'TECH_LEF':out/'tech.lef','NETLIST':out/'input.v','RC_TCL':out/'rc.tcl','OUT':out,'PERIOD':a.period,'DETAIL':int(a.detail),'DENSITY':a.density,'ROUTE_ITERATIONS':a.route_iterations,'RESUME':int(bool(a.resume_placed))}
  config=out/'config.tcl';config.write_text(''.join(f'set {k} {{{v}}}\n' for k,v in values.items()))
- before=dict(inputs=hashes,soc_sources=manifest['sources'],netlist_sha256=sha(out/'input.v'),rc_sha256=sha(out/'rc.tcl'),adapted_tech_sha256=sha(out/'tech.lef'),period_ns=a.period,density=a.density,route_iterations=a.route_iterations,config_sha256=sha(config),
+ before=dict(inputs=hashes,soc_sources=manifest['sources'],netlist_sha256=sha(out/'input.v'),rc_sha256=sha(out/'rc.tcl'),adapted_tech_sha256=sha(out/'tech.lef'),period_ns=a.period,density=a.density,route_iterations=a.route_iterations,resume_placed=a.resume_placed,config_sha256=sha(config),
   tool_sha256=sha(tool('openroad')),tool_version=subprocess.check_output([tool('openroad'),'-version'],text=True).strip(),scope='Internal SoC; TT cells/SRAM; foundry table-interpolated lumped wire RC; no IO ring, PDN, OCV, extracted signoff RC or DRC/LVS')
  (out/'inputs.json').write_text(json.dumps(before,indent=2)+'\n')
  env=dict(os.environ,PHYSICAL_CONFIG=str(config),OMP_NUM_THREADS='8',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
