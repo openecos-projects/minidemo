@@ -59,6 +59,10 @@ def main():
         assert unbuffer(sync['connections']['D'][0])==unbuffer(meta['connections']['Q'][0])
         # PINMUX gates the raw pin; only its package origin is false-pathed.
         assert isinstance(meta['connections']['D'][0],int)
+    meta=model['cells']['wdg_rtc_meta']
+    sync=model['cells']['wdg_rtc_sync']
+    assert unbuffer(sync['connections']['D'][0])==unbuffer(meta['connections']['Q'][0])
+    assert isinstance(meta['connections']['D'][0],int)
     rows=[]
     for corner,memcorner in PAIRS.items():
         for period in args.periods:

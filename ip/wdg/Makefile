@@ -1,5 +1,5 @@
 ROOT := ../..
-.PHONY: test formal evaluate acceptance 
+.PHONY: test formal evaluate acceptance mmio
 
 test:
 	cd $(ROOT) && python3 ip/wdg/sim/legacy.py
@@ -15,6 +15,7 @@ test:
 	cd $(ROOT) && python3 ip/wdg/sim/reset.py --fault
 formal:
 	cd $(ROOT) && python3 ip/wdg/formal/prove.py
+	cd $(ROOT) && python3 ip/wdg/formal/reset.py
 
 evaluate:
 	cd $(ROOT) && python3 ip/wdg/eval/close.py --variant legacy
@@ -26,3 +27,5 @@ acceptance: test formal evaluate
 	cd $(ROOT) && python3 ip/wdg/sim/run.py --gate
 	cd $(ROOT) && python3 ip/wdg/sim/audit.py
 
+mmio:
+	cd $(ROOT) && python3 ip/wdg/sim/mmio.py

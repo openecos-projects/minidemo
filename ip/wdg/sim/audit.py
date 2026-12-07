@@ -39,6 +39,9 @@ def main():
   assert sha(ROOT/f'build/wdg/reset/{name}/test.log')==d['log_sha256']
   assert sha(ROOT/f'build/wdg/reset/{name}/obj/Vecos_reset_ctrl')==d['binary_sha256']
  assert 'Induction step proven: SUCCESS!' in (ROOT/'build/wdg/equivalence/threshold.log').read_text()
+ d=report('reset_proof/results.json');current(d['inputs']);assert d['status']=='PASS'
+ for file,key in [('harness.sv','harness_sha256'),('prove.ys','config_sha256'),('prove.log','log_sha256')]:assert sha(ROOT/'build/wdg/reset_proof'/file)==d[key]
+ assert 'Induction step proven: SUCCESS!' in (ROOT/'build/wdg/reset_proof/prove.log').read_text()
  ppa={}
  for name in ['legacy','reference','optimized']:
   d=report(f'eval/{name}_closed/results.json');current(d['sources']);current(d['runner_inputs'])

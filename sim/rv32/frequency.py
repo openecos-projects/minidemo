@@ -22,7 +22,7 @@ BASE=ROOT/'build/rv32_soc';OUT=BASE/'frequency'
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(command,log,expected_failure=None,timeout=900):
+def run(command,log,expected_failure=None,timeout=3600):
     process=subprocess.run(list(map(str,command)),cwd=ROOT,text=True,errors='replace',capture_output=True,timeout=timeout)
     text=process.stdout+process.stderr;log.write_text(text)
     if expected_failure:

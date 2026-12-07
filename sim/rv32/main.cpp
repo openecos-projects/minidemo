@@ -47,7 +47,7 @@ int main(int argc,char**argv) {
         SpiFlash flash(argv[1]);
         Uart uart(bit_cycles);
         I2cBus i2c;i2c.stretch_every=5;i2c.stretch_ps=1800000;
-        std::string expected="hello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nTimer capture ready\nAPB Timer and capture PASS\nPWM capture ready\nPWM capture loopback PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
+        std::string expected="WDG feed PASS\nWDG timeout armed\nWDG reboot PASS\nSoftware reset armed\nSoftware reboot PASS\nhello ecos rv32\nSRAM and C PASS\nRV32IMC PASS\nFlash PASS\nTimer and software IRQ PASS\nI2C read/write and IRQ PASS\nGPIO and IRQ PASS\nGPIO PINMUX PASS\nTimer capture ready\nAPB Timer and capture PASS\nPWM capture ready\nPWM capture loopback PASS\nUART IRQ ready: q to quit\nZUART IRQ PASS\nbye ecos\n";
         bool primed=false;
         uint64_t send_start=0,done=0,first_uart_cycle=0,capture_start=0,pwm_start=0,pwm_rise=0,pwm_fall=0;
         unsigned pwm_periods=0;bool previous_pwm=false;
@@ -58,7 +58,7 @@ int main(int argc,char**argv) {
         // Starting high alone need not trigger the chip reset synchronizer.
         dut.clk=0;dut.reset=0;dut.eval();
         dut.reset=1;dut.eval();
-        for(uint64_t cycle=0;cycle<10000000;++cycle) {
+        for(uint64_t cycle=0;cycle<20000000;++cycle) {
             dut.reset=cycle<12;
             if(!send_start && uart.output.find("q to quit\n")!=std::string::npos)send_start=cycle+bit_cycles*3;
             if(send_start && cycle>=send_start && send_index<2) {

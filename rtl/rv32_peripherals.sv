@@ -1,5 +1,8 @@
 module rv32_peripherals (
     input logic clk, reset,
+    input wire [2:0] reset_cause,
+    output wire wdg_reset_req,software_reset_req,
+    output wire [2:0] reset_cause_clear,
     input logic req_valid,
     output logic req_ready,
     input logic [31:0] req_addr,req_wdata,
@@ -22,7 +25,7 @@ module rv32_peripherals (
     state_t state;
     logic [31:0] address,write_data;
     logic [3:0] strobes;
-    logic write_access,uart_select,flash_select,timer_select,i2c_select,plic_select,gpio_select,gptimer_select,pwm_select;
+    logic write_access,uart_select,flash_select,timer_select,i2c_select,plic_select,gpio_select,gptimer_select,pwm_select,wdg_select,reset_select;
     logic [63:0] mtime,mtimecmp;
     logic msip;
     rv32_mtime timer(
@@ -49,6 +52,8 @@ module rv32_peripherals (
     wire gpio_request=!req_fetch && req_addr[31:6]==26'h0400080 && req_addr[1:0]==0 && enables==4'hf;
     wire gptimer_request=!req_fetch && req_addr[31:6]==26'h04000c0 && req_addr[1:0]==0 && enables==4'hf;
     wire pwm_request=!req_fetch && req_addr[31:6]==26'h0400100 && req_addr[1:0]==0 && enables==4'hf;
+    wire wdg_request=!req_fetch && req_addr[31:6]==26'h0400140 && req_addr[1:0]==0 && enables==4'hf;
+    wire reset_request=!req_fetch && req_addr[31:6]==26'h0400180 && req_addr[1:0]==0 && enables==4'hf;
     wire flash_request=req_addr[31:24]==8'h30 && !req_write;
     wire timer_request=!req_fetch && req_addr[31:12]==20'h02000 && enables==4'hf &&
                        (req_addr[11:0]==0 || req_addr[11:0]==4 || req_addr[11:0]==8 ||
@@ -62,6 +67,11 @@ module rv32_peripherals (
     wire [31:0] gpio_data,gptimer_data;
     wire gptimer_ready,gptimer_error,gptimer_irq;
     wire pwm_ready,pwm_error,pwm_irq;wire [31:0] pwm_data;wire [3:0] pwm_out;
+    wire wdg_ready,wdg_error;wire [31:0] wdg_data;
+    wire reset_error=(address[5:2]>2) || (write_access && (address[5:2]==2 || (address[5:2]==1 && write_data!=32'h52535421)));
+    assign software_reset_req=!reset && state==ACCESS && reset_select && write_access && address[5:2]==1 && !reset_error;
+    assign reset_cause_clear=(!reset && state==ACCESS && reset_select && write_access && address[5:2]==0) ? write_data[2:0] : 3'b0;
+    wire [31:0] reset_data=address[5:2]==0 ? {29'b0,reset_cause} : (address[5:2]==2 ? 32'h52535401 : 0);
     wire [7:0] unused_gpio_alt;
     wire [1:0] flash_cs;
     wire unused_cs=flash_cs[1];
@@ -109,6 +119,11 @@ module rv32_peripherals (
         .pwrite(write_access),.paddr(address),.pwdata(write_data),.pstrb(strobes),
         .prdata(pwm_data),.pready(pwm_ready),.pslverr(pwm_error),.irq_o(pwm_irq),.pwm_o(pwm_out)
     );
+    ecos_wdg wdg (
+        .clk(clk),.resetn(!reset),.psel(active && wdg_select),.penable(penable),
+        .pwrite(write_access),.paddr(address),.pwdata(write_data),.pstrb(strobes),
+        .rtc_i(unused_gpio_alt[5]),.prdata(wdg_data),.pready(wdg_ready),.pslverr(wdg_error),.reset_req(wdg_reset_req)
+    );
     wire plic_irq;
     // Registered notification bounds the peripheral -> CPU timing path.
     // Claim remains current; a delayed notification may legitimately claim zero.
@@ -124,23 +139,23 @@ module rv32_peripherals (
     always_ff @(posedge clk) begin
         if(reset) begin
             state<=IDLE;address<=0;write_data<=0;strobes<=0;write_access<=0;
-            uart_select<=0;flash_select<=0;timer_select<=0;i2c_select<=0;plic_select<=0;gpio_select<=0;gptimer_select<=0;pwm_select<=0;rsp_rdata<=0;rsp_error<=0;
+            uart_select<=0;flash_select<=0;timer_select<=0;i2c_select<=0;plic_select<=0;gpio_select<=0;gptimer_select<=0;pwm_select<=0;wdg_select<=0;reset_select<=0;rsp_rdata<=0;rsp_error<=0;
             mtimecmp<=64'hffffffffffffffff;msip<=0;
         end else begin
             case(state)
                 IDLE:if(req_valid)begin
                     address<=uart_request ? {req_addr[31:2],lane} : req_addr;
                     write_data<=req_wdata;write_access<=req_write;strobes<=req_wstrb;
-                    uart_select<=uart_request;flash_select<=flash_request;timer_select<=timer_request;i2c_select<=i2c_request;plic_select<=plic_request;gpio_select<=gpio_request;gptimer_select<=gptimer_request;pwm_select<=pwm_request;
+                    uart_select<=uart_request;flash_select<=flash_request;timer_select<=timer_request;i2c_select<=i2c_request;plic_select<=plic_request;gpio_select<=gpio_request;gptimer_select<=gptimer_request;pwm_select<=pwm_request;wdg_select<=wdg_request;reset_select<=reset_request;
                     rsp_error<=0;rsp_rdata<=0;
-                    if(uart_request || flash_request || timer_request || i2c_request || plic_request || gpio_request || gptimer_request || pwm_request)state<=SETUP;
+                    if(uart_request || flash_request || timer_request || i2c_request || plic_request || gpio_request || gptimer_request || pwm_request || wdg_request || reset_request)state<=SETUP;
                     else begin state<=RESPONSE;rsp_error<=1;end
                 end
                 SETUP:state<=ACCESS;
-                ACCESS:if((uart_select && uart_ready) || (flash_select && flash_ready) || timer_select || (i2c_select && i2c_ready) || (plic_select && plic_ready) || (gpio_select && gpio_ready) || (gptimer_select && gptimer_ready) || (pwm_select && pwm_ready))begin
+                ACCESS:if((uart_select && uart_ready) || (flash_select && flash_ready) || timer_select || (i2c_select && i2c_ready) || (plic_select && plic_ready) || (gpio_select && gpio_ready) || (gptimer_select && gptimer_ready) || (pwm_select && pwm_ready) || (wdg_select && wdg_ready) || reset_select)begin
                     state<=RESPONSE;
-                    rsp_rdata<=pwm_select ? pwm_data : gptimer_select ? gptimer_data : uart_select ? uart_data : (gpio_select ? gpio_data : (plic_select ? plic_data : (i2c_select ? i2c_data : flash_data)));
-                    rsp_error<=(flash_select && flash_error) || (i2c_select && i2c_error) || (plic_select && plic_error) || (gpio_select && gpio_error) || (gptimer_select && gptimer_error) || (pwm_select && pwm_error);
+                    rsp_rdata<=reset_select ? reset_data : wdg_select ? wdg_data : pwm_select ? pwm_data : gptimer_select ? gptimer_data : uart_select ? uart_data : (gpio_select ? gpio_data : (plic_select ? plic_data : (i2c_select ? i2c_data : flash_data)));
+                    rsp_error<=(flash_select && flash_error) || (i2c_select && i2c_error) || (plic_select && plic_error) || (gpio_select && gpio_error) || (gptimer_select && gptimer_error) || (pwm_select && pwm_error) || (wdg_select && wdg_error) || (reset_select && reset_error);
                     if(timer_select)begin
                         case(address[4:2])
                             0:rsp_rdata<=mtime[31:0];

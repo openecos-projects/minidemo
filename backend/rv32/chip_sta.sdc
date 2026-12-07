@@ -106,3 +106,6 @@ set_load 0.5 [get_ports gpio*]
 
 # Timer external inputs: exempt only package GPIO -> first synchronizer D.
 set_false_path -from [get_ports gpio*] -to [get_pins -hierarchical {u_soc.gptimer_ext_meta/D u_soc.gptimer_cap_meta/D}]
+
+# WDG external tick: only the package source to first synchronizer D is asynchronous.
+set_false_path -from [get_ports {gpio[5]}] -to [get_pins -hierarchical u_soc.wdg_rtc_meta/D]

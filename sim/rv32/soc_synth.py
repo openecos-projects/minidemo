@@ -99,6 +99,13 @@ def main():
             owners=[n for n,c in cells.items() if c['type'].startswith('DFF') and c['connections'].get('Q')==matches[0]['bits']]
             assert len(owners)==1
             stable=f'gptimer_{line}_{stage}';cells[stable]=cells.pop(owners[0]);bindings[stable]=fragment
+    for stage in ['meta','sync']:
+        fragment='wdg.rtc_'+stage
+        matches=[v for n,v in m['netnames'].items() if n.endswith(fragment)]
+        assert len(matches)==1 and len(matches[0]['bits'])==1
+        owners=[n for n,c in cells.items() if c['type'].startswith('DFF') and c['connections'].get('Q')==matches[0]['bits']]
+        assert len(owners)==1
+        stable='wdg_rtc_'+stage;cells[stable]=cells.pop(owners[0]);bindings[stable]=fragment
     (OUT/'bound.json').write_text(json.dumps(d))
     (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
     execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')
