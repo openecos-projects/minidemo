@@ -1149,7 +1149,7 @@
     "finding": "Two SRAM A[8] sink slew failures in MAX/Cbest and MAX/RCworst; driven by BUFX24_9TLVT buffer_coord1344, already the largest library buffer. Net distribution/placement, not another same-family upsizing, is the next candidate."
   },
   "round5_placement_candidate": {
-    "scope": "Prior 25 master changes retained; one existing BUFX24 buffer moved from (1123800,1197200) FS to (1123800,529400) N. No electrical endpoint or master inventory changes. Full route and checks pending.",
+    "scope": "Requested one BUFX24 relocation to (1123800,529400) N. Native legalization produces (1123800,527600) FS and adjusts 24 other movable instance placements. Prior 25 master changes, connectivity and fixed macro placements retained; complete checks still required.",
     "proposal": {
       "path": "build/ecc/evidence/8054ebcb9ae0d4d23eb9c72a16732eedb77df98365e7a915694c19aa4ce320d4/record.json",
       "sha256": "8054ebcb9ae0d4d23eb9c72a16732eedb77df98365e7a915694c19aa4ce320d4",
@@ -1171,7 +1171,12 @@
       "sha256": "c53d8f10a40e894a85707e0d73b25f1d21c63b7e4298c046781c73ba8223bd4a",
       "observed_path": "build/ecc/diagnostics/timer-drv-round5-resume-systemd.log"
     },
-    "status": "RUNNING_NOT_ACCEPTED"
+    "status": "ROUTED_ORIGINAL_MACRO_DRC_ZERO_INDEPENDENT_DRV_FAILED_NATIVE_STA_PENDING",
+    "actual_placement_review": {
+      "path": "build/ecc/evidence/c988df715dbed9e36e424eaa03da5ad864cafd03a7b063a11eb6bfe2e15f9518/position_guard_review.json",
+      "sha256": "c988df715dbed9e36e424eaa03da5ad864cafd03a7b063a11eb6bfe2e15f9518",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/position_guard_review.json"
+    }
   },
   "round4_secondary_sizer_probe": {
     "record": {
@@ -1180,5 +1185,377 @@
       "observed_path": "build/ecc/diagnostics/timer-round4-max-rcworst-sizer/record.json"
     },
     "interpretation": "No cells added/removed/resized. 278 missing-SPEF diagnostics remain classified as failed at generic wrapper; no new candidate accepted."
+  },
+  "round5_independent_17_corner_review": {
+    "scope": "Independent OpenROAD/OpenSTA diagnostic only; native STA and all signoff gates remain mandatory. No limit or constraint omitted.",
+    "recorder": {
+      "path": "build/ecc/evidence/0152ae6f888d0bd8ff870a7ba1bddf7d8713b8c0d16fbf213a7cf45577f61d83/record_timer_round5_review.py",
+      "sha256": "0152ae6f888d0bd8ff870a7ba1bddf7d8713b8c0d16fbf213a7cf45577f61d83",
+      "observed_path": "build/ecc/diagnostics/record_timer_round5_review.py"
+    },
+    "corners": [
+      {
+        "corner": "MAX",
+        "rc": "Cbest",
+        "record": {
+          "path": "build/ecc/evidence/98d800f50f6f7cf616cb9dfaa68928ab5e61bfb60cef5408c42d7bb05e5224e7/record.json",
+          "sha256": "98d800f50f6f7cf616cb9dfaa68928ab5e61bfb60cef5408c42d7bb05e5224e7",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-cbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/d807ab69ce5c543f190594d89b6d4ec350d86690dd9231a492976602ecac3655/run.log",
+          "sha256": "d807ab69ce5c543f190594d89b6d4ec350d86690dd9231a492976602ecac3655",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-cbest/run.log"
+        },
+        "min_slack_ns": 0.404612571,
+        "max_slack_ns": 2.099460125,
+        "reported_violations": {}
+      },
+      {
+        "corner": "MAX",
+        "rc": "Cworst",
+        "record": {
+          "path": "build/ecc/evidence/72d5c24c0b897c37f41ce9713aa07e051c4ca0efe94df3899ad3fbf4a8026c19/record.json",
+          "sha256": "72d5c24c0b897c37f41ce9713aa07e051c4ca0efe94df3899ad3fbf4a8026c19",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-cworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/eb652f980a6c065d3a1450a218e08abf3ddffbc5cffb3d4efd6eea35b40b076a/run.log",
+          "sha256": "eb652f980a6c065d3a1450a218e08abf3ddffbc5cffb3d4efd6eea35b40b076a",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-cworst/run.log"
+        },
+        "min_slack_ns": 0.434507817,
+        "max_slack_ns": 0.950927377,
+        "reported_violations": {
+          "max slew": [
+            "cpu.x_result_6__BUFX6_9TLVT_Y_A_OAI211X1_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_A1_OAI221X1_9TLVT_Y_C0_OA21X0P5_9TSVT_Y_A1_AOI32X0P5_9TSVT_Y/B0    0.750000000    0.786720335   -0.036720350 (VIOLATED)",
+            "cpu.x_raw_22__MX3X1_9TLVT_A_B_OAI31X0P5_9TSVT_Y_A2_OA211X1_9TLVT_Y_C0_AOI21BBX0P5_9TLVT_Y_B0_OAI221X0P5_9TSVT_Y_C0_AOI211X0P5_9TSVT_Y/A0    0.750000000    0.786720097   -0.036720127 (VIOLATED)",
+            "cpu.x_tval_19__BUFX10_9TLVT_Y_A_AO31X1_9TLVT_Y_A2_AO221X1_9TLVT_Y_C0_AO31X0P5_9TSVT_Y_A1_CLKNAND2X0P5_9TSVT_Y_B_CLKMX2X0P5_9TSVT_Y_B_CLKMX2X0P5_9TSVT_Y_A_CLKMX2X0P5_9TSVT_A_Y_OAI21X0P5_9TSVT_A1/Y    0.750000000    0.786718607   -0.036718629 (VIOLATED)",
+            "cpu.x_tval_30__BUFX12_9TLVT_Y_A_OA21X1_9TLVT_Y_A1_AO221X1_9TSVT_Y_A0_NAND4X0P5_9TSVT_Y_A_OAI21X0P5_9TSVT_Y_A1_AOI211X0P5_9TSVT_Y_B0_NOR2X0P5_9TSVT_Y/B    0.750000000    0.786718607   -0.036718629 (VIOLATED)"
+          ],
+          "max capacitance": [
+            "cpu.x_tval_19__BUFX10_9TLVT_Y_A_AO31X1_9TLVT_Y_A2_AO221X1_9TLVT_Y_C0_AO31X0P5_9TSVT_Y_A1_CLKNAND2X0P5_9TSVT_Y_B_CLKMX2X0P5_9TSVT_Y_B_CLKMX2X0P5_9TSVT_Y_A_CLKMX2X0P5_9TSVT_A_Y_OAI21X0P5_9TSVT_A1/Y    0.019819001    0.020764509   -0.000945509 (VIOLATED)"
+          ]
+        }
+      },
+      {
+        "corner": "MAX",
+        "rc": "RCbest",
+        "record": {
+          "path": "build/ecc/evidence/3a6647dc5e48424f276f627ee7d6a0a70715f0c441a9d25a70aef899ce2a30f3/record.json",
+          "sha256": "3a6647dc5e48424f276f627ee7d6a0a70715f0c441a9d25a70aef899ce2a30f3",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-rcbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/cda3b0b3e68b3dc21a3be8dc14013d4a874c6a31b887a6c095365aa62f567772/run.log",
+          "sha256": "cda3b0b3e68b3dc21a3be8dc14013d4a874c6a31b887a6c095365aa62f567772",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-rcbest/run.log"
+        },
+        "min_slack_ns": 0.415225744,
+        "max_slack_ns": 1.662036777,
+        "reported_violations": {}
+      },
+      {
+        "corner": "MAX",
+        "rc": "RCworst",
+        "record": {
+          "path": "build/ecc/evidence/14555080c5d4d281c331a7447123c468a9aed9fd68af736cd5de707d59e5b56f/record.json",
+          "sha256": "14555080c5d4d281c331a7447123c468a9aed9fd68af736cd5de707d59e5b56f",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-rcworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/64d9a37a49ca9138978142ff91a8da47d2c9335964772506ac13de51ce632e61/run.log",
+          "sha256": "64d9a37a49ca9138978142ff91a8da47d2c9335964772506ac13de51ce632e61",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-max-rcworst/run.log"
+        },
+        "min_slack_ns": 0.413325727,
+        "max_slack_ns": 1.819134235,
+        "reported_violations": {}
+      },
+      {
+        "corner": "MIN",
+        "rc": "Cbest",
+        "record": {
+          "path": "build/ecc/evidence/3201df53d34e6ad40eb797b7e8b68208fcdc2b5f88196c7a7cdba51f536c10fe/record.json",
+          "sha256": "3201df53d34e6ad40eb797b7e8b68208fcdc2b5f88196c7a7cdba51f536c10fe",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-cbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/2dab53e99960859a2dd8bf9e2b4106777f938ccbe7383a083ea77b36f63a71f9/run.log",
+          "sha256": "2dab53e99960859a2dd8bf9e2b4106777f938ccbe7383a083ea77b36f63a71f9",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-cbest/run.log"
+        },
+        "min_slack_ns": 0.08580026,
+        "max_slack_ns": 3.981975794,
+        "reported_violations": {}
+      },
+      {
+        "corner": "MIN",
+        "rc": "Cworst",
+        "record": {
+          "path": "build/ecc/evidence/9802e4c938c6fc716a2f446340b30955a25f7e2eb23aabf80836cdea507f9cce/record.json",
+          "sha256": "9802e4c938c6fc716a2f446340b30955a25f7e2eb23aabf80836cdea507f9cce",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-cworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/45cf04de4a1ee407487299a22e560079cc7682c61feb499130e23e42ee4e1433/run.log",
+          "sha256": "45cf04de4a1ee407487299a22e560079cc7682c61feb499130e23e42ee4e1433",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-cworst/run.log"
+        },
+        "min_slack_ns": 0.093980074,
+        "max_slack_ns": 3.929058552,
+        "reported_violations": {}
+      },
+      {
+        "corner": "MIN",
+        "rc": "RCbest",
+        "record": {
+          "path": "build/ecc/evidence/b097c90c1e4bbbf6cadc84d54fb26d21bb63b3f2fdc35c2bb63ad37a5cb80e0f/record.json",
+          "sha256": "b097c90c1e4bbbf6cadc84d54fb26d21bb63b3f2fdc35c2bb63ad37a5cb80e0f",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-rcbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/c3be0ddd0e5faa5f8577c14d56d27102482e03afffda389133bea1d1f937888f/run.log",
+          "sha256": "c3be0ddd0e5faa5f8577c14d56d27102482e03afffda389133bea1d1f937888f",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-rcbest/run.log"
+        },
+        "min_slack_ns": 0.087240443,
+        "max_slack_ns": 3.964352608,
+        "reported_violations": {}
+      },
+      {
+        "corner": "MIN",
+        "rc": "RCworst",
+        "record": {
+          "path": "build/ecc/evidence/3a113554d7c3cdc97baf724482831c91a2268aab3b856777583df847c631bd2b/record.json",
+          "sha256": "3a113554d7c3cdc97baf724482831c91a2268aab3b856777583df847c631bd2b",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-rcworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/40a3e3bf589177fb9bbdd0bba1500e13229215744a5f4a9f52723740d081cc1d/run.log",
+          "sha256": "40a3e3bf589177fb9bbdd0bba1500e13229215744a5f4a9f52723740d081cc1d",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-min-rcworst/run.log"
+        },
+        "min_slack_ns": 0.088699773,
+        "max_slack_ns": 3.966433525,
+        "reported_violations": {}
+      },
+      {
+        "corner": "WCL",
+        "rc": "Cbest",
+        "record": {
+          "path": "build/ecc/evidence/37198a81a8befcf6bc2ae41545e16e66eb2089f0ce3e87b5faf2830f4d839e91/record.json",
+          "sha256": "37198a81a8befcf6bc2ae41545e16e66eb2089f0ce3e87b5faf2830f4d839e91",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-cbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/79640b831cd0e81ff834e2d7e3edf8396ee9c6122363f68a10f0d9ccba51be3c/run.log",
+          "sha256": "79640b831cd0e81ff834e2d7e3edf8396ee9c6122363f68a10f0d9ccba51be3c",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-cbest/run.log"
+        },
+        "min_slack_ns": 0.343138874,
+        "max_slack_ns": 2.324906588,
+        "reported_violations": {}
+      },
+      {
+        "corner": "WCL",
+        "rc": "Cworst",
+        "record": {
+          "path": "build/ecc/evidence/ab13e2ec5022fa66ae7596d5eb7c0c25af99a45ad3b2bf56d757f42c9b81fcbf/record.json",
+          "sha256": "ab13e2ec5022fa66ae7596d5eb7c0c25af99a45ad3b2bf56d757f42c9b81fcbf",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-cworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/656abdc90f3c42ab8e36e66cace2ffa40292b107e435451490bbad63b0acab62/run.log",
+          "sha256": "656abdc90f3c42ab8e36e66cace2ffa40292b107e435451490bbad63b0acab62",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-cworst/run.log"
+        },
+        "min_slack_ns": 0.369090617,
+        "max_slack_ns": 1.205672026,
+        "reported_violations": {
+          "max slew": [
+            "buffer_coord398/A                       0.750000000    0.754845917   -0.004845957 (VIOLATED)",
+            "cpu.regfile.regs[16]_26__CLKMX2X0P5_9TSVT_A_Y_MOAI22X1_9TLVT_B0_A1_AOI21X0P5_9TSVT_Y/Y    0.750000000    0.754841089   -0.004841127 (VIOLATED)",
+            "targets[2].apb.peripherals.address_7__reg_p_D_BUFX6_9TLVT_Y_A_AO31X1_9TLVT_Y_B0_AOI211X0P5_9TSVT_Y/A0    0.750000000    0.750874639   -0.000874689 (VIOLATED)",
+            "cpu.fetch.held_pc_7__reg_p_D_BUFX6_9TLVT_Y_A_AOI211X1_9TLVT_Y/A0    0.750000000    0.750873744   -0.000873746 (VIOLATED)",
+            "cpu.fetch.next_pc_7__CLKMX2X0P5_9TSVT_A_Y_CLKINVX0P5_9TSVT_A/Y    0.750000000    0.750873744   -0.000873746 (VIOLATED)",
+            "cpu.fetch.next_pc_7__reg_p_D_BUFX6_9TLVT_Y_A_AOI211X1_9TLVT_Y_C0_AOI211X0P5_9TSVT_Y_B0_AND3X0P5_9TSVT_Y_C_OAI21X0P5_9TSVT_Y/B0    0.750000000    0.750873744   -0.000873746 (VIOLATED)",
+            "cpu.fetch.next_pc_8__reg_p_D_CLKBUFX10_9TLVT_Y_A_NOR2X1_9TLVT_Y_B_AOI211X0P5_9TSVT_Y_B0_NOR3BX0P5_9TSVT_Y_AN_OR4X0P5_9TLVT_Y/B    0.750000000    0.750873744   -0.000873746 (VIOLATED)",
+            "targets[0].address_7__BUFX6_9TLVT_Y_A_AOI21X1_9TLVT_Y/A1    0.750000000    0.750873744   -0.000873746 (VIOLATED)",
+            "targets[1].address_7__BUFX6_9TLVT_Y_A_OAI21X1_9TSVT_Y/A1    0.750000000    0.750873744   -0.000873746 (VIOLATED)"
+          ]
+        }
+      },
+      {
+        "corner": "WCL",
+        "rc": "RCbest",
+        "record": {
+          "path": "build/ecc/evidence/943575aaadc0183789480106c0aab9f3604071794ea22a9c924b28352d43286a/record.json",
+          "sha256": "943575aaadc0183789480106c0aab9f3604071794ea22a9c924b28352d43286a",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-rcbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/b573ecdc4dee6eef175a0ec8fb416a04133ad808dca05bf53f5eb2617f126afa/run.log",
+          "sha256": "b573ecdc4dee6eef175a0ec8fb416a04133ad808dca05bf53f5eb2617f126afa",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-rcbest/run.log"
+        },
+        "min_slack_ns": 0.351910293,
+        "max_slack_ns": 1.902155876,
+        "reported_violations": {}
+      },
+      {
+        "corner": "WCL",
+        "rc": "RCworst",
+        "record": {
+          "path": "build/ecc/evidence/5c4ed3f8747fc4e585ea48a1a4576da0908e82e1c3f1ad9564ed29d7365bf4cb/record.json",
+          "sha256": "5c4ed3f8747fc4e585ea48a1a4576da0908e82e1c3f1ad9564ed29d7365bf4cb",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-rcworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/60a838b64c8c612e4ccddf13cea9b08df50aee08213dc6a8a3a6fdf7e7f5f786/run.log",
+          "sha256": "60a838b64c8c612e4ccddf13cea9b08df50aee08213dc6a8a3a6fdf7e7f5f786",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-wcl-rcworst/run.log"
+        },
+        "min_slack_ns": 0.350929141,
+        "max_slack_ns": 2.049562454,
+        "reported_violations": {}
+      },
+      {
+        "corner": "ML",
+        "rc": "Cbest",
+        "record": {
+          "path": "build/ecc/evidence/cde03acd9091a0d2a7133358e05c598d49cd07ea5e826dbb7a95d70401417052/record.json",
+          "sha256": "cde03acd9091a0d2a7133358e05c598d49cd07ea5e826dbb7a95d70401417052",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-cbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/c302c6cdcfd18e742d1a2ef2a49b0782757ebfa50ac3afeeaaac135ad391a861/run.log",
+          "sha256": "c302c6cdcfd18e742d1a2ef2a49b0782757ebfa50ac3afeeaaac135ad391a861",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-cbest/run.log"
+        },
+        "min_slack_ns": 0.115324751,
+        "max_slack_ns": 3.867795467,
+        "reported_violations": {}
+      },
+      {
+        "corner": "ML",
+        "rc": "Cworst",
+        "record": {
+          "path": "build/ecc/evidence/34e4ae25e8bf955c9642b6d65853409f9e09fb974de32cec991cd64718b83ea5/record.json",
+          "sha256": "34e4ae25e8bf955c9642b6d65853409f9e09fb974de32cec991cd64718b83ea5",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-cworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/06cd0af65385c34b904fd62ebca2d4f72b6ef4d5ac7878b34855482d3e190826/run.log",
+          "sha256": "06cd0af65385c34b904fd62ebca2d4f72b6ef4d5ac7878b34855482d3e190826",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-cworst/run.log"
+        },
+        "min_slack_ns": 0.125418514,
+        "max_slack_ns": 3.808285236,
+        "reported_violations": {}
+      },
+      {
+        "corner": "ML",
+        "rc": "RCbest",
+        "record": {
+          "path": "build/ecc/evidence/c97835e3f9309e403e14e58c9a84a4176d6d0e07b5834b84c4c0754bb03caec9/record.json",
+          "sha256": "c97835e3f9309e403e14e58c9a84a4176d6d0e07b5834b84c4c0754bb03caec9",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-rcbest/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/aabfeef0d660ed6bb98c1edbdd712673546cb0802ac9d54ce747083dbf432279/run.log",
+          "sha256": "aabfeef0d660ed6bb98c1edbdd712673546cb0802ac9d54ce747083dbf432279",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-rcbest/run.log"
+        },
+        "min_slack_ns": 0.119954936,
+        "max_slack_ns": 3.849238873,
+        "reported_violations": {}
+      },
+      {
+        "corner": "ML",
+        "rc": "RCworst",
+        "record": {
+          "path": "build/ecc/evidence/f74eb5563ce9c5b2618cecf5686399d8523ea2064afd31384d80c643179354c9/record.json",
+          "sha256": "f74eb5563ce9c5b2618cecf5686399d8523ea2064afd31384d80c643179354c9",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-rcworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/502db131480528179ae8ca095a395b61d31926c4e08a4ebfd01b975ca9bd755c/run.log",
+          "sha256": "502db131480528179ae8ca095a395b61d31926c4e08a4ebfd01b975ca9bd755c",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-ml-rcworst/run.log"
+        },
+        "min_slack_ns": 0.11857757,
+        "max_slack_ns": 3.849650145,
+        "reported_violations": {}
+      },
+      {
+        "corner": "TYP",
+        "rc": "TYPICAL",
+        "record": {
+          "path": "build/ecc/evidence/ea9373032f0aacf4f1d01ff4f559ef7493a3fbe3a380b1780d676ad9cec729d9/record.json",
+          "sha256": "ea9373032f0aacf4f1d01ff4f559ef7493a3fbe3a380b1780d676ad9cec729d9",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-typ-typical/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/28f38d37f681c7b558c7b612bb0e78d2e48fbfc65bccdb08e672083040a101b5/run.log",
+          "sha256": "28f38d37f681c7b558c7b612bb0e78d2e48fbfc65bccdb08e672083040a101b5",
+          "observed_path": "build/ecc/diagnostics/timer-drv-round5-typ-typical/run.log"
+        },
+        "min_slack_ns": 0.182400152,
+        "max_slack_ns": 3.500324011,
+        "reported_violations": {}
+      }
+    ],
+    "original_macro_drc": {
+      "path": "build/ecc/evidence/4bfd8541c18b0923656650384d0a7b4afa6e84bdb3324aad7cc8e8245c47f8c4/result.json",
+      "sha256": "4bfd8541c18b0923656650384d0a7b4afa6e84bdb3324aad7cc8e8245c47f8c4",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round5-original-lef/result.json"
+    },
+    "finding": "The two SRAM A[8] slew failures are absent in all 17 corners after buffer relocation. Rerouting exposes three other weak drivers: MAX/Cworst has 4 slew and 1 capacitance violations; WCL/Cworst has 9 slew violations. Other 15 corners have zero reported DRV. All independent setup/hold slacks positive; not accepted."
+  },
+  "round6_driver_candidate": {
+    "scope": "Three measured driver master changes with released Liberty pin/function parity; prior 25 changes and buffer relocation retained. Full legalize/routing/native checks pending.",
+    "proposal": {
+      "path": "build/ecc/evidence/d1e41dde34ccd46e8692342c9f87b6979baf5d49a3d16b81aefdf3b36d747f7b/record.json",
+      "sha256": "d1e41dde34ccd46e8692342c9f87b6979baf5d49a3d16b81aefdf3b36d747f7b",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-proposal-library-checked/record.json"
+    },
+    "generator": {
+      "path": "build/ecc/evidence/0180838af1d0638ee16553ff5631b44230797234355d3284b0d8a500f6823feb/prepare_timer_drv_round6.py",
+      "sha256": "0180838af1d0638ee16553ff5631b44230797234355d3284b0d8a500f6823feb",
+      "observed_path": "build/ecc/diagnostics/prepare_timer_drv_round6.py"
+    },
+    "launcher": {
+      "path": "build/ecc/evidence/450c9dee65abba5eea152b74a626fc85060db6a0d944f3e9e49941f57f927fff/launch_timer_drv_round6.py",
+      "sha256": "450c9dee65abba5eea152b74a626fc85060db6a0d944f3e9e49941f57f927fff",
+      "observed_path": "build/ecc/diagnostics/launch_timer_drv_round6.py"
+    },
+    "status": "FULL_REROUTE_RUNNING_NOT_ACCEPTED",
+    "legalization": {
+      "path": "build/ecc/evidence/9093b425ad98debb383c265dee97030208fc5cb8091ae59f2dce6b220d5e1730/record.json",
+      "sha256": "9093b425ad98debb383c265dee97030208fc5cb8091ae59f2dce6b220d5e1730",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/record.json"
+    },
+    "adapter": {
+      "path": "build/ecc/evidence/0e7dcd17f8262723efd28bcb3a514756e6482d6fa1abaa90f1b9ebe8d616ee0d/adapter.json",
+      "sha256": "0e7dcd17f8262723efd28bcb3a514756e6482d6fa1abaa90f1b9ebe8d616ee0d",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/adapter.json"
+    },
+    "actual_placement_review": {
+      "path": "build/ecc/evidence/c988df715dbed9e36e424eaa03da5ad864cafd03a7b063a11eb6bfe2e15f9518/position_guard_review.json",
+      "sha256": "c988df715dbed9e36e424eaa03da5ad864cafd03a7b063a11eb6bfe2e15f9518",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/position_guard_review.json"
+    },
+    "updated_application_driver": {
+      "path": "build/ecc/evidence/7da8b5b1b0ae0aff24d69e44ca1edc46c2bf8ca5b4fb2fc513cc4a5b8feb0dfb/apply_and_run_v2.py",
+      "sha256": "7da8b5b1b0ae0aff24d69e44ca1edc46c2bf8ca5b4fb2fc513cc4a5b8feb0dfb",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/apply_and_run_v2.py"
+    },
+    "checks_launcher": {
+      "path": "build/ecc/evidence/0a620b494808abfe28c3e1905df533ce5f9ef15b39d23bd970cf617e5e17fc14/check_timer_round6_after_rcx_v3.py",
+      "sha256": "0a620b494808abfe28c3e1905df533ce5f9ef15b39d23bd970cf617e5e17fc14",
+      "observed_path": "build/ecc/diagnostics/check_timer_round6_after_rcx_v3.py"
+    },
+    "initial_wrapper_failures": "First check watcher started before fork metadata existed. First application guard used requested instead of actual legalized round5 buffer position and rejected before checkpoint mutation. Actual positions were audited; replacement preserves round5 buffer location. Original scripts/logs retained."
   }
 }

@@ -2397,5 +2397,51 @@
     "process_violation_count": 44001,
     "threshold": 5000,
     "tapeout_accepted": false
+  },
+  "corrected_sdc_i2c_terminal_routing": {
+    "scope": "First completed route attempt under corrected complete Sizer constraints; not a final DRC result",
+    "inputs": {
+      "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+      "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/8892353609e47d821ed168ecfc43397d89afff94c967d735c0cadbdb17891055/flow.json",
+      "sha256": "8892353609e47d821ed168ecfc43397d89afff94c967d735c0cadbdb17891055",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "orchestration": {
+      "path": "build/ecc/evidence/2ba46aa41f094d72426acfd77dc78994dbffa4e8df1919e4d3bbc107f88b3d7a/record.json",
+      "sha256": "2ba46aa41f094d72426acfd77dc78994dbffa4e8df1919e4d3bbc107f88b3d7a",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/e5ac6c608e86537a51f8db292e3ed30ea4a07837de1919ce13eaf9592968bfa9/rt.log",
+      "sha256": "e5ac6c608e86537a51f8db292e3ed30ea4a07837de1919ce13eaf9592968bfa9",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/data/rt/rt.log"
+    },
+    "result": "Detailed routing stopped after normal iteration 7: 12256 process violations exceed native limit 5000. No final routed DRC/LVS/STA acceptance. Constraint correction alone does not close physical routing.",
+    "process_violation_by_layer": {
+      "MET1": 3872,
+      "MET2": 4139,
+      "MET3": 4114,
+      "MET4": 131,
+      "MET5": 0,
+      "T4M2": 0,
+      "RDL": 0
+    },
+    "intermediate_geometry_diagnostic": {
+      "driver": {
+        "path": "build/ecc/evidence/76c0b30e8b3163e0778ecc40526fe33e7fb43e5421d79f3af86ae149837747a6/probe_routing_layers.py",
+        "sha256": "76c0b30e8b3163e0778ecc40526fe33e7fb43e5421d79f3af86ae149837747a6",
+        "observed_path": "backend/ecc/diagnostics/probe_routing_layers.py"
+      },
+      "record": {
+        "path": "build/ecc/evidence/d6eea9b814cdb5437cbeb389137ea9114cbb78daa4b85085503c14c9f144bebf/record.json",
+        "sha256": "d6eea9b814cdb5437cbeb389137ea9114cbb78daa4b85085503c14c9f144bebf",
+        "observed_path": "build/ecc/diagnostics/i2c-compatible-route-intermediate/record.json"
+      },
+      "scope": "Same pre-route checkpoint and routing layer range; only native intermediate export enabled. Complete check thresholds and original workspaces unchanged. Running, no acceptance claim."
+    }
   }
 }

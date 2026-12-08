@@ -7,5 +7,18 @@
   },
   "python_version": "3.12.2",
   "initial_failures": "Default user-manager PATH selected Python 3.10, missing tomllib. Explicit Python and inherited PATH applied in replacement services. Original failed commands retained.",
-  "tool_or_design_failure": false
+  "tool_or_design_failure": false,
+  "latest_snapshot": {
+    "path": "build/ecc/evidence/1009693aea7f9cbf7e70f8ab87b7dcf84dc16819b2d454f8ea0fac40a8498702/durable-service-snapshot-20261208-0733.json",
+    "sha256": "1009693aea7f9cbf7e70f8ab87b7dcf84dc16819b2d454f8ea0fac40a8498702",
+    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-0733.json"
+  },
+  "timer_round6_wrapper_recovery": {
+    "guard_audit": {
+      "path": "build/ecc/evidence/c988df715dbed9e36e424eaa03da5ad864cafd03a7b063a11eb6bfe2e15f9518/position_guard_review.json",
+      "sha256": "c988df715dbed9e36e424eaa03da5ad864cafd03a7b063a11eb6bfe2e15f9518",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/position_guard_review.json"
+    },
+    "note": "Original guard and watcher failures retained; native legalization succeeded. New application checks actual previously legalized buffer coordinates before any checkpoint mutation; watcher now waits for metadata. Not an ECC failure."
+  }
 }

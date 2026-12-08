@@ -1,13 +1,13 @@
 # ECC 运行快照
 
-采集时间：2026-12-08T06:58:34.892952+00:00。此表是阶段状态，不是签核通过报告。
+采集时间：2026-12-08T07:22:41.967207+00:00。此表是阶段状态，不是签核通过报告。
 
 | 案例 | 工作区 | 源版本 | 状态 | 当前/失败阶段 |
 |---|---|---|---|---|
 | base/chip-bonded-rail-100 | bonded | 9c57bc79 | INCOMPLETE | routing |
 | base/chip-bonded-rail-100 | bonded-route-t4m2 | 9c57bc79 | INCOMPLETE | routing |
 | base/chip-bonded-rail-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
-| base/chip-bonded-sdc-compatible-100 | bonded | 9c57bc79 | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| base/chip-bonded-sdc-compatible-100 | bonded | 9c57bc79 | RUNNING_PROCESS_OBSERVED | routing |
 | base/chip-bonded-sdc-compatible-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | base/chip-contract-100 | full | 63d5fef0 | INCOMPLETE | cts |
 | base/chip-fixed-output-pg-m4-100 | full | 9c57bc79 | INCOMPLETE | routing |
@@ -28,8 +28,10 @@
 | gpio/core-aligned-pg-m4-100 | full | dbdd6033 | INCOMPLETE | emir |
 | gpio/core-aligned-pg-m4-100 | macro-escape-50nm | dbdd6033 | INCOMPLETE | emir |
 | gpio/core-clock-input-100 | full | dbdd6033 | INCOMPLETE | cts |
-| i2c/chip-bonded-m2pitch24-100 | bonded | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | diff_opt |
+| i2c/chip-bonded-m2pitch24-100 | bonded | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | timing_optimization |
 | i2c/chip-bonded-m2pitch24-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
+| i2c/chip-bonded-pitch24-sdc-pattern-100 | bonded | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | placement |
+| i2c/chip-bonded-pitch24-sdc-pattern-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-bonded-rail-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/chip-bonded-rail-100 | bonded-pg-hard-7site | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
 | i2c/chip-bonded-rail-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
@@ -48,7 +50,7 @@
 | plic/chip-bonded-sdc-compatible-100 | full | 0adfb7c5 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | plic/chip-contract-100 | full | 07f1627a | INCOMPLETE | cts |
 | plic/chip-fixed-output-pg-m4-100 | full | 0adfb7c5 | INTERRUPTED_NO_LIVE_PROCESS | power_analysis |
-| plic/chip-fixed-output-pg-m4-100 | power-pattern-validated | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | power_analysis |
+| plic/chip-fixed-output-pg-m4-100 | power-pattern-validated | 0adfb7c5 | INCOMPLETE | emir |
 | plic/core-aligned-pg-m4-100 | full | 63e7ca1e | INCOMPLETE | routing |
 | plic/core-clock-input-100 | full | 63e7ca1e | INCOMPLETE | cts |
 | plic/core-pg-blocked-noicg-100 | full | 63e7ca1e | INCOMPLETE | routing |
@@ -74,10 +76,11 @@
 | timer/chip-fixed-output-pg-m4-100 | full | 769e1afc | INCOMPLETE | routing |
 | timer/core-aligned-pg-m4-100 | full | cff83529 | INCOMPLETE | emir |
 | timer/core-clock-input-100 | full | cff83529 | INCOMPLETE | cts |
+| timer/core-pg-blocked-noicg-100 | .drv-round6.staging-js6728cw | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | drv-round2 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | drv-round3 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | drv-round4 | cff83529 | INCOMPLETE | emir |
-| timer/core-pg-blocked-noicg-100 | drv-round5 | cff83529 | INTERRUPTED_NO_LIVE_PROCESS | routing |
+| timer/core-pg-blocked-noicg-100 | drv-round5 | cff83529 | INTERRUPTED_NO_LIVE_PROCESS | sta |
 | timer/core-pg-blocked-noicg-100 | drv-size14 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | full | cff83529 | INCOMPLETE | emir |
 | wdg/chip-bonded-rail-100 | bonded | b950e090 | INCOMPLETE | routing |
@@ -88,7 +91,7 @@
 | wdg/chip-cdg-100 | full | 2999559b | INCOMPLETE | cts |
 | wdg/chip-contract-100 | full | 09220c01 | INCOMPLETE | cts |
 | wdg/chip-fixed-output-pg-m4-100 | full | b950e090 | INTERRUPTED_NO_LIVE_PROCESS | power_analysis |
-| wdg/chip-fixed-output-pg-m4-100 | power-pattern-validated | b950e090 | RUNNING_PROCESS_OBSERVED | power_analysis |
+| wdg/chip-fixed-output-pg-m4-100 | power-pattern-validated | b950e090 | INCOMPLETE | emir |
 | wdg/chip-pdn-adjacent-100 | — | b950e090 | NOT_STARTED_OR_CREATION_FAILED | — |
 | wdg/chip-pdn-m2-narrow-100 | full | b950e090 | INCOMPLETE | routing |
 | wdg/chip-pdn-noicg-100 | full | b950e090 | INCOMPLETE | routing |

@@ -64,6 +64,8 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--bottom', choices=['MET2', 'MET3'], required=True)
     p.add_argument('--top', choices=['MET5', 'T4M2'], required=True)
+    p.add_argument('--export-intermediate', action='store_true',
+                   help='Export native intermediate geometry for failure diagnosis; no rule or stop-limit change')
     a = p.parse_args(); ws = a.workspace.resolve(); out = a.output.resolve()
     stage = ws/'11_timing_optimization_sizer'
     source_def, = (stage/'output').glob('*_timing_optimization.def.gz')
@@ -76,6 +78,8 @@ def main():
     db['OUTPUT']['output_dir_path'] = str(out)
     rt = json.loads(source_rt.read_text()); rt['RT'].update({'-temp_directory_path': str(out/'rt'),
                  '-bottom_routing_layer': a.bottom, '-top_routing_layer': a.top})
+    if a.export_intermediate:
+        rt['RT']['-output_inter_result'] = '1'
     assert rt['RT']['-enable_timing'] == '0', 'timing-driven run requires STA initialization'
     db_path = out/'db.json'; rt_path = out/'routing.json'
     db_path.write_text(json.dumps(db, indent=2)+'\n'); rt_path.write_text(json.dumps(rt, indent=2)+'\n')

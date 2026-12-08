@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "captured_utc": "2026-12-08T06:58:34.832995+00:00",
+  "captured_utc": "2026-12-08T07:26:54.016312+00:00",
   "process_scan_access_denied": 0,
   "collector": {
     "path": "build/ecc/evidence/cfd658502d28e381a96039f057de02887fb93c29da544cfc4653d8a17c1c44ca/summarize_results.py",
@@ -87,7 +87,7 @@
       },
       "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
-        "timing_optimization"
+        "routing"
       ],
       "failed_stages": [],
       "observed_processes": [
@@ -98,10 +98,6 @@
         {
           "pid": 1764598,
           "start_ticks": 364709417
-        },
-        {
-          "pid": 1768500,
-          "start_ticks": 364710931
         }
       ],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -139,12 +135,13 @@
         "preplace": "pass",
         "placement": "pass",
         "cts": "pass",
-        "legalization": "pass"
+        "legalization": "pass",
+        "timing_optimization": "pass"
       },
       "quality_failures": [],
       "sizer_constraint_log_audit": {
         "scope": "Sizer error and constraint-load observations; not full semantic coverage",
-        "status": "NOT_COMPLETE",
+        "status": "NO_OBSERVED_LOG_ERROR",
         "stages": [
           {
             "stage": "preplace",
@@ -175,12 +172,12 @@
           },
           {
             "stage": "timing_optimization",
-            "native_state": "Ongoing",
+            "native_state": "Success",
             "logs": [
               {
                 "evidence": {
-                  "path": "build/ecc/evidence/575b1459c2f4f12135d4c6c47b6678a1e2d1547ab5513c348256b34d36d9eba5/timing_optimization.log",
-                  "sha256": "575b1459c2f4f12135d4c6c47b6678a1e2d1547ab5513c348256b34d36d9eba5",
+                  "path": "build/ecc/evidence/29f439c13dd12c44bd1ddf4271ee28c5c0692a19a2dacae4d4e62e430ebcbfe7/timing_optimization.log",
+                  "sha256": "29f439c13dd12c44bd1ddf4271ee28c5c0692a19a2dacae4d4e62e430ebcbfe7",
                   "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
                 },
                 "errors": [],
@@ -197,11 +194,15 @@
                   {
                     "line": 17463,
                     "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+                  },
+                  {
+                    "line": 27213,
+                    "text": "ECC_SLEW_SCOPE conservative_global_implementation"
                   }
                 ]
               }
             ],
-            "status": "NOT_COMPLETE"
+            "status": "NO_OBSERVED_LOG_ERROR"
           }
         ]
       },
@@ -219,8 +220,8 @@
           "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/d79681e382fcf0e7cb8c02c5e02993bc15df785e7fa5524af95d17998678a293/db_ecc.json",
-          "sha256": "d79681e382fcf0e7cb8c02c5e02993bc15df785e7fa5524af95d17998678a293",
+          "path": "build/ecc/evidence/6e545cd69184fd59d1fca5b5938261c576213378ead6e7b6d92bd354c6e9ed54/db_ecc.json",
+          "sha256": "6e545cd69184fd59d1fca5b5938261c576213378ead6e7b6d92bd354c6e9ed54",
           "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
         },
         {
@@ -301,8 +302,8 @@
           "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/ecc.toml"
         },
         {
-          "path": "build/ecc/evidence/441e4e94e8e1b18dcd92c0b6456fc2110d4fec2aa4b3dbfcb374eab59beb1020/flow.json",
-          "sha256": "441e4e94e8e1b18dcd92c0b6456fc2110d4fec2aa4b3dbfcb374eab59beb1020",
+          "path": "build/ecc/evidence/92e51fe825d57293423847152755216e8d49893891385ec9b63b2861679a8abb/flow.json",
+          "sha256": "92e51fe825d57293423847152755216e8d49893891385ec9b63b2861679a8abb",
           "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
         },
         {
@@ -334,6 +335,11 @@
           "path": "build/ecc/evidence/c2b015d024e6d965be2f6b97577258e783bfbc1e455b87ff2934df8abdb48c21/qor_summary.json",
           "sha256": "c2b015d024e6d965be2f6b97577258e783bfbc1e455b87ff2934df8abdb48c21",
           "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/10_legalization_dreamplace/analysis/qor_summary.json"
+        },
+        {
+          "path": "build/ecc/evidence/8cdf75d1e89b0b99cf129406484f8f4a1ecafe915cf29585dff1c92520f4439a/qor_summary.json",
+          "sha256": "8cdf75d1e89b0b99cf129406484f8f4a1ecafe915cf29585dff1c92520f4439a",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/analysis/qor_summary.json"
         },
         {
           "path": "build/ecc/evidence/329671482f9786331f89c729fed0dca400452ad8f41f818fa8856c475500df4f/synthesis_stat.json",
@@ -403,22 +409,13 @@
         "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
         "m2_rail_legalization": true
       },
-      "execution": "RUNNING_PROCESS_OBSERVED",
-      "active": [
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed_stages": [
         "routing"
       ],
-      "failed_stages": [],
-      "observed_processes": [
-        {
-          "pid": 1764543,
-          "start_ticks": 364709363
-        },
-        {
-          "pid": 1764593,
-          "start_ticks": 364709403
-        }
-      ],
-      "orchestration_status": "RUNNING_NOT_ACCEPTED",
+      "observed_processes": [],
+      "orchestration_status": "EVALUATED_REQUIRES_GATE_AND_COVERAGE_REVIEW",
       "orchestration_error": null,
       "synthesis_cells_including_sram_io": 31762,
       "synthesis_instance_area_um2": 640092.1728,
@@ -612,8 +609,8 @@
           "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/ecc.toml"
         },
         {
-          "path": "build/ecc/evidence/6f701c6ccd5fa7aaceb69dba57813379bf5ee3b7f1dbce0b2e63dc17fb547392/flow.json",
-          "sha256": "6f701c6ccd5fa7aaceb69dba57813379bf5ee3b7f1dbce0b2e63dc17fb547392",
+          "path": "build/ecc/evidence/8892353609e47d821ed168ecfc43397d89afff94c967d735c0cadbdb17891055/flow.json",
+          "sha256": "8892353609e47d821ed168ecfc43397d89afff94c967d735c0cadbdb17891055",
           "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
         },
         {
@@ -662,8 +659,8 @@
           "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/09_cts_ecc/feature/cts.step.json"
         },
         {
-          "path": "build/ecc/evidence/5e9444e2e73e125bcb19789dc7a1d428f5874935363be5a804e8dfbb1cbefd4d/record.json",
-          "sha256": "5e9444e2e73e125bcb19789dc7a1d428f5874935363be5a804e8dfbb1cbefd4d",
+          "path": "build/ecc/evidence/2ba46aa41f094d72426acfd77dc78994dbffa4e8df1919e4d3bbc107f88b3d7a/record.json",
+          "sha256": "2ba46aa41f094d72426acfd77dc78994dbffa4e8df1919e4d3bbc107f88b3d7a",
           "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
         }
       ],
@@ -735,8 +732,8 @@
           "start_ticks": 364709412
         },
         {
-          "pid": 1768553,
-          "start_ticks": 364710941
+          "pid": 2191743,
+          "start_ticks": 364881147
         }
       ],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -814,8 +811,8 @@
             "logs": [
               {
                 "evidence": {
-                  "path": "build/ecc/evidence/9ec310a58d8d2d3a0032c590b55c5a3cc54b15cb838eb283ed7dfed901168c2c/timing_optimization.log",
-                  "sha256": "9ec310a58d8d2d3a0032c590b55c5a3cc54b15cb838eb283ed7dfed901168c2c",
+                  "path": "build/ecc/evidence/038b872f82a561c822ae6edca9551a2a7035d06504ba2ba6ffa304c810fe286e/timing_optimization.log",
+                  "sha256": "038b872f82a561c822ae6edca9551a2a7035d06504ba2ba6ffa304c810fe286e",
                   "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
                 },
                 "errors": [],
@@ -827,6 +824,10 @@
                   },
                   {
                     "line": 9839,
+                    "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+                  },
+                  {
+                    "line": 19794,
                     "text": "ECC_SLEW_SCOPE conservative_global_implementation"
                   }
                 ]
@@ -1051,8 +1052,8 @@
           "start_ticks": 364709415
         },
         {
-          "pid": 1768727,
-          "start_ticks": 364710980
+          "pid": 2184282,
+          "start_ticks": 364876272
         }
       ],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -1130,8 +1131,8 @@
             "logs": [
               {
                 "evidence": {
-                  "path": "build/ecc/evidence/e5bd9552b9a4c80b50f0e8b029ebb3f0f15b737b8b23dcbf19278834e490cb54/timing_optimization.log",
-                  "sha256": "e5bd9552b9a4c80b50f0e8b029ebb3f0f15b737b8b23dcbf19278834e490cb54",
+                  "path": "build/ecc/evidence/6219b5bfbcae9d94f5ecec286d1f18e025429700f7597b1b3986b34a012238e4/timing_optimization.log",
+                  "sha256": "6219b5bfbcae9d94f5ecec286d1f18e025429700f7597b1b3986b34a012238e4",
                   "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
                 },
                 "errors": [],
@@ -1147,6 +1148,14 @@
                   },
                   {
                     "line": 10101,
+                    "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+                  },
+                  {
+                    "line": 19034,
+                    "text": "ECC_SLEW_SCOPE original_native_pin_target"
+                  },
+                  {
+                    "line": 20345,
                     "text": "ECC_SLEW_SCOPE conservative_global_implementation"
                   }
                 ]
@@ -1372,8 +1381,8 @@
           "start_ticks": 364709415
         },
         {
-          "pid": 1768723,
-          "start_ticks": 364710979
+          "pid": 2197543,
+          "start_ticks": 364884696
         }
       ],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -1451,8 +1460,8 @@
             "logs": [
               {
                 "evidence": {
-                  "path": "build/ecc/evidence/c3354a1294ddb67e218440ed5c7a218a8ca1f01843ebec5a5fe3ea001ab1e9a1/timing_optimization.log",
-                  "sha256": "c3354a1294ddb67e218440ed5c7a218a8ca1f01843ebec5a5fe3ea001ab1e9a1",
+                  "path": "build/ecc/evidence/adfcf230b84673ee5bf7d56aa4ba2e78f3369a3623c9f9064fd9e20636d003c6/timing_optimization.log",
+                  "sha256": "adfcf230b84673ee5bf7d56aa4ba2e78f3369a3623c9f9064fd9e20636d003c6",
                   "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
                 },
                 "errors": [],
@@ -1468,6 +1477,14 @@
                   },
                   {
                     "line": 10192,
+                    "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+                  },
+                  {
+                    "line": 19187,
+                    "text": "ECC_SLEW_SCOPE original_native_pin_target"
+                  },
+                  {
+                    "line": 20499,
                     "text": "ECC_SLEW_SCOPE conservative_global_implementation"
                   }
                 ]
@@ -1694,8 +1711,8 @@
           "start_ticks": 364709424
         },
         {
-          "pid": 1768691,
-          "start_ticks": 364710956
+          "pid": 2191705,
+          "start_ticks": 364881130
         }
       ],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -1773,8 +1790,8 @@
             "logs": [
               {
                 "evidence": {
-                  "path": "build/ecc/evidence/f89842f2d1cfd477efa6563e9d005b18a3a8ddba742d75ee04197de0a9ffc4af/timing_optimization.log",
-                  "sha256": "f89842f2d1cfd477efa6563e9d005b18a3a8ddba742d75ee04197de0a9ffc4af",
+                  "path": "build/ecc/evidence/c6a4479bf605f6b45e7290e8ec5715718b4a8066c0eb93a61d8c5e7e42a734a6/timing_optimization.log",
+                  "sha256": "c6a4479bf605f6b45e7290e8ec5715718b4a8066c0eb93a61d8c5e7e42a734a6",
                   "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
                 },
                 "errors": [],
@@ -1790,6 +1807,14 @@
                   },
                   {
                     "line": 10415,
+                    "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+                  },
+                  {
+                    "line": 19633,
+                    "text": "ECC_SLEW_SCOPE original_native_pin_target"
+                  },
+                  {
+                    "line": 20944,
                     "text": "ECC_SLEW_SCOPE conservative_global_implementation"
                   }
                 ]
@@ -2017,8 +2042,8 @@
           "start_ticks": 364709414
         },
         {
-          "pid": 1768719,
-          "start_ticks": 364710976
+          "pid": 2237205,
+          "start_ticks": 364907906
         }
       ],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -2096,8 +2121,8 @@
             "logs": [
               {
                 "evidence": {
-                  "path": "build/ecc/evidence/f577213a0d3090f84e5595fe11122ed83ea0a961b42cd2388d9de656c4f70eaf/timing_optimization.log",
-                  "sha256": "f577213a0d3090f84e5595fe11122ed83ea0a961b42cd2388d9de656c4f70eaf",
+                  "path": "build/ecc/evidence/574757aa16c84ee425397bd12b0db31e5c9ec26d9f2ddcd1772e927993847462/timing_optimization.log",
+                  "sha256": "574757aa16c84ee425397bd12b0db31e5c9ec26d9f2ddcd1772e927993847462",
                   "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
                 },
                 "errors": [],
@@ -2117,6 +2142,14 @@
                   },
                   {
                     "line": 17049,
+                    "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+                  },
+                  {
+                    "line": 26110,
+                    "text": "ECC_SLEW_SCOPE original_native_pin_target"
+                  },
+                  {
+                    "line": 27418,
                     "text": "ECC_SLEW_SCOPE conservative_global_implementation"
                   }
                 ]
