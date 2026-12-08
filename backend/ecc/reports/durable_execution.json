@@ -9,9 +9,9 @@
   "initial_failures": "Default user-manager PATH selected Python 3.10, missing tomllib. Explicit Python and inherited PATH applied in replacement services. Original failed commands retained.",
   "tool_or_design_failure": false,
   "latest_snapshot": {
-    "path": "build/ecc/evidence/cef346076a7971e5e87d0199e1146926b9a96ad37b655d592cc072e54ec1fa4a/durable-service-snapshot-20261208-083801.json",
-    "sha256": "cef346076a7971e5e87d0199e1146926b9a96ad37b655d592cc072e54ec1fa4a",
-    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-083801.json"
+    "path": "build/ecc/evidence/28151af47b83a67b0bc71c5992a4c07bb2ee98cc322cb261b1a63935771db1ec/durable-service-snapshot-20261208-093513.json",
+    "sha256": "28151af47b83a67b0bc71c5992a4c07bb2ee98cc322cb261b1a63935771db1ec",
+    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-093513.json"
   },
   "timer_round6_wrapper_recovery": {
     "guard_audit": {
@@ -33,5 +33,48 @@
       "observed_path": "build/ecc/experiments/plic-density32/record.json"
     },
     "scope": "Original launcher guard failures retained. Verified prepared inputs reused; no failed tool stage silently retried. Both follow-up services are running from explicit Python 3.12 environments."
+  },
+  "i2c_hard_systemd_oomd_recovery": {
+    "record": {
+      "path": "build/ecc/evidence/78260ccf16fa96e9ef7d535e03c3c5b045f321da283ce2cfd348e91737a24062/record.json",
+      "sha256": "78260ccf16fa96e9ef7d535e03c3c5b045f321da283ce2cfd348e91737a24062",
+      "observed_path": "build/ecc/experiments/i2c-hard-sta-serial-recovery/record.json"
+    },
+    "journal": {
+      "path": "build/ecc/evidence/a4b9442023903834242240e21ae4956a76f827961c350ad2efba0ab72e4474f0/source-systemd-journal.txt",
+      "sha256": "a4b9442023903834242240e21ae4956a76f827961c350ad2efba0ab72e4474f0",
+      "observed_path": "build/ecc/experiments/i2c-hard-sta-serial-recovery/source-systemd-journal.txt"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/24e3994f75adeda9b5bc57a6e2a5d937b9da245535a759f664f8d666d1b40ea4/recover_i2c_hard_sta_serial.py",
+      "sha256": "24e3994f75adeda9b5bc57a6e2a5d937b9da245535a759f664f8d666d1b40ea4",
+      "observed_path": "build/ecc/diagnostics/recover_i2c_hard_sta_serial.py"
+    },
+    "scope": "Host systemd-oomd killed the owned implementation service with SIGKILL at 08:39:01 UTC. Not a design/DRC failure. Original interrupted workspace retained; native fork from STA reruns all17 with max_parallel_corners=1. No other user services or host policy changed.",
+    "constraint_scope": "Exact 117013-pin target-parity proof; expression rewritten without changing limits/clocks. Failed upstream DRC/LVS retained.",
+    "status": "ADAPTED_RUNNING_NATIVE_STA_AND_SIGNOFF_TAIL"
+  },
+  "pa_refine_launch_controls": {
+    "source_lock_wait": {
+      "path": "build/ecc/evidence/821be62a782edce61d3174958c98189285f265f6d6d97b7b7a1ef1bc5c8390fb/record.json",
+      "sha256": "821be62a782edce61d3174958c98189285f265f6d6d97b7b7a1ef1bc5c8390fb",
+      "observed_path": "build/ecc/experiments/i2c-native-pa-refine-implementation/record.json"
+    },
+    "lock_diagnosis": {
+      "path": "build/ecc/evidence/aeac6b81f7a094f46e8d5c8660147580e8ea43e31794882662c880f28fed3441/fork_lock_diagnosis.json",
+      "sha256": "aeac6b81f7a094f46e8d5c8660147580e8ea43e31794882662c880f28fed3441",
+      "observed_path": "build/ecc/experiments/i2c-native-pa-refine-implementation/fork_lock_diagnosis.json"
+    },
+    "paired_range_rejection": {
+      "path": "build/ecc/evidence/ad444a4e4fa9403146d25d86e6ae23495e9adca37ee6a1d176c3cd24f19e9611/record.json",
+      "sha256": "ad444a4e4fa9403146d25d86e6ae23495e9adca37ee6a1d176c3cd24f19e9611",
+      "observed_path": "build/ecc/experiments/i2c-native-pa-refine-implementation-v2/record.json"
+    },
+    "corrected_range": {
+      "path": "build/ecc/evidence/4c01de2b9f549212ebd871390e42dcbd49725d0605a9e736ffe5a7c6a5e0d180/record.json",
+      "sha256": "4c01de2b9f549212ebd871390e42dcbd49725d0605a9e736ffe5a7c6a5e0d180",
+      "observed_path": "build/ecc/experiments/i2c-native-pa-refine-checkpoint-v3/record.json"
+    },
+    "scope": "Only owned waiting fork was stopped; active parent untouched. Native fork requires source lock, so inactive baseline selected and same audited candidate replayed. --to requires --from; rejected unpaired command ran no physical stage. Original attempts retained as orchestration issues, not ECC design failures."
   }
 }

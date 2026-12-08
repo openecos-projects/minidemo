@@ -590,6 +590,15 @@
       "gate_size_bytes": 1419682,
       "equiv_status": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/equiv_status.rpt",
       "status_report": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/run_lec_status.rpt"
+    },
+    "lec_completed": {
+      "status": "proven",
+      "record": {
+        "path": "build/ecc/evidence/fa784c74da821687b69808e733e402215efc76af4039489f4e0a1260e7721790/minidemo_i2c_post_route_lec_result.json",
+        "sha256": "fa784c74da821687b69808e733e402215efc76af4039489f4e0a1260e7721790",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/output/minidemo_i2c_post_route_lec_result.json"
+      },
+      "note": "Logical equivalence passed; physical DRC/LVS failures remain."
     }
   }
 }

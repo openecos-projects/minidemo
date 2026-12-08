@@ -5,12 +5,14 @@ Run with the ECC distribution's Python. The resulting DEF requires native DRC,
 connectivity/fixed-placement review and a complete rerun before acceptance.
 """
 import argparse
+import gzip
 import hashlib
 import json
 import logging
 import math
 import os
 from pathlib import Path
+import re
 import sys
 
 
@@ -29,7 +31,12 @@ def main():
     p.add_argument('--skip-if-legal', type=int, choices=[0, 1], required=True)
     p.add_argument('--pa-refine', action='store_true',
                    help='Enable the released M2 pin-access placement refinement after legalization')
+    p.add_argument('--rail-margin-dbu', type=int, default=0,
+                   help='Diagnostic placement-geometry adapter: expand narrow vertical rail boxes in X only. '
+                        'Does not alter physical PG or PDK; not a stock full-flow parameter.')
     args = p.parse_args()
+    if not 0 <= args.rail_margin_dbu <= 2000:
+        p.error('--rail-margin-dbu must be between 0 and 2000')
     ws, internal, out = (v.resolve() for v in
                          [args.workspace, args.tool_internal, args.output])
     out.mkdir(parents=True, exist_ok=False)
@@ -42,6 +49,10 @@ def main():
     assert len(defs) == 1
     source_def = defs[0]
     source_v = source_def.with_name(source_def.name.replace('.def.gz', '.v.gz'))
+    if args.rail_margin_dbu:
+        layout = gzip.open(source_def, 'rt').read()
+        if not re.search(r'UNITS DISTANCE MICRONS\s+1000\s*;', layout):
+            raise ValueError('Rail-margin adapter requires verified 1000 DBU/um')
     conf.update(def_input=str(source_def), verilog_input=str(source_v),
                 result_dir=str(out / 'data'), num_threads=16, plot_flag=0,
                 global_place_flag=0, legalize_flag=1, detailed_place_flag=0,
@@ -69,6 +80,13 @@ def main():
               'parameters_sha256': sha(effective), 'db_sha256': sha(db_path),
               'views': {str(f): sha(f) for f in
                         [db['INPUT']['tech_lef_path']] + db['INPUT']['lef_paths']}}
+    if args.rail_margin_dbu:
+        record['rail_margin_adapter'] = {
+            'scope': 'Change exported placement rail boxes only; physical DB, DEF PG, PDK and DRC rules unchanged',
+            'dbu_per_um': 1000, 'x_margin_dbu': args.rail_margin_dbu,
+            'selection': 'positive width <= 300 DBU, height >= 1800 DBU, height > 10*width',
+            'exports': [],
+        }
     def save():
         (out / 'record.json').write_text(json.dumps(record, indent=2) + '\n')
     save()
@@ -98,10 +116,37 @@ def main():
             return ecc.get_dmInst()
         def pydb(self, dm, nx, ny, route, with_sta, **kw):
             assert not with_sta
-            return ecc.pydb(dm, nx, ny, route, with_sta,
+            pydb = ecc.pydb(dm, nx, ny, route, with_sta,
                 kw.get('include_m2_pg_rail_blockage', False),
                 kw.get('include_m2_pg_rail_density', True),
                 kw.get('timing_model_only', False))
+            if args.rail_margin_dbu:
+                export = {}
+                for field in ['m2_pg_rail_density_boxes', 'm2_pg_rail_boxes']:
+                    before = [list(box) for box in getattr(pydb, field)]
+                    after = [box.copy() for box in before]
+                    changed = []
+                    for index, box in enumerate(after):
+                        width, height = box[2]-box[0], box[3]-box[1]
+                        if 0 < width <= 300 and height >= 1800 and height > 10*width:
+                            box[0] -= args.rail_margin_dbu
+                            box[2] += args.rail_margin_dbu
+                            changed.append(index)
+                    setattr(pydb, field, after)
+                    if [list(box) for box in getattr(pydb, field)] != after:
+                        raise RuntimeError('Native placement input did not retain rail-margin geometry')
+                    export[field] = {'before': before, 'after': after, 'changed_indices': changed}
+                if not export['m2_pg_rail_density_boxes']['changed_indices']:
+                    raise RuntimeError('No vertical density rail boxes selected')
+                geometry_path = out / ('rail_geometry_export_%d.json' %
+                                       len(record['rail_margin_adapter']['exports']))
+                geometry_path.write_text(json.dumps(export, indent=2)+'\n')
+                record['rail_margin_adapter']['exports'].append({
+                    'path': str(geometry_path), 'sha256': sha(geometry_path),
+                    'changed_counts': {field: len(value['changed_indices'])
+                                       for field, value in export.items()}})
+                save()
+            return pydb
         def write_placement_back(self, dm, x, y):
             return ecc.write_placement_back(dm, x, y)
         def def_save(self, path):

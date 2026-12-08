@@ -452,6 +452,16 @@ I²C 带键合 PAD 的整芯片候选在详细布线第 7 轮仍有 11,744 条�
 覆盖为 1；不能声称仅通过持久化参数便强制重跑。隔离组件实验和原生自动流程
 分别计入结果。阶段输入、原厂/派生视图的正反控制见 [pg_legalization.json](pg_legalization.json)。
 
+完整约束、去除 G master 的候选在布线后仍有 215 条 DRC，其中 213 条电源相关
+MET2 spacing 的报告框均与信号过孔包围到垂直 PG 轨的间隙完全匹配。实测间隙
+15～80 nm；这是几何定位，尚不证明 router 内部哪一步造成问题。
+增加 200 nm 余量并按站点/行向外取整的 759 个放置禁区，未得到可接受候选：
+Sizer legalize-only 返回成功但未移动单元，独立复查仍有 16,354 个可移动实例
+与禁区重叠；DreamPlace hybrid-hard 因宽单元无合法保留位置而拒绝输出。
+后者也反映这组整单元禁区过于保守，不能仅据此判定工具无法实现该设计。
+原生 PA-refine 对照移动 14 个单元，原厂宏布线前 DRC 为零，后续布线独立评估。
+这些对照不修改实际 PG、PDK 规则或签核门限，也不将布线前 clean 当作最终 clean。
+
 ## F16：Sizer 读取逐引脚 slew 约束后中断，但阶段仍显示成功
 
 七个带 PAD 的整芯片基线在 preplace 和 timing_optimization 日志中均有
@@ -468,7 +478,8 @@ ECC 原生最终 STA 仍执行原来的逐引脚命令，所有 IO 预算、fano
 报错，而适配后能读到末尾；原生 STA 修改前后时序 JSON 逐字节相同。
 实际完整 PLIC preplace 组件检查无错误，并确认读入 fanout 16。整芯片 I2C、
 WDG 后，七个新案例的 preplace 均通过同样检查，全部确认 fanout 16，
-七组综合统计与各自旧基线完全一致。完整实现仍在运行，这些前置检查不代表最终通过。
+七组综合统计与各自旧基线完全一致。完整约束主矩阵现均已在布线阶段终止，
+原因见 [评估汇总](ASSESSMENT.md)；前置约束加载通过不代表最终实现通过。
 
 PLIC 未加 PAD 的一个角有 654 个 fanout 违例，独立诊断也得到相同数量；这些网
 在 DEF 中均为 USE SIGNAL，包含 reset/data buffer。CTS 默认 fanout 32 与
@@ -633,9 +644,29 @@ G master 全部与普通替代 master 落在同一候选 family 范围。固定�
 实例后，原生合法化没有再移动单元；原厂宏 LEF 布线前 DRC 为零。
 重布线后仍有 215 条 DRC（214 条间距、1 条短路），LVS 也报告 1 条短路；
 原厂宏复查与原生检查一致。相比未替换候选的 216 条 DRC、2 条 LVS 短路，
-单独禁用 G master 没有解决主要的布线间距问题。等价和多角时序必须另行审核，
+单独禁用 G master 没有解决主要的布线间距问题。该候选原生等价已证明，
+多角时序仍须另行审核，
 不能将签名一致作为全电路等价或流片通过。原候选和失败也保留。证据见
 [g_master_eligibility.json](g_master_eligibility.json)。
+
+## F19：原生 QoR 有电气违例计数，但缺少逐引脚清单
+
+内部 Timer 第八轮原生 17 角已完成：setup 最差 1.056 ns、hold −0.500 ns，
+17 个角各有一条 hold 失败；cap/fanout 为零。slew 剩余 17 项，均在 WCL/Cworst。
+原生 DRC/LVS/等价和原厂宏复查通过。独立的相同布线、约束和寄生 17 角检查
+已全部通过 setup/hold 与 slew/cap/fanout，但不能覆盖原生失败门限。
+
+实际原生输出保留了 QoR 计数与时序路径，没有 `max_transition` 或
+`max_capacitance` 逐引脚报告。固定源码 `ecc-tools@b45271f` 中，
+`QorSummaryBuilder` 统计 `electricalChecks()`，`ElectricalReportWriter` 也已实现
+逐引脚清单；然而 `TimingReporter::writeReports()` 只调用路径、QoR 和
+timing JSON writer，没有调用该 electrical writer。
+源码文件按 Git blob 核对，并与实际输出文件清单分别保存。
+
+这是报告可诊断性的限制，尚不能证明剩余 slew 项是错误结果。后续需要取得
+原生逐引脚 actual/limit，再区分约束、测量阈值或时序传播差异；当前候选保持
+未通过状态，不继续用盲目增强驱动替代定位。证据见
+[native_electrical_reporting.json](native_electrical_reporting.json)。
 
 ## 检查结果的解释
 

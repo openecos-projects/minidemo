@@ -155,6 +155,17 @@ python3 backend/ecc/run_bonded_case.py build/ecc/projects/wdg/chip-bonded-rail-1
 及负载控制实验；其隔离的默认弧删除对照不进入任何实现或签核工作区。
 六组结果见 [CDG 输出弧诊断](reports/cdg_output_arcs.json)。
 
+`diagnostics/analyze_via_pg_spacing.py --def-file <DEF> --tech-lef <LEF>
+--violations <violation_map.json> --output <新目录>` 将已报告的 MET2 间距框与
+垂直 PG 轨、默认过孔包围逐条匹配。未匹配项保留；它不是新的 DRC 引擎。
+运行 `python3 backend/ecc/diagnostics/test_via_pg_spacing.py` 检查错误坐标、
+包围和供电条等负向控制。
+
+`diagnostics/probe_pg_legalization.py --rail-margin-dbu 200` 是显式诊断适配：
+只扩大导出给布局器的窄垂直 PG 轨避让矩形，记录修改前后全部矩形；实际 PG、
+PDK 和规则不变。它不是 ECC 公用模板参数，不能与未经适配的默认流程混为一谈。
+候选仍必须保持网络、固定实例和实际 PG 不变，并重跑原厂视图 DRC 及全部后续门限。
+
 PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖区别见
 [签核覆盖审计](reports/signoff_coverage.json)。已发布但未执行的规则列为工具限制，
 真实 EMIR、封装及缺失 PAD 文档列为缺失输入；二者均不算流片通过。

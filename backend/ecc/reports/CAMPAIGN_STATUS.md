@@ -1,10 +1,10 @@
 # ECC 运行快照
 
-采集时间：2026-12-08T08:39:27.407012+00:00。此表是阶段状态，不是签核通过报告。
+采集时间：2026-12-08T09:35:13.426081+00:00。此表是阶段状态，不是签核通过报告。
 
 | 案例 | 工作区 | 源版本 | 状态 | 当前/失败阶段 |
 |---|---|---|---|---|
-| base/chip-bonded-density25-sdc-pattern-100 | bonded | 9c57bc79 | RUNNING_PROCESS_OBSERVED | diff_sizing |
+| base/chip-bonded-density25-sdc-pattern-100 | bonded | 9c57bc79 | RUNNING_PROCESS_OBSERVED | routing |
 | base/chip-bonded-density25-sdc-pattern-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | base/chip-bonded-rail-100 | bonded | 9c57bc79 | INCOMPLETE | routing |
 | base/chip-bonded-rail-100 | bonded-route-t4m2 | 9c57bc79 | INCOMPLETE | routing |
@@ -32,14 +32,16 @@
 | gpio/core-clock-input-100 | full | dbdd6033 | INCOMPLETE | cts |
 | i2c/chip-bonded-m2pitch24-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/chip-bonded-m2pitch24-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
-| i2c/chip-bonded-pitch24-sdc-pattern-100 | bonded | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | routing |
+| i2c/chip-bonded-pitch24-sdc-pattern-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/chip-bonded-pitch24-sdc-pattern-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-bonded-rail-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/chip-bonded-rail-100 | bonded-pg-hard-7site | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
 | i2c/chip-bonded-rail-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-bonded-sdc-compatible-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | sta, power_analysis |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-pa-refine | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | routing |
 | i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-one-site | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-one-site-sta-pattern-serial | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | sta |
 | i2c/chip-bonded-sdc-compatible-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-contract-100 | full | 1f0e51f9 | INCOMPLETE | cts |
 | i2c/chip-fixed-output-pg-m4-100 | full | 5bfc1f6e | INCOMPLETE | cts |
@@ -47,7 +49,7 @@
 | i2c/core-aligned-pg-m4-100 | full | 38373e59 | INCOMPLETE | emir |
 | i2c/core-clock-input-100 | full | 38373e59 | INCOMPLETE | cts |
 | i2c/recipe-preparation-explicit-100 | — | 5bfc1f6e | NOT_STARTED_OR_CREATION_FAILED | — |
-| plic/chip-bonded-density32-sdc-pattern-100 | bonded | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | placement |
+| plic/chip-bonded-density32-sdc-pattern-100 | bonded | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | timing_optimization |
 | plic/chip-bonded-density32-sdc-pattern-100 | full | 0adfb7c5 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | plic/chip-bonded-rail-100 | bonded | 0adfb7c5 | INCOMPLETE | routing |
 | plic/chip-bonded-rail-100 | bonded-route-t4m2 | 0adfb7c5 | INCOMPLETE | routing |
@@ -87,8 +89,8 @@
 | timer/core-pg-blocked-noicg-100 | drv-round4 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | drv-round5 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | drv-round6 | cff83529 | INCOMPLETE | emir |
-| timer/core-pg-blocked-noicg-100 | drv-round7 | cff83529 | RUNNING_PROCESS_OBSERVED | sta |
-| timer/core-pg-blocked-noicg-100 | drv-round8 | cff83529 | RUNNING_PROCESS_OBSERVED | routing |
+| timer/core-pg-blocked-noicg-100 | drv-round7 | cff83529 | INCOMPLETE | emir |
+| timer/core-pg-blocked-noicg-100 | drv-round8 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | drv-size14 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | full | cff83529 | INCOMPLETE | emir |
 | wdg/chip-bonded-rail-100 | bonded | b950e090 | INCOMPLETE | routing |

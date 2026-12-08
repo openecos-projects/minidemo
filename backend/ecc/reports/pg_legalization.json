@@ -343,8 +343,19 @@
       "sha256": "c2453113b6e2aea8d8a85601076f0f855658eb1802128079869f97e4138b5565",
       "observed_path": "build/ecc/experiments/i2c-m2-pitch24/pdn.json"
     },
-    "status": "RUNNING_NOT_ACCEPTED",
-    "scope": "Full original-capacity chip and PAD ring; preserved macro positions. Corrected Sizer constraint loading and validated native pattern expression. M2 width0.4/pitch24 is a geometric experiment, not validated supply equivalence."
+    "status": "DETAILED_ROUTE_EARLY_STOP_NOT_FINAL_DRC",
+    "scope": "Full original-capacity chip and PAD ring; preserved macro positions. Corrected Sizer constraint loading and validated native pattern expression. M2 width0.4/pitch24 is a geometric experiment, not validated supply equivalence.",
+    "terminal_flow": {
+      "path": "build/ecc/evidence/e5af8d01269bcff51145c367890bff2b654cc8033b37606f3cceb9222eef763e/flow.json",
+      "sha256": "e5af8d01269bcff51145c367890bff2b654cc8033b37606f3cceb9222eef763e",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-pitch24-sdc-pattern-100/bonded/home/flow.json"
+    },
+    "routing_log": {
+      "path": "build/ecc/evidence/a6efb840a4b0cfff0a5bdf8c2cbafddf6a128caf323eecfe5dd4dc71f4e625a2/routing.log",
+      "sha256": "a6efb840a4b0cfff0a5bdf8c2cbafddf6a128caf323eecfe5dd4dc71f4e625a2",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-pitch24-sdc-pattern-100/bonded/12_routing_ecc/log/routing.log"
+    },
+    "terminal_reason": "Normal detail iteration7: 10018 process violations exceed unchanged 5000 early-stop threshold. No final DRC or signoff product."
   },
   "corrected_sdc_forced_hard": {
     "native_legalization": {
@@ -540,5 +551,177 @@
       "sha256": "02c7d4da529a0580af621880154674f9d2e7e4d6115e535809471fa52ca1b5c0",
       "observed_path": "build/ecc/experiments/i2c-hard-routing-bottom-m3/run.log"
     }
+  },
+  "corrected_sdc_no_g_via_pg_localization": {
+    "scope": "All 213 reported PG-related spacing boxes exactly match signal-via MET2 enclosure gaps to vertical physical PG stripes. This is localization, not a DRC waiver or proof of the router cause.",
+    "record": {
+      "path": "build/ecc/evidence/440bfceb4985ca820790667f7faf62575245bb432b06a08c824b18ccf737b0fe/record.json",
+      "sha256": "440bfceb4985ca820790667f7faf62575245bb432b06a08c824b18ccf737b0fe",
+      "observed_path": "build/ecc/diagnostics/i2c-via-pg-spacing-portable/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/de80dbfd5de9fd191c79582267f0a8c6bc698c7d047dfed46f47f0937aa8bf4c/analyze_via_pg_spacing.py",
+      "sha256": "de80dbfd5de9fd191c79582267f0a8c6bc698c7d047dfed46f47f0937aa8bf4c",
+      "observed_path": "backend/ecc/diagnostics/analyze_via_pg_spacing.py"
+    },
+    "rejection_controls": {
+      "path": "build/ecc/evidence/ca1536ea9cd47b6d9bee7145f0775496f84ace5052a37cf154b83529c4af053f/test_via_pg_spacing.py",
+      "sha256": "ca1536ea9cd47b6d9bee7145f0775496f84ace5052a37cf154b83529c4af053f",
+      "observed_path": "backend/ecc/diagnostics/test_via_pg_spacing.py"
+    },
+    "rejection_control_log": {
+      "path": "build/ecc/evidence/690067c301a34b605a35ccf0a6807b7eac48250bf6f82fb96de9c4129829ad80/controls.log",
+      "sha256": "690067c301a34b605a35ccf0a6807b7eac48250bf6f82fb96de9c4129829ad80",
+      "observed_path": "build/ecc/diagnostics/i2c-via-pg-spacing-portable/controls.log"
+    },
+    "matched_count": 213,
+    "reported_total": 215,
+    "gap_distribution_dbu": {
+      "65": 53,
+      "30": 31,
+      "45": 36,
+      "80": 36,
+      "50": 11,
+      "15": 4,
+      "25": 9,
+      "20": 5,
+      "55": 18,
+      "60": 9,
+      "35": 1
+    },
+    "dbu_per_um": 1000
+  },
+  "explicit_margin200_placement_blockage_control": {
+    "scope": "Extra conservative placement constraints only, not changed physical PG/PDK. Both candidates rejected; no downstream acceptance.",
+    "proposal": {
+      "path": "build/ecc/evidence/167b99ebfbcb30d719327380e5350000523d3d55c370e5212b177ebd2d676164/record.json",
+      "sha256": "167b99ebfbcb30d719327380e5350000523d3d55c370e5212b177ebd2d676164",
+      "observed_path": "build/ecc/diagnostics/i2c-pg-margin200-proposal-v4/record.json"
+    },
+    "generator": {
+      "path": "build/ecc/evidence/8235828bf897510fce6e1c05260e6eae6f9b7153274504f740c3f6985b87db4d/prepare_i2c_pg_margin200_v4.py",
+      "sha256": "8235828bf897510fce6e1c05260e6eae6f9b7153274504f740c3f6985b87db4d",
+      "observed_path": "build/ecc/diagnostics/prepare_i2c_pg_margin200_v4.py"
+    },
+    "pre_post_pg_scope": "Only stripe X edges and coverage at diagnosed gap locations were crosschecked. Some preroute/postroute rail endpoints differ by clipping; whole-grid equality is not claimed.",
+    "sizer": {
+      "path": "build/ecc/evidence/fe501d94b3c4e1e38cf5b0d2f07efeed9e16db7a3f9d4eb0035cb2e1acc27132/record.json",
+      "sha256": "fe501d94b3c4e1e38cf5b0d2f07efeed9e16db7a3f9d4eb0035cb2e1acc27132",
+      "observed_path": "build/ecc/diagnostics/i2c-pg-margin200-legalization/record.json"
+    },
+    "independent_clearance": {
+      "path": "build/ecc/evidence/5fc69e533a54f431e7744285a91d906e0f1f80981e153c60fad0cd3da7eefdaf/clearance_audit.json",
+      "sha256": "5fc69e533a54f431e7744285a91d906e0f1f80981e153c60fad0cd3da7eefdaf",
+      "observed_path": "build/ecc/diagnostics/i2c-pg-margin200-legalization/clearance_audit.json"
+    },
+    "sizer_outcome": "Legalize-only exits successfully without moving any instance; 16354 movable footprints still overlap requested keepouts. Do not infer all Sizer placement modes behave this way.",
+    "native_dreamplace": {
+      "path": "build/ecc/evidence/618bf46caee88bdebb90c245b3fc81939097d22d6276e14e4125991e0a8d4c99/record.json",
+      "sha256": "618bf46caee88bdebb90c245b3fc81939097d22d6276e14e4125991e0a8d4c99",
+      "observed_path": "build/ecc/diagnostics/i2c-margin200-dreamplace-v2/record.json"
+    },
+    "native_dreamplace_log": {
+      "path": "build/ecc/evidence/64b4a1535a935828d12c889e4211f5e04246277ba4af3e6e642b54acef2a7cca/i2c-margin200-dreamplace-v2-systemd.log",
+      "sha256": "64b4a1535a935828d12c889e4211f5e04246277ba4af3e6e642b54acef2a7cca",
+      "observed_path": "build/ecc/diagnostics/i2c-margin200-dreamplace-v2-systemd.log"
+    },
+    "native_dreamplace_outcome": "RuntimeError('Cannot reserve unavoidable M2-overlap cell 30787: no boundary-, site-, row-, and fixed-obstacle-legal position')",
+    "wrapper_failures": "Earlier v1/v2/v3 proposal guards and first DreamPlace import-path failure are retained. They are orchestration failures, not native design/tool results.",
+    "status": "REJECTED_NO_VALID_CANDIDATE"
+  },
+  "native_pa_refine_after_no_g": {
+    "record": {
+      "path": "build/ecc/evidence/93898417e04cf964e548cadcbecfffad943aff0a66e85fe5b582b1a9f7efa17b/record.json",
+      "sha256": "93898417e04cf964e548cadcbecfffad943aff0a66e85fe5b582b1a9f7efa17b",
+      "observed_path": "build/ecc/diagnostics/i2c-native-pa-refine/record.json"
+    },
+    "geometry_review": {
+      "path": "build/ecc/evidence/5e1330ca79b0fbfb700e5a9c0912c7b0f0378054813e3be7c13d70764b1401dd/geometry_review.json",
+      "sha256": "5e1330ca79b0fbfb700e5a9c0912c7b0f0378054813e3be7c13d70764b1401dd",
+      "observed_path": "build/ecc/diagnostics/i2c-native-pa-refine/geometry_review.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/b96183335156de95cf4131ff5f5ca3350b86db9ad05ab96b19ceef0333b282f1/i2c-native-pa-refine-systemd.log",
+      "sha256": "b96183335156de95cf4131ff5f5ca3350b86db9ad05ab96b19ceef0333b282f1",
+      "observed_path": "build/ecc/diagnostics/i2c-native-pa-refine-systemd.log"
+    },
+    "original_macro_drc": {
+      "path": "build/ecc/evidence/0bb9cf646b8bcd59ca8cf2ae78d7d81ec3702bde3e3c343ee6a142e97e7d6ddc/result.json",
+      "sha256": "0bb9cf646b8bcd59ca8cf2ae78d7d81ec3702bde3e3c343ee6a142e97e7d6ddc",
+      "observed_path": "build/ecc/diagnostics/i2c-native-pa-refine-original-drc/result.json"
+    },
+    "status": "NATIVE_BOUNDED_ROUTE_THROUGH_RCX_RUNNING_NOT_ACCEPTED",
+    "scope": "Published PA-refine parameters only, on the no-G legal placement. 14 instances move; all fixed objects, masters, endpoints, pins and physical PG retained. Overlap telemetry is not DRC.",
+    "implementation": {
+      "applied_candidate": {
+        "path": "build/ecc/evidence/ad444a4e4fa9403146d25d86e6ae23495e9adca37ee6a1d176c3cd24f19e9611/record.json",
+        "sha256": "ad444a4e4fa9403146d25d86e6ae23495e9adca37ee6a1d176c3cd24f19e9611",
+        "observed_path": "build/ecc/experiments/i2c-native-pa-refine-implementation-v2/record.json"
+      },
+      "checkpoint": {
+        "path": "build/ecc/evidence/4c01de2b9f549212ebd871390e42dcbd49725d0605a9e736ffe5a7c6a5e0d180/record.json",
+        "sha256": "4c01de2b9f549212ebd871390e42dcbd49725d0605a9e736ffe5a7c6a5e0d180",
+        "observed_path": "build/ecc/experiments/i2c-native-pa-refine-checkpoint-v3/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/0e7a82f1a1b4d7eb36ddaa12a431558670fcb134985f7d6f2ba3499c7b6f02df/apply_i2c_pa_refine_from_bonded_v2.py",
+        "sha256": "0e7a82f1a1b4d7eb36ddaa12a431558670fcb134985f7d6f2ba3499c7b6f02df",
+        "observed_path": "build/ecc/diagnostics/apply_i2c_pa_refine_from_bonded_v2.py"
+      },
+      "checkpoint_driver": {
+        "path": "build/ecc/evidence/b792cb71044507ac4db8b5ef52cd59ba0af068fc947a87201eb164d37b1c8be9/run_i2c_pa_refine_checkpoint_v3.py",
+        "sha256": "b792cb71044507ac4db8b5ef52cd59ba0af068fc947a87201eb164d37b1c8be9",
+        "observed_path": "build/ecc/diagnostics/run_i2c_pa_refine_checkpoint_v3.py"
+      },
+      "scope": "Forked inactive bonded baseline; audited no-G plus PA-refine candidate replayed with unchanged golden. Native --from routing --to rcx is a bounded physical checkpoint, not all17 STA/signoff completion."
+    }
+  },
+  "rail_margin200_native_geometry_adapter": {
+    "status": "NATIVE_LEGALIZATION_RUNNING_NOT_ACCEPTED",
+    "record": {
+      "path": "build/ecc/evidence/963e5ccf079a9cdb501b1f71291f48430b2e06c4de0367fcecf0c9d6e05a9aa9/record.json",
+      "sha256": "963e5ccf079a9cdb501b1f71291f48430b2e06c4de0367fcecf0c9d6e05a9aa9",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/record.json"
+    },
+    "driver_snapshot": {
+      "path": "build/ecc/evidence/d97ce515f18af0e0ef710816a477abda433cb00d602a8c9df2c5a43fc13a126d/driver_snapshot.py",
+      "sha256": "d97ce515f18af0e0ef710816a477abda433cb00d602a8c9df2c5a43fc13a126d",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/driver_snapshot.py"
+    },
+    "parameters": {
+      "path": "build/ecc/evidence/6c51b4dbec1be1a7c8ada54af759e4e9248883df7f4f958012e7c2f92417e948/params.json",
+      "sha256": "6c51b4dbec1be1a7c8ada54af759e4e9248883df7f4f958012e7c2f92417e948",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/params.json"
+    },
+    "input_geometry_review": {
+      "path": "build/ecc/evidence/0cfe940e64c5ddacf7eb0cbdbdb5b7b7127c46d5baeff02b379ff086e6b0cc6b/input_geometry_review.json",
+      "sha256": "0cfe940e64c5ddacf7eb0cbdbdb5b7b7127c46d5baeff02b379ff086e6b0cc6b",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/input_geometry_review.json"
+    },
+    "exported_geometry": {
+      "path": "build/ecc/evidence/84d16aa001281e4f0648d4a57c992917d4a8150c2ba6bc910ff6fe0363247f1b/rail_geometry_export_0.json",
+      "sha256": "84d16aa001281e4f0648d4a57c992917d4a8150c2ba6bc910ff6fe0363247f1b",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/rail_geometry_export_0.json"
+    },
+    "scope": "Explicit placement-input adaptation, not a stock ECC public parameter. Exactly200DBU X expansion, no Y change. Selected density boxes cover212 of213 diagnosed gap locations; PA geometry field covers213 but PA-refine is disabled for this run. No assertion that all physical violations are prevented. Physical DB and PDK unchanged, output review and full route still required."
+  },
+  "no_g_native_bottom_m1_control": {
+    "record": {
+      "path": "build/ecc/evidence/317a92913b870bbdb93011150314749c5fba316260438e7b66cea73c151fbd6f/record.json",
+      "sha256": "317a92913b870bbdb93011150314749c5fba316260438e7b66cea73c151fbd6f",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/record.json"
+    },
+    "driver_snapshot": {
+      "path": "build/ecc/evidence/aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5/driver_snapshot.py",
+      "sha256": "aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/driver_snapshot.py"
+    },
+    "config": {
+      "path": "build/ecc/evidence/07f8bd5e92f75476d088e4b69f6538ae4dadc2f98dcb625666add0ffc16a9cf4/routing.json",
+      "sha256": "07f8bd5e92f75476d088e4b69f6538ae4dadc2f98dcb625666add0ffc16a9cf4",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/routing.json"
+    },
+    "scope": "Fixed no-G placement and original physical PG; native minimum signal-routing layer MET2 to MET1, top MET5. Tests whether additional local escape routes avoid via-to-PG conflicts. No DRC limits changed. Component experiment requires geometry review and all downstream checks.",
+    "status": "RUNNING"
   }
 }

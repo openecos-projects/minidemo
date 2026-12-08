@@ -1,0 +1,262 @@
+{
+  "scope": "Native electrical reporting limitation, not a waiver or proof that remaining slew violations are false. Published source inspection and actual runtime artifact inventory are recorded separately.",
+  "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+  "source_sha": "b45271fbea77976aff2313aab86bc10badae15d2",
+  "source_records": [
+    {
+      "path": "build/ecc/evidence/543f885a87973511293e5713cc91846b30627f28c11823d4e0e50497fe283ec6/record.json",
+      "sha256": "543f885a87973511293e5713cc91846b30627f28c11823d4e0e50497fe283ec6",
+      "observed_path": "build/ecc/diagnostics/native-electrical-report-source/record.json"
+    },
+    {
+      "path": "build/ecc/evidence/a6c990db899514d85fb3fbdaf65f6e1ec4c82b1ba7c44df262f8b58d748d02d3/writer_fetch_retry.json",
+      "sha256": "a6c990db899514d85fb3fbdaf65f6e1ec4c82b1ba7c44df262f8b58d748d02d3",
+      "observed_path": "build/ecc/diagnostics/native-electrical-report-source/writer_fetch_retry.json"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "build/ecc/evidence/43499b9d045436afe23c5855479ef2c5b54c41e16308fec8b7f31302ed47ef8b/TimingReporter.cpp",
+      "sha256": "43499b9d045436afe23c5855479ef2c5b54c41e16308fec8b7f31302ed47ef8b",
+      "observed_path": "build/ecc/diagnostics/native-electrical-report-source/TimingReporter.cpp"
+    },
+    {
+      "path": "build/ecc/evidence/96400151aba0a27a91971375cae2589e5adf6ab1b474d81b6814d3a2a263ef1b/QorSummaryBuilder.cpp",
+      "sha256": "96400151aba0a27a91971375cae2589e5adf6ab1b474d81b6814d3a2a263ef1b",
+      "observed_path": "build/ecc/diagnostics/native-electrical-report-source/QorSummaryBuilder.cpp"
+    },
+    {
+      "path": "build/ecc/evidence/0fbe8f729fb4c6e0f316d0e349e9ecd3a729e40f5204e6e2242631a720382540/ElectricalReportWriter.cpp",
+      "sha256": "0fbe8f729fb4c6e0f316d0e349e9ecd3a729e40f5204e6e2242631a720382540",
+      "observed_path": "build/ecc/diagnostics/native-electrical-report-source/ElectricalReportWriter.cpp"
+    }
+  ],
+  "source_finding": "QorSummaryBuilder counts violated electricalChecks. ElectricalReportWriter implements per-pin reports, but TimingReporter::writeReports calls path, QoR and timing-JSON writers without calling ElectricalReportWriter. Runtime reports contain counts but no named max_transition/max_capacitance output.",
+  "native_workspace_flow": {
+    "path": "build/ecc/evidence/7d6bde259dec62785996d9210b8e17c6260a45bd8be128d2b33680cdec2f1786/flow.json",
+    "sha256": "7d6bde259dec62785996d9210b8e17c6260a45bd8be128d2b33680cdec2f1786",
+    "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/home/flow.json"
+  },
+  "native_summary": {
+    "path": "build/ecc/evidence/0b85c5167dc4f9242e247e78a1c025e6c05b8a2a657a9e855825431e64e1fa7b/timer-drv-round8-native-summary.json",
+    "sha256": "0b85c5167dc4f9242e247e78a1c025e6c05b8a2a657a9e855825431e64e1fa7b",
+    "observed_path": "build/ecc/diagnostics/timer-drv-round8-native-summary.json"
+  },
+  "runtime_file_inventory": {
+    "path": "build/ecc/evidence/5b7944052fce3dbc0c81cae74be0fc5b488ae03d95f3169e92bbaf630c5dabc3/native_report_file_inventory.json",
+    "sha256": "5b7944052fce3dbc0c81cae74be0fc5b488ae03d95f3169e92bbaf630c5dabc3",
+    "observed_path": "build/ecc/diagnostics/native-electrical-report-source/native_report_file_inventory.json"
+  },
+  "native_corner_summaries": [
+    {
+      "corner": "MAX_125",
+      "rc": "Cbest",
+      "summary": {
+        "path": "build/ecc/evidence/7b34c5913f9fed5bc46db649bd48184451eddd8b4ab7716873e97843408f54b2/qor_summary.json",
+        "sha256": "7b34c5913f9fed5bc46db649bd48184451eddd8b4ab7716873e97843408f54b2",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MAX_125/Cbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MAX_125",
+      "rc": "Cworst",
+      "summary": {
+        "path": "build/ecc/evidence/1a88a9c55653c927c03e30282446ed95751f44ec6690ddd023be5db842413f0c/qor_summary.json",
+        "sha256": "1a88a9c55653c927c03e30282446ed95751f44ec6690ddd023be5db842413f0c",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MAX_125/Cworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MAX_125",
+      "rc": "RCbest",
+      "summary": {
+        "path": "build/ecc/evidence/bd653224da9438a9eb4f32d194044e68f254acae4638d825fac86d4362362194/qor_summary.json",
+        "sha256": "bd653224da9438a9eb4f32d194044e68f254acae4638d825fac86d4362362194",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MAX_125/RCbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MAX_125",
+      "rc": "RCworst",
+      "summary": {
+        "path": "build/ecc/evidence/78753208676dc8d9b1e2df1cc15568888f8afb40bdab88abb32553273b194b42/qor_summary.json",
+        "sha256": "78753208676dc8d9b1e2df1cc15568888f8afb40bdab88abb32553273b194b42",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MAX_125/RCworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MIN_m40",
+      "rc": "Cbest",
+      "summary": {
+        "path": "build/ecc/evidence/810dab8f4f3730b27fa95d7e3735fb37a94c2b370d2546c227335d14ed7036db/qor_summary.json",
+        "sha256": "810dab8f4f3730b27fa95d7e3735fb37a94c2b370d2546c227335d14ed7036db",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MIN_m40/Cbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MIN_m40",
+      "rc": "Cworst",
+      "summary": {
+        "path": "build/ecc/evidence/307304cf689378fe76058b556b4aac13a54f9acba771ab8f4c67fa2b4edb0ae2/qor_summary.json",
+        "sha256": "307304cf689378fe76058b556b4aac13a54f9acba771ab8f4c67fa2b4edb0ae2",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MIN_m40/Cworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MIN_m40",
+      "rc": "RCbest",
+      "summary": {
+        "path": "build/ecc/evidence/89b62c32285bd8f8889ba1cda4f0c9f1eac20eed2a73966797fb0199232bdc0c/qor_summary.json",
+        "sha256": "89b62c32285bd8f8889ba1cda4f0c9f1eac20eed2a73966797fb0199232bdc0c",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MIN_m40/RCbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "MIN_m40",
+      "rc": "RCworst",
+      "summary": {
+        "path": "build/ecc/evidence/6152e0b4a36a734df4081e880a10c5db618ee65c07f64b6c5a37a968a754a886/qor_summary.json",
+        "sha256": "6152e0b4a36a734df4081e880a10c5db618ee65c07f64b6c5a37a968a754a886",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/MIN_m40/RCworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "ML_125",
+      "rc": "Cbest",
+      "summary": {
+        "path": "build/ecc/evidence/266e41c16a3c09676ae9044e434f0774c7a818df6fd61a398a9b2ef25eb4efb5/qor_summary.json",
+        "sha256": "266e41c16a3c09676ae9044e434f0774c7a818df6fd61a398a9b2ef25eb4efb5",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/ML_125/Cbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "ML_125",
+      "rc": "Cworst",
+      "summary": {
+        "path": "build/ecc/evidence/36100e376a3771632400aa72a06a8069422076ec3027c82aaae156f2cd31cf59/qor_summary.json",
+        "sha256": "36100e376a3771632400aa72a06a8069422076ec3027c82aaae156f2cd31cf59",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/ML_125/Cworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "ML_125",
+      "rc": "RCbest",
+      "summary": {
+        "path": "build/ecc/evidence/ed006cbbf943c9571da4dfd64e82a9680449dc67d15c0d51c01a67a4fc1c77ce/qor_summary.json",
+        "sha256": "ed006cbbf943c9571da4dfd64e82a9680449dc67d15c0d51c01a67a4fc1c77ce",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/ML_125/RCbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "ML_125",
+      "rc": "RCworst",
+      "summary": {
+        "path": "build/ecc/evidence/3a483e650671d881fad2a925e56d93c82ce9b3117b15654a0ab80d888511c829/qor_summary.json",
+        "sha256": "3a483e650671d881fad2a925e56d93c82ce9b3117b15654a0ab80d888511c829",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/ML_125/RCworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "TYP_25",
+      "rc": "TYPICAL",
+      "summary": {
+        "path": "build/ecc/evidence/3ed30dc831e48b0cf16889945375144fb55be281e7bc8be29f19fc295e7dd3f7/qor_summary.json",
+        "sha256": "3ed30dc831e48b0cf16889945375144fb55be281e7bc8be29f19fc295e7dd3f7",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/TYP_25/TYPICAL/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "WCL_m40",
+      "rc": "Cbest",
+      "summary": {
+        "path": "build/ecc/evidence/ada8b1849bf17b065fa27569219b4f5e66bf683563c0841d01e99b102ea6254b/qor_summary.json",
+        "sha256": "ada8b1849bf17b065fa27569219b4f5e66bf683563c0841d01e99b102ea6254b",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/WCL_m40/Cbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "WCL_m40",
+      "rc": "Cworst",
+      "summary": {
+        "path": "build/ecc/evidence/e446e0121db54a18c541de38a61437e4c39a2a49ebe1c587f16e364f23876869/qor_summary.json",
+        "sha256": "e446e0121db54a18c541de38a61437e4c39a2a49ebe1c587f16e364f23876869",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/WCL_m40/Cworst/qor_summary.json"
+      },
+      "transition_count": 17,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "WCL_m40",
+      "rc": "RCbest",
+      "summary": {
+        "path": "build/ecc/evidence/6bcab579cf363e80e4f488558099e2f997a34631fa44e537fd401e290f4ebebe/qor_summary.json",
+        "sha256": "6bcab579cf363e80e4f488558099e2f997a34631fa44e537fd401e290f4ebebe",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/WCL_m40/RCbest/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    },
+    {
+      "corner": "WCL_m40",
+      "rc": "RCworst",
+      "summary": {
+        "path": "build/ecc/evidence/7bd3dbcf857bdb6130f909bdf42a1512e87ccd404803bd8d67149bb3c6e18cf3/qor_summary.json",
+        "sha256": "7bd3dbcf857bdb6130f909bdf42a1512e87ccd404803bd8d67149bb3c6e18cf3",
+        "observed_path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round8/19_sta_ecc/feature/WCL_m40/RCworst/qor_summary.json"
+      },
+      "transition_count": 0,
+      "capacitance_count": 0,
+      "fanout_count": 0
+    }
+  ],
+  "independent_review": {
+    "path": "build/ecc/evidence/8198c999c606357e53ed3a570a7502ebb983c1213599f7a455d4b0d2f87b1f35/drv_size_experiment.json",
+    "sha256": "8198c999c606357e53ed3a570a7502ebb983c1213599f7a455d4b0d2f87b1f35",
+    "observed_path": "backend/ecc/reports/drv_size_experiment.json"
+  },
+  "status": "NATIVE_STA_BLOCKED_REMAINING_ELECTRICAL_DIFFERENCE_UNRESOLVED"
+}

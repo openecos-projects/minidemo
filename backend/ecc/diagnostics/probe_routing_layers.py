@@ -62,7 +62,7 @@ def main():
     p.add_argument('--workspace', type=Path, required=True)
     p.add_argument('--tool-internal', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
-    p.add_argument('--bottom', choices=['MET2', 'MET3'], required=True)
+    p.add_argument('--bottom', choices=['MET1', 'MET2', 'MET3'], required=True)
     p.add_argument('--top', choices=['MET5', 'T4M2'], required=True)
     p.add_argument('--export-intermediate', action='store_true',
                    help='Export native intermediate geometry for failure diagnosis; no rule or stop-limit change')
