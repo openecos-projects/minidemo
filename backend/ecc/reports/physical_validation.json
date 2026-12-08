@@ -2768,5 +2768,75 @@
     "baseline_total_overflow": 107,
     "constraint_audit": "NO_OBSERVED_LOG_ERROR",
     "finding": "Lower total overflow by4.5 but same max-edge failure5 against required<4; density reduction does not close this case."
+  },
+  "i2c_hard_serial_complete_sta": {
+    "scope": "Original I2C hard-one-site layout native17corner STA resource recovery is terminal.216DRC2LVSshorts retained. Not the newer plain-filler or localECO geometry.",
+    "status": "NATIVE17STA_COMPLETED_FAILED_TIMING_EMIR_INCOMPLETE",
+    "summary": {
+      "path": "build/ecc/evidence/72e44b3843977de6740302a4366412378e00aade9166d23fda92f4947205f79e/i2c-hard-serial-terminal-summary.json",
+      "sha256": "72e44b3843977de6740302a4366412378e00aade9166d23fda92f4947205f79e",
+      "observed_path": "build/ecc/diagnostics/i2c-hard-serial-terminal-summary.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/15c1427f1f14bc450cde0b92fe34b0b0cd2987e4c93f28283708b480eb168b8b/record.json",
+      "sha256": "15c1427f1f14bc450cde0b92fe34b0b0cd2987e4c93f28283708b480eb168b8b",
+      "observed_path": "build/ecc/experiments/i2c-hard-sta-serial-recovery/record.json"
+    },
+    "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+    "metrics": {
+      "lvs_count": 2,
+      "drc_count": 216,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 38072,
+      "antenna_gate_pin_count": 90067,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": -2.642,
+      "sta_setup_tns": -2.6,
+      "sta_setup_violation_count": 8,
+      "sta_hold_wns": -1.159,
+      "sta_hold_tns": -1.2,
+      "sta_hold_violation_count": 17,
+      "sta_max_transition_violation_count": 232,
+      "sta_max_capacitance_violation_count": 17,
+      "sta_max_fanout_violation_count": 0
+    },
+    "sta_coverage": {
+      "status": "pass",
+      "expected_count": 17,
+      "available_count": 17,
+      "missing_count": 0,
+      "unparseable_count": 0,
+      "missing_corners": [],
+      "unparseable_corners": []
+    },
+    "stage_quality": {
+      "synthesis": "pass",
+      "post_floorplan": "pass",
+      "preplace": "pass",
+      "placement": "pass",
+      "cts": "pass",
+      "legalization": "pass",
+      "timing_optimization": "pass",
+      "routing": "pass",
+      "filler": "pass",
+      "lvs": "blocked",
+      "drc": "blocked",
+      "antenna_check": "pass",
+      "rcx": "pass",
+      "sta": "blocked",
+      "power_analysis": "pass"
+    },
+    "rc_failure_audit": {
+      "path": "build/ecc/evidence/fa57c3d9dadfb997eff74845d97ea92a646b806feee948d7dd4749861150afde/i2c-hard-serial-terminal.json",
+      "sha256": "fa57c3d9dadfb997eff74845d97ea92a646b806feee948d7dd4749861150afde",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/i2c-hard-serial-terminal.json"
+    },
+    "warning_occurrences": 544,
+    "unique_warning_arcs": 8,
+    "flagged_reported_paths": 76,
+    "verdict": "No setup/hold/electrical/signoff acceptance. Runtime exit0 is not a signoff gate pass."
   }
 }

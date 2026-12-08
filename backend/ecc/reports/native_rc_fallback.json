@@ -398,5 +398,18 @@
     },
     "result": "All four control timings and flags unchanged; original CDG RC case still4warnings,3controls0. No fix established.",
     "details_report": "backend/ecc/reports/tool_upgrade_20261208.json"
+  },
+  "i2c_hard_serial_complete17": {
+    "audit": {
+      "path": "build/ecc/evidence/fa57c3d9dadfb997eff74845d97ea92a646b806feee948d7dd4749861150afde/i2c-hard-serial-terminal.json",
+      "sha256": "fa57c3d9dadfb997eff74845d97ea92a646b806feee948d7dd4749861150afde",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/i2c-hard-serial-terminal.json"
+    },
+    "summary": {
+      "path": "build/ecc/evidence/72e44b3843977de6740302a4366412378e00aade9166d23fda92f4947205f79e/i2c-hard-serial-terminal-summary.json",
+      "sha256": "72e44b3843977de6740302a4366412378e00aade9166d23fda92f4947205f79e",
+      "observed_path": "build/ecc/diagnostics/i2c-hard-serial-terminal-summary.json"
+    },
+    "status": "544warnings76flaggedreportedpaths,8arcs17features; no waiver or error bound"
   }
 }

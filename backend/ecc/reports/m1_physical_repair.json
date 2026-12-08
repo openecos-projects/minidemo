@@ -1,0 +1,938 @@
+{
+  "scope": "Isolated physical routing ECOs on same fully filled I2C chip, all55127original instances plus152500ordinary fillers.32SRAM64KiB,unmodified master/placement/endpoints/pins/PG/original PDK. Candidate DRC improvement is not final signoff or timing closure. Existing synthesis netlist remains independent golden.",
+  "status": "FULLY_FILLED_ORIGINAL_MACRO_DRC0_BOTH_ENGINES_NATIVE_FULL_GATES_RUNNING",
+  "input_source": {
+    "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+    "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
+    "observed_path": "backend/ecc/toolchain.lock.json"
+  },
+  "base_evidence": {
+    "path": "build/ecc/evidence/00a6c84283c8d348a4599540ff8e8ab1428e7c2f32fd98f5c03ac1225150b3c7/filler_stage_integration.json",
+    "sha256": "00a6c84283c8d348a4599540ff8e8ab1428e7c2f32fd98f5c03ac1225150b3c7",
+    "observed_path": "backend/ecc/reports/filler_stage_integration.json"
+  },
+  "offset_trials": {
+    "driver": {
+      "path": "build/ecc/evidence/458f793f525aa67e7e1747af358f42385246947010a7cfa5f2fa0c9c1765b7c0/prepare_m1_macro_via_offsets.py",
+      "sha256": "458f793f525aa67e7e1747af358f42385246947010a7cfa5f2fa0c9c1765b7c0",
+      "observed_path": "build/ecc/diagnostics/prepare_m1_macro_via_offsets.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/d2f54cd3ba6cbca1acf66dfcc07e368ab4251157abebd035950a64530bc0c924/record.json",
+      "sha256": "d2f54cd3ba6cbca1acf66dfcc07e368ab4251157abebd035950a64530bc0c924",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/record.json"
+    },
+    "cases": {
+      "200": {
+        "count": 41,
+        "distribution": {
+          "macro_obs_spacing": 6,
+          "parallel_run_length_spacing": 30,
+          "same_layer_cut_spacing": 5
+        },
+        "result": {
+          "path": "build/ecc/evidence/a5825ce536d24d6d6f037cec599347e040a47ad40d6bbe88569bf353b86e8326/result.json",
+          "sha256": "a5825ce536d24d6d6f037cec599347e040a47ad40d6bbe88569bf353b86e8326",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-200/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/348af7f24b577c99a3050f77f72a55d78e2aba7396277ffb8ac21004340c8e09/violation_map.json",
+          "sha256": "348af7f24b577c99a3050f77f72a55d78e2aba7396277ffb8ac21004340c8e09",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-200/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/43e4f62cf91c61c4660630022c1a26975d0e700a0702b58c605fa84731274dc0/candidate.def.gz",
+          "sha256": "43e4f62cf91c61c4660630022c1a26975d0e700a0702b58c605fa84731274dc0",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-200/candidate.def.gz"
+        }
+      },
+      "250": {
+        "count": 39,
+        "distribution": {
+          "macro_obs_spacing": 5,
+          "metal_short": 1,
+          "nonsufficient_metal_overlap": 1,
+          "parallel_run_length_spacing": 26,
+          "same_layer_cut_spacing": 6
+        },
+        "result": {
+          "path": "build/ecc/evidence/cea31c4432936238384fe45f70e1733bc7ea60a84e5dbf2295e035e6669b8a32/result.json",
+          "sha256": "cea31c4432936238384fe45f70e1733bc7ea60a84e5dbf2295e035e6669b8a32",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-250/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/f141fd2c29cedf2d1bd9d9f0dc14f0e4f12bdd18006ac134ec9afe79abd42ba0/violation_map.json",
+          "sha256": "f141fd2c29cedf2d1bd9d9f0dc14f0e4f12bdd18006ac134ec9afe79abd42ba0",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-250/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/4e67f1f0d3c4abcda0ae0afb0456ce13252b052f60d246fee2c57f26e0f7b57c/candidate.def.gz",
+          "sha256": "4e67f1f0d3c4abcda0ae0afb0456ce13252b052f60d246fee2c57f26e0f7b57c",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-250/candidate.def.gz"
+        }
+      },
+      "300": {
+        "count": 22,
+        "distribution": {
+          "metal_short": 1,
+          "minimum_area": 1,
+          "nonsufficient_metal_overlap": 1,
+          "parallel_run_length_spacing": 18,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/4b4cb182d39398a76fb7d2ea976e737680bfb54fa7bb4feeac83bbd715e83f8e/result.json",
+          "sha256": "4b4cb182d39398a76fb7d2ea976e737680bfb54fa7bb4feeac83bbd715e83f8e",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-300/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/41a4a1a359e6afcbc07d10bc677cb29e3acae4a4fa2942ad428f618cb3469ace/violation_map.json",
+          "sha256": "41a4a1a359e6afcbc07d10bc677cb29e3acae4a4fa2942ad428f618cb3469ace",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-300/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/d723385bc55508c7cfe5a9afb629439d5b25a2a9fdd5e075a3d4d2d3fa076d6b/candidate.def.gz",
+          "sha256": "d723385bc55508c7cfe5a9afb629439d5b25a2a9fdd5e075a3d4d2d3fa076d6b",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-macro-via-offsets/dy-300/candidate.def.gz"
+        }
+      }
+    },
+    "verdict": "REJECTED:5original cut shorts removed but net new area/overlap/cut/spacing/short errors increased total."
+  },
+  "direct_macro_pin": {
+    "driver": {
+      "path": "build/ecc/evidence/bafba3c78dce52156a8ce6a756180e836f1fa202197c714cde0680dc4de9d6f7/prepare_m1_direct_macro_pin.py",
+      "sha256": "bafba3c78dce52156a8ce6a756180e836f1fa202197c714cde0680dc4de9d6f7",
+      "observed_path": "build/ecc/diagnostics/prepare_m1_direct_macro_pin.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/4743a983c72fba6a754466d5605a799ecd436747eff08d7d17cd9953f2e71e6c/record.json",
+      "sha256": "4743a983c72fba6a754466d5605a799ecd436747eff08d7d17cd9953f2e71e6c",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-direct-macro-pin/record.json"
+    },
+    "drc": {
+      "count": 14,
+      "distribution": {
+        "parallel_run_length_spacing": 14
+      },
+      "result": {
+        "path": "build/ecc/evidence/35f1d6a21854ea8a40f59ff776f31ca2a7c5c8e61df245e19f36317421af7e1b/result.json",
+        "sha256": "35f1d6a21854ea8a40f59ff776f31ca2a7c5c8e61df245e19f36317421af7e1b",
+        "observed_path": "build/ecc/diagnostics/i2c-m1-direct-macro-pin/original-drc/result.json"
+      },
+      "violations": {
+        "path": "build/ecc/evidence/fce7a1ba6ceaf6ed65aabc8b6cd4675c3b226e4afba8d5ed583ed4f2600486cb/violation_map.json",
+        "sha256": "fce7a1ba6ceaf6ed65aabc8b6cd4675c3b226e4afba8d5ed583ed4f2600486cb",
+        "observed_path": "build/ecc/diagnostics/i2c-m1-direct-macro-pin/original-drc/drc/violation_map.json"
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/9f65b0c586d0dccddb6f9dec2a1202c2107a68affb2583b85e409290b9fc6ef9/candidate.def.gz",
+        "sha256": "9f65b0c586d0dccddb6f9dec2a1202c2107a68affb2583b85e409290b9fc6ef9",
+        "observed_path": "build/ecc/diagnostics/i2c-m1-direct-macro-pin/candidate.def.gz"
+      }
+    },
+    "gds_audit_driver": {
+      "path": "build/ecc/evidence/bd41cd39f43bfcd312d2a23c63e163d03a2ab1b6ab09c8a033eca89c9966b968/audit_direct_macro_pin_gds.py",
+      "sha256": "bd41cd39f43bfcd312d2a23c63e163d03a2ab1b6ab09c8a033eca89c9966b968",
+      "observed_path": "build/ecc/diagnostics/audit_direct_macro_pin_gds.py"
+    },
+    "gds_access_audit": {
+      "path": "build/ecc/evidence/423faeacba87fa549be7d5e24346c55324c19583c3bcca29f59518b02c4df422/gds_access_audit.json",
+      "sha256": "423faeacba87fa549be7d5e24346c55324c19583c3bcca29f59518b02c4df422",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-direct-macro-pin/gds_access_audit.json"
+    },
+    "change": "Remove5redundant external M1/M2 terminal vias. Existing M1 routed endpoints lie fully inside original LEF M1 pins. Original GDS confirms M1/M2/M3 coverage and twoVIA1/twoVIA2 cuts in each relevant pin. Geometry check not transistor-level LVS.",
+    "spacing_localizer": {
+      "path": "build/ecc/evidence/598ade01252e1d9873da8c88ff2fe1dc9d5393171d491c1165a2e4c973b9b2a4/diagnose_m1_spacing_vias.py",
+      "sha256": "598ade01252e1d9873da8c88ff2fe1dc9d5393171d491c1165a2e4c973b9b2a4",
+      "observed_path": "build/ecc/diagnostics/diagnose_m1_spacing_vias.py"
+    },
+    "spacing_localization": {
+      "path": "build/ecc/evidence/2f7cbb319b9bac89b69e21a3ee7b336503f807925f7c2419c2f74741bb222fd4/spacing_via_localization.json",
+      "sha256": "2f7cbb319b9bac89b69e21a3ee7b336503f807925f7c2419c2f74741bb222fd4",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-direct-macro-pin/spacing_via_localization.json"
+    }
+  },
+  "enclosure_trials": {
+    "driver": {
+      "path": "build/ecc/evidence/155736ee6ee3639453772dbcd5f89920f9031e7693e27eb921b8984c41df2501/prepare_m1_via_enclosure_controls.py",
+      "sha256": "155736ee6ee3639453772dbcd5f89920f9031e7693e27eb921b8984c41df2501",
+      "observed_path": "build/ecc/diagnostics/prepare_m1_via_enclosure_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/b810e908cff20e0d6adf77d92ab60099e57c34ee8e5d5403f95f1a3f6c2c966f/record.json",
+      "sha256": "b810e908cff20e0d6adf77d92ab60099e57c34ee8e5d5403f95f1a3f6c2c966f",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/record.json"
+    },
+    "cases": {
+      "gap65plus": {
+        "count": 11,
+        "distribution": {
+          "parallel_run_length_spacing": 11
+        },
+        "result": {
+          "path": "build/ecc/evidence/6a31ba4ab2bda5e1b7ccaa3f21caa2249802d692937c5a58ad8e33f6cd051edc/result.json",
+          "sha256": "6a31ba4ab2bda5e1b7ccaa3f21caa2249802d692937c5a58ad8e33f6cd051edc",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/gap65plus/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/ebf5c273dcab6a8a2c4c706363357538d38b68ccb0b8978c360dc3e0b3ad5879/violation_map.json",
+          "sha256": "ebf5c273dcab6a8a2c4c706363357538d38b68ccb0b8978c360dc3e0b3ad5879",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/gap65plus/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/e10b59aceabf32481d3ebc5a3103b13cddb5b77fbb939aedaccb92ec5c19e40f/candidate.def.gz",
+          "sha256": "e10b59aceabf32481d3ebc5a3103b13cddb5b77fbb939aedaccb92ec5c19e40f",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/gap65plus/candidate.def.gz"
+        }
+      },
+      "all_y": {
+        "count": 8,
+        "distribution": {
+          "parallel_run_length_spacing": 8
+        },
+        "result": {
+          "path": "build/ecc/evidence/dcb7005db68f66412986277007445d0cf6074b88068db775f79185091ab0f0a9/result.json",
+          "sha256": "dcb7005db68f66412986277007445d0cf6074b88068db775f79185091ab0f0a9",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/all_y/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/862d1fb9c5dff14c0542cb0611ad78672203b64a16c48dac53ff71fbf2eb47d2/violation_map.json",
+          "sha256": "862d1fb9c5dff14c0542cb0611ad78672203b64a16c48dac53ff71fbf2eb47d2",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/all_y/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/39c1d443726612626fd23868c05de4e860c92aed1668baa2acdbfbce2b1ab4f7/candidate.def.gz",
+          "sha256": "39c1d443726612626fd23868c05de4e860c92aed1668baa2acdbfbce2b1ab4f7",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-via-enclosure-controls/all_y/candidate.def.gz"
+        }
+      }
+    },
+    "change": "Select existing via1_2 for8Ygap sites: same cut andM2geometry, narrowerM1Y/widerM1X.6issues removed,2rotate intoXgap; no new violation classes."
+  },
+  "first_spacing_trials": {
+    "driver": {
+      "path": "build/ecc/evidence/81f312f7e13c9f36804bcf22668b2c1d355b6b1c1d15e68ce7cc37e841a33a5f/prepare_m1_remaining_spacing_controls.py",
+      "sha256": "81f312f7e13c9f36804bcf22668b2c1d355b6b1c1d15e68ce7cc37e841a33a5f",
+      "observed_path": "build/ecc/diagnostics/prepare_m1_remaining_spacing_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/e68ce9af881cc7cedc3271151dfcff146eacc93415fa3de3d0af8bf6e1281590/record.json",
+      "sha256": "e68ce9af881cc7cedc3271151dfcff146eacc93415fa3de3d0af8bf6e1281590",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/record.json"
+    },
+    "cases": {
+      "m1-0": {
+        "count": 8,
+        "distribution": {
+          "parallel_run_length_spacing": 7,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/d30582080a9f0bbd6798cc9d019a2c89e360eab56c23ee97a5c545afb73ab31c/result.json",
+          "sha256": "d30582080a9f0bbd6798cc9d019a2c89e360eab56c23ee97a5c545afb73ab31c",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/m1-0/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/45fc9f3c97ddb1d1357e34542c19792cd80e2ea5b68db4e3d9570e7cf6cd79b9/violation_map.json",
+          "sha256": "45fc9f3c97ddb1d1357e34542c19792cd80e2ea5b68db4e3d9570e7cf6cd79b9",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/m1-0/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/40ed367c36ab2488511aeb6a06cbd013e97386f1449b56394af5e2d73ee569e1/candidate.def.gz",
+          "sha256": "40ed367c36ab2488511aeb6a06cbd013e97386f1449b56394af5e2d73ee569e1",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/m1-0/candidate.def.gz"
+        }
+      },
+      "m1-10": {
+        "count": 8,
+        "distribution": {
+          "parallel_run_length_spacing": 7,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/2aeb0c0413cf12c6c290feca84a1342b4efd7c64c8bb62ac6f208c831c8d24f8/result.json",
+          "sha256": "2aeb0c0413cf12c6c290feca84a1342b4efd7c64c8bb62ac6f208c831c8d24f8",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/m1-10/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/3f884b642b971915a8c980c4d38ecefbf115c1ebfbdcb5cded0a6ee35318ea2c/violation_map.json",
+          "sha256": "3f884b642b971915a8c980c4d38ecefbf115c1ebfbdcb5cded0a6ee35318ea2c",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/m1-10/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/3454678e5e3178d8c189182cc20617dd66cc59351f4a5fe99b35d9f36dbe6ff9/candidate.def.gz",
+          "sha256": "3454678e5e3178d8c189182cc20617dd66cc59351f4a5fe99b35d9f36dbe6ff9",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/m1-10/candidate.def.gz"
+        }
+      },
+      "pg-50": {
+        "count": 14,
+        "distribution": {
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 9,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/f7592d0c6183535d7959e2d55cae05c4e6321a9b8d9c3ff6aa252af905cdaee5/result.json",
+          "sha256": "f7592d0c6183535d7959e2d55cae05c4e6321a9b8d9c3ff6aa252af905cdaee5",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/pg-50/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/2a467131184c86bd531f885b789ab8d7dbf16f20bbed6574ed21eacaf91f017a/violation_map.json",
+          "sha256": "2a467131184c86bd531f885b789ab8d7dbf16f20bbed6574ed21eacaf91f017a",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/pg-50/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/f570696a9ae5991f786949f514c5cf196539a624bb970c927f037abbae7b0364/candidate.def.gz",
+          "sha256": "f570696a9ae5991f786949f514c5cf196539a624bb970c927f037abbae7b0364",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/pg-50/candidate.def.gz"
+        }
+      },
+      "pg-100": {
+        "count": 16,
+        "distribution": {
+          "metal_short": 3,
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 8,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/427745d315a9eac05e67ca6c29b253c4a15219e03973e581e9aeaaaf4b250150/result.json",
+          "sha256": "427745d315a9eac05e67ca6c29b253c4a15219e03973e581e9aeaaaf4b250150",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/pg-100/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/130a9025c281ab7c1108d7bee859272e0825b747d9f04505e01ffb99cd74a588/violation_map.json",
+          "sha256": "130a9025c281ab7c1108d7bee859272e0825b747d9f04505e01ffb99cd74a588",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/pg-100/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/fb8133b32cdf04366bff41e41a63914db88ba82bb867e833a419fe70b5319b81/candidate.def.gz",
+          "sha256": "fb8133b32cdf04366bff41e41a63914db88ba82bb867e833a419fe70b5319b81",
+          "observed_path": "build/ecc/diagnostics/i2c-m1-remaining-spacing-controls/pg-100/candidate.def.gz"
+        }
+      }
+    },
+    "verdict": "REJECTED as whole candidates: horizontal-onlyPGmoves introduce minimum area/spacing/cut errors;3rdM1via shift introduces newneighbor issues. First2M1site shifts individually eliminate their target gaps."
+  },
+  "best_five": {
+    "driver": {
+      "path": "build/ecc/evidence/ace18132e28957949ddacf8e84a1fff8ac71947ed25163f194353de4455f8d72/prepare_m1_same_net_bridge.py",
+      "sha256": "ace18132e28957949ddacf8e84a1fff8ac71947ed25163f194353de4455f8d72",
+      "observed_path": "build/ecc/diagnostics/prepare_m1_same_net_bridge.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/eb9e97e5262aca35651b129bf809d808ecae31b0ffb9a035375e135f4c7ef7d8/record.json",
+      "sha256": "eb9e97e5262aca35651b129bf809d808ecae31b0ffb9a035375e135f4c7ef7d8",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-same-net-bridge/record.json"
+    },
+    "drc": {
+      "count": 5,
+      "distribution": {
+        "parallel_run_length_spacing": 5
+      },
+      "result": {
+        "path": "build/ecc/evidence/9888d3b0809a43999921ea8899b724bdb88118a02a9b798837591ccf9cc0b0fd/result.json",
+        "sha256": "9888d3b0809a43999921ea8899b724bdb88118a02a9b798837591ccf9cc0b0fd",
+        "observed_path": "build/ecc/diagnostics/i2c-m1-same-net-bridge/original-drc/result.json"
+      },
+      "violations": {
+        "path": "build/ecc/evidence/408881790632cda8806cc2a1ac62d861ae47e7ab34d78652c059e57fd2882076/violation_map.json",
+        "sha256": "408881790632cda8806cc2a1ac62d861ae47e7ab34d78652c059e57fd2882076",
+        "observed_path": "build/ecc/diagnostics/i2c-m1-same-net-bridge/original-drc/drc/violation_map.json"
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/cc43c1841a5e864800e548a770ce708d9d59eff1067261f125b111db7a2b33e2/candidate.def.gz",
+        "sha256": "cc43c1841a5e864800e548a770ce708d9d59eff1067261f125b111db7a2b33e2",
+        "observed_path": "build/ecc/diagnostics/i2c-m1-same-net-bridge/candidate.def.gz"
+      }
+    },
+    "change": "Combine8via-shape choices,2via20DBUleft offsets,1same-netM1bridge,5macro redundant-via removals. Allremaining5violations areM2PGspacing. No finalflow/functional/timing/signoff acceptance.",
+    "pending": "Final native LVS/LEC/antenna/RCX and17cornerSTA rerun required once remaining5spacing are repaired."
+  },
+  "pg_coarse_escape": {
+    "status": "REJECTED_ALL_CANDIDATES_NEW_DRC",
+    "driver": {
+      "path": "build/ecc/evidence/259b34b6ea5ce70d9a72504783f3f6bbddcb739f646519ae56e4bf1acabbd321/prepare_m2_pin_escape_controls.py",
+      "sha256": "259b34b6ea5ce70d9a72504783f3f6bbddcb739f646519ae56e4bf1acabbd321",
+      "observed_path": "build/ecc/diagnostics/prepare_m2_pin_escape_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/5853cd4a198828cbf3714c079ab6c032a94c6e3a3f9f9e442c482c2c47ebaebf/record.json",
+      "sha256": "5853cd4a198828cbf3714c079ab6c032a94c6e3a3f9f9e442c482c2c47ebaebf",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/record.json"
+    },
+    "cases": {
+      "dy-200": {
+        "count": 27,
+        "distribution": {
+          "metal_short": 9,
+          "parallel_run_length_spacing": 17,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/c93d9822b4b6912be15f69369e727783adf9ad3187db119ae014a4b0976513cb/result.json",
+          "sha256": "c93d9822b4b6912be15f69369e727783adf9ad3187db119ae014a4b0976513cb",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy-200/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/55bfaa07c395e97c4497eda42bb5e27e184bbdf18f411571da34652ad41d5a2f/violation_map.json",
+          "sha256": "55bfaa07c395e97c4497eda42bb5e27e184bbdf18f411571da34652ad41d5a2f",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy-200/original-drc/drc/violation_map.json"
+        }
+      },
+      "dy200": {
+        "count": 21,
+        "distribution": {
+          "metal_short": 4,
+          "parallel_run_length_spacing": 17
+        },
+        "result": {
+          "path": "build/ecc/evidence/2cf3438b896f2a6b75a61ddcd3db91ca8b7ecf4f03e4e4a78c11a2bb6b14d025/result.json",
+          "sha256": "2cf3438b896f2a6b75a61ddcd3db91ca8b7ecf4f03e4e4a78c11a2bb6b14d025",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy200/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/65aa5d1d226c15eb4eb9b9a931ac5c87d3f2f041e15b2ce856c4962c1f7bdc1e/violation_map.json",
+          "sha256": "65aa5d1d226c15eb4eb9b9a931ac5c87d3f2f041e15b2ce856c4962c1f7bdc1e",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy200/original-drc/drc/violation_map.json"
+        }
+      },
+      "dy-400": {
+        "count": 46,
+        "distribution": {
+          "metal_short": 34,
+          "parallel_run_length_spacing": 11,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/8a9e0893f25e670b4af3d8861f6e92b5d131a73b43994828a171bf8761f3a361/result.json",
+          "sha256": "8a9e0893f25e670b4af3d8861f6e92b5d131a73b43994828a171bf8761f3a361",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy-400/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/89e836ef61de8d57d8dee0b333c1777434db027334d1b9daca7b9060256cd5ce/violation_map.json",
+          "sha256": "89e836ef61de8d57d8dee0b333c1777434db027334d1b9daca7b9060256cd5ce",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy-400/original-drc/drc/violation_map.json"
+        }
+      },
+      "dy400": {
+        "count": 36,
+        "distribution": {
+          "metal_short": 19,
+          "parallel_run_length_spacing": 17
+        },
+        "result": {
+          "path": "build/ecc/evidence/18c9e006af78d845558e3f0499722cdd5f0d6bf9294a5154ba7b626c75b36517/result.json",
+          "sha256": "18c9e006af78d845558e3f0499722cdd5f0d6bf9294a5154ba7b626c75b36517",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy400/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/cbcc7784a6b9508b44fbf027f04cd8bc81e19933e73116c85379568c70d1850e/violation_map.json",
+          "sha256": "cbcc7784a6b9508b44fbf027f04cd8bc81e19933e73116c85379568c70d1850e",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-controls/dy400/original-drc/drc/violation_map.json"
+        }
+      }
+    },
+    "verdict": "Every full candidate worsens5DRC reference or fails all targetedPGsites. No adoption, no original workspace edits."
+  },
+  "pg_enclosure_match": {
+    "status": "REJECTED_ALL_CANDIDATES_NEW_DRC",
+    "driver": {
+      "path": "build/ecc/evidence/0d96b9ff3e7a07dd8e381f92ef9934e28ef7ebd687638c0f9b52f448c0ecd7ea/prepare_m2_enclosure_match.py",
+      "sha256": "0d96b9ff3e7a07dd8e381f92ef9934e28ef7ebd687638c0f9b52f448c0ecd7ea",
+      "observed_path": "build/ecc/diagnostics/prepare_m2_enclosure_match.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/d97458ea3d4612a355a10da7ebdd07e39cec7c5ca41b5a372f287a63766ca1ff/record.json",
+      "sha256": "d97458ea3d4612a355a10da7ebdd07e39cec7c5ca41b5a372f287a63766ca1ff",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-enclosure-match/record.json"
+    },
+    "cases": {
+      "four_stacks": {
+        "count": 9,
+        "distribution": {
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 5
+        },
+        "result": {
+          "path": "build/ecc/evidence/b5bd8f582cb1cbec1a44617c4c33ae6770e220c0cc2fe3fb31a3f18a2037fd2d/result.json",
+          "sha256": "b5bd8f582cb1cbec1a44617c4c33ae6770e220c0cc2fe3fb31a3f18a2037fd2d",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-enclosure-match/four_stacks/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/e47f530e166f671a1775dc7d7aa3eab4146bff22f37b3b8271ab2f01350eaee2/violation_map.json",
+          "sha256": "e47f530e166f671a1775dc7d7aa3eab4146bff22f37b3b8271ab2f01350eaee2",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-enclosure-match/four_stacks/original-drc/drc/violation_map.json"
+        }
+      },
+      "five_stacks_patch": {
+        "count": 10,
+        "distribution": {
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 6
+        },
+        "result": {
+          "path": "build/ecc/evidence/1d40ac28bdb24c43c8858074b08a300191c5e0331f0a6b81380b1c4d92d52cb6/result.json",
+          "sha256": "1d40ac28bdb24c43c8858074b08a300191c5e0331f0a6b81380b1c4d92d52cb6",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-enclosure-match/five_stacks_patch/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/d65a6469515ee16cfa7025d4069618cfe85f6cdd133e1215b0115fd09f5d0c21/violation_map.json",
+          "sha256": "d65a6469515ee16cfa7025d4069618cfe85f6cdd133e1215b0115fd09f5d0c21",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-enclosure-match/five_stacks_patch/original-drc/drc/violation_map.json"
+        }
+      }
+    },
+    "verdict": "Every full candidate worsens5DRC reference or fails all targetedPGsites. No adoption, no original workspace edits."
+  },
+  "pg_fine_escape": {
+    "status": "TERMINAL_REVIEWED",
+    "driver": {
+      "path": "build/ecc/evidence/287fcb15de524f6424409d771b16576cc54f070071b6f0f31042a0090c4c47fa/prepare_m2_pin_escape_fine_controls.py",
+      "sha256": "287fcb15de524f6424409d771b16576cc54f070071b6f0f31042a0090c4c47fa",
+      "observed_path": "build/ecc/diagnostics/prepare_m2_pin_escape_fine_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/42d0b17ea0f7db4614ddbe71bbc409dc3ac5797e610973454a7b61d6d857acf3/record.json",
+      "sha256": "42d0b17ea0f7db4614ddbe71bbc409dc3ac5797e610973454a7b61d6d857acf3",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/record.json"
+    },
+    "cases": {
+      "dy-50": {
+        "count": 18,
+        "distribution": {
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 13,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/ed728d935ca217ce7e3e2f6360c6e18143a75557a204009a8f3f9c21786e40d0/result.json",
+          "sha256": "ed728d935ca217ce7e3e2f6360c6e18143a75557a204009a8f3f9c21786e40d0",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy-50/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/7d4b64355d922f2e63ec175eb102c0454e153871cb4d90efff2ca8e8aa689d78/violation_map.json",
+          "sha256": "7d4b64355d922f2e63ec175eb102c0454e153871cb4d90efff2ca8e8aa689d78",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy-50/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/34d13f26178b8e90a0d92e5de7900740a8dfae7ce3a460dd1088582ac329990d/candidate.def.gz",
+          "sha256": "34d13f26178b8e90a0d92e5de7900740a8dfae7ce3a460dd1088582ac329990d",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy-50/candidate.def.gz"
+        }
+      },
+      "dy50": {
+        "count": 18,
+        "distribution": {
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 13,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/babe66ef7dad43b8a87974314e04cffe2c5a7f9f313aed3d0eedfe8f2ca022f6/result.json",
+          "sha256": "babe66ef7dad43b8a87974314e04cffe2c5a7f9f313aed3d0eedfe8f2ca022f6",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy50/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/bcf92602699a69f13eb5036e44724f706d2ca5d71323090b42e7c9c30b3865a2/violation_map.json",
+          "sha256": "bcf92602699a69f13eb5036e44724f706d2ca5d71323090b42e7c9c30b3865a2",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy50/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/8bf249918b538adfac6baabf07df86ef23d647d34c65158fa7ba3e040b9d5a51/candidate.def.gz",
+          "sha256": "8bf249918b538adfac6baabf07df86ef23d647d34c65158fa7ba3e040b9d5a51",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy50/candidate.def.gz"
+        }
+      },
+      "dy-100": {
+        "count": 20,
+        "distribution": {
+          "metal_short": 3,
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 12,
+          "same_layer_cut_spacing": 1
+        },
+        "result": {
+          "path": "build/ecc/evidence/e6c31d11d7ee80c1e4d50651953f6da5a55df8f4899d4a63c50e9c160ffa6bd9/result.json",
+          "sha256": "e6c31d11d7ee80c1e4d50651953f6da5a55df8f4899d4a63c50e9c160ffa6bd9",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy-100/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/733c1c325549016fd41ea0072772ea60996e0b136602902dfc8ed52f9f6e1edb/violation_map.json",
+          "sha256": "733c1c325549016fd41ea0072772ea60996e0b136602902dfc8ed52f9f6e1edb",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy-100/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/a0243083c98b40a2f042dc313d106d818543d45d254576d19daf3b8b11427b1f/candidate.def.gz",
+          "sha256": "a0243083c98b40a2f042dc313d106d818543d45d254576d19daf3b8b11427b1f",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy-100/candidate.def.gz"
+        }
+      },
+      "dy100": {
+        "count": 16,
+        "distribution": {
+          "metal_short": 3,
+          "minimum_area": 4,
+          "parallel_run_length_spacing": 9
+        },
+        "result": {
+          "path": "build/ecc/evidence/8c033c9e9382977ac979c0806600ca52f7a11107e173af3f5312aaeded98547b/result.json",
+          "sha256": "8c033c9e9382977ac979c0806600ca52f7a11107e173af3f5312aaeded98547b",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy100/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/2508dd575f582cd4538e7ecd768a5ee8923751b15dfd844f9000c2dee4a87fac/violation_map.json",
+          "sha256": "2508dd575f582cd4538e7ecd768a5ee8923751b15dfd844f9000c2dee4a87fac",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy100/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/eb950214187035d125dc2d808536f7d3474d49f2d310231738517f0f5a997ce1/candidate.def.gz",
+          "sha256": "eb950214187035d125dc2d808536f7d3474d49f2d310231738517f0f5a997ce1",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pin-escape-fine-controls/dy100/candidate.def.gz"
+        }
+      }
+    },
+    "verdict": "REJECTED all candidates16..20DRC; new shorts/area/cut/spacing."
+  },
+  "pg_wide_dogleg": {
+    "status": "TERMINAL_REVIEWED",
+    "driver": {
+      "path": "build/ecc/evidence/6e334cc86f2ed62607b6d8e24b9c2cdd43e31504fc4dceb53fb19fcf5c785855/prepare_m2_pg_dogleg_controls.py",
+      "sha256": "6e334cc86f2ed62607b6d8e24b9c2cdd43e31504fc4dceb53fb19fcf5c785855",
+      "observed_path": "build/ecc/diagnostics/prepare_m2_pg_dogleg_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/00f9aa37fe14970adcc72d12be4f64d81d6d2a2b5fad70dabac9b1b692cc0b22/record.json",
+      "sha256": "00f9aa37fe14970adcc72d12be4f64d81d6d2a2b5fad70dabac9b1b692cc0b22",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/record.json"
+    },
+    "cases": {
+      "dx100-margin300": {
+        "count": 5,
+        "distribution": {
+          "parallel_run_length_spacing": 5
+        },
+        "result": {
+          "path": "build/ecc/evidence/635acf275acc084af7d18f377ff3473f3fed3efb137a23b92b2fd16bb659a707/result.json",
+          "sha256": "635acf275acc084af7d18f377ff3473f3fed3efb137a23b92b2fd16bb659a707",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx100-margin300/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/c3a586d587149f685c725acc5cc8631006ed77a528bfbf426807b64803362ad5/violation_map.json",
+          "sha256": "c3a586d587149f685c725acc5cc8631006ed77a528bfbf426807b64803362ad5",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx100-margin300/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/769b6af7b63cf6f22fcd32632c7aff6411ef7a3205746a690918dcf5334e78ed/candidate.def.gz",
+          "sha256": "769b6af7b63cf6f22fcd32632c7aff6411ef7a3205746a690918dcf5334e78ed",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx100-margin300/candidate.def.gz"
+        }
+      },
+      "dx200-margin300": {
+        "count": 5,
+        "distribution": {
+          "metal_short": 5
+        },
+        "result": {
+          "path": "build/ecc/evidence/04a31b08f6542d6de8c5ed5eb25816d61099607bd5fcf6423b97869ae1613a54/result.json",
+          "sha256": "04a31b08f6542d6de8c5ed5eb25816d61099607bd5fcf6423b97869ae1613a54",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx200-margin300/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/049c370b556deba4d0d5a0f84064a73429efd9df4c4b8d5deb416afa802e7158/violation_map.json",
+          "sha256": "049c370b556deba4d0d5a0f84064a73429efd9df4c4b8d5deb416afa802e7158",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx200-margin300/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/e5567461056143843fd756f96450645bdf45f8accda468a74e7da6883ba8531e/candidate.def.gz",
+          "sha256": "e5567461056143843fd756f96450645bdf45f8accda468a74e7da6883ba8531e",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx200-margin300/candidate.def.gz"
+        }
+      },
+      "dx100-margin450": {
+        "count": 5,
+        "distribution": {
+          "parallel_run_length_spacing": 5
+        },
+        "result": {
+          "path": "build/ecc/evidence/30ecc9e35243f56e8fb6d58ccd5b101ff187fa783d74021bfbe339469df35a62/result.json",
+          "sha256": "30ecc9e35243f56e8fb6d58ccd5b101ff187fa783d74021bfbe339469df35a62",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx100-margin450/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/14d039ab412c50c512291ee0598124942229bb48943891b2275c5caa92996780/violation_map.json",
+          "sha256": "14d039ab412c50c512291ee0598124942229bb48943891b2275c5caa92996780",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx100-margin450/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/d8baa4500b2e372f3f22ddd953ed12d6bb9edf6503d2aff008b790b8fec4ad6f/candidate.def.gz",
+          "sha256": "d8baa4500b2e372f3f22ddd953ed12d6bb9edf6503d2aff008b790b8fec4ad6f",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx100-margin450/candidate.def.gz"
+        }
+      },
+      "dx200-margin450": {
+        "count": 5,
+        "distribution": {
+          "metal_short": 5
+        },
+        "result": {
+          "path": "build/ecc/evidence/892776d39c33ad8f2d8afd239ecb8036ab582777421038862609d3b628673cf1/result.json",
+          "sha256": "892776d39c33ad8f2d8afd239ecb8036ab582777421038862609d3b628673cf1",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx200-margin450/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/f386739ea86b372cccf059daade8754344ac6a5c7990fb4d376bf9ccf89f9ee5/violation_map.json",
+          "sha256": "f386739ea86b372cccf059daade8754344ac6a5c7990fb4d376bf9ccf89f9ee5",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx200-margin450/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/c301eeb3ad9265fd5d231d660bbed23662ba71a4cfdc921d3f334f1cbb68e8cb/candidate.def.gz",
+          "sha256": "c301eeb3ad9265fd5d231d660bbed23662ba71a4cfdc921d3f334f1cbb68e8cb",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/dx200-margin450/candidate.def.gz"
+        }
+      }
+    },
+    "verdict": "REJECTED.100DBU jog changes5right-side spacing into5left-side spacing;200DBU causes5shorts. All300DBUrailwidth and supplyvias retained.",
+    "via_geometry_review": {
+      "path": "build/ecc/evidence/56cd248af298d27def51e66ab2333467f2136e3d11ab41dcbca46dfafe8eaded/via_geometry_review.json",
+      "sha256": "56cd248af298d27def51e66ab2333467f2136e3d11ab41dcbca46dfafe8eaded",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-pg-dogleg-controls/via_geometry_review.json"
+    }
+  },
+  "pg_balanced_dogleg": {
+    "status": "TERMINAL_REVIEWED",
+    "driver": {
+      "path": "build/ecc/evidence/b8017ece73ab395430dcee2aaafb5ae842d5d958205eb4bd5f65cbc28413c411/prepare_m2_pg_balanced_controls.py",
+      "sha256": "b8017ece73ab395430dcee2aaafb5ae842d5d958205eb4bd5f65cbc28413c411",
+      "observed_path": "build/ecc/diagnostics/prepare_m2_pg_balanced_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/30e505361368fb40080e31659b393c45a5acbdc4ff4f9eb79d14e9bb57a3bbb5/record.json",
+      "sha256": "30e505361368fb40080e31659b393c45a5acbdc4ff4f9eb79d14e9bb57a3bbb5",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/record.json"
+    },
+    "cases": {
+      "dx50-margin300": {
+        "count": 4,
+        "distribution": {
+          "parallel_run_length_spacing": 4
+        },
+        "result": {
+          "path": "build/ecc/evidence/ffa033cb39d87918fdf431331fdae08e33690254e6ae13f4ed588b88ed46bc91/result.json",
+          "sha256": "ffa033cb39d87918fdf431331fdae08e33690254e6ae13f4ed588b88ed46bc91",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/dx50-margin300/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/a82a86d3630467638a48113ac39ad226cc107a65367d82fd5f8d3800a40f7b5d/violation_map.json",
+          "sha256": "a82a86d3630467638a48113ac39ad226cc107a65367d82fd5f8d3800a40f7b5d",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/dx50-margin300/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/298b192d686fead6dcec602c45a0654f51c5009a26fc625be4ff6f18bc47fdb9/candidate.def.gz",
+          "sha256": "298b192d686fead6dcec602c45a0654f51c5009a26fc625be4ff6f18bc47fdb9",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/dx50-margin300/candidate.def.gz"
+        }
+      },
+      "dx50-margin450": {
+        "count": 4,
+        "distribution": {
+          "parallel_run_length_spacing": 4
+        },
+        "result": {
+          "path": "build/ecc/evidence/6e640d92ba92b70e2e1b9533891668a08e099daeb70d40fe8fa7abf9cd6fef48/result.json",
+          "sha256": "6e640d92ba92b70e2e1b9533891668a08e099daeb70d40fe8fa7abf9cd6fef48",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/dx50-margin450/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/a82a86d3630467638a48113ac39ad226cc107a65367d82fd5f8d3800a40f7b5d/violation_map.json",
+          "sha256": "a82a86d3630467638a48113ac39ad226cc107a65367d82fd5f8d3800a40f7b5d",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/dx50-margin450/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/d97528e3debfba890007389789bd199d69942e0a602190a12a4fc36980d8889e/candidate.def.gz",
+          "sha256": "d97528e3debfba890007389789bd199d69942e0a602190a12a4fc36980d8889e",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/dx50-margin450/candidate.def.gz"
+        }
+      }
+    },
+    "verdict": "50DBUjog leaves4spacing, eliminating1target without narrowingPG. Two verticalwindowmargins both4DRC. Candidate requiring fullpowerLVS.",
+    "via_geometry_review": {
+      "path": "build/ecc/evidence/57532a1410da34d61dbe57bc2ef53f5b78d66b8610b2554e0071f4bc939920aa/via_geometry_review.json",
+      "sha256": "57532a1410da34d61dbe57bc2ef53f5b78d66b8610b2554e0071f4bc939920aa",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-pg-balanced-controls/via_geometry_review.json"
+    },
+    "via_review_driver": {
+      "path": "build/ecc/evidence/5a2bd7417c72b2553162e23ca51093e5aedc3cf8ddcb0e1241ecd49a0e30e193/audit_pg_balanced_vias.py",
+      "sha256": "5a2bd7417c72b2553162e23ca51093e5aedc3cf8ddcb0e1241ecd49a0e30e193",
+      "observed_path": "build/ecc/diagnostics/audit_pg_balanced_vias.py"
+    }
+  },
+  "pg_balanced_via_area": {
+    "status": "TERMINAL_REVIEWED",
+    "driver": {
+      "path": "build/ecc/evidence/fe7e24c7ec6a9974d007a3a22d4486a5c0c09a8bd787b26c3f2c74181116a070/prepare_pg_balanced_via_area.py",
+      "sha256": "fe7e24c7ec6a9974d007a3a22d4486a5c0c09a8bd787b26c3f2c74181116a070",
+      "observed_path": "build/ecc/diagnostics/prepare_pg_balanced_via_area.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/ff1f2a4fe7ce7e7fdf5c20ecbfe0e6d0da1dd3d6f53452560f3271a0d8f39ccb/record.json",
+      "sha256": "ff1f2a4fe7ce7e7fdf5c20ecbfe0e6d0da1dd3d6f53452560f3271a0d8f39ccb",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/record.json"
+    },
+    "cases": {
+      "area0": {
+        "count": 4,
+        "distribution": {
+          "minimum_area": 4
+        },
+        "result": {
+          "path": "build/ecc/evidence/b0502a4c2bce6598e9ff8f6888997c05a51ee95baccd0eb078ad6402ce0cd216/result.json",
+          "sha256": "b0502a4c2bce6598e9ff8f6888997c05a51ee95baccd0eb078ad6402ce0cd216",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area0/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/38bc85effc140f9199b26feca2b3f4e17972ac21483795d0ed4b72133b721c31/violation_map.json",
+          "sha256": "38bc85effc140f9199b26feca2b3f4e17972ac21483795d0ed4b72133b721c31",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area0/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/a500d03d81705ab72eff0585b1b43b321025277a09b74e5c561c4c69cb983ed5/candidate.def.gz",
+          "sha256": "a500d03d81705ab72eff0585b1b43b321025277a09b74e5c561c4c69cb983ed5",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area0/candidate.def.gz"
+        }
+      },
+      "area20": {
+        "count": 0,
+        "distribution": {},
+        "result": {
+          "path": "build/ecc/evidence/2ea1ae9cbb61e2c90794d163fea0f3c4b81a7b6f253502444329a50fdff9d6f5/result.json",
+          "sha256": "2ea1ae9cbb61e2c90794d163fea0f3c4b81a7b6f253502444329a50fdff9d6f5",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/violation_map.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b/candidate.def.gz",
+          "sha256": "61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/candidate.def.gz"
+        }
+      },
+      "area50": {
+        "count": 4,
+        "distribution": {
+          "parallel_run_length_spacing": 4
+        },
+        "result": {
+          "path": "build/ecc/evidence/0127e068dd93c8e897bdb2c117dc4f4055eba48e03498f8bd7103503fb3ab285/result.json",
+          "sha256": "0127e068dd93c8e897bdb2c117dc4f4055eba48e03498f8bd7103503fb3ab285",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area50/original-drc/result.json"
+        },
+        "violations": {
+          "path": "build/ecc/evidence/6b7eac85a2e694f362d980c2460848cc75f07218905fbbeb291628c6361d5e21/violation_map.json",
+          "sha256": "6b7eac85a2e694f362d980c2460848cc75f07218905fbbeb291628c6361d5e21",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area50/original-drc/drc/violation_map.json"
+        },
+        "candidate": {
+          "path": "build/ecc/evidence/ed8d66b5c1890ea0fa1a0ca891e0b0975a7a74b8874ae38dcc7dea83b0ea7f90/candidate.def.gz",
+          "sha256": "ed8d66b5c1890ea0fa1a0ca891e0b0975a7a74b8874ae38dcc7dea83b0ea7f90",
+          "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area50/candidate.def.gz"
+        }
+      }
+    },
+    "verdict": "Selected area20:0DRC; area0:4minimum_area; area50:4spacing. Same via1cut/M1 geometry, narrowerM2protrusion.20DBU patch growth satisfies area while avoiding rightneighbor spacing."
+  },
+  "clean_candidate": {
+    "status": "COMPONENT_DRC0_ONLY_NATIVE_FULL_GATES_PENDING",
+    "final": {
+      "path": "build/ecc/evidence/61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b/candidate.def.gz",
+      "sha256": "61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/candidate.def.gz"
+    },
+    "original20261207_drc": {
+      "count": 0,
+      "distribution": {},
+      "result": {
+        "path": "build/ecc/evidence/2ea1ae9cbb61e2c90794d163fea0f3c4b81a7b6f253502444329a50fdff9d6f5/result.json",
+        "sha256": "2ea1ae9cbb61e2c90794d163fea0f3c4b81a7b6f253502444329a50fdff9d6f5",
+        "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc/result.json"
+      },
+      "violations": {
+        "path": "build/ecc/evidence/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/violation_map.json",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc/drc/violation_map.json"
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b/candidate.def.gz",
+        "sha256": "61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b",
+        "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/candidate.def.gz"
+      }
+    },
+    "new20261208_drc": {
+      "path": "build/ecc/evidence/c87931e934d52933173590ac57e25b97ca72dbc3e02468e2c9dfdfaccf3cdaf6/result.json",
+      "sha256": "c87931e934d52933173590ac57e25b97ca72dbc3e02468e2c9dfdfaccf3cdaf6",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc-20261208/result.json"
+    },
+    "new_violations": {
+      "path": "build/ecc/evidence/4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945/violation_map.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc-20261208/drc/violation_map.json"
+    },
+    "new_check_launch": {
+      "path": "build/ecc/evidence/83d9d76933c16a74344bdea0d4168d6ffd68cab45a22b871aa693c380909805e/new-drc-launch.json",
+      "sha256": "83d9d76933c16a74344bdea0d4168d6ffd68cab45a22b871aa693c380909805e",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/new-drc-launch.json"
+    },
+    "exact_chain_review": {
+      "path": "build/ecc/evidence/bfaeadb8e18ef9972a21f23eb5bb979a0dffeb824375474ccb668d3775ef3d60/complete_chain_review.json",
+      "sha256": "bfaeadb8e18ef9972a21f23eb5bb979a0dffeb824375474ccb668d3775ef3d60",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/complete_chain_review.json"
+    },
+    "chain_review_driver": {
+      "path": "build/ecc/evidence/78ccc5aaaa8b28d54401814224a451caf24894f6712c934cc7bb444b4b67f9f9/review_i2c_m1_clean_chain_v2.py",
+      "sha256": "78ccc5aaaa8b28d54401814224a451caf24894f6712c934cc7bb444b4b67f9f9",
+      "observed_path": "build/ecc/diagnostics/review_i2c_m1_clean_chain_v2.py"
+    },
+    "chain_initial_driver": {
+      "path": "build/ecc/evidence/0fba4a7705effe29523f61676c83331471587b74d3a538dc7ce477be90ba54c6/review_i2c_m1_clean_chain.py",
+      "sha256": "0fba4a7705effe29523f61676c83331471587b74d3a538dc7ce477be90ba54c6",
+      "observed_path": "build/ecc/diagnostics/review_i2c_m1_clean_chain.py"
+    },
+    "chain_preflight_note": "Initial reviewer regex0+SHAPE also matched width300; assertion blocked launch. Corrected reviewer requires whole METn0 token and verifies identical supply-via statements. Exact edit-chain checks also passed. No design change or acceptance gate relaxation.",
+    "native_driver": {
+      "path": "build/ecc/evidence/ad5b9758fdc6fe814f13cd0dfdb57f3c0054b0bdf73d6895ac86774cce27eac0/run_i2c_m1_clean_candidate.py",
+      "sha256": "ad5b9758fdc6fe814f13cd0dfdb57f3c0054b0bdf73d6895ac86774cce27eac0",
+      "observed_path": "build/ecc/diagnostics/run_i2c_m1_clean_candidate.py"
+    },
+    "native_execution": {
+      "path": "build/ecc/evidence/f99cdbf51367cd641ec0de8c3539ec58e6a9bcfd9bf1757aabb3b39b3e8dabd0/record.json",
+      "sha256": "f99cdbf51367cd641ec0de8c3539ec58e6a9bcfd9bf1757aabb3b39b3e8dabd0",
+      "observed_path": "build/ecc/experiments/i2c-m1-physical-clean/record.json"
+    },
+    "native_project": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100",
+    "native_workspace": "bonded-pg-hard-no-g-m1-physical-clean",
+    "all_full_gates_required": [
+      "native_signal_and_power_LVS",
+      "post_route_LEC_original_synthesis_golden",
+      "antenna",
+      "RCX",
+      "actual_target_pattern_equivalence",
+      "all17_native_STA",
+      "formal_power",
+      "EMIR_input_coverage",
+      "signoff_inspect_and_export",
+      "original_foundry_and_GDS_coverage_review"
+    ],
+    "PG_change": "5local M2 centerlines jog50DBUleft, all widths300DBU. Extra total length500DBU, no removal ofexistingPGvias or endpoints. This is a PG ECO, not unchanged-PG claim.",
+    "tapeout_status": "NOT_ESTABLISHED"
+  }
+}

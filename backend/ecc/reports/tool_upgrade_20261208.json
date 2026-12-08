@@ -1,6 +1,6 @@
 {
   "scope": "Isolated official20261208 release evaluation, separate from pinned20261207 campaign evidence. Tool upgrade is not an accepted result. Keep main PDK daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e and unchanged source/physical inputs in comparisons.",
-  "status": "INSTALLED_RC_ISSUE_UNCHANGED_M1_REGRESSION_M2_AND_SCALE_CONTROLS_RUNNING",
+  "status": "M1_45DRC_M2_213DRC_DUAL_ENGINE_AGREEMENT_SCALE_CONTROLS_RUNNING",
   "release": {
     "path": "build/ecc/evidence/f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd/releases.json",
     "sha256": "f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd",
@@ -411,6 +411,90 @@
       "path": "build/ecc/evidence/535b1fdf1efeabe7423423f3231b3379fea4e1e1de8a7841881dc7f1ba3a2971/launch_ecc20261208_scale_controls.py",
       "sha256": "535b1fdf1efeabe7423423f3231b3379fea4e1e1de8a7841881dc7f1ba3a2971",
       "observed_path": "build/ecc/diagnostics/launch_ecc20261208_scale_controls.py"
+    }
+  },
+  "routing_m2_terminal": {
+    "status": "COMPONENT_ROUTED213DRC_NO_FULL_WORKFLOW_ACCEPTANCE",
+    "record": {
+      "path": "build/ecc/evidence/0eb4e04c10640c46d8dd4fb13286c0eddaac26e0c1511e93d2b95f167a72ad57/record.json",
+      "sha256": "0eb4e04c10640c46d8dd4fb13286c0eddaac26e0c1511e93d2b95f167a72ad57",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/record.json"
+    },
+    "geometry_review": {
+      "path": "build/ecc/evidence/c9330987ab422e34e80a59f724cf35533905bc93b600b1199297678f10cf64f6/geometry_review.json",
+      "sha256": "c9330987ab422e34e80a59f724cf35533905bc93b600b1199297678f10cf64f6",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/geometry_review.json"
+    },
+    "review_driver": {
+      "path": "build/ecc/evidence/c55473fe76119c33f0217c80aab75bb8bae35f6c675c0ec49d04fbd41f610e36/review_new_router_component.py",
+      "sha256": "c55473fe76119c33f0217c80aab75bb8bae35f6c675c0ec49d04fbd41f610e36",
+      "observed_path": "build/ecc/diagnostics/review_new_router_component.py"
+    },
+    "dual_drc_launcher": {
+      "path": "build/ecc/evidence/d26c4dec88483820972c75c3f5e2725754df2ef7779c962eefe297a79c74e5a0/dual-drc-launch.json",
+      "sha256": "d26c4dec88483820972c75c3f5e2725754df2ef7779c962eefe297a79c74e5a0",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/dual-drc-launch.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/8b64ac95a38764205d0fda1d0f3034a0e45677aa2ca7736a8dde0be2f3d73b29/rt.log",
+      "sha256": "8b64ac95a38764205d0fda1d0f3034a0e45677aa2ca7736a8dde0be2f3d73b29",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/rt/rt.log"
+    },
+    "checks": [
+      {
+        "path": "build/ecc/evidence/3d9d0b4cdd501d34ddd363de4d26ca0b2b04db9ce9d07d5bc1f6e86fcd0f1c6c/result.json",
+        "sha256": "3d9d0b4cdd501d34ddd363de4d26ca0b2b04db9ce9d07d5bc1f6e86fcd0f1c6c",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/original-drc-20261207/result.json"
+      },
+      {
+        "path": "build/ecc/evidence/8d9a067f034e1783fd3fcf089f20194cde3f5d43f8abdf60b2f57302a9ed9b63/result.json",
+        "sha256": "8d9a067f034e1783fd3fcf089f20194cde3f5d43f8abdf60b2f57302a9ed9b63",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/original-drc-20261208/result.json"
+      },
+      {
+        "path": "build/ecc/evidence/79d78fb17011040115a0ba49dde611e5ebc3d4292d37f75375ff7e2584ac7015/violation_map.json",
+        "sha256": "79d78fb17011040115a0ba49dde611e5ebc3d4292d37f75375ff7e2584ac7015",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/original-drc-20261207/drc/violation_map.json"
+      },
+      {
+        "path": "build/ecc/evidence/79d78fb17011040115a0ba49dde611e5ebc3d4292d37f75375ff7e2584ac7015/violation_map.json",
+        "sha256": "79d78fb17011040115a0ba49dde611e5ebc3d4292d37f75375ff7e2584ac7015",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m2/original-drc-20261208/drc/violation_map.json"
+      }
+    ],
+    "identical_multiset_both_versions": true,
+    "final_original_macro_drc": 213,
+    "distribution": {
+      "parallel_run_length_spacing": 213
+    },
+    "old_same_input_drc": 215,
+    "scope": "New candidate replaces previous1short+214spacing with213spacing. Unchanged55127instances, positions, endpoints, PG/pins. No filler/LVS/LEC/STA/signoff claim for new candidate."
+  },
+  "incremental_scale_controls": {
+    "status": "RUNNING",
+    "driver": {
+      "path": "build/ecc/evidence/7da87748294218d7fc4c9bf6c655d90ab64b9223b43a5efeff6fa93004bf8180/launch_ecc20261208_incremental_controls.py",
+      "sha256": "7da87748294218d7fc4c9bf6c655d90ab64b9223b43a5efeff6fa93004bf8180",
+      "observed_path": "build/ecc/diagnostics/launch_ecc20261208_incremental_controls.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/472e266e4be2c548bdd9b4394f2d8b18975c7ca06f00359be5f342e5b9691434/record.json",
+      "sha256": "472e266e4be2c548bdd9b4394f2d8b18975c7ca06f00359be5f342e5b9691434",
+      "observed_path": "build/ecc/experiments/ecc20261208-incremental-controls/record.json"
+    },
+    "scope": "PLIC/GPIO/Timer/PWM unchanged pre-route placement, MET2..MET5, same frozen mainPDK. In addition to base/WDG, all7 incremental branches now have new-version routing controls underway/completed."
+  },
+  "externally_repaired_old_router_candidate_crosscheck": {
+    "scope": "0DRC on same filled externalECOgeometry using both engines. Does not imply newrouter produced this geometry or fullsignoff.",
+    "result": {
+      "path": "build/ecc/evidence/c87931e934d52933173590ac57e25b97ca72dbc3e02468e2c9dfdfaccf3cdaf6/result.json",
+      "sha256": "c87931e934d52933173590ac57e25b97ca72dbc3e02468e2c9dfdfaccf3cdaf6",
+      "observed_path": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc-20261208/result.json"
+    },
+    "details": {
+      "path": "build/ecc/evidence/29b34d3a33c09c5e4160e426e9f6acf999181779484174b70412f4513bc61e72/m1_physical_repair.json",
+      "sha256": "29b34d3a33c09c5e4160e426e9f6acf999181779484174b70412f4513bc61e72",
+      "observed_path": "backend/ecc/reports/m1_physical_repair.json"
     }
   }
 }

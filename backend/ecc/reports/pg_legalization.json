@@ -822,8 +822,8 @@
       "lvs_routing_shorts": 1,
       "original_macro_multiset_equal": true,
       "details": {
-        "path": "build/ecc/evidence/94df2706c135c134a003b0ae005812d8ede465af0c3923f1202692cf164c20f9/filler_stage_integration.json",
-        "sha256": "94df2706c135c134a003b0ae005812d8ede465af0c3923f1202692cf164c20f9",
+        "path": "build/ecc/evidence/00a6c84283c8d348a4599540ff8e8ab1428e7c2f32fd98f5c03ac1225150b3c7/filler_stage_integration.json",
+        "sha256": "00a6c84283c8d348a4599540ff8e8ab1428e7c2f32fd98f5c03ac1225150b3c7",
         "observed_path": "backend/ecc/reports/filler_stage_integration.json"
       }
     }
@@ -875,6 +875,31 @@
       "path": "build/ecc/evidence/aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5/driver_snapshot.py",
       "sha256": "aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5",
       "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/driver_snapshot.py"
+    },
+    "terminal": {
+      "status": "NATIVE_ROUTING_ABORTED_NO_FINAL_DEF_OR_DRC",
+      "normal_iteration": 7,
+      "internal_violations": 46608,
+      "abort_threshold": 5000,
+      "scope": "MET1..T4M2 fixed same no-G placement. Unlike MET1..MET5 run, no final candidate. Process counts are not final DRC.",
+      "record": {
+        "path": "build/ecc/evidence/99478e44d2bbac3e86d3e59e2302f34ca2fc3c6122ca01691c52900592c8bb18/record.json",
+        "sha256": "99478e44d2bbac3e86d3e59e2302f34ca2fc3c6122ca01691c52900592c8bb18",
+        "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/record.json"
+      },
+      "router_log": {
+        "path": "build/ecc/evidence/3f4e2d825e271ab7043cafc35ad828e48ecc3fe4766c725c0fc471f5a4488afd/rt.log",
+        "sha256": "3f4e2d825e271ab7043cafc35ad828e48ecc3fe4766c725c0fc471f5a4488afd",
+        "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/rt/rt.log"
+      }
+    }
+  },
+  "m1_filled_physical_repair": {
+    "status": "COMPONENT_ORIGINAL_MACRO_DRC0_BOTH_ENGINES_FULL_NATIVE_FLOW_RUNNING",
+    "report": {
+      "path": "build/ecc/evidence/29b34d3a33c09c5e4160e426e9f6acf999181779484174b70412f4513bc61e72/m1_physical_repair.json",
+      "sha256": "29b34d3a33c09c5e4160e426e9f6acf999181779484174b70412f4513bc61e72",
+      "observed_path": "backend/ecc/reports/m1_physical_repair.json"
     }
   }
 }

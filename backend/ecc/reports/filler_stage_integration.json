@@ -249,7 +249,7 @@
       "sha256": "96fd7d0a8b25de746329ea67802f0e1cb8d8fe7b1b2aa85e9b49da6e3302b68b",
       "observed_path": "build/ecc/diagnostics/i2c-m1-explicit-filler/drc-launch.json"
     },
-    "status": "FINAL_COMPONENT_DRC19_SAME_FOOTPRINT_FORMAL_CHECKPOINT_RUNNING",
+    "status": "FORMAL_LVS_LEC_ANTENNA_RCX_PASS_DRC19_REMAINS",
     "original_drc": {
       "path": "build/ecc/evidence/03e51e703e0f729dff0fa63f4abfea682936317c4f948d6bf2e4b89fe2bc51bb/result.json",
       "sha256": "03e51e703e0f729dff0fa63f4abfea682936317c4f948d6bf2e4b89fe2bc51bb",
@@ -276,11 +276,136 @@
       "observed_path": "build/ecc/diagnostics/run_i2c_m1_plain_filler_checkpoint.py"
     },
     "formal_execution": {
-      "path": "build/ecc/evidence/5de7ff2786ba520ab5a8cfbb62c98e41a323e0d0c23d96834cf13c4cc3a6f428/record.json",
-      "sha256": "5de7ff2786ba520ab5a8cfbb62c98e41a323e0d0c23d96834cf13c4cc3a6f428",
+      "path": "build/ecc/evidence/b3c6fbe3859144293c47f239f37b9ea39073725f2da9bd2ed322548171427388/record.json",
+      "sha256": "b3c6fbe3859144293c47f239f37b9ea39073725f2da9bd2ed322548171427388",
       "observed_path": "build/ecc/experiments/i2c-m1-plain-fill-checkpoint/record.json"
     },
     "result": "Explicit ordinary filler adds152500cells with identical row footprint unions to default141534cells. No overlap or original logic placement change. Filled DRC multiset equals19preroute markers;206285introduced default-fill markers removed. Complete native LVS/LEC/antenna/RCX pending."
   },
-  "timing_scope": "Not rerun on rejected filled layout. Fork may preserve historical STA files/checklist fields; all later stages remain Unstart and are not evidence for changed geometry."
+  "timing_scope": "Not rerun on rejected filled layout. Fork may preserve historical STA files/checklist fields; all later stages remain Unstart and are not evidence for changed geometry.",
+  "ordinary_filler_formal_terminal": {
+    "status": "NOT_CLEAN19DRC_REQUIRES_PHYSICAL_REPAIR",
+    "flow": {
+      "path": "build/ecc/evidence/9f16d2c94b05612fa1b4b169ac1a8984c67258ae1fffee59049748d750832b47/flow.json",
+      "sha256": "9f16d2c94b05612fa1b4b169ac1a8984c67258ae1fffee59049748d750832b47",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/home/flow.json"
+    },
+    "source": {
+      "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+      "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "params": {
+      "path": "build/ecc/evidence/516d183072a07b3fa93d3fa499a78df36a874841c6c432e3a85988b571bb6266/params.toml",
+      "sha256": "516d183072a07b3fa93d3fa499a78df36a874841c6c432e3a85988b571bb6266",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/home/params.toml"
+    },
+    "filler_config": {
+      "path": "build/ecc/evidence/8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2/filler_ecc.json",
+      "sha256": "8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/config/filler_ecc.json"
+    },
+    "lvs_routing": {
+      "connected": {
+        "count": 38072,
+        "percentage": 100.0
+      },
+      "connectivity": "Routing",
+      "open": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "short": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "total": 38072
+    },
+    "lvs_power": [
+      {
+        "connected": {
+          "count": 208012,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VDD",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 208012
+      },
+      {
+        "connected": {
+          "count": 208452,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VSS",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 208452
+      }
+    ],
+    "lec": {
+      "path": "build/ecc/evidence/c35661f877646a10ba379912cf436d8c44a5e7cde52c7140601fc8f35decffcc/minidemo_i2c_post_route_lec_result.json",
+      "sha256": "c35661f877646a10ba379912cf436d8c44a5e7cde52c7140601fc8f35decffcc",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/17_post_route_lec_kepler_formal/output/minidemo_i2c_post_route_lec_result.json"
+    },
+    "drc_count": 19,
+    "drc_multiset_identical_to_component_original_macro": true,
+    "checks": [
+      {
+        "path": "build/ecc/evidence/e116e7e18bab07061dac843a20948d281b98071d190ce869851ba66ffac37a6e/qor_summary.json",
+        "sha256": "e116e7e18bab07061dac843a20948d281b98071d190ce869851ba66ffac37a6e",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/14_lvs_ecc/analysis/qor_summary.json"
+      },
+      {
+        "path": "build/ecc/evidence/ebd03b1045ab1798194397577c7ca393df3a29951826d19060d37f2624222c58/qor_summary.json",
+        "sha256": "ebd03b1045ab1798194397577c7ca393df3a29951826d19060d37f2624222c58",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/15_drc_ecc/analysis/qor_summary.json"
+      },
+      {
+        "path": "build/ecc/evidence/ac27666f5bbe0b899d86bbd42d300bc904ac59ff057ebae2111027ca04dd217e/qor_summary.json",
+        "sha256": "ac27666f5bbe0b899d86bbd42d300bc904ac59ff057ebae2111027ca04dd217e",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/16_antenna_check_ecc/analysis/qor_summary.json"
+      },
+      {
+        "path": "build/ecc/evidence/dfb6212669a44930f6f3c5df0a5be3ff221db96e678a18ecc85903455575e867/qor_summary.json",
+        "sha256": "dfb6212669a44930f6f3c5df0a5be3ff221db96e678a18ecc85903455575e867",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/18_rcx_ecc/analysis/qor_summary.json"
+      }
+    ],
+    "features": [
+      {
+        "path": "build/ecc/evidence/8c5475dd5467372193c34bf4c9b4413c606f38450c786b4051b01a6bb0e5547f/lvs.step.json",
+        "sha256": "8c5475dd5467372193c34bf4c9b4413c606f38450c786b4051b01a6bb0e5547f",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/14_lvs_ecc/feature/lvs.step.json"
+      },
+      {
+        "path": "build/ecc/evidence/9f3c7902dc8eef14ec3d1b36b136ab6d64977bf5fbcab9e5dee4294462ce051a/drc.step.json",
+        "sha256": "9f3c7902dc8eef14ec3d1b36b136ab6d64977bf5fbcab9e5dee4294462ce051a",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/15_drc_ecc/feature/drc.step.json"
+      },
+      {
+        "path": "build/ecc/evidence/774ce7374eaa477be7af9042304b2929de57a32a924ed7ff073e12af31ec91e5/antenna_check.step.json",
+        "sha256": "774ce7374eaa477be7af9042304b2929de57a32a924ed7ff073e12af31ec91e5",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/16_antenna_check_ecc/feature/antenna_check.step.json"
+      },
+      {
+        "path": "build/ecc/evidence/b1b9aa4cd3c2b83da43f7c7ca83d7bbcb3dfcc8b9e8dcc3c00efcbc4e5368b9e/rcx.step.json",
+        "sha256": "b1b9aa4cd3c2b83da43f7c7ca83d7bbcb3dfcc8b9e8dcc3c00efcbc4e5368b9e",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-bottom-m1-plain-fill/18_rcx_ecc/feature/rcx.step.json"
+      }
+    ],
+    "timing": "No STA rerun while physical candidate19DRC remains. No inherited timing result is accepted. Future physical ECO requires all timing/functional/physical/signoff gates."
+  }
 }
