@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T12:35:18.400966+00:00",
+  "scope": "Geometric routability diagnosis and fixedmacro parametercontrol. No RTL or SRAMcapacity change, no fabrication minimumspacing claim. Source/tool/PDK/timing/die held fixed against base20261207baseline.",
+  "review": {
+    "path": "build/ecc/evidence/f06f3fc481e8d4e4a7f534ba4771311ea21080d7e60af673b6569d313f6a2bb2/record.json",
+    "sha256": "f06f3fc481e8d4e4a7f534ba4771311ea21080d7e60af673b6569d313f6a2bb2",
+    "observed_path": "build/ecc/diagnostics/base-macro-channel-review/record.json"
+  },
+  "review_driver": {
+    "path": "build/ecc/evidence/31eb52a4ed2e9948837d6c7491aa2df46d772a014ee20ff17fc6a67a1ba8a474/review_base_macro_channels.py",
+    "sha256": "31eb52a4ed2e9948837d6c7491aa2df46d772a014ee20ff17fc6a67a1ba8a474",
+    "observed_path": "build/ecc/diagnostics/review_base_macro_channels.py"
+  },
+  "sub6um_facing_macro_pairs": {
+    "base": 9,
+    "i2c": 3,
+    "plic": 6,
+    "gpio": 6,
+    "timer": 6,
+    "pwm": 7,
+    "wdg": 2
+  },
+  "base_hard_m1_drc_count": 524,
+  "base_markers_within500nm_of_macro": 439,
+  "base_macro_gaps_um": [
+    0.745,
+    0.57
+  ],
+  "diagnosis_limit": "Proximity and smallchannels motivate experiment, do not prove all439markers caused by macrochannel.",
+  "channel12_proposal": {
+    "macro_count": 32,
+    "moved_count": 9,
+    "inflated_boxes_nonoverlap": true,
+    "minimum_channel_dbu": 12000,
+    "clock_x_track_residue_and_y_row_residue_preserved": true,
+    "original_layout_negative_control_sub6um_pairs": 9
+  },
+  "proposal": {
+    "path": "build/ecc/evidence/bee34d13a7b818e9c46e3d6c8a6fdb461325c018cdc8a6fd3e53fe7d6a6ed5dd/placements.json",
+    "sha256": "bee34d13a7b818e9c46e3d6c8a6fdb461325c018cdc8a6fd3e53fe7d6a6ed5dd",
+    "observed_path": "build/ecc/experiments/base-macro-channel12/placements.json"
+  },
+  "proposal_audit": {
+    "path": "build/ecc/evidence/1ce938b6a3f8b5d36a058b23e3ea6b947394ea51ed803043729cc3e4c5e45671/placements.audit.json",
+    "sha256": "1ce938b6a3f8b5d36a058b23e3ea6b947394ea51ed803043729cc3e4c5e45671",
+    "observed_path": "build/ecc/experiments/base-macro-channel12/placements.audit.json"
+  },
+  "proposal_generator": {
+    "path": "build/ecc/evidence/ccb114c20e7cb41ed1be4dc8c879a96f290512d9340b64d53ba7350aac51e961/reserve_macro_channels.py",
+    "sha256": "ccb114c20e7cb41ed1be4dc8c879a96f290512d9340b64d53ba7350aac51e961",
+    "observed_path": "backend/ecc/diagnostics/reserve_macro_channels.py"
+  },
+  "initial_driver": {
+    "path": "build/ecc/evidence/4e1ae414e98faedf52c8022d6a79893db278e41b22a8efa6c4961a928dfb5360/launch_base_channel12_control.py",
+    "sha256": "4e1ae414e98faedf52c8022d6a79893db278e41b22a8efa6c4961a928dfb5360",
+    "observed_path": "build/ecc/diagnostics/launch_base_channel12_control.py"
+  },
+  "initial_record": {
+    "path": "build/ecc/evidence/94ea14899c5103a69fac3c88a67e8182e6d1475db59c0c931172514bb6d27df5/record.json",
+    "sha256": "94ea14899c5103a69fac3c88a67e8182e6d1475db59c0c931172514bb6d27df5",
+    "observed_path": "build/ecc/experiments/base-macro-channel12/record.json"
+  },
+  "initial_log": {
+    "path": "build/ecc/evidence/8303fee6d90be5866e589072ba6d54a51c74350ab8e56e7ce5364e6cbe77e19c/launcher.log",
+    "sha256": "8303fee6d90be5866e589072ba6d54a51c74350ab8e56e7ce5364e6cbe77e19c",
+    "observed_path": "build/ecc/experiments/base-macro-channel12/launcher.log"
+  },
+  "initial_error": "Preparation succeeded; no ECC stage ran. Oldmanifest omitted optional native_pattern_slew while currentpreparer explicitlywritesfalse; strictdictcomparison rejected onlythismetadata.",
+  "resumed_driver": {
+    "path": "build/ecc/evidence/3ce65ba00901400fb4f0172026b58889c93bfdfce8807a693eabc3c836805be3/resume_base_channel12_control.py",
+    "sha256": "3ce65ba00901400fb4f0172026b58889c93bfdfce8807a693eabc3c836805be3",
+    "observed_path": "build/ecc/diagnostics/resume_base_channel12_control.py"
+  },
+  "resumed_record": {
+    "path": "build/ecc/evidence/482ae1b57ccf68c6562195807ceebbd102daf0ed0b818d7ca78bb0876085a888/resume_record.json",
+    "sha256": "482ae1b57ccf68c6562195807ceebbd102daf0ed0b818d7ca78bb0876085a888",
+    "observed_path": "build/ecc/experiments/base-macro-channel12/resume_record.json"
+  },
+  "candidate_inputs": {
+    "path": "build/ecc/evidence/d2fabcc24b6a8e32d43c1a458316e76df830dfa0e84c07b82d9a5b7f0826bada/inputs.json",
+    "sha256": "d2fabcc24b6a8e32d43c1a458316e76df830dfa0e84c07b82d9a5b7f0826bada",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-100/inputs.json"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
+    "observed_path": "backend/ecc/toolchain.lock.json"
+  },
+  "status": "FIRST_CHANNEL_CONTROL_REJECTED_TOP24_FULL_FLOW_RUNNING",
+  "proposal_negative_controls": {
+    "result": {
+      "path": "build/ecc/evidence/5181712a936136119ba6213f94f3243a5a5b7e1f52a8ff6a12f439cdcb11cf4c/macro-channel-negative-controls.json",
+      "sha256": "5181712a936136119ba6213f94f3243a5a5b7e1f52a8ff6a12f439cdcb11cf4c",
+      "observed_path": "build/ecc/diagnostics/macro-channel-negative-controls.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/75f58af988d603403d8d2ccb6c8e15176310dc9375e14af6a53de9031d63de67/check_macro_channel_proposal.py",
+      "sha256": "75f58af988d603403d8d2ccb6c8e15176310dc9375e14af6a53de9031d63de67",
+      "observed_path": "build/ecc/diagnostics/check_macro_channel_proposal.py"
+    }
+  },
+  "initial_complete_flow_terminal": {
+    "status": "REJECTED_POST_FLOORPLAN_TWO_IO_PG_PORTS_UNRESOLVED",
+    "execution": {
+      "path": "build/ecc/evidence/781301f5ecbca26777d102577ed4e3ddd7443cd62bd8fc0842876342921ded13/resume_record.json",
+      "sha256": "781301f5ecbca26777d102577ed4e3ddd7443cd62bd8fc0842876342921ded13",
+      "observed_path": "build/ecc/experiments/base-macro-channel12/resume_record.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/680372b0423ce0134046ffede026e2c37ea77c24fbcbd82d3a45b96461d45231/flow.json",
+      "sha256": "680372b0423ce0134046ffede026e2c37ea77c24fbcbd82d3a45b96461d45231",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-100/full/home/flow.json"
+    },
+    "native_pg_report": {
+      "path": "build/ecc/evidence/f28ec999f212d02ef5c01d30f0e12356668608795f59e73bef419e4f225a7430/io_core_connect.rpt",
+      "sha256": "f28ec999f212d02ef5c01d30f0e12356668608795f59e73bef419e4f225a7430",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-100/full/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt"
+    },
+    "native_log": {
+      "path": "build/ecc/evidence/0fca03ca719753f118cf2fa2eb696301faa5da0007f4ff7993724a427dbe2493/post_floorplan.log",
+      "sha256": "0fca03ca719753f118cf2fa2eb696301faa5da0007f4ff7993724a427dbe2493",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-100/full/04_post_floorplan_ecc/log/post_floorplan.log"
+    },
+    "bonded_flow_record": {
+      "path": "build/ecc/evidence/8312eb1878d02651f9347d7686807b59381d0a30810719134605e1ee39449638/record.json",
+      "sha256": "8312eb1878d02651f9347d7686807b59381d0a30810719134605e1ee39449638",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-100/bonded_flow/record.json"
+    },
+    "unresolved_ports": [
+      "IO_POWER_vss_top_0/VSS/0",
+      "IO_POWER_vdd_top_0/VDD/1"
+    ],
+    "cause_boundary": "Macrochannelproposal moved near-top macro to within0.945umofcoretop; PG generator reports no contacts at2topIOports. This candidate rejected beforebonding/placement/routing; all64SRAM PG ports didconnect.",
+    "strict_fail_on_unresolved_preserved": true
+  },
+  "top24_control": {
+    "status": "FRESH_COMPLETE_FLOW_RUNNING_NO_RESULT",
+    "scope": "Retain12umallmacrochannels plus at least24umtop andrightcorecorridor. Elevenmacropositionschange; independentinflatedbox/bounds/alignmentcheckpasses. Source,32SRAM64KiB,PDK,SYS100/SPI50 and PGalgorithmparameters unchanged. Rebuildallfromfloorplan.",
+    "proposal": {
+      "path": "build/ecc/evidence/30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a/placements.json",
+      "sha256": "30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a",
+      "observed_path": "build/ecc/experiments/base-macro-channel12-top24/placements.json"
+    },
+    "proposal_audit": {
+      "path": "build/ecc/evidence/e65a3039252d2e17783dfe9d33e85a2343a0a66cd75b972c7913a78c7486c0ea/placements.audit.json",
+      "sha256": "e65a3039252d2e17783dfe9d33e85a2343a0a66cd75b972c7913a78c7486c0ea",
+      "observed_path": "build/ecc/experiments/base-macro-channel12-top24/placements.audit.json"
+    },
+    "independent_review": {
+      "path": "build/ecc/evidence/808ba42bceaccb06eab90759d9226c8cae3df93c9e16bb34cc9ce9fb5c6a5882/record.json",
+      "sha256": "808ba42bceaccb06eab90759d9226c8cae3df93c9e16bb34cc9ce9fb5c6a5882",
+      "observed_path": "build/ecc/diagnostics/base-macro-channel-top24-review/record.json"
+    },
+    "review_driver": {
+      "path": "build/ecc/evidence/aea31cabebb680414be4893865a8714f7c0dea8fd56063565530f5f6003e7b28/review_base_macro_channels_top24.py",
+      "sha256": "aea31cabebb680414be4893865a8714f7c0dea8fd56063565530f5f6003e7b28",
+      "observed_path": "build/ecc/diagnostics/review_base_macro_channels_top24.py"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/1955ecd62d80531e51c563243c6f789158fc7d3aed1c0f056b8c64a6c4524a5c/launch_base_channel12_top24_control.py",
+      "sha256": "1955ecd62d80531e51c563243c6f789158fc7d3aed1c0f056b8c64a6c4524a5c",
+      "observed_path": "build/ecc/diagnostics/launch_base_channel12_top24_control.py"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/9f90b9bfbfee9bfa0fc664716ca022bc949ad98e0bdcc10e7de3685d99949dc6/record.json",
+      "sha256": "9f90b9bfbfee9bfa0fc664716ca022bc949ad98e0bdcc10e7de3685d99949dc6",
+      "observed_path": "build/ecc/experiments/base-macro-channel12-top24/record.json"
+    },
+    "inputs": {
+      "path": "build/ecc/evidence/7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932/inputs.json",
+      "sha256": "7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/inputs.json"
+    }
+  },
+  "latest_collector": {
+    "path": "build/ecc/evidence/4eff446f22e19539394070ac195dbd60596d2777638aa8300c250296f4b74d55/record_macro_channel_top24.py",
+    "sha256": "4eff446f22e19539394070ac195dbd60596d2777638aa8300c250296f4b74d55",
+    "observed_path": "build/ecc/diagnostics/record_macro_channel_top24.py"
+  }
+}

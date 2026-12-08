@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T12:30:14.853464+00:00",
+  "scope": "Isolated full-WDG unfilledrouting component physicalECO. NativeECC20261208router parent afterhardPGlegalization; not a filledworkflow checkpoint or a signoffpass. Original masters, placements, endpoints and supplygeometry kept.",
+  "status": "DIAGNOSTIC_IMPROVEMENT_NOT_ACCEPTED_5SHORTS_10SPACINGS_REMAIN",
+  "source_inputs": {
+    "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+    "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "parent": {
+    "path": "build/ecc/evidence/161e2ab206c318efdb1a452e4d899096968be8e534a6e821f072837020edd49f/record.json",
+    "sha256": "161e2ab206c318efdb1a452e4d899096968be8e534a6e821f072837020edd49f",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met1/record.json"
+  },
+  "parent_geometry": {
+    "path": "build/ecc/evidence/fbde7ab1243dfa0a8d2adac9f76f0b7fb9cd27c9c29615cdf7c74d7fcc089b88/geometry_review.json",
+    "sha256": "fbde7ab1243dfa0a8d2adac9f76f0b7fb9cd27c9c29615cdf7c74d7fcc089b88",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met1/geometry_review.json"
+  },
+  "parent_classification": {
+    "path": "build/ecc/evidence/f822fa83db2ebb48a475cc6291662acf50b5ef84067acd63d1016739cd560027/dual_engine_classification.json",
+    "sha256": "f822fa83db2ebb48a475cc6291662acf50b5ef84067acd63d1016739cd560027",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met1/dual_engine_classification.json"
+  },
+  "proposal": {
+    "path": "build/ecc/evidence/ab3899daf6b451fa9910ada8d999e1636add07a3ef3ef9e7df02993453de72d9/record.json",
+    "sha256": "ab3899daf6b451fa9910ada8d999e1636add07a3ef3ef9e7df02993453de72d9",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/record.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/e5de4aaa8f806e146238e8c3ffe1042e7bfa7aa36276b9e301fa3f052b4f6f71/prepare_wdg_m1_via_control.py",
+    "sha256": "e5de4aaa8f806e146238e8c3ffe1042e7bfa7aa36276b9e301fa3f052b4f6f71",
+    "observed_path": "build/ecc/diagnostics/prepare_wdg_m1_via_control.py"
+  },
+  "candidate": {
+    "path": "build/ecc/evidence/92865fed8f4ee72f448716856fbb118e5e4d20f6ab9f92526e3f8ee466353ac5/candidate.def.gz",
+    "sha256": "92865fed8f4ee72f448716856fbb118e5e4d20f6ab9f92526e3f8ee466353ac5",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/candidate.def.gz"
+  },
+  "classification": {
+    "path": "build/ecc/evidence/31dfd94d13a1c1c0c778b926d4fa7bbbc45d33aad8b93bb29d4b5a556145b873/dual_engine_classification.json",
+    "sha256": "31dfd94d13a1c1c0c778b926d4fa7bbbc45d33aad8b93bb29d4b5a556145b873",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/dual_engine_classification.json"
+  },
+  "changes": {
+    "via_instances_changed": 47,
+    "from": "MET2_MET1_VIA1_0",
+    "to": "MET2_MET1_VIA1_2",
+    "m1_y_enclosure_reduction_eachside_nm": 35,
+    "m1_x_enclosure_growth_eachside_nm": 35,
+    "via1_cut_and_m2_and_resistance_identical": true,
+    "cells_endpoints_pg_pins_unchanged": true
+  },
+  "drc": {
+    "before": 57,
+    "after": 15,
+    "removed_original_markers": 47,
+    "new_markers": 5,
+    "remaining_shorts": 5,
+    "remaining_spacing": 10,
+    "supply_involved": 3,
+    "new_markers_detail": [
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.regfile.regs[13]_2_",
+          "u_soc.cpu.x_r2_2__reg_p_D_BUFX6_9TLVT_Y_A_OAI21X1_9TSVT_Y_A1_AOI32X0P5_9TSVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_B0"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          417385,
+          765735,
+          417450,
+          765835,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.regfile.regs[29]_11__OAI22X0P5_9TSVT_A0_Y_OAI21X0P5_9TSVT_A1_A0",
+          "u_soc.cpu.regfile.regs[31]_11_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          462385,
+          492135,
+          462450,
+          492235,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.regfile.regs[6]_16_",
+          "u_soc.cpu.x_r2_16__reg_p_D_BUFX6_9TLVT_Y_A_OAI21X1_9TSVT_Y_A1_AOI32X0P5_9TSVT_Y_A2_OAI211X0P5_9TSVT_Y_A1_AOI221X0P5_9TSVT_Y_C0_AOI31X0P5_9TSVT_Y_B0"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          597385,
+          628935,
+          597450,
+          629035,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[0].arbiter.req_wdata_20___buffer0",
+          "u_soc.targets[0].arbiter.req_wdata_22___buffer0"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          1269345,
+          894850,
+          1269415,
+          894945,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[0].arbiter.req_wdata_28___buffer0",
+          "u_soc.targets[0].ram.memory.bank_q_178_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          1273385,
+          893855,
+          1273455,
+          893950,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      }
+    ]
+  },
+  "new_marker_limit": "All5newmarkers are MET1spacing after widerXenclosure. Reduced totalcount does not make the proposal accepted; allnew and retainedconflicts must be fixed and connectivity rechecked.",
+  "required_before_acceptance": [
+    "Filledlayout originalmacroDRC0",
+    "Signal and PG LVS from independent reference",
+    "Originalgolden postrouteLEC",
+    "Extraction/all17STA including effectiveSDCtargetproof",
+    "GDSphysicalandmanufacturingchecks, qualifiedEMIR"
+  ],
+  "collector": {
+    "path": "build/ecc/evidence/037b54ba09ca5bdd45b2a64db93db45560db7bae247b955487d9816913518032/record_wdg_via_terminal.py",
+    "sha256": "037b54ba09ca5bdd45b2a64db93db45560db7bae247b955487d9816913518032",
+    "observed_path": "build/ecc/diagnostics/record_wdg_via_terminal.py"
+  }
+}

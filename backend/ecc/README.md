@@ -179,6 +179,16 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 这些检查不等同于顶层 GDS 电气连通或工艺 DRC/LVS，结果见
 [GDS 交付验证](reports/gds_delivery_validation.json)。
 
+最终完整填充 I²C 版图的独立金属密度、网格资料及 tap/decap 保留情况见
+[制造规则筛查](reports/manufacturing_screens.json)。几何读取使用 ECC 随附组件，
+不并入旧后端结果，也不替代 ECC 原生检查或工艺 deck。
+
+`diagnostics/reserve_macro_channels.py <project> --channel 12
+--bounds 170 170 1416 1416 --output <新 placements.json>` 可生成独立的宏通道
+实验参数。脚本保留原有分离轴顺序和时钟轨道余数，输出位置与审计文件；
+不保证全局最优。必须建立新案例，从 floorplan 重建供电并执行完整流程，
+不能将新位置直接写入已布线 DEF。实际对照见 [宏通道评估](reports/macro_channels.json)。
+
 布线后 DRV 修正探索见 [单元替换实验](reports/drv_size_experiment.json)。该实验
 单独调用 ECC 自带 Sizer 生成候选，审核连接及缺失寄生提示后，仅将单元替换重放到
 布线前检查点，再合法化、布线并运行全部后续检查。原始输入和原综合网表保留；

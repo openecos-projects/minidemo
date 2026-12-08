@@ -913,5 +913,15 @@
       "sha256": "913435b09da6a559263694a67f34289e06c7bbe77a9d60f97be18099a555ad96",
       "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
     }
+  },
+  "newrelease_hard_pg_terminal_review": {
+    "path": "build/ecc/evidence/fee0a8ca701a8c322cdbab0e030a7d2f381c5dfb303db1956b74ebc3eada32f7/tool_upgrade_20261208.json",
+    "sha256": "fee0a8ca701a8c322cdbab0e030a7d2f381c5dfb303db1956b74ebc3eada32f7",
+    "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+  },
+  "macro_channel_control": {
+    "path": "build/ecc/evidence/d759c0ed0fa611b5d88a9dbfd31bf3da22a2235bf74ccb9b1106ee9757f93959/macro_channels.json",
+    "sha256": "d759c0ed0fa611b5d88a9dbfd31bf3da22a2235bf74ccb9b1106ee9757f93959",
+    "observed_path": "backend/ecc/reports/macro_channels.json"
   }
 }

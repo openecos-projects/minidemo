@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T12:26:30.956379+00:00",
+  "scope": "Independent geometry screens on exactly the externally restored fullfilled I2C DRC0 GDS. ECC-bundled KLayout geometry reader, not the legacy backend, not native ECC signoff and not Calibre/deck-equivalent execution. Source, PDK and GDS unchanged.",
+  "status": "SELECTED_DENSITY_CHECKS_FAIL_GRID_DOCUMENTATION_AMBIGUITY_NO_TAPEOUT_PASS",
+  "collector": {
+    "path": "build/ecc/evidence/787e22d4ae603ca586d588a0736414c2dd4917df0b88de4884fc407aa2d32043/record_manufacturing_and_router_reviews.py",
+    "sha256": "787e22d4ae603ca586d588a0736414c2dd4917df0b88de4884fc407aa2d32043",
+    "observed_path": "build/ecc/diagnostics/record_manufacturing_and_router_reviews.py"
+  },
+  "pdk_main_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+  "source_manifest": {
+    "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+    "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "delivery_evidence": {
+    "path": "build/ecc/evidence/62c789aca86547d43854068fcd49f0c5a513ce6a9a4610cc86b7ff4a8385c0ad/gds_delivery_validation.json",
+    "sha256": "62c789aca86547d43854068fcd49f0c5a513ce6a9a4610cc86b7ff4a8385c0ad",
+    "observed_path": "backend/ecc/reports/gds_delivery_validation.json"
+  },
+  "restored_gds_sha256": "5c7be4806c1588197ddbd570890f0b1384baf066d085572e3fcde5a69c8ac0a0",
+  "density": [
+    {
+      "raw": {
+        "path": "build/ecc/evidence/ce9b2b504c8a7790a655e62f735a125db7f89a5c39de2b1cab22d0f88cbd58fc/record.json",
+        "sha256": "ce9b2b504c8a7790a655e62f735a125db7f89a5c39de2b1cab22d0f88cbd58fc",
+        "observed_path": "build/ecc/diagnostics/i2c-gds-density-screen-v2/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/951acf59ef2fb92cb4215b2ee209f3f81896c5a84e84ddbb45fe1a55622cf71a/screen_i2c_gds_density_v2.py",
+        "sha256": "951acf59ef2fb92cb4215b2ee209f3f81896c5a84e84ddbb45fe1a55622cf71a",
+        "observed_path": "build/ecc/diagnostics/screen_i2c_gds_density_v2.py"
+      },
+      "parameters": {
+        "bounds_dbu": [
+          0,
+          0,
+          1600000,
+          1600000
+        ],
+        "window_dbu": 100000,
+        "step_dbu": 50000,
+        "min_density": 0.1,
+        "max_density": 0.8,
+        "layers": [
+          "MET1",
+          "MET2",
+          "MET3",
+          "MET4",
+          "MET5"
+        ],
+        "skip_any_exclusion_overlap": true
+      },
+      "layers": {
+        "MET1": {
+          "windows": 961,
+          "below_min": 0,
+          "above_max": 0,
+          "minimum": 0.1578788098,
+          "maximum": 0.772,
+          "elapsed_seconds": 533.0917217731476
+        },
+        "MET2": {
+          "windows": 961,
+          "below_min": 35,
+          "above_max": 0,
+          "minimum": 0.03098805,
+          "maximum": 0.760685,
+          "elapsed_seconds": 211.5523557662964
+        },
+        "MET3": {
+          "windows": 961,
+          "below_min": 1,
+          "above_max": 0,
+          "minimum": 0.09679582,
+          "maximum": 0.752,
+          "elapsed_seconds": 123.70843625068665
+        },
+        "MET4": {
+          "windows": 961,
+          "below_min": 0,
+          "above_max": 0,
+          "minimum": 0.1037716,
+          "maximum": 0.7638385,
+          "elapsed_seconds": 41.8554048538208
+        },
+        "MET5": {
+          "windows": 961,
+          "below_min": 226,
+          "above_max": 0,
+          "minimum": 0.0,
+          "maximum": 0.786821,
+          "elapsed_seconds": 0.9382765293121338
+        }
+      }
+    },
+    {
+      "raw": {
+        "path": "build/ecc/evidence/216b9500b405cc19bef28a4669d81b98444ab7d1e74d33fdf7ff92fe1581f5b2/record.json",
+        "sha256": "216b9500b405cc19bef28a4669d81b98444ab7d1e74d33fdf7ff92fe1581f5b2",
+        "observed_path": "build/ecc/diagnostics/i2c-gds-top-density-screen/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/47f2aa4b166e296979fd9e32f4dd27a35b74a1a1340fd44ab223567e67f0eeb2/screen_i2c_gds_top_metal_density.py",
+        "sha256": "47f2aa4b166e296979fd9e32f4dd27a35b74a1a1340fd44ab223567e67f0eeb2",
+        "observed_path": "build/ecc/diagnostics/screen_i2c_gds_top_metal_density.py"
+      },
+      "parameters": {
+        "bounds_dbu": [
+          0,
+          0,
+          1600000,
+          1600000
+        ],
+        "window_dbu": 100000,
+        "step_dbu": 50000,
+        "min_density": 0.2,
+        "max_density": 0.85,
+        "layers": [
+          "T4M2"
+        ],
+        "skip_any_exclusion_overlap": true
+      },
+      "layers": {
+        "T4M2": {
+          "windows": 961,
+          "below_min": 163,
+          "above_max": 0,
+          "minimum": 0.0,
+          "maximum": 0.786821,
+          "elapsed_seconds": 0.8013401031494141
+        }
+      }
+    }
+  ],
+  "grid": {
+    "status": "DOCUMENTATION_AMBIGUITY_NOT_COUNTED_AS_PROCESS_DRC_FAILURE",
+    "body": "Manual page19 section3.2.6.2 states5nm, while section3.2.6.1 recommends1nmDBU.",
+    "revision_history": "Same manual page117 V1.1.3 dated2025-07-08 explicitly says precision from0.005 to0.001. Both released techLEFs specify manufacturinggrid0.001; raw frozenSVTGDS also contains1nm coordinates. Do not infer illegalPDK cells or a5nm fabrication failure from the old body sentence.",
+    "policy": "Keep released1nmLEF/data unmodified. Preserve body-versus-revision ambiguity; no snapping of original cells or claim of foundry authorization.",
+    "history_page": {
+      "path": "build/ecc/evidence/92f53c80fa4f6eb19e45b54771f9a6c24c7436c2969e58b5231263019236a90c/revision-history.png",
+      "sha256": "92f53c80fa4f6eb19e45b54771f9a6c24c7436c2969e58b5231263019236a90c",
+      "observed_path": "build/ecc/diagnostics/pdk-rule-coverage/revision-history.png"
+    },
+    "manual_text": {
+      "path": "build/ecc/evidence/1d5090c998ecd25172da43142055920a7bda5e6dbffc1f1a23b8abe63454839a/design_rules.txt",
+      "sha256": "1d5090c998ecd25172da43142055920a7bda5e6dbffc1f1a23b8abe63454839a",
+      "observed_path": "build/ecc/diagnostics/pdk-rule-coverage/design_rules.txt"
+    },
+    "raw_screen": {
+      "path": "build/ecc/evidence/2c7ac3d0bbef5536182ba2580b9b76c489ddd08a4ce2c09387de698f4acec069/record.json",
+      "sha256": "2c7ac3d0bbef5536182ba2580b9b76c489ddd08a4ce2c09387de698f4acec069",
+      "observed_path": "build/ecc/diagnostics/i2c-gds-grid-screen-v3/record.json"
+    },
+    "screen_driver": {
+      "path": "build/ecc/evidence/f9dc52d1a93001d4c828958fa75c7db37a9cd3ea0fbdccece6582b19e5059a36/screen_i2c_gds_grid_v3.py",
+      "sha256": "f9dc52d1a93001d4c828958fa75c7db37a9cd3ea0fbdccece6582b19e5059a36",
+      "observed_path": "build/ecc/diagnostics/screen_i2c_gds_grid_v3.py"
+    },
+    "raw_pdk_example": {
+      "path": "build/ecc/evidence/b9d1ffd437d7b18b8eac1adf253037edd0cde947c463741bc911ff2a7afe6b97/original_svt_grid_example.json",
+      "sha256": "b9d1ffd437d7b18b8eac1adf253037edd0cde947c463741bc911ff2a7afe6b97",
+      "observed_path": "build/ecc/diagnostics/pdk-rule-coverage/original_svt_grid_example.json"
+    },
+    "example_driver": {
+      "path": "build/ecc/evidence/57f224c53414f58ac12c79642d8e25dfdef48036adf5366e979e339b18904e44/check_original_svt_grid_example.py",
+      "sha256": "57f224c53414f58ac12c79642d8e25dfdef48036adf5366e979e339b18904e44",
+      "observed_path": "build/ecc/diagnostics/check_original_svt_grid_example.py"
+    },
+    "off5nm_counts_by_distinct_hierarchical_context": {
+      "design/routing": 38582,
+      "design/released_master": 641249,
+      "released_at_origin": 163315
+    },
+    "count_limit": "Contextshape counts, not expanded-instance counts, not native/foundry violation counts."
+  },
+  "retained_taps_and_decaps": {
+    "inventory": {
+      "path": "build/ecc/evidence/97127f8c907398ec3f8c89a94b61e3f1d947ca9c42fdf1db356d3dc44662a903/i2c-retained-physical-cells.json",
+      "sha256": "97127f8c907398ec3f8c89a94b61e3f1d947ca9c42fdf1db356d3dc44662a903",
+      "observed_path": "build/ecc/diagnostics/i2c-retained-physical-cells.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/c4d206a7779e7c76327e4f0461b54ae79a3624bfd58726a575a3f8fdceada6b5/audit_retained_i2c_physical_cells.py",
+      "sha256": "c4d206a7779e7c76327e4f0461b54ae79a3624bfd58726a575a3f8fdceada6b5",
+      "observed_path": "build/ecc/diagnostics/audit_retained_i2c_physical_cells.py"
+    },
+    "groups": {
+      "tap": {
+        "instance_count": 15118,
+        "masters": {
+          "TAPX1_9TSVT": 15118
+        },
+        "footprint_um2": "27212.4",
+        "all_fixed_and_identical_before_after": true
+      },
+      "decap": {
+        "instance_count": 2431,
+        "masters": {
+          "FILLCAP32_9TSVT": 1873,
+          "FILLCAP8_9TSVT": 216,
+          "FILLCAP16_9TSVT": 61,
+          "FILLCAP4_9TSVT": 281
+        },
+        "footprint_um2": "22955.04",
+        "all_fixed_and_identical_before_after": true
+      }
+    },
+    "all55127_original_components_unchanged": true,
+    "ordinary_fillers_added": 152500,
+    "coverage_limit": "Counts and footprint do not prove samewell35umcontact distance, complete tap electrical connectivity, decap sufficiency, IR/EM or latchup rules."
+  },
+  "limitations": [
+    "Only100umwindows/50umstep min/max screens; no Calibre edge/gradient equivalence or other foundry rule coverage claimed.",
+    "All961windows entirely within1.6mmdie; no GRBLK/SRINGBLK/INDALL/NODRC intersections.",
+    "No metal dummy fill added. Any future fill must rerun spacing, extraction, timing and full GDS checks.",
+    "Published deck default6metal/oneT4M2 top selection matches examined stack; deck itself not executed.",
+    "User confirms no process/package/PAD data outside repository; missing inputs cannot be replaced by ECC synthetic data."
+  ]
+}

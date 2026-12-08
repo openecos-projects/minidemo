@@ -181,11 +181,26 @@
       "item": "referenced PAD release note, bond/package and complete ESD approval",
       "status": "MISSING_INPUT",
       "reason": "referenced PAD document is absent; geometric overlay audit does not prove package or ESD acceptance"
+    },
+    {
+      "item": "selected fullfilled I2C metal density windows",
+      "status": "INDEPENDENT_SCREEN_FAIL_NOT_FOUNDRY_DECK_VERDICT",
+      "reason": "MET2/MET3/MET5/T4M2 below selectedminimum in35/1/226/163windows, respectively; not covered by nativeLEF/DEFDRC0.",
+      "evidence": {
+        "path": "build/ecc/evidence/45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c/manufacturing_screens.json",
+        "sha256": "45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c",
+        "observed_path": "backend/ecc/reports/manufacturing_screens.json"
+      }
     }
   ],
   "current_fullfilled_i2c_delivery_review": {
     "path": "build/ecc/evidence/62c789aca86547d43854068fcd49f0c5a513ce6a9a4610cc86b7ff4a8385c0ad/gds_delivery_validation.json",
     "sha256": "62c789aca86547d43854068fcd49f0c5a513ce6a9a4610cc86b7ff4a8385c0ad",
     "observed_path": "backend/ecc/reports/gds_delivery_validation.json"
+  },
+  "current_fullfilled_i2c_manufacturing_screens": {
+    "path": "build/ecc/evidence/45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c/manufacturing_screens.json",
+    "sha256": "45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c",
+    "observed_path": "backend/ecc/reports/manufacturing_screens.json"
   }
 }
