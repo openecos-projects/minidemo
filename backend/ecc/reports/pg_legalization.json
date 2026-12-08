@@ -650,7 +650,7 @@
       "sha256": "0bb9cf646b8bcd59ca8cf2ae78d7d81ec3702bde3e3c343ee6a142e97e7d6ddc",
       "observed_path": "build/ecc/diagnostics/i2c-native-pa-refine-original-drc/result.json"
     },
-    "status": "NATIVE_BOUNDED_ROUTE_THROUGH_RCX_RUNNING_NOT_ACCEPTED",
+    "status": "PHYSICAL_CHECKPOINT_COMPLETE_REJECTED_DRC_LVS",
     "scope": "Published PA-refine parameters only, on the no-G legal placement. 14 instances move; all fixed objects, masters, endpoints, pins and physical PG retained. Overlap telemetry is not DRC.",
     "implementation": {
       "applied_candidate": {
@@ -674,10 +674,43 @@
         "observed_path": "build/ecc/diagnostics/run_i2c_pa_refine_checkpoint_v3.py"
       },
       "scope": "Forked inactive bonded baseline; audited no-G plus PA-refine candidate replayed with unchanged golden. Native --from routing --to rcx is a bounded physical checkpoint, not all17 STA/signoff completion."
+    },
+    "terminal": {
+      "summary": {
+        "path": "build/ecc/evidence/1f08719ee0615257bb04a6ce27b483bc79850a996200d2ef6b33e4f6335b5d9f/i2c-pa-refine-physical-terminal-summary.json",
+        "sha256": "1f08719ee0615257bb04a6ce27b483bc79850a996200d2ef6b33e4f6335b5d9f",
+        "observed_path": "build/ecc/diagnostics/i2c-pa-refine-physical-terminal-summary.json"
+      },
+      "checkpoint": {
+        "path": "build/ecc/evidence/05f948bd17459e3c54e52c2aa66762dcb1c975f193c5683a7d217cfec0a1824e/record.json",
+        "sha256": "05f948bd17459e3c54e52c2aa66762dcb1c975f193c5683a7d217cfec0a1824e",
+        "observed_path": "build/ecc/experiments/i2c-native-pa-refine-checkpoint-v3/record.json"
+      },
+      "original_macro_drc": {
+        "path": "build/ecc/evidence/e07fe43b81200de4faac28586895140322644f04fa2b81b4f8e2a009d53d5315/result.json",
+        "sha256": "e07fe43b81200de4faac28586895140322644f04fa2b81b4f8e2a009d53d5315",
+        "observed_path": "build/ecc/diagnostics/i2c-pa-refine-routed-original-drc/result.json"
+      },
+      "original_violations": {
+        "path": "build/ecc/evidence/cf2486f9883b21f6cc3e3ed8ebf5dc8b2b0f8d7e5b870a125aaca05abdeac2d0/violation_map.json",
+        "sha256": "cf2486f9883b21f6cc3e3ed8ebf5dc8b2b0f8d7e5b870a125aaca05abdeac2d0",
+        "observed_path": "build/ecc/diagnostics/i2c-pa-refine-routed-original-drc/drc/violation_map.json"
+      },
+      "native_violations": {
+        "path": "build/ecc/evidence/cf2486f9883b21f6cc3e3ed8ebf5dc8b2b0f8d7e5b870a125aaca05abdeac2d0/violation_map.json",
+        "sha256": "cf2486f9883b21f6cc3e3ed8ebf5dc8b2b0f8d7e5b870a125aaca05abdeac2d0",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-pa-refine/15_drc_ecc/data/drc/violation_map.json"
+      },
+      "violation_count": 215,
+      "original_and_native_multiset_identical": true,
+      "baseline_no_g_violation_multiset_identical": false,
+      "lvs_shorts": 1,
+      "lec": "proven",
+      "scope": "Bounded physical checkpoint through RCX completed. Rejected for unchanged DRC count215 (records differ) and1 LVS short. Full17 STA/signoff was not run for this physically rejected trial; no inherited timing result is claimed for changed placement."
     }
   },
   "rail_margin200_native_geometry_adapter": {
-    "status": "NATIVE_LEGALIZATION_RUNNING_NOT_ACCEPTED",
+    "status": "REJECTED_NATIVE_LEGALIZATION_NO_VALID_CANDIDATE",
     "record": {
       "path": "build/ecc/evidence/963e5ccf079a9cdb501b1f71291f48430b2e06c4de0367fcecf0c9d6e05a9aa9/record.json",
       "sha256": "963e5ccf079a9cdb501b1f71291f48430b2e06c4de0367fcecf0c9d6e05a9aa9",
@@ -703,7 +736,18 @@
       "sha256": "84d16aa001281e4f0648d4a57c992917d4a8150c2ba6bc910ff6fe0363247f1b",
       "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/rail_geometry_export_0.json"
     },
-    "scope": "Explicit placement-input adaptation, not a stock ECC public parameter. Exactly200DBU X expansion, no Y change. Selected density boxes cover212 of213 diagnosed gap locations; PA geometry field covers213 but PA-refine is disabled for this run. No assertion that all physical violations are prevented. Physical DB and PDK unchanged, output review and full route still required."
+    "scope": "Explicit placement-input adaptation, not a stock ECC public parameter. Exactly200DBU X expansion, no Y change. Selected density boxes cover212 of213 diagnosed gap locations; PA geometry field covers213 but PA-refine is disabled for this run. No assertion that all physical violations are prevented. Physical DB and PDK unchanged, output review and full route still required.",
+    "terminal_record": {
+      "path": "build/ecc/evidence/9d8f55c848d4902fd6c5440e8147a0dd8f8852c12c1cc53bd97a4893ca9cc61f/record.json",
+      "sha256": "9d8f55c848d4902fd6c5440e8147a0dd8f8852c12c1cc53bd97a4893ca9cc61f",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter/record.json"
+    },
+    "terminal_log": {
+      "path": "build/ecc/evidence/585e8b1d01bbef591bf92812cd9356c116e9a36d302c9e9e03eed6d430ff31f8/i2c-rail-margin200-adapter-systemd.log",
+      "sha256": "585e8b1d01bbef591bf92812cd9356c116e9a36d302c9e9e03eed6d430ff31f8",
+      "observed_path": "build/ecc/diagnostics/i2c-rail-margin200-adapter-systemd.log"
+    },
+    "outcome": "Native hybrid_hard legality check detects overlapping cells and refuses to publish a placement. Physical DB/PG unchanged; no output candidate or downstream acceptance. The 212/213 density-box coverage caveat remains."
   },
   "no_g_native_bottom_m1_control": {
     "record": {
@@ -722,6 +766,103 @@
       "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/routing.json"
     },
     "scope": "Fixed no-G placement and original physical PG; native minimum signal-routing layer MET2 to MET1, top MET5. Tests whether additional local escape routes avoid via-to-PG conflicts. No DRC limits changed. Component experiment requires geometry review and all downstream checks.",
-    "status": "RUNNING"
+    "status": "COMPONENT_ROUTED_ORIGINAL_MACRO_DRC_19_NATIVE_CHECKPOINT_RUNNING_NOT_ACCEPTED",
+    "terminal_record": {
+      "path": "build/ecc/evidence/305aac19982d73517246ccda3610b8824485b58df7b5954fd361663094ffaedf/record.json",
+      "sha256": "305aac19982d73517246ccda3610b8824485b58df7b5954fd361663094ffaedf",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/record.json"
+    },
+    "geometry_review": {
+      "path": "build/ecc/evidence/b77e46f485c41e6eeee18cdee4f392222a6d72a98125a07faec633d50bd84194/geometry_review.json",
+      "sha256": "b77e46f485c41e6eeee18cdee4f392222a6d72a98125a07faec633d50bd84194",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/geometry_review.json"
+    },
+    "terminal_log": {
+      "path": "build/ecc/evidence/85a82cb144c6faa8a849ca3d70447693d03acee77ea63c58984769716ba9f7be/i2c-no-g-bottom-m1-systemd.log",
+      "sha256": "85a82cb144c6faa8a849ca3d70447693d03acee77ea63c58984769716ba9f7be",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-bottom-m1-systemd.log"
+    },
+    "original_macro_drc": {
+      "path": "build/ecc/evidence/6a85a8aa16207d4fa4720734342cb82eabcdf9e92357460bdeacb2e0464695a4/result.json",
+      "sha256": "6a85a8aa16207d4fa4720734342cb82eabcdf9e92357460bdeacb2e0464695a4",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-bottom-m1-original-drc/result.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/9884f46ea9f9a5c1169cef8ccb5b9d96957e14247c0ad38dee793d3cf74a42b9/violation_map.json",
+      "sha256": "9884f46ea9f9a5c1169cef8ccb5b9d96957e14247c0ad38dee793d3cf74a42b9",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-bottom-m1-original-drc/drc/violation_map.json"
+    },
+    "implementation": {
+      "record": {
+        "path": "build/ecc/evidence/ad49f267c8e0cc219ebcb605b448d65338e1b5500030ddf2e87bc66226609ecd/record.json",
+        "sha256": "ad49f267c8e0cc219ebcb605b448d65338e1b5500030ddf2e87bc66226609ecd",
+        "observed_path": "build/ecc/experiments/i2c-bottom-m1-checkpoint/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/c73a4dc484aac89ad99e11f513170d0d68603f2f7dba262e87769becd868752a/run_i2c_bottom_m1_checkpoint.py",
+        "sha256": "c73a4dc484aac89ad99e11f513170d0d68603f2f7dba262e87769becd868752a",
+        "observed_path": "build/ecc/diagnostics/run_i2c_bottom_m1_checkpoint.py"
+      }
+    },
+    "observations": {
+      "prior_met2_drc": 215,
+      "met1_original_macro_drc": 19,
+      "distribution": {
+        "cut_short": 5,
+        "parallel_run_length_spacing": 14
+      },
+      "power_related": 5,
+      "wrapper_failure": "Strict special-net string check rejected endpoint order and coordinate shorthand. Exact normalized geometry, attribute, endpoint multiset, masters, placements and pins parity verified independently; no physical edits. Original rejection preserved.",
+      "native_scope": "Full native replay starts from routing on identical pre-route input with MET1 persisted in config and params. This checks workflow integration; through-RCX only, no STA/signoff acceptance yet."
+    }
+  },
+  "no_g_m1_macro_escape_physical_eco": {
+    "scope": "Isolated routing-only ECO diagnostic, rejected before downstream use. Five M1 macro escape cut shorts removed but replacement M2/M3 shapes introduce other conflicts; no waiver or accepted design change.",
+    "status": "REJECTED_DRC_WORSENED_19_TO_27",
+    "generator": {
+      "path": "build/ecc/evidence/46d3b82e7c8745e36b09ace8c7c1f6920863e1b389c8e896575e4ae69296abcc/prepare_i2c_m1_macro_escape_eco.py",
+      "sha256": "46d3b82e7c8745e36b09ace8c7c1f6920863e1b389c8e896575e4ae69296abcc",
+      "observed_path": "build/ecc/diagnostics/prepare_i2c_m1_macro_escape_eco.py"
+    },
+    "proposal": {
+      "path": "build/ecc/evidence/867e0e8d707182156180f6d931f8d11d4b6c6b4e79d09b7ecf72e57a73dc344c/record.json",
+      "sha256": "867e0e8d707182156180f6d931f8d11d4b6c6b4e79d09b7ecf72e57a73dc344c",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-macro-escape-eco/record.json"
+    },
+    "drc": {
+      "path": "build/ecc/evidence/411fcafb598d930d45b4eb280b04ab46ffeab74229fddaf40589e4192b345f2e/result.json",
+      "sha256": "411fcafb598d930d45b4eb280b04ab46ffeab74229fddaf40589e4192b345f2e",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-macro-escape-eco-original-drc/result.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/2857f8faaf2900d8adf35707bf90aa0d332c577c9d1abffe809c8b28717742bc/violation_map.json",
+      "sha256": "2857f8faaf2900d8adf35707bf90aa0d332c577c9d1abffe809c8b28717742bc",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-macro-escape-eco-original-drc/drc/violation_map.json"
+    },
+    "distribution": {
+      "metal_short": 8,
+      "parallel_run_length_spacing": 18,
+      "same_layer_cut_spacing": 1
+    },
+    "physical_connectivity": "Logical endpoint signature unchanged; physical LVS not run for this rejected trial. Do not infer physical connectivity from signature equality."
+  },
+  "no_g_native_m1_top_t4m2_control": {
+    "scope": "Interaction control: fixed no-G placement and MET1 lower layer as improved19-DRC component, top layer MET5 to T4M2. Published native routing configuration only, no PDK or DRC rule changes.",
+    "status": "RUNNING_COMPONENT_NOT_ACCEPTED",
+    "record": {
+      "path": "build/ecc/evidence/fc998dd18e9ccf9e08ba30513c14a84ab38286922fc5579a1a4c876689b7d2f4/record.json",
+      "sha256": "fc998dd18e9ccf9e08ba30513c14a84ab38286922fc5579a1a4c876689b7d2f4",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/record.json"
+    },
+    "parameters": {
+      "path": "build/ecc/evidence/2cc453b6f8a5b255c93ac08cbb0ccd043c9c9d3346cbff31e302978ab03f6e07/routing.json",
+      "sha256": "2cc453b6f8a5b255c93ac08cbb0ccd043c9c9d3346cbff31e302978ab03f6e07",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/routing.json"
+    },
+    "driver_snapshot": {
+      "path": "build/ecc/evidence/aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5/driver_snapshot.py",
+      "sha256": "aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/driver_snapshot.py"
+    }
   }
 }

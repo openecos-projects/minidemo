@@ -497,5 +497,72 @@
       "observed_path": "build/ecc/experiments/i2c-bonded-pg-hard-no-g-power-pattern-watcher/record.json"
     },
     "status": "COMPONENT_VALIDATED_FORMAL_TAILS_WAITING"
+  },
+  "i2c_no_g_formal_power_terminal": {
+    "scope": "Formal power-only replay after17 native corners completed; retain215 DRC,1 LVS short and STA failures. EMIR missing real inputs. No signoff waiver.",
+    "status": "POWER_COMPLETE_SIGNOFF_BLOCKED",
+    "watcher": {
+      "path": "build/ecc/evidence/4a80cdc16b814721b7ce505e1cbbf618c0a1075c04d15dc77699d40c7224adf6/record.json",
+      "sha256": "4a80cdc16b814721b7ce505e1cbbf618c0a1075c04d15dc77699d40c7224adf6",
+      "observed_path": "build/ecc/experiments/i2c-bonded-pg-hard-no-g-power-pattern-watcher/record.json"
+    },
+    "adapter": {
+      "path": "build/ecc/evidence/9b42d728d375a7833c78282d91a8af430b8f4ec99eea25b9b75b6b62d828aa5a/adapter.json",
+      "sha256": "9b42d728d375a7833c78282d91a8af430b8f4ec99eea25b9b75b6b62d828aa5a",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/experiments/bonded-pg-hard-no-g-power-pattern/adapter.json"
+    },
+    "summary": {
+      "path": "build/ecc/evidence/5e21fad9de9d048114e8b7b64286e7ff23167012a4f1ed099821d93f2c78d59a/i2c-no-g-power-tail-terminal-summary.json",
+      "sha256": "5e21fad9de9d048114e8b7b64286e7ff23167012a4f1ed099821d93f2c78d59a",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-power-tail-terminal-summary.json"
+    },
+    "component_formal_parity": [
+      {
+        "component": {
+          "path": "build/ecc/evidence/dca726039b73990c60386d66a764911776a81528a4a292abeefde2b5eae7c70a/power.rpt",
+          "sha256": "dca726039b73990c60386d66a764911776a81528a4a292abeefde2b5eae7c70a",
+          "observed_path": "build/ecc/diagnostics/i2c-no-g-native-power-pattern/native/power_reporter/power.rpt"
+        },
+        "formal": {
+          "path": "build/ecc/evidence/dca726039b73990c60386d66a764911776a81528a4a292abeefde2b5eae7c70a/power.rpt",
+          "sha256": "dca726039b73990c60386d66a764911776a81528a4a292abeefde2b5eae7c70a",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-power-pattern/20_power_analysis_ecc/data/pw/power_reporter/power.rpt"
+        },
+        "byte_identical": true
+      },
+      {
+        "component": {
+          "path": "build/ecc/evidence/977a188020f091dd8ec8ea893fd4ece9d759a9f1d71c06cee02af7981718892b/instance_power.tsv",
+          "sha256": "977a188020f091dd8ec8ea893fd4ece9d759a9f1d71c06cee02af7981718892b",
+          "observed_path": "build/ecc/diagnostics/i2c-no-g-native-power-pattern/native/power_reporter/instance_power.tsv"
+        },
+        "formal": {
+          "path": "build/ecc/evidence/977a188020f091dd8ec8ea893fd4ece9d759a9f1d71c06cee02af7981718892b/instance_power.tsv",
+          "sha256": "977a188020f091dd8ec8ea893fd4ece9d759a9f1d71c06cee02af7981718892b",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-power-pattern/20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv"
+        },
+        "byte_identical": true
+      }
+    ],
+    "power_summary": {
+      "path": "build/ecc/evidence/95ab3193bb025139569d05e26063aeb9d706c2085a04614b94638e07f412a6af/power_summary.json",
+      "sha256": "95ab3193bb025139569d05e26063aeb9d706c2085a04614b94638e07f412a6af",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-power-pattern/20_power_analysis_ecc/feature/power_summary.json"
+    },
+    "inspect": {
+      "path": "build/ecc/evidence/cca40099303f38cb93b5b76b6a6b4900cbeb2073b376bcc750aabf1cc8f0800d/signoff_inspect.log",
+      "sha256": "cca40099303f38cb93b5b76b6a6b4900cbeb2073b376bcc750aabf1cc8f0800d",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/attempts/7/signoff_inspect.log"
+    },
+    "export": {
+      "path": "build/ecc/evidence/13de7fd469b813cd0bf90dc83fb0a8859fcaca23597a213f5add56c80c2ba390/signoff_export.log",
+      "sha256": "13de7fd469b813cd0bf90dc83fb0a8859fcaca23597a213f5add56c80c2ba390",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/attempts/7/signoff_export.log"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/98435f889558263b76ff6f843e90dc139ffa688ba7dddb85cc9a454fe6bfc149/flow.json",
+      "sha256": "98435f889558263b76ff6f843e90dc139ffa688ba7dddb85cc9a454fe6bfc149",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-power-pattern/home/flow.json"
+    }
   }
 }

@@ -2660,5 +2660,113 @@
     "process_violation_count": 15918,
     "native_abort_limit": 5000,
     "scope": "Native detailed-router early stop with complete Sizer constraints. Not a final DRC count; full downstream implementation remains unavailable."
+  },
+  "base_density25_complete_constraint_terminal": {
+    "scope": "Same original-capacity1.6mm chip and32 SRAM; density0.40 to0.25. Does not prove a universal tool scale limit. Complete SDC loaded; no routing stop threshold changed.",
+    "summary": {
+      "path": "build/ecc/evidence/a555f7ab11831afc5fba660ccefbb06ffb81d84d30662c21083e6f038451dd30/base-density25-terminal-summary.json",
+      "sha256": "a555f7ab11831afc5fba660ccefbb06ffb81d84d30662c21083e6f038451dd30",
+      "observed_path": "build/ecc/diagnostics/base-density25-terminal-summary.json"
+    },
+    "inputs": {
+      "path": "build/ecc/evidence/78789bc2a6f3f3e8072994e35484c2f0e6788d068c61dfb86fc4a7f8050223a6/inputs.json",
+      "sha256": "78789bc2a6f3f3e8072994e35484c2f0e6788d068c61dfb86fc4a7f8050223a6",
+      "observed_path": "build/ecc/projects/base/chip-bonded-density25-sdc-pattern-100/inputs.json"
+    },
+    "baseline_inputs": {
+      "path": "build/ecc/evidence/6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8/inputs.json",
+      "sha256": "6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8",
+      "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "run_record": {
+      "path": "build/ecc/evidence/892f4008e0d194e0dced9ba8d482a6cb4d99f4eed7cc1865b338ae555d706eba/resume_record.json",
+      "sha256": "892f4008e0d194e0dced9ba8d482a6cb4d99f4eed7cc1865b338ae555d706eba",
+      "observed_path": "build/ecc/experiments/base-density25/resume_record.json"
+    },
+    "routing_log": {
+      "path": "build/ecc/evidence/7c226b8a7a0c4c4f629c82af4da91750003756033f23562c6ff3e8313b6cf3c9/routing.log",
+      "sha256": "7c226b8a7a0c4c4f629c82af4da91750003756033f23562c6ff3e8313b6cf3c9",
+      "observed_path": "build/ecc/projects/base/chip-bonded-density25-sdc-pattern-100/bonded/12_routing_ecc/log/routing.log"
+    },
+    "baseline_routing_log": {
+      "path": "build/ecc/evidence/5296434d674d98ab201bf52d47cf2b78be564e7f12f7297b9ae9f476c559b689/routing.log",
+      "sha256": "5296434d674d98ab201bf52d47cf2b78be564e7f12f7297b9ae9f476c559b689",
+      "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/log/routing.log"
+    },
+    "baseline_max_edge_overflow": 40,
+    "candidate_max_edge_overflow": 40,
+    "baseline_total_overflow": 2911,
+    "candidate_total_overflow": 3022,
+    "candidate_layer_max_overflow": {
+      "MET2": 5,
+      "MET3": 40,
+      "MET4": 5,
+      "MET5": 19
+    },
+    "status": "GLOBAL_ROUTE_STOPPED_NO_IMPROVEMENT_NOT_SIGNOFF"
+  },
+  "i2c_no_g_complete_sta": {
+    "scope": "All 17 routed native corners completed; physical failures retained. Original slow power interrupted by guarded watcher after STA success; power-only replay is separate. Native metrics do not imply valid signoff, including observed RC fallback warnings.",
+    "summary": {
+      "path": "build/ecc/evidence/2343a6d06e8efe3e77247ea044fe59780448192146b201978d917676e665c66d/i2c-no-g-all17-summary.json",
+      "sha256": "2343a6d06e8efe3e77247ea044fe59780448192146b201978d917676e665c66d",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-all17-summary.json"
+    },
+    "metrics": {
+      "lvs_count": 1,
+      "drc_count": 215,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 38072,
+      "antenna_gate_pin_count": 90067,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": -2.637,
+      "sta_setup_tns": -2.6,
+      "sta_setup_violation_count": 8,
+      "sta_hold_wns": -1.157,
+      "sta_hold_tns": -1.2,
+      "sta_hold_violation_count": 17,
+      "sta_max_transition_violation_count": 262,
+      "sta_max_capacitance_violation_count": 15,
+      "sta_max_fanout_violation_count": 0
+    },
+    "sta_coverage": {
+      "status": "pass",
+      "expected_count": 17,
+      "available_count": 17,
+      "missing_count": 0,
+      "unparseable_count": 0,
+      "missing_corners": [],
+      "unparseable_corners": []
+    },
+    "status": "FAILED_PHYSICAL_AND_STA_GATES",
+    "original_macro_drc": "See g_master_eligibility.json / i2c-no-g-routed-review.json: original macro violation multiset equals native 215."
+  },
+  "plic_density32_complete_constraint_terminal": {
+    "scope": "Same chip size, full source/32 SRAM and full constraints; target placement density0.32 vs0.40. Native-pattern SDC expression uses separately validated target-equivalent form. No gate relaxed.",
+    "summary": {
+      "path": "build/ecc/evidence/d96a03844f86536dea174f3b775f30a7433e9fa824ecd091628d819ac1b8973e/plic-density32-terminal-summary.json",
+      "sha256": "d96a03844f86536dea174f3b775f30a7433e9fa824ecd091628d819ac1b8973e",
+      "observed_path": "build/ecc/diagnostics/plic-density32-terminal-summary.json"
+    },
+    "input_manifest": {
+      "path": "build/ecc/evidence/31ea70dd9340c4ae06dfe0fdcd5e569939a56fea4582318712aac90bd1d5c2f7/inputs.json",
+      "sha256": "31ea70dd9340c4ae06dfe0fdcd5e569939a56fea4582318712aac90bd1d5c2f7",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-density32-sdc-pattern-100/inputs.json"
+    },
+    "routing_log": {
+      "path": "build/ecc/evidence/e520510a37cf3c5ce0a6122cd6127ced627ca81b5637e9b71d7bf1ae8d264919/routing.log",
+      "sha256": "e520510a37cf3c5ce0a6122cd6127ced627ca81b5637e9b71d7bf1ae8d264919",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-density32-sdc-pattern-100/bonded/12_routing_ecc/log/routing.log"
+    },
+    "status": "GLOBAL_ROUTE_FAILED_NO_FINAL_DRC",
+    "max_edge_overflow": 5,
+    "total_overflow": 102.5,
+    "baseline_max_edge_overflow": 5,
+    "baseline_total_overflow": 107,
+    "constraint_audit": "NO_OBSERVED_LOG_ERROR",
+    "finding": "Lower total overflow by4.5 but same max-edge failure5 against required<4; density reduction does not close this case."
   }
 }

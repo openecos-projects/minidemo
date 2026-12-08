@@ -1,0 +1,100 @@
+{
+  "scope": "Observed native nonbounding RC fallbacks are an additional timing validity issue; no delay correction or constraint/PDK change. Native pass is not waived or upgraded.",
+  "status": "TOOL_VALIDITY_AND_GATE_COVERAGE_LIMIT_OBSERVED",
+  "source_sha": "b45271fbea77976aff2313aab86bc10badae15d2",
+  "source": {
+    "path": "build/ecc/evidence/e478d3dbdba87dbcf6e147a045a9e7c25da573949208e4dc3cfdea6a791e0c97/WireDelayCalculator.cpp",
+    "sha256": "e478d3dbdba87dbcf6e147a045a9e7c25da573949208e4dc3cfdea6a791e0c97",
+    "observed_path": "build/ecc/diagnostics/native-rc-fallback/WireDelayCalculator.cpp"
+  },
+  "source_fetch": {
+    "path": "build/ecc/evidence/5b6e57d3d06421cb9a0147f90e90e45643d2d4a5206c182dfad65dd2ef9bdc87/source_fetch.json",
+    "sha256": "5b6e57d3d06421cb9a0147f90e90e45643d2d4a5206c182dfad65dd2ef9bdc87",
+    "observed_path": "build/ecc/diagnostics/native-rc-fallback/source_fetch.json"
+  },
+  "source_build_scope": "Pinned public source matches logged fallback behavior; no reproducible source-to-installed-binary attestation. Actual runtime binary separately bound in project lock.",
+  "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+  "auditor": {
+    "path": "build/ecc/evidence/0c1bba6028b9d2f413e76a5fb904e31a7cb360db7e55978bfa4fedd5c5d3b5a0/audit_rc_fallback.py",
+    "sha256": "0c1bba6028b9d2f413e76a5fb904e31a7cb360db7e55978bfa4fedd5c5d3b5a0",
+    "observed_path": "backend/ecc/diagnostics/audit_rc_fallback.py"
+  },
+  "parser_controls": {
+    "path": "build/ecc/evidence/bedef9af08d31f3682aca1c15b39c74ca71ba142aa3df5a6a9651390323dbe16/parser_controls.json",
+    "sha256": "bedef9af08d31f3682aca1c15b39c74ca71ba142aa3df5a6a9651390323dbe16",
+    "observed_path": "build/ecc/diagnostics/native-rc-fallback/parser_controls.json"
+  },
+  "i2c_complete17": {
+    "path": "build/ecc/evidence/96eca86cf4a206adc03eacbb42e53669a82699fe448c596e4f3d27e9b5096a40/i2c-no-g-all17.json",
+    "sha256": "96eca86cf4a206adc03eacbb42e53669a82699fe448c596e4f3d27e9b5096a40",
+    "observed_path": "build/ecc/diagnostics/native-rc-fallback/i2c-no-g-all17.json"
+  },
+  "i2c_source": {
+    "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+    "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "i2c_summary": {
+    "path": "build/ecc/evidence/2343a6d06e8efe3e77247ea044fe59780448192146b201978d917676e665c66d/i2c-no-g-all17-summary.json",
+    "sha256": "2343a6d06e8efe3e77247ea044fe59780448192146b201978d917676e665c66d",
+    "observed_path": "build/ecc/diagnostics/i2c-no-g-all17-summary.json"
+  },
+  "micro": {
+    "audit": {
+      "path": "build/ecc/evidence/4a155e2dafbc9de11003935a5d8eff0f56fbacce11d029bfd03fdab898acce1a/micro-io-control.json",
+      "sha256": "4a155e2dafbc9de11003935a5d8eff0f56fbacce11d029bfd03fdab898acce1a",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/micro-io-control.json"
+    },
+    "inputs": {
+      "path": "build/ecc/evidence/5b6adce2a8a0b6a88e3110ab89456b7de62e2ce8df493af83e05b20c9b3929a4/inputs.json",
+      "sha256": "5b6adce2a8a0b6a88e3110ab89456b7de62e2ce8df493af83e05b20c9b3929a4",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/inputs.json"
+    },
+    "qor": {
+      "path": "build/ecc/evidence/8abe1c4c1ab595d2901c6d81cb186bb6b27878f4e0bd363d54a70c2d7157b515/qor_summary.json",
+      "sha256": "8abe1c4c1ab595d2901c6d81cb186bb6b27878f4e0bd363d54a70c2d7157b515",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/19_sta_ecc/analysis/qor_summary.json"
+    },
+    "timing": {
+      "path": "build/ecc/evidence/00b2cf535b52edd1f5a32556f023d866033478fc1f56049863b4fc67ca912ce3/sta.step.json",
+      "sha256": "00b2cf535b52edd1f5a32556f023d866033478fc1f56049863b4fc67ca912ce3",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/io-core-m2-narrow/19_sta_ecc/feature/sta.step.json"
+    },
+    "native_gate_status": "pass"
+  },
+  "findings": [
+    "I2C no-G completed all 17 corners with 544 warning occurrences over 8 unique arcs, including a core sink on an IO-control net. Counts are not failing path counts.",
+    "The small 3-signal-IO ring also has 68 warnings on buffer_coord:Y to u_spi_sck_pad:A across 17 logs, while all native STA quality gates pass. Therefore published native pass does not establish absence of nonbounding RC fallback.",
+    "Public WireDelayCalculator returns source slew and zero wire delay on solver crossing failure and marks the arc failed. This is not a conservative setup-and-hold bound.",
+    "Root cause and quantitative timing error are not established. Do not ascribe all I2C negative slack or electrical violations to this fallback; generated-clock and conditional-arc differences remain separate.",
+    "Both the unbonded3-signal IO ring and bonded-m2-soft ring were independently audited: each17 logs,68 warnings,one named arc, native STA quality pass."
+  ],
+  "micro_bonded": {
+    "audit": {
+      "path": "build/ecc/evidence/4d9585dbf6f7afd6887f60b328944e5bcf356f12ba30e307cba45e98ba1f2323/micro-bonded-control.json",
+      "sha256": "4d9585dbf6f7afd6887f60b328944e5bcf356f12ba30e307cba45e98ba1f2323",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/micro-bonded-control.json"
+    },
+    "qor": {
+      "path": "build/ecc/evidence/b106f581165a599c5a4c362fde42e9303d632aaaf6629c4f726d1302a5ada5d7/qor_summary.json",
+      "sha256": "b106f581165a599c5a4c362fde42e9303d632aaaf6629c4f726d1302a5ada5d7",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/19_sta_ecc/analysis/qor_summary.json"
+    },
+    "timing": {
+      "path": "build/ecc/evidence/83e10a5a657a42704e42e6c33f4889c7c1df58f2951ac79ef18b07c04c9f84ab/sta.step.json",
+      "sha256": "83e10a5a657a42704e42e6c33f4889c7c1df58f2951ac79ef18b07c04c9f84ab",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/19_sta_ecc/feature/sta.step.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/c12c03150aa1011d4ecf81d68c11e45abdd292fc3a015188694a9a4cce3a8ed5/flow.json",
+      "sha256": "c12c03150aa1011d4ecf81d68c11e45abdd292fc3a015188694a9a4cce3a8ed5",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/home/flow.json"
+    },
+    "config": {
+      "path": "build/ecc/evidence/b6d1c1325c7ad62f8972bfb3032cd01e9d59b6bb60ee0cc50c31dd194bd4f8f1/db_ecc.json",
+      "sha256": "b6d1c1325c7ad62f8972bfb3032cd01e9d59b6bb60ee0cc50c31dd194bd4f8f1",
+      "observed_path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/config/db_ecc.json"
+    },
+    "note": "Separate control with bonding PAD overlays also has68 warnings over17 logs and native timing gates pass."
+  }
+}

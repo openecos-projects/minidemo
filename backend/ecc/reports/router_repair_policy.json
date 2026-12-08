@@ -1,0 +1,96 @@
+{
+  "scope": "Released router search/repair policy diagnosis; no tool binary or quality gate modification",
+  "source_sha": "b45271fbea77976aff2313aab86bc10badae15d2",
+  "source_build_attestation": "Pinned public source explains observed matching policy. Installed binary is separately hashed; no claim of exact reproducible source-to-binary build.",
+  "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+  "source_files": {
+    "DetailedRouter.cpp": {
+      "git_path": "src/operation/iRT/source/module/detailed_router/DetailedRouter.cpp",
+      "git_blob": "2ac26787d3500c08d72639be94ae8b53db51f75f",
+      "file": {
+        "path": "build/ecc/evidence/56383abde6bcbfcb33a19b28924dc89f58a5ef83c7405b025501f87896fdcadc/DetailedRouter.cpp",
+        "sha256": "56383abde6bcbfcb33a19b28924dc89f58a5ef83c7405b025501f87896fdcadc",
+        "observed_path": "build/ecc/diagnostics/router-repair-policy-source/DetailedRouter.cpp"
+      }
+    },
+    "RTInterface.cpp": {
+      "git_path": "src/operation/iRT/interface/RTInterface.cpp",
+      "git_blob": "c5a30a00a03babc8dab6dc81b3ab0148dc1c1733",
+      "file": {
+        "path": "build/ecc/evidence/2bc317cffabc63daa08d05df07878a367f8f53b9946cc6d668716c08a97e2b61/RTInterface.cpp",
+        "sha256": "2bc317cffabc63daa08d05df07878a367f8f53b9946cc6d668716c08a97e2b61",
+        "observed_path": "build/ecc/diagnostics/router-repair-policy-source/RTInterface.cpp"
+      }
+    },
+    "Config.hpp": {
+      "git_path": "src/operation/iRT/source/data_manager/advance/Config.hpp",
+      "git_blob": "8a95abd5a754d441c1ccb6dc7a2087acf4741453",
+      "file": {
+        "path": "build/ecc/evidence/5d5b1afb6b267e2017d061fec2537a439e224c48e11867629a60fb9a3f605d40/Config.hpp",
+        "sha256": "5d5b1afb6b267e2017d061fec2537a439e224c48e11867629a60fb9a3f605d40",
+        "observed_path": "build/ecc/diagnostics/router-repair-policy-source/Config.hpp"
+      }
+    }
+  },
+  "native_api": {
+    "path": "build/ecc/evidence/1863987bb5fe62ee1fcc25434c797438c758d32ffcb986e43ae4bb8e640167fd/native_api.json",
+    "sha256": "1863987bb5fe62ee1fcc25434c797438c758d32ffcb986e43ae4bb8e640167fd",
+    "observed_path": "build/ecc/diagnostics/router-repair-policy-source/native_api.json"
+  },
+  "fetch_attempts": [
+    {
+      "path": "build/ecc/evidence/bc7b4078ed1728157f797c325f7d07a3db197a0ce93fc9d07ee3bf557835accf/record.json",
+      "sha256": "bc7b4078ed1728157f797c325f7d07a3db197a0ce93fc9d07ee3bf557835accf",
+      "observed_path": "build/ecc/diagnostics/router-repair-policy-source/record.json"
+    },
+    {
+      "path": "build/ecc/evidence/e1e331fa48d98c181ceba0a43a6c5798106564356cfc4a441bc4513fc025e1b1/retry.json",
+      "sha256": "e1e331fa48d98c181ceba0a43a6c5798106564356cfc4a441bc4513fc025e1b1",
+      "observed_path": "build/ecc/diagnostics/router-repair-policy-source/retry.json"
+    },
+    {
+      "path": "build/ecc/evidence/7f3a9c08fbd61a686dc82cc818ba3fa2d2397cd07e10cdfb55d971f2ab8ffdbe/bounded_full_fetch.json",
+      "sha256": "7f3a9c08fbd61a686dc82cc818ba3fa2d2397cd07e10cdfb55d971f2ab8ffdbe",
+      "observed_path": "build/ecc/diagnostics/router-repair-policy-source/bounded_full_fetch.json"
+    },
+    {
+      "path": "build/ecc/evidence/6d22f5c373b8bf26cbdd8f0bbf0b72105fd3e3a9b07a8569a6e8be1a78ebb013/detailed_full_fetch.json",
+      "sha256": "6d22f5c373b8bf26cbdd8f0bbf0b72105fd3e3a9b07a8569a6e8be1a78ebb013",
+      "observed_path": "build/ecc/diagnostics/router-repair-policy-source/detailed_full_fetch.json"
+    }
+  ],
+  "native_runtime": {
+    "routing_log": {
+      "path": "build/ecc/evidence/ff42878bc7aa3e70b2b9b50127e6f8097a0ad9af87670f6d3d2550b573db35b2/routing.log",
+      "sha256": "ff42878bc7aa3e70b2b9b50127e6f8097a0ad9af87670f6d3d2550b573db35b2",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/12_routing_ecc/log/routing.log"
+    },
+    "config": {
+      "path": "build/ecc/evidence/7cd84edb21af19f27a965c4eff095d1f92aa659451cb5738422adc23b363c112/routing_ecc.json",
+      "sha256": "7cd84edb21af19f27a965c4eff095d1f92aa659451cb5738422adc23b363c112",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/config/routing_ecc.json"
+    },
+    "source_inputs": {
+      "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+      "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "skip_message": "[RT 20261208 16:19:18 0m9lvWUD DetailedRouter.cpp:225 Info routeDRModel] Skipping remaining final repair iterations, violation_num=645 exceeds 100",
+    "process_count_at_final_repair_gate": 645,
+    "within_net_spacing_final": 1,
+    "among_net_spacing_final": 213,
+    "among_net_short_final": 1,
+    "standalone_review": {
+      "path": "build/ecc/evidence/bc8bfe99fb2266444fb3417fe59362a30d4b314a9c12618b40d91c527930cf83/i2c-no-g-routed-review.json",
+      "sha256": "bc8bfe99fb2266444fb3417fe59362a30d4b314a9c12618b40d91c527930cf83",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-routed-review.json"
+    }
+  },
+  "findings": [
+    "Public source sets 16 normal iterations, abort >5000 before intermediate repair, intermediate repair only for 1..99 counts, final repair only at <=100 counts. These govern optimization effort, not the required final DRC=0 gate.",
+    "Observed no-G run skips final repair at internal count 645. Router final reporter and standalone DRC both report 215 violations; internal process count is not final unique DRC count.",
+    "Config/RTInterface expose temp directory, threads, bottom/top layers, output_inter_result, not iteration budgets or repair threshold. initRegionRoute has an empty optional rectangle and returns.",
+    "Native Python API inspection has no exposed regional-route or detailed-repair function. repair_antenna is separate and is not a DRC repair API."
+  ],
+  "status": "TOOL_TUNABILITY_LIMIT_OBSERVED_NOT_DESIGN_WAIVER"
+}

@@ -600,5 +600,26 @@
       },
       "note": "Logical equivalence passed; physical DRC/LVS failures remain."
     }
+  },
+  "complete17_timing_and_power": {
+    "summary": {
+      "path": "build/ecc/evidence/5e21fad9de9d048114e8b7b64286e7ff23167012a4f1ed099821d93f2c78d59a/i2c-no-g-power-tail-terminal-summary.json",
+      "sha256": "5e21fad9de9d048114e8b7b64286e7ff23167012a4f1ed099821d93f2c78d59a",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-power-tail-terminal-summary.json"
+    },
+    "native_rc_fallback_audit": {
+      "path": "build/ecc/evidence/96eca86cf4a206adc03eacbb42e53669a82699fe448c596e4f3d27e9b5096a40/i2c-no-g-all17.json",
+      "sha256": "96eca86cf4a206adc03eacbb42e53669a82699fe448c596e4f3d27e9b5096a40",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/i2c-no-g-all17.json"
+    },
+    "status": "PHYSICAL_STA_FAILED_SIGNOFF_BLOCKED",
+    "setup_wns_ns": -2.637,
+    "hold_wns_ns": -1.157,
+    "slew_cap_fanout": [
+      262,
+      15,
+      0
+    ],
+    "note": "All17 executed, power-only target-equivalent replay complete. Native RC fallback is an additional validity limit, not a waiver of these failures."
   }
 }

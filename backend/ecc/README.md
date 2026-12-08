@@ -219,3 +219,10 @@ power 及后续阶段，保留原实现和 STA 结论。PLIC/WDG 的该正式功
 布线和多角检查。`diagnostics/def_specialnets.py` 在比较不同 DEF writer 的产物时，
 只归一化电源端点顺序和坐标 `*` 简写，仍逐项比较几何、层、宽度、过孔及属性；
 实际设计对照和故意改动电源连线的负向检查已记录，不能用它代替 LVS。
+
+原生 STA 的 RC 回退另由 `diagnostics/audit_rc_fallback.py` 清点：
+传入 `--workspace` 和新的 `--output` 路径，优先读取全部并行角日志，串行模式则
+读取 `sta.log`，保存逐弧告警和未识别行。结果是计算有效性审计，不是时序修正；
+原生门限 pass 不能覆盖非保守回退。见 [RC 回退证据](reports/native_rc_fallback.json)。
+布线修复预算与公开参数入口的边界见
+[修复策略审计](reports/router_repair_policy.json)。

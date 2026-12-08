@@ -9,9 +9,9 @@
   "initial_failures": "Default user-manager PATH selected Python 3.10, missing tomllib. Explicit Python and inherited PATH applied in replacement services. Original failed commands retained.",
   "tool_or_design_failure": false,
   "latest_snapshot": {
-    "path": "build/ecc/evidence/28151af47b83a67b0bc71c5992a4c07bb2ee98cc322cb261b1a63935771db1ec/durable-service-snapshot-20261208-093513.json",
-    "sha256": "28151af47b83a67b0bc71c5992a4c07bb2ee98cc322cb261b1a63935771db1ec",
-    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-093513.json"
+    "path": "build/ecc/evidence/9343e4e43fca8442de100ffe6138cdeefbcabc1280d7f680d146e99258ba87ae/campaign_status.json",
+    "sha256": "9343e4e43fca8442de100ffe6138cdeefbcabc1280d7f680d146e99258ba87ae",
+    "observed_path": "backend/ecc/reports/campaign_status.json"
   },
   "timer_round6_wrapper_recovery": {
     "guard_audit": {
@@ -76,5 +76,23 @@
       "observed_path": "build/ecc/experiments/i2c-native-pa-refine-checkpoint-v3/record.json"
     },
     "scope": "Only owned waiting fork was stopped; active parent untouched. Native fork requires source lock, so inactive baseline selected and same audited candidate replayed. --to requires --from; rejected unpaired command ran no physical stage. Original attempts retained as orchestration issues, not ECC design failures."
+  },
+  "current_physical_and_timing_jobs": {
+    "service_snapshot": {
+      "path": "build/ecc/evidence/67434271b693bcd6034c007a087221046593e8e85e132e3ee01fa27ed959a714/services-20261208-1009.json",
+      "sha256": "67434271b693bcd6034c007a087221046593e8e85e132e3ee01fa27ed959a714",
+      "observed_path": "build/ecc/diagnostics/services-20261208-1009.json"
+    },
+    "scope": "Live services continue independently; component jobs are not native full-workflow passes. Fork elapsed time included actual NFS copy (rpc_wait_bit_killable), not source-lock blocking in this launch.",
+    "m1_checkpoint": {
+      "path": "build/ecc/evidence/ad49f267c8e0cc219ebcb605b448d65338e1b5500030ddf2e87bc66226609ecd/record.json",
+      "sha256": "ad49f267c8e0cc219ebcb605b448d65338e1b5500030ddf2e87bc66226609ecd",
+      "observed_path": "build/ecc/experiments/i2c-bottom-m1-checkpoint/record.json"
+    },
+    "m1_top_t4m2": {
+      "path": "build/ecc/evidence/fc998dd18e9ccf9e08ba30513c14a84ab38286922fc5579a1a4c876689b7d2f4/record.json",
+      "sha256": "fc998dd18e9ccf9e08ba30513c14a84ab38286922fc5579a1a4c876689b7d2f4",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/record.json"
+    }
   }
 }

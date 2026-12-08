@@ -668,6 +668,39 @@ timing JSON writer，没有调用该 electrical writer。
 未通过状态，不继续用盲目增强驱动替代定位。证据见
 [native_electrical_reporting.json](native_electrical_reporting.json)。
 
+## F20：详细布线的修复预算没有公开参数入口
+
+完整约束 I²C 去除 G 单元的候选在 16 轮普通详细布线后，原生日志明确记录：
+内部过程计数 645 大于 100，跳过最终修复。最终 router reporter 与独立原生 DRC
+均为 215 条；过程计数 645 不是最终独立 DRC 数，不能混用。
+
+固定公开源码将普通迭代数、提前停止和最终修复阈值写在 DetailedRouter 内。
+Config 和 RTInterface 未暴露这些预算参数，区域布线入口也没有有效区域输入；
+实际安装模块的 Python API 同样没有详细布线局部修复入口。源码按 Git blob
+校验，二进制另记 SHA，未声称两者已完成可复现构建验证。
+
+这些阈值控制工具投入多少搜索，区别于最终 DRC 必须为零的验收门限。
+当前没有修改二进制或伪造配置参数；继续探索实际可用的放置与布线层配置。
+证据见 [router_repair_policy.json](router_repair_policy.json)。
+
+## F21：原生 STA 存在非保守 RC 回退，质量门未单独阻止
+
+完整约束 I²C 去除 G 单元的候选完成全部 17 角，日志共记录 544 次 RC 接收端
+阈值穿越失败，涉及 8 条不同连接弧。它们包含 IO 的 A/OE 引脚，也包含同一
+IO 控制网上的一个核心逻辑接收端。该数字是告警次数，不是违例路径数。
+
+更小的三信号 IO 环及另一个带键合 PAD 的对照，各自在全部 17 个日志中
+记录相同类型告警，各 68 次，
+定位到 `buffer_coord:Y → u_spi_sck_pad:A`，然而原生 setup/hold/DRV 质量门均为
+pass。因此此前的微型 IO 环“原生门限通过”仍是实际观察，但不能视为有效完整
+时序签核，也不能用它证明只有较大设计才会遇到该问题。
+
+固定公开源码 WireDelayCalculator 在这类计算失败时返回零线延迟和源 slew，
+并给弧设置失败标记；这不是同时保守覆盖 setup/hold 的界限。目前尚未确定
+触发根因及延迟误差，不能将全部负 slack 或电气违例都归因于此。未修改库、
+删除路径或接受回退值。逐日志、逐弧证据见
+[native_rc_fallback.json](native_rc_fallback.json)。
+
 ## 检查结果的解释
 
 首轮失败时 `signoff inspect` 返回命令成功，但实际状态为 `blocked`；
