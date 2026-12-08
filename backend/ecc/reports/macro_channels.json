@@ -135,7 +135,7 @@
     "strict_fail_on_unresolved_preserved": true
   },
   "top24_control": {
-    "status": "FRESH_COMPLETE_FLOW_RUNNING_NO_RESULT",
+    "status": "FLOORPLAN_IO_PG_PASSED_IMPLEMENTATION_RUNNING",
     "scope": "Retain12umallmacrochannels plus at least24umtop andrightcorecorridor. Elevenmacropositionschange; independentinflatedbox/bounds/alignmentcheckpasses. Source,32SRAM64KiB,PDK,SYS100/SPI50 and PGalgorithmparameters unchanged. Rebuildallfromfloorplan.",
     "proposal": {
       "path": "build/ecc/evidence/30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a/placements.json",
@@ -171,11 +171,48 @@
       "path": "build/ecc/evidence/7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932/inputs.json",
       "sha256": "7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932",
       "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/inputs.json"
+    },
+    "capture_utc": "2026-12-08T13:20:28.757377+00:00",
+    "flow": {
+      "path": "build/ecc/evidence/029ad77e6df1efaf54988666fbca7dc6d302fec20f875532eb147fc9e2d63f2e/flow.json",
+      "sha256": "029ad77e6df1efaf54988666fbca7dc6d302fec20f875532eb147fc9e2d63f2e",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/bonded/home/flow.json"
+    },
+    "native_io_pg_report": {
+      "path": "build/ecc/evidence/b828e2af1fe33a07b8c168bf2c3de6574f4cd687d973fd59ecc8e789146fe143/io_core_connect.rpt",
+      "sha256": "b828e2af1fe33a07b8c168bf2c3de6574f4cd687d973fd59ecc8e789146fe143",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/bonded/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt"
+    },
+    "connected_io_supply_ports": 18,
+    "unresolved_io_supply_ports": 0,
+    "states_at_capture": {
+      "synthesis": "Success",
+      "pre_floorplan": "Success",
+      "macro_placement": "Success",
+      "post_floorplan": "Success",
+      "preplace": "Success",
+      "placement": "Ongoing",
+      "diff_opt": "Unstart",
+      "diff_sizing": "Unstart",
+      "cts": "Unstart",
+      "legalization": "Unstart",
+      "timing_optimization": "Unstart",
+      "routing": "Unstart",
+      "filler": "Unstart",
+      "lvs": "Unstart",
+      "drc": "Unstart",
+      "antenna_check": "Unstart",
+      "post_route_lec": "Unstart",
+      "rcx": "Unstart",
+      "sta": "Unstart",
+      "power_analysis": "Unstart",
+      "emir": "Unstart",
+      "harden": "Unstart"
     }
   },
   "latest_collector": {
-    "path": "build/ecc/evidence/4eff446f22e19539394070ac195dbd60596d2777638aa8300c250296f4b74d55/record_macro_channel_top24.py",
-    "sha256": "4eff446f22e19539394070ac195dbd60596d2777638aa8300c250296f4b74d55",
-    "observed_path": "build/ecc/diagnostics/record_macro_channel_top24.py"
+    "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
+    "sha256": "80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd",
+    "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
   }
 }

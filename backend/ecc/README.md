@@ -189,6 +189,12 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 不保证全局最优。必须建立新案例，从 floorplan 重建供电并执行完整流程，
 不能将新位置直接写入已布线 DEF。实际对照见 [宏通道评估](reports/macro_channels.json)。
 
+WDG 未填充组件的双版本原厂宏 DRC 与独立参考 LVS 已通过，完整填充流程仍需
+重新验收，见 [WDG 局部修复](reports/wdg_physical_repair.json)。
+`diagnostics/native_lvs_check.py` 要求独立提供修复前参考网表，同时检查实体差异、
+信号及供电连通性；正反向验证见 [LVS 检查验证](reports/native_lvs_validation.json)。
+该接口不提供器件级 foundry LVS，也不单独授予流片通过。
+
 布线后 DRV 修正探索见 [单元替换实验](reports/drv_size_experiment.json)。该实验
 单独调用 ECC 自带 Sizer 生成候选，审核连接及缺失寄生提示后，仅将单元替换重放到
 布线前检查点，再合法化、布线并运行全部后续检查。原始输入和原综合网表保留；

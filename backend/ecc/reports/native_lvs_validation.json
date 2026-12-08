@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T13:20:28.757377+00:00",
+  "scope": "Native ECC LEF/DEF connectivity and independent reference comparison. Not device-level foundry LVS. Exact same physically clean filled I2C DEF in positive and reference mutation controls.",
+  "status": "INDEPENDENT_REFERENCE_NEGATIVE_CONTROL_REJECTED",
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "adapter": {
+    "path": "build/ecc/evidence/54f6f34a30b02c4adcc15a44993113a5cf2c489ab0a49385b02cc67c9cf6d907/native_lvs_check.py",
+    "sha256": "54f6f34a30b02c4adcc15a44993113a5cf2c489ab0a49385b02cc67c9cf6d907",
+    "observed_path": "backend/ecc/diagnostics/native_lvs_check.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/4115442342305f38b53c6b3e62cf794d433b2252700a58e4877291ffb6422a31/record.json",
+    "sha256": "4115442342305f38b53c6b3e62cf794d433b2252700a58e4877291ffb6422a31",
+    "observed_path": "build/ecc/experiments/native-lvs-reference-controls/record.json"
+  },
+  "positive": {
+    "path": "build/ecc/evidence/ccb3c88b2a12d44983d41d649a2722c1adb8c40b87e4f2a10f86f268bd63075c/result.json",
+    "sha256": "ccb3c88b2a12d44983d41d649a2722c1adb8c40b87e4f2a10f86f268bd63075c",
+    "observed_path": "build/ecc/experiments/native-lvs-reference-controls/positive/result.json"
+  },
+  "negative": {
+    "path": "build/ecc/evidence/52c2ed009cf84bb893c719fa6709ee2a2421600cc4e3c7e277f1ca2a3d4f92f1/result.json",
+    "sha256": "52c2ed009cf84bb893c719fa6709ee2a2421600cc4e3c7e277f1ca2a3d4f92f1",
+    "observed_path": "build/ecc/experiments/native-lvs-reference-controls/wrong_reference/result.json"
+  },
+  "positive_native_report": {
+    "path": "build/ecc/evidence/6eb909a7a4ce395da85ed9252e8effe560dab6c850917365470d2bf361897c22/ilvs.json",
+    "sha256": "6eb909a7a4ce395da85ed9252e8effe560dab6c850917365470d2bf361897c22",
+    "observed_path": "build/ecc/experiments/native-lvs-reference-controls/positive/lvs/lvs_reporter/ilvs.json"
+  },
+  "negative_native_report": {
+    "path": "build/ecc/evidence/493d9c4102e7915d8b36b05124f1c955d31041f7ad7c2d79e0c577016f0dd6ae/ilvs.json",
+    "sha256": "493d9c4102e7915d8b36b05124f1c955d31041f7ad7c2d79e0c577016f0dd6ae",
+    "observed_path": "build/ecc/experiments/native-lvs-reference-controls/wrong_reference/lvs/lvs_reporter/ilvs.json"
+  },
+  "mutation": {
+    "before": "BUFX24_9TLVT buffer_coord (.A(core_fault__buffer0), .Y(core_fault__buffer));",
+    "after": "BUFX24_9TLVT buffer_coord (.A(core_spi_mosi), .Y(core_fault__buffer));"
+  },
+  "positive_entity_counts": [
+    {
+      "def": 11,
+      "difference": 0,
+      "entity": "IO(without pg)",
+      "netlist": 11
+    },
+    {
+      "def": 207627,
+      "difference": 0,
+      "entity": "Instance",
+      "netlist": 207627
+    },
+    {
+      "def": 38072,
+      "difference": 0,
+      "entity": "Net",
+      "netlist": 38072
+    }
+  ],
+  "negative_entity_counts": [
+    {
+      "def": 11,
+      "difference": 0,
+      "entity": "IO(without pg)",
+      "netlist": 11
+    },
+    {
+      "def": 207627,
+      "difference": 0,
+      "entity": "Instance",
+      "netlist": 207627
+    },
+    {
+      "def": 38072,
+      "difference": 2,
+      "entity": "Net",
+      "netlist": 38072
+    }
+  ],
+  "interpretation": "Only buffer_coord:A reference connection changed, with all counts and DEF unchanged. Native entity comparison detected two net endpoint mismatches although physical open/short counts remained zero. The adapter requires both entity equivalence and physical connectivity."
+}

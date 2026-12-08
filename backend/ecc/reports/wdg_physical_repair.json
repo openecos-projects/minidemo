@@ -1,8 +1,8 @@
 {
-  "schema": 1,
-  "captured_utc": "2026-12-08T12:30:14.853464+00:00",
-  "scope": "Isolated full-WDG unfilledrouting component physicalECO. NativeECC20261208router parent afterhardPGlegalization; not a filledworkflow checkpoint or a signoffpass. Original masters, placements, endpoints and supplygeometry kept.",
-  "status": "DIAGNOSTIC_IMPROVEMENT_NOT_ACCEPTED_5SHORTS_10SPACINGS_REMAIN",
+  "schema": 2,
+  "captured_utc": "2026-12-08T13:20:28.757377+00:00",
+  "scope": "Full WDG unfilled routed component, external signal and local M2 supply geometry ECO after native20261208 hard-PG legalization. Original masters, placements, logical endpoints, pins and supply vias preserved. Not a filled-flow, native automatic convergence or timing/manufacturing signoff result.",
+  "status": "UNFILLED_ORIGINAL_MACRO_DRC0_AND_INDEPENDENT_REFERENCE_LVS_CLEAN_REQUIRES_FULL_FLOW",
   "source_inputs": {
     "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
     "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
@@ -28,127 +28,592 @@
     "sha256": "f822fa83db2ebb48a475cc6291662acf50b5ef84067acd63d1016739cd560027",
     "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met1/dual_engine_classification.json"
   },
-  "proposal": {
-    "path": "build/ecc/evidence/ab3899daf6b451fa9910ada8d999e1636add07a3ef3ef9e7df02993453de72d9/record.json",
-    "sha256": "ab3899daf6b451fa9910ada8d999e1636add07a3ef3ef9e7df02993453de72d9",
-    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/record.json"
+  "initial_via_control_history": {
+    "path": "build/ecc/evidence/4ca0524f592a3468cf55ce2079fc8c5d9b43fd82ed2bc43d933bd59fbf4e2c03/wdg_physical_repair.json",
+    "sha256": "4ca0524f592a3468cf55ce2079fc8c5d9b43fd82ed2bc43d933bd59fbf4e2c03",
+    "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
   },
-  "driver": {
-    "path": "build/ecc/evidence/e5de4aaa8f806e146238e8c3ffe1042e7bfa7aa36276b9e301fa3f052b4f6f71/prepare_wdg_m1_via_control.py",
-    "sha256": "e5de4aaa8f806e146238e8c3ffe1042e7bfa7aa36276b9e301fa3f052b4f6f71",
-    "observed_path": "build/ecc/diagnostics/prepare_wdg_m1_via_control.py"
-  },
-  "candidate": {
-    "path": "build/ecc/evidence/92865fed8f4ee72f448716856fbb118e5e4d20f6ab9f92526e3f8ee466353ac5/candidate.def.gz",
-    "sha256": "92865fed8f4ee72f448716856fbb118e5e4d20f6ab9f92526e3f8ee466353ac5",
-    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/candidate.def.gz"
-  },
-  "classification": {
-    "path": "build/ecc/evidence/31dfd94d13a1c1c0c778b926d4fa7bbbc45d33aad8b93bb29d4b5a556145b873/dual_engine_classification.json",
-    "sha256": "31dfd94d13a1c1c0c778b926d4fa7bbbc45d33aad8b93bb29d4b5a556145b873",
-    "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/dual_engine_classification.json"
-  },
-  "changes": {
-    "via_instances_changed": 47,
-    "from": "MET2_MET1_VIA1_0",
-    "to": "MET2_MET1_VIA1_2",
-    "m1_y_enclosure_reduction_eachside_nm": 35,
-    "m1_x_enclosure_growth_eachside_nm": 35,
-    "via1_cut_and_m2_and_resistance_identical": true,
-    "cells_endpoints_pg_pins_unchanged": true
-  },
-  "drc": {
-    "before": 57,
-    "after": 15,
-    "removed_original_markers": 47,
-    "new_markers": 5,
-    "remaining_shorts": 5,
-    "remaining_spacing": 10,
-    "supply_involved": 3,
-    "new_markers_detail": [
-      {
-        "is_routing": true,
-        "net": [
-          "u_soc.cpu.regfile.regs[13]_2_",
-          "u_soc.cpu.x_r2_2__reg_p_D_BUFX6_9TLVT_Y_A_OAI21X1_9TSVT_Y_A1_AOI32X0P5_9TSVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_B0"
-        ],
-        "original_layer": "MET1",
-        "shape": [
-          417385,
-          765735,
-          417450,
-          765835,
-          "MET1"
-        ],
-        "type": "parallel_run_length_spacing"
+  "controls": [
+    {
+      "component": "ecc20261208-wdg-m1-via-enclosure",
+      "parent_component": "ecc20261208-wdg-hard-met1",
+      "candidate": {
+        "path": "build/ecc/evidence/92865fed8f4ee72f448716856fbb118e5e4d20f6ab9f92526e3f8ee466353ac5/candidate.def.gz",
+        "sha256": "92865fed8f4ee72f448716856fbb118e5e4d20f6ab9f92526e3f8ee466353ac5",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/candidate.def.gz"
       },
-      {
-        "is_routing": true,
-        "net": [
-          "u_soc.cpu.regfile.regs[29]_11__OAI22X0P5_9TSVT_A0_Y_OAI21X0P5_9TSVT_A1_A0",
-          "u_soc.cpu.regfile.regs[31]_11_"
-        ],
-        "original_layer": "MET1",
-        "shape": [
-          462385,
-          492135,
-          462450,
-          492235,
-          "MET1"
-        ],
-        "type": "parallel_run_length_spacing"
+      "proposal": {
+        "path": "build/ecc/evidence/ab3899daf6b451fa9910ada8d999e1636add07a3ef3ef9e7df02993453de72d9/record.json",
+        "sha256": "ab3899daf6b451fa9910ada8d999e1636add07a3ef3ef9e7df02993453de72d9",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/record.json"
       },
-      {
-        "is_routing": true,
-        "net": [
-          "u_soc.cpu.regfile.regs[6]_16_",
-          "u_soc.cpu.x_r2_16__reg_p_D_BUFX6_9TLVT_Y_A_OAI21X1_9TSVT_Y_A1_AOI32X0P5_9TSVT_Y_A2_OAI211X0P5_9TSVT_Y_A1_AOI221X0P5_9TSVT_Y_C0_AOI31X0P5_9TSVT_Y_B0"
-        ],
-        "original_layer": "MET1",
-        "shape": [
-          597385,
-          628935,
-          597450,
-          629035,
-          "MET1"
-        ],
-        "type": "parallel_run_length_spacing"
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/e5de4aaa8f806e146238e8c3ffe1042e7bfa7aa36276b9e301fa3f052b4f6f71/prepare_wdg_m1_via_control.py",
+          "sha256": "e5de4aaa8f806e146238e8c3ffe1042e7bfa7aa36276b9e301fa3f052b4f6f71",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_m1_via_control.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/31dfd94d13a1c1c0c778b926d4fa7bbbc45d33aad8b93bb29d4b5a556145b873/dual_engine_classification.json",
+        "sha256": "31dfd94d13a1c1c0c778b926d4fa7bbbc45d33aad8b93bb29d4b5a556145b873",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m1-via-enclosure/dual_engine_classification.json"
       },
-      {
-        "is_routing": true,
-        "net": [
-          "u_soc.targets[0].arbiter.req_wdata_20___buffer0",
-          "u_soc.targets[0].arbiter.req_wdata_22___buffer0"
-        ],
-        "original_layer": "MET1",
-        "shape": [
-          1269345,
-          894850,
-          1269415,
-          894945,
-          "MET1"
-        ],
-        "type": "parallel_run_length_spacing"
+      "drc_count": 15,
+      "counts_by_type": {
+        "metal_short": 5,
+        "parallel_run_length_spacing": 10
       },
+      "supply_involved_count": 3,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 0,
+      "pg_windows_changed_in_step": 0
+    },
+    {
+      "component": "ecc20261208-wdg-signal-access",
+      "parent_component": "ecc20261208-wdg-m1-via-enclosure",
+      "candidate": {
+        "path": "build/ecc/evidence/27ff8b64150f23d590808de7e0ee5ef5e59ae0ed392f3f49c62dfb11405f1a03/candidate.def.gz",
+        "sha256": "27ff8b64150f23d590808de7e0ee5ef5e59ae0ed392f3f49c62dfb11405f1a03",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-access/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/8bba12f2382f7dd5c812705ae44c1e296ce1c65e2cb4bfc03c07b8a1784204c9/record.json",
+        "sha256": "8bba12f2382f7dd5c812705ae44c1e296ce1c65e2cb4bfc03c07b8a1784204c9",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-access/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/13672e28ded679eb3637d85b7b7ab529a257f788e9e29c7a70081cc056226f03/prepare_wdg_signal_access_eco.py",
+          "sha256": "13672e28ded679eb3637d85b7b7ab529a257f788e9e29c7a70081cc056226f03",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_access_eco.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/74fbfb415b7c91c150e67b4580477406f8676ad0157df6371370085ce974b2a6/dual_engine_classification.json",
+        "sha256": "74fbfb415b7c91c150e67b4580477406f8676ad0157df6371370085ce974b2a6",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-access/dual_engine_classification.json"
+      },
+      "drc_count": 11,
+      "counts_by_type": {
+        "metal_short": 5,
+        "parallel_run_length_spacing": 6
+      },
+      "supply_involved_count": 8,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 12,
+      "pg_windows_changed_in_step": 0
+    },
+    {
+      "component": "ecc20261208-wdg-signal-access-r2",
+      "parent_component": "ecc20261208-wdg-signal-access",
+      "candidate": {
+        "path": "build/ecc/evidence/820510837d5722c611f5abf7f8479c4ba3a84f85ede7413a74eac4ae59591c5a/candidate.def.gz",
+        "sha256": "820510837d5722c611f5abf7f8479c4ba3a84f85ede7413a74eac4ae59591c5a",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-access-r2/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/81666cf35fd8ba8f269bd127353f8504179fd7b63c0b98709d434948f7b8ad79/record.json",
+        "sha256": "81666cf35fd8ba8f269bd127353f8504179fd7b63c0b98709d434948f7b8ad79",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-access-r2/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/5bca56ca3c5b651627243651d5aae9fa15f484f7cb929edb6a5fc2a22a4eb7e3/prepare_wdg_signal_access_round2.py",
+          "sha256": "5bca56ca3c5b651627243651d5aae9fa15f484f7cb929edb6a5fc2a22a4eb7e3",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_access_round2.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/1c87a9e1293a39d57552af19c4e9bc436aee6294fbdd219e44d0b76320927916/dual_engine_classification.json",
+        "sha256": "1c87a9e1293a39d57552af19c4e9bc436aee6294fbdd219e44d0b76320927916",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-access-r2/dual_engine_classification.json"
+      },
+      "drc_count": 16,
+      "counts_by_type": {
+        "metal_short": 4,
+        "minimum_area": 2,
+        "parallel_run_length_spacing": 10
+      },
+      "supply_involved_count": 1,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 9,
+      "pg_windows_changed_in_step": 0
+    },
+    {
+      "component": "ecc20261208-wdg-signal-pg-r3",
+      "parent_component": "ecc20261208-wdg-signal-access",
+      "candidate": {
+        "path": "build/ecc/evidence/648b0e00f5b606edf6c5df2ca7489911fe53eecff0f116ebf4ce3ca38b8d0564/candidate.def.gz",
+        "sha256": "648b0e00f5b606edf6c5df2ca7489911fe53eecff0f116ebf4ce3ca38b8d0564",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r3/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/4230fa07796440b5a5869cfb4e02dbe7421f26167540fe59e727682d7b03770e/record.json",
+        "sha256": "4230fa07796440b5a5869cfb4e02dbe7421f26167540fe59e727682d7b03770e",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r3/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/2892812ce96cd0ecc7df39125a7aca50f97e091b6a59e0b15afeb1c3e7b9cc6c/prepare_wdg_signal_pg_round3.py",
+          "sha256": "2892812ce96cd0ecc7df39125a7aca50f97e091b6a59e0b15afeb1c3e7b9cc6c",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_pg_round3.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/111da95d2d5f2432409b65f61fb80d8649620e478d1d6ecd3da8a856514aadf5/dual_engine_classification.json",
+        "sha256": "111da95d2d5f2432409b65f61fb80d8649620e478d1d6ecd3da8a856514aadf5",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r3/dual_engine_classification.json"
+      },
+      "drc_count": 5,
+      "counts_by_type": {
+        "metal_short": 4,
+        "parallel_run_length_spacing": 1
+      },
+      "supply_involved_count": 2,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 6,
+      "pg_windows_changed_in_step": 7
+    },
+    {
+      "component": "ecc20261208-wdg-signal-pg-r4",
+      "parent_component": "ecc20261208-wdg-signal-pg-r3",
+      "candidate": {
+        "path": "build/ecc/evidence/f19afe126d95402a57dcab9a8da24299f5e7b2d209fac0bf24a3cc6a103d83d0/candidate.def.gz",
+        "sha256": "f19afe126d95402a57dcab9a8da24299f5e7b2d209fac0bf24a3cc6a103d83d0",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r4/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/aad097a705f6c816da44fb9da792c8af81a43674139695d705d186abfd7f990a/record.json",
+        "sha256": "aad097a705f6c816da44fb9da792c8af81a43674139695d705d186abfd7f990a",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r4/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/b416e90e48c731a7cb66ca9be3c6cc3a6afd0aebd0810502001126bb88c373e0/prepare_wdg_signal_pg_round4.py",
+          "sha256": "b416e90e48c731a7cb66ca9be3c6cc3a6afd0aebd0810502001126bb88c373e0",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_pg_round4.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/99534823bcc00c502631a1daf27c6c4208459f2b1b942f2aeb30c783379b5292/dual_engine_classification.json",
+        "sha256": "99534823bcc00c502631a1daf27c6c4208459f2b1b942f2aeb30c783379b5292",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r4/dual_engine_classification.json"
+      },
+      "drc_count": 4,
+      "counts_by_type": {
+        "metal_short": 3,
+        "parallel_run_length_spacing": 1
+      },
+      "supply_involved_count": 1,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 3,
+      "pg_windows_changed_in_step": 2
+    },
+    {
+      "component": "ecc20261208-wdg-signal-pg-r5",
+      "parent_component": "ecc20261208-wdg-signal-pg-r4",
+      "candidate": {
+        "path": "build/ecc/evidence/e8cbd8098e1bb3e6ed6f3dbbf9842e1b48471d898b5e251a27a7668736508d3f/candidate.def.gz",
+        "sha256": "e8cbd8098e1bb3e6ed6f3dbbf9842e1b48471d898b5e251a27a7668736508d3f",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r5/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/8f25c1d4b1b18f177d879f2d7be30e9134768248fc080c9361c2f5b75d58b8ed/record.json",
+        "sha256": "8f25c1d4b1b18f177d879f2d7be30e9134768248fc080c9361c2f5b75d58b8ed",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r5/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/5e78e780276b95ac233d12b792e6ac48e8327308dd8b648f4e968bed175fd399/prepare_wdg_signal_pg_round5.py",
+          "sha256": "5e78e780276b95ac233d12b792e6ac48e8327308dd8b648f4e968bed175fd399",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_pg_round5.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/f082ee040d484dcf9b7593006e3e80bb279dd39d9eae7092e5cfd838e8c34b6d/dual_engine_classification.json",
+        "sha256": "f082ee040d484dcf9b7593006e3e80bb279dd39d9eae7092e5cfd838e8c34b6d",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r5/dual_engine_classification.json"
+      },
+      "drc_count": 2,
+      "counts_by_type": {
+        "metal_short": 2
+      },
+      "supply_involved_count": 1,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 3,
+      "pg_windows_changed_in_step": 1
+    },
+    {
+      "component": "ecc20261208-wdg-signal-r6",
+      "parent_component": "ecc20261208-wdg-signal-pg-r5",
+      "candidate": {
+        "path": "build/ecc/evidence/7014b043a305e1ac64eb39d3bdc6e377a15e6862857b696ffa7b40bc27b8c1ef/candidate.def.gz",
+        "sha256": "7014b043a305e1ac64eb39d3bdc6e377a15e6862857b696ffa7b40bc27b8c1ef",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r6/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/ccaccb712258faad71cc6ea58186162b7071c96a523ad4f911afd1a03c2fc46a/record.json",
+        "sha256": "ccaccb712258faad71cc6ea58186162b7071c96a523ad4f911afd1a03c2fc46a",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r6/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/a478756eb40261c17c51d133f6a401e32a4bfd616259157c93eabce8173a947a/prepare_wdg_signal_round6.py",
+          "sha256": "a478756eb40261c17c51d133f6a401e32a4bfd616259157c93eabce8173a947a",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_round6.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/ba027c195234323bc7daa386a75f8259e16581e19858dcf5106e92eafbb6d727/dual_engine_classification.json",
+        "sha256": "ba027c195234323bc7daa386a75f8259e16581e19858dcf5106e92eafbb6d727",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r6/dual_engine_classification.json"
+      },
+      "drc_count": 1,
+      "counts_by_type": {
+        "parallel_run_length_spacing": 1
+      },
+      "supply_involved_count": 0,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 2,
+      "pg_windows_changed_in_step": 0
+    },
+    {
+      "component": "ecc20261208-wdg-signal-r7",
+      "parent_component": "ecc20261208-wdg-signal-r6",
+      "candidate": {
+        "path": "build/ecc/evidence/f4a032c21d6542679fa1cd3a9c8c1cf28c373b66b49ed09e17e7170123915ec7/candidate.def.gz",
+        "sha256": "f4a032c21d6542679fa1cd3a9c8c1cf28c373b66b49ed09e17e7170123915ec7",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r7/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/75ba83d62614aec4354a8e1ad82e17e2d00602f512f129d5b3c4da0d633beb57/record.json",
+        "sha256": "75ba83d62614aec4354a8e1ad82e17e2d00602f512f129d5b3c4da0d633beb57",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r7/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/e4b06b74fc24f4c424597951e2639320128a813296c25e90cd97f55e1ff38834/prepare_wdg_signal_round7.py",
+          "sha256": "e4b06b74fc24f4c424597951e2639320128a813296c25e90cd97f55e1ff38834",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_round7.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/e80951ebc1f1e0f439a912955ecdb67dbf876fbb39b4016f3fbfd51974b829ce/dual_engine_classification.json",
+        "sha256": "e80951ebc1f1e0f439a912955ecdb67dbf876fbb39b4016f3fbfd51974b829ce",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r7/dual_engine_classification.json"
+      },
+      "drc_count": 5,
+      "counts_by_type": {
+        "metal_short": 3,
+        "parallel_run_length_spacing": 2
+      },
+      "supply_involved_count": 0,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 1,
+      "pg_windows_changed_in_step": 0
+    },
+    {
+      "component": "ecc20261208-wdg-signal-r8",
+      "parent_component": "ecc20261208-wdg-signal-r6",
+      "candidate": {
+        "path": "build/ecc/evidence/174768f048b04c43f3cd3e6e430aefe6b76ab8fe4e3d64e5d2e41a414e3efb09/candidate.def.gz",
+        "sha256": "174768f048b04c43f3cd3e6e430aefe6b76ab8fe4e3d64e5d2e41a414e3efb09",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r8/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/84a18658acf34d38abffb9e4e5f14edde2410aadd63c20a97bbb6cc9e5209dfc/record.json",
+        "sha256": "84a18658acf34d38abffb9e4e5f14edde2410aadd63c20a97bbb6cc9e5209dfc",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r8/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/176841bb0cfa55613445cf05c8f48157b4c887342896546225ebeddc414a0f0d/prepare_wdg_signal_round8.py",
+          "sha256": "176841bb0cfa55613445cf05c8f48157b4c887342896546225ebeddc414a0f0d",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_round8.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/9ad0c92e80a16ef8a00928afcf310b75ce03c507be02134e278cfea5c8042800/dual_engine_classification.json",
+        "sha256": "9ad0c92e80a16ef8a00928afcf310b75ce03c507be02134e278cfea5c8042800",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r8/dual_engine_classification.json"
+      },
+      "drc_count": 2,
+      "counts_by_type": {
+        "metal_short": 1,
+        "parallel_run_length_spacing": 1
+      },
+      "supply_involved_count": 0,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 3,
+      "pg_windows_changed_in_step": 0
+    },
+    {
+      "component": "ecc20261208-wdg-signal-r9",
+      "parent_component": "ecc20261208-wdg-signal-r8",
+      "candidate": {
+        "path": "build/ecc/evidence/ba4ce50fe73670f38a042de7592077206982fa7c72b3b5faf95f01cf78121ead/candidate.def.gz",
+        "sha256": "ba4ce50fe73670f38a042de7592077206982fa7c72b3b5faf95f01cf78121ead",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r9/candidate.def.gz"
+      },
+      "proposal": {
+        "path": "build/ecc/evidence/d16f10f2550860cad899d7cc45c85e3efbf75f2ee0285ed82128fc0e1ebd5e84/record.json",
+        "sha256": "d16f10f2550860cad899d7cc45c85e3efbf75f2ee0285ed82128fc0e1ebd5e84",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r9/record.json"
+      },
+      "drivers": [
+        {
+          "path": "build/ecc/evidence/b80302cab0bf99ffac27fa8b16ff690c899b5bd3d89247f8e08b210f38dde43c/prepare_wdg_signal_round9.py",
+          "sha256": "b80302cab0bf99ffac27fa8b16ff690c899b5bd3d89247f8e08b210f38dde43c",
+          "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_round9.py"
+        }
+      ],
+      "classification": {
+        "path": "build/ecc/evidence/bf7ddf02a5629214970bebffcc1d149627e520312254b4e749a50066c6b650e6/dual_engine_classification.json",
+        "sha256": "bf7ddf02a5629214970bebffcc1d149627e520312254b4e749a50066c6b650e6",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r9/dual_engine_classification.json"
+      },
+      "drc_count": 0,
+      "counts_by_type": {},
+      "supply_involved_count": 0,
+      "exact_dual_engine_parity": true,
+      "signal_nets_changed_in_step": 3,
+      "pg_windows_changed_in_step": 0
+    }
+  ],
+  "latest_candidate": {
+    "component": "ecc20261208-wdg-signal-r9",
+    "parent_component": "ecc20261208-wdg-signal-r8",
+    "candidate": {
+      "path": "build/ecc/evidence/ba4ce50fe73670f38a042de7592077206982fa7c72b3b5faf95f01cf78121ead/candidate.def.gz",
+      "sha256": "ba4ce50fe73670f38a042de7592077206982fa7c72b3b5faf95f01cf78121ead",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r9/candidate.def.gz"
+    },
+    "proposal": {
+      "path": "build/ecc/evidence/d16f10f2550860cad899d7cc45c85e3efbf75f2ee0285ed82128fc0e1ebd5e84/record.json",
+      "sha256": "d16f10f2550860cad899d7cc45c85e3efbf75f2ee0285ed82128fc0e1ebd5e84",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r9/record.json"
+    },
+    "drivers": [
       {
-        "is_routing": true,
-        "net": [
-          "u_soc.targets[0].arbiter.req_wdata_28___buffer0",
-          "u_soc.targets[0].ram.memory.bank_q_178_"
-        ],
-        "original_layer": "MET1",
-        "shape": [
-          1273385,
-          893855,
-          1273455,
-          893950,
-          "MET1"
-        ],
-        "type": "parallel_run_length_spacing"
+        "path": "build/ecc/evidence/b80302cab0bf99ffac27fa8b16ff690c899b5bd3d89247f8e08b210f38dde43c/prepare_wdg_signal_round9.py",
+        "sha256": "b80302cab0bf99ffac27fa8b16ff690c899b5bd3d89247f8e08b210f38dde43c",
+        "observed_path": "build/ecc/diagnostics/prepare_wdg_signal_round9.py"
       }
-    ]
+    ],
+    "classification": {
+      "path": "build/ecc/evidence/bf7ddf02a5629214970bebffcc1d149627e520312254b4e749a50066c6b650e6/dual_engine_classification.json",
+      "sha256": "bf7ddf02a5629214970bebffcc1d149627e520312254b4e749a50066c6b650e6",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-r9/dual_engine_classification.json"
+    },
+    "drc_count": 0,
+    "counts_by_type": {},
+    "supply_involved_count": 0,
+    "exact_dual_engine_parity": true,
+    "signal_nets_changed_in_step": 3,
+    "pg_windows_changed_in_step": 0
   },
-  "new_marker_limit": "All5newmarkers are MET1spacing after widerXenclosure. Reduced totalcount does not make the proposal accepted; allnew and retainedconflicts must be fixed and connectivity rechecked.",
+  "exact_transform_chain_review": {
+    "path": "build/ecc/evidence/d0fb83c67c4c403309733e954e01262f3a97fbeb34aadaf24dc25284fcc531a5/record.json",
+    "sha256": "d0fb83c67c4c403309733e954e01262f3a97fbeb34aadaf24dc25284fcc531a5",
+    "observed_path": "build/ecc/diagnostics/wdg-signal-pg-chain-review/record.json"
+  },
+  "chain_reviewer": {
+    "path": "build/ecc/evidence/9b221e7f23a656aea46f6344853402673e7bdabbc9447ca7b5ffd9dbc45419a5/audit_wdg_signal_pg_chain.py",
+    "sha256": "9b221e7f23a656aea46f6344853402673e7bdabbc9447ca7b5ffd9dbc45419a5",
+    "observed_path": "build/ecc/diagnostics/audit_wdg_signal_pg_chain.py"
+  },
+  "final_signal_nets_changed_from_original_route": 60,
+  "changed_signal_net_names": [
+    "net1124",
+    "net1210",
+    "net161",
+    "net206__buffer",
+    "net212__buffer",
+    "net2530",
+    "net493",
+    "u_soc.cpu.aligner.words[0]_23_",
+    "u_soc.cpu.aligner.words[0]_24_",
+    "u_soc.cpu.aligner.words[1]_8_",
+    "u_soc.cpu.fetch.held_pc_15__AO21X0P5_9TSVT_A0_B0_AOI21X0P5_9TSVT_B0_Y_CLKNAND2X0P5_9TSVT_A_B_NAND4BX0P5_9TSVT_C_Y_OAI32X0P5_9TSVT_B1_A0",
+    "u_soc.cpu.muldiv_unit.divider.half_minus_one_16__XOR2X1_9TSVT_B_Y_NAND4X0P5_9TSVT_A_Y_NOR3BX0P5_9TSVT_B_Y_AOI221X0P5_9TSVT_A1_Y_OR2X1_9TLVT_B_Y",
+    "u_soc.cpu.muldiv_unit.multiplier.level2_233__BUFX6_9TLVT_Y_A_XOR3X0P5_9TSVT_Y_A_AOI21X0P5_9TSVT_Y_A1_XOR3X0P5_9TSVT_C_A_OAI221X0P5_9TSVT_Y_C0",
+    "u_soc.cpu.muldiv_unit.multiplier.multiplicand_14__BUFX1_9TLVT_A_Y_BUFX1_9TLVT_A_Y",
+    "u_soc.cpu.regfile.regs[13]_2_",
+    "u_soc.cpu.regfile.regs[31]_11_",
+    "u_soc.cpu.regfile.regs[6]_16_",
+    "u_soc.targets[0].arbiter.req_wdata_22___buffer0",
+    "u_soc.targets[0].ram.memory.bank_q_130_",
+    "u_soc.targets[0].ram.memory.bank_q_133_",
+    "u_soc.targets[0].ram.memory.bank_q_136_",
+    "u_soc.targets[0].ram.memory.bank_q_149_",
+    "u_soc.targets[0].ram.memory.bank_q_178_",
+    "u_soc.targets[0].ram.memory.bank_q_203_",
+    "u_soc.targets[0].ram.memory.bank_q_205_",
+    "u_soc.targets[0].ram.memory.bank_q_210_",
+    "u_soc.targets[0].ram.memory.bank_q_305_",
+    "u_soc.targets[0].ram.memory.bank_q_390_",
+    "u_soc.targets[0].ram.memory.bank_q_400_",
+    "u_soc.targets[0].ram.memory.bank_q_404_",
+    "u_soc.targets[0].ram.memory.bank_q_405_",
+    "u_soc.targets[0].ram.memory.bank_q_409_",
+    "u_soc.targets[0].ram.memory.bank_q_411_",
+    "u_soc.targets[0].ram.memory.bank_q_418__MX4X0P5_9TSVT_A_Y__buffer",
+    "u_soc.targets[0].ram.memory.bank_q_446__MX4X0P5_9TSVT_A_Y__buffer",
+    "u_soc.targets[0].ram.memory.bank_q_469_",
+    "u_soc.targets[1].ram.memory.bank_q_193_",
+    "u_soc.targets[1].ram.memory.bank_q_201_",
+    "u_soc.targets[1].ram.memory.bank_q_203_",
+    "u_soc.targets[1].ram.memory.bank_q_205_",
+    "u_soc.targets[1].ram.memory.bank_q_209_",
+    "u_soc.targets[1].ram.memory.bank_q_291_",
+    "u_soc.targets[1].ram.memory.bank_q_298_",
+    "u_soc.targets[1].ram.memory.bank_q_306_",
+    "u_soc.targets[1].ram.memory.bank_q_307_",
+    "u_soc.targets[1].ram.memory.bank_q_385_",
+    "u_soc.targets[1].ram.memory.bank_q_388_",
+    "u_soc.targets[1].ram.memory.bank_q_390_",
+    "u_soc.targets[1].ram.memory.bank_q_391_",
+    "u_soc.targets[1].ram.memory.bank_q_393_",
+    "u_soc.targets[1].ram.memory.bank_q_454_",
+    "u_soc.targets[1].ram.memory.bank_q_464_",
+    "u_soc.targets[1].ram.memory.bank_q_465_",
+    "u_soc.targets[1].ram.memory.bank_q_466_",
+    "u_soc.targets[1].ram.memory.bank_q_468_",
+    "u_soc.targets[2].apb.peripherals.gptimer.phase_18__CLKINVX0P5_9TSVT_A_Y",
+    "u_soc.targets[2].apb.peripherals.gptimer_select_reg_p_D_BUFX6_9TLVT_Y_A_AO32X1_9TLVT_Y_B1",
+    "u_soc.targets[2].apb.peripherals.uart.registers.receiver.fifo_rx.word2_1_",
+    "u_soc.targets[2].apb.peripherals.uart.registers.transmitter.fifo_tx.tfifo.ram[8]_0__MX4X0P5_9TSVT_A_Y",
+    "u_soc.targets[2].apb.peripherals.uart.registers.transmitter.fifo_tx.tfifo.ram[8]_5__MX4X0P5_9TSVT_A_Y"
+  ],
+  "pg_eco": {
+    "local_m2_windows": 7,
+    "stripe_width_before_after_nm": 300,
+    "added_centerline_length_nm": 1230,
+    "all_original_supply_via_statements_preserved": true,
+    "note": "One retained UART supply via M2 enclosure protrudes2nm beyond a shifted rail; original via geometry stays intact. Full native DRC0 and PG connectivity verified. No IR/EM or foundry coverage claimed.",
+    "geometry_basis": {
+      "path": "build/ecc/evidence/4230fa07796440b5a5869cfb4e02dbe7421f26167540fe59e727682d7b03770e/record.json",
+      "sha256": "4230fa07796440b5a5869cfb4e02dbe7421f26167540fe59e727682d7b03770e",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-signal-pg-r3/record.json"
+    }
+  },
+  "native_lvs": {
+    "independent_reference_check": {
+      "path": "build/ecc/evidence/8e90d73d42307799015e3fb5bdc180617bd74caa42e03ecbe467238dffcbedd1/result.json",
+      "sha256": "8e90d73d42307799015e3fb5bdc180617bd74caa42e03ecbe467238dffcbedd1",
+      "observed_path": "build/ecc/experiments/wdg-native-lvs-components/round9/result.json"
+    },
+    "native_report": {
+      "path": "build/ecc/evidence/61c982ad11f798fb4423f43d241489e664070daca8c8eb057e2acb0d6a87a51c/ilvs.json",
+      "sha256": "61c982ad11f798fb4423f43d241489e664070daca8c8eb057e2acb0d6a87a51c",
+      "observed_path": "build/ecc/experiments/wdg-native-lvs-components/round9/lvs/lvs_reporter/ilvs.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/2000e00acb14155e1a8f084632f3946d5e2a5e33968289a93c6ef74763ffbf53/round9-launch.json",
+      "sha256": "2000e00acb14155e1a8f084632f3946d5e2a5e33968289a93c6ef74763ffbf53",
+      "observed_path": "build/ecc/experiments/wdg-native-lvs-components/round9-launch.json"
+    },
+    "entity": [
+      {
+        "def": 19,
+        "difference": 0,
+        "entity": "IO(without pg)",
+        "netlist": 19
+      },
+      {
+        "def": 63022,
+        "difference": 0,
+        "entity": "Instance",
+        "netlist": 63022
+      },
+      {
+        "def": 45781,
+        "difference": 0,
+        "entity": "Net",
+        "netlist": 45781
+      }
+    ],
+    "connectivity": [
+      {
+        "connected": {
+          "count": 45781,
+          "percentage": 100.0
+        },
+        "connectivity": "Routing",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 45781
+      },
+      {
+        "connected": {
+          "count": 63287,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VDD",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 63287
+      },
+      {
+        "connected": {
+          "count": 63647,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VSS",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 63647
+      }
+    ],
+    "adapter_negative_control": {
+      "path": "build/ecc/evidence/e0b33f778cb379ccc6360281d33265fbf25bb7510790e4e6633a43187254a33d/native_lvs_validation.json",
+      "sha256": "e0b33f778cb379ccc6360281d33265fbf25bb7510790e4e6633a43187254a33d",
+      "observed_path": "backend/ecc/reports/native_lvs_validation.json"
+    },
+    "earlier_original57drc": {
+      "path": "build/ecc/evidence/b51e728289ee7edae9198225eb55c665a502d621525e33f7f8192690112cf663/result.json",
+      "sha256": "b51e728289ee7edae9198225eb55c665a502d621525e33f7f8192690112cf663",
+      "observed_path": "build/ecc/experiments/wdg-native-lvs-components/original/result.json"
+    },
+    "rejected_round2": {
+      "path": "build/ecc/evidence/f1de2bfdccda13d561f1b6c763d25dde81580d484326f72235f8407e28bbd8d0/result.json",
+      "sha256": "f1de2bfdccda13d561f1b6c763d25dde81580d484326f72235f8407e28bbd8d0",
+      "observed_path": "build/ecc/experiments/wdg-native-lvs-components/round2/result.json"
+    }
+  },
+  "full_flow_replay": {
+    "status_at_capture": "RUNNING_NATIVE_ROUTE_AND_FILLER",
+    "execution": {
+      "path": "build/ecc/evidence/a92d82deac9f56539fc56c98061c7108c71abf4b02a2f63d71a66fa88c9d0556/record.json",
+      "sha256": "a92d82deac9f56539fc56c98061c7108c71abf4b02a2f63d71a66fa88c9d0556",
+      "observed_path": "build/ecc/experiments/wdg-new20261208-m1-filled-checkpoint/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/9c8b2035097a119fe3bc35d4a8cf141f034d506e4b6f75855943abb570411ebc/run_wdg_native_m1_filler_checkpoint.py",
+      "sha256": "9c8b2035097a119fe3bc35d4a8cf141f034d506e4b6f75855943abb570411ebc",
+      "observed_path": "build/ecc/diagnostics/run_wdg_native_m1_filler_checkpoint.py"
+    },
+    "scope": "Native20261208 replay from route/filler with original20261207 synthesis/CTS/optimization checkpoint and audited hard-PG placement. Route ECO has not yet been imported into filledflow; original synthesis golden retained."
+  },
   "required_before_acceptance": [
     "Filledlayout originalmacroDRC0",
     "Signal and PG LVS from independent reference",
@@ -157,8 +622,8 @@
     "GDSphysicalandmanufacturingchecks, qualifiedEMIR"
   ],
   "collector": {
-    "path": "build/ecc/evidence/037b54ba09ca5bdd45b2a64db93db45560db7bae247b955487d9816913518032/record_wdg_via_terminal.py",
-    "sha256": "037b54ba09ca5bdd45b2a64db93db45560db7bae247b955487d9816913518032",
-    "observed_path": "build/ecc/diagnostics/record_wdg_via_terminal.py"
+    "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
+    "sha256": "80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd",
+    "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
   }
 }

@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T13:20:28.757377+00:00",
+  "scope": "Partial native timing snapshot of actual physically clean I2C filled candidate. Remaining corners still running; not final all17summary or signoff.",
+  "status": "PARTIAL_NEW_LAYOUT_STA_HAS_FAILURES",
+  "source_manifest": {
+    "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+    "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/ae6e186666673ee25b246f586006f863b8938bcb1d10b19a5ed6080441c3d18e/record.json",
+    "sha256": "ae6e186666673ee25b246f586006f863b8938bcb1d10b19a5ed6080441c3d18e",
+    "observed_path": "build/ecc/experiments/i2c-m1-physical-clean/record.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/07990f78f1c3c5543a67135206bb0bbbc8fc19617533b1935c6fd655668414c6/flow.json",
+    "sha256": "07990f78f1c3c5543a67135206bb0bbbc8fc19617533b1935c6fd655668414c6",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/home/flow.json"
+  },
+  "layout": {
+    "path": "build/ecc/evidence/61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b/minidemo_i2c_filler.def.gz",
+    "sha256": "61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/13_filler_ecc/output/minidemo_i2c_filler.def.gz"
+  },
+  "completed_corner_path_files": 13,
+  "expected_corners": 17,
+  "corners": [
+    {
+      "corner": "MAX_125/Cbest",
+      "evidence": {
+        "path": "build/ecc/evidence/e2f41cbedb75dc3446b4622c039078487e4c10596e3d843c1b268981cbd77338/timing_paths.json",
+        "sha256": "e2f41cbedb75dc3446b4622c039078487e4c10596e3d843c1b268981cbd77338",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MAX_125/Cbest/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -2.623012794475297,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -1.142713694356381,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "evidence": {
+        "path": "build/ecc/evidence/1ab07c31d3681c5130071907da1ddc09a2943199453c62851bbb8d445d9029e5/timing_paths.json",
+        "sha256": "1ab07c31d3681c5130071907da1ddc09a2943199453c62851bbb8d445d9029e5",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MAX_125/Cworst/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -2.621034975243657,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -1.124753778945596,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MAX_125/RCbest",
+      "evidence": {
+        "path": "build/ecc/evidence/c75885fa6ec1ca9c4ea3d66916e10fe403003f196b6a07bb5038fe1a500543d3/timing_paths.json",
+        "sha256": "c75885fa6ec1ca9c4ea3d66916e10fe403003f196b6a07bb5038fe1a500543d3",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MAX_125/RCbest/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -2.582297032831628,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -1.095785416770067,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MAX_125/RCworst",
+      "evidence": {
+        "path": "build/ecc/evidence/c7a63f5440c1f54ec75d61a6441feba17e247231f3518e769dae78924d02c462/timing_paths.json",
+        "sha256": "c7a63f5440c1f54ec75d61a6441feba17e247231f3518e769dae78924d02c462",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MAX_125/RCworst/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -2.644015245097144,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -1.158397338575995,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MIN_m40/Cbest",
+      "evidence": {
+        "path": "build/ecc/evidence/e611f37bdae6c6918821fa80107284ee3ea58dbf51e8ec876826b28370f2608c/timing_paths.json",
+        "sha256": "e611f37bdae6c6918821fa80107284ee3ea58dbf51e8ec876826b28370f2608c",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MIN_m40/Cbest/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": 1.773643700799138,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.588288396903778,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MIN_m40/Cworst",
+      "evidence": {
+        "path": "build/ecc/evidence/6b56aa682568ff9d99a40009fcd7be06d10848a121533378d934f0a863cba060/timing_paths.json",
+        "sha256": "6b56aa682568ff9d99a40009fcd7be06d10848a121533378d934f0a863cba060",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MIN_m40/Cworst/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": 1.786313169127077,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.568518744572282,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MIN_m40/RCbest",
+      "evidence": {
+        "path": "build/ecc/evidence/608c8edf143a22df818cd25e49983e62a621ebb54a446d77fb04c6dca20de192/timing_paths.json",
+        "sha256": "608c8edf143a22df818cd25e49983e62a621ebb54a446d77fb04c6dca20de192",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MIN_m40/RCbest/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": 1.801780545291851,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.555926903795612,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "MIN_m40/RCworst",
+      "evidence": {
+        "path": "build/ecc/evidence/be0943bb22991673e62d6fb4c147d874e7182ad3f399f2220cf9e01824418194/timing_paths.json",
+        "sha256": "be0943bb22991673e62d6fb4c147d874e7182ad3f399f2220cf9e01824418194",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/MIN_m40/RCworst/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": 1.765029737982932,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.595583242004452,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "TYP_25/TYPICAL",
+      "evidence": {
+        "path": "build/ecc/evidence/0670436f766894dc55d648e405c3d55de2fd2363b9db8284376753517cffce6b/timing_paths.json",
+        "sha256": "0670436f766894dc55d648e405c3d55de2fd2363b9db8284376753517cffce6b",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/TYP_25/TYPICAL/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": 0.462365441199822,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.736465587434024,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "WCL_m40/Cbest",
+      "evidence": {
+        "path": "build/ecc/evidence/1fa75c9af2beed65107dfc6f23d4ccf11663cdb68b75449f870855af71027529/timing_paths.json",
+        "sha256": "1fa75c9af2beed65107dfc6f23d4ccf11663cdb68b75449f870855af71027529",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/WCL_m40/Cbest/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -1.169091590017441,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.851751139139971,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "WCL_m40/Cworst",
+      "evidence": {
+        "path": "build/ecc/evidence/0019ecef46fff1bc0db112ba3887bd0b046954e31e8af09b6d25d0b37bf32805/timing_paths.json",
+        "sha256": "0019ecef46fff1bc0db112ba3887bd0b046954e31e8af09b6d25d0b37bf32805",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/WCL_m40/Cworst/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -1.17384398052762,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.84295564950455,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "WCL_m40/RCbest",
+      "evidence": {
+        "path": "build/ecc/evidence/694a3b03a6e11dacb7abfac3fa6302c007902651dc90a83d5871415c41a0b663/timing_paths.json",
+        "sha256": "694a3b03a6e11dacb7abfac3fa6302c007902651dc90a83d5871415c41a0b663",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/WCL_m40/RCbest/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -1.142631784413283,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.820216771398657,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    },
+    {
+      "corner": "WCL_m40/RCworst",
+      "evidence": {
+        "path": "build/ecc/evidence/bb7ac9d9b15aa22a11db9021701a11c97b50515781b9c7ca058b18462d370579/timing_paths.json",
+        "sha256": "bb7ac9d9b15aa22a11db9021701a11c97b50515781b9c7ca058b18462d370579",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/19_sta_ecc/feature/WCL_m40/RCworst/timing_paths.json"
+      },
+      "setup": {
+        "slack_ns": -1.185526593804943,
+        "start_point": "core_spi_mosi_reg_n:Q",
+        "end_point": "spi_mosi"
+      },
+      "hold": {
+        "slack_ns": -0.864156188109893,
+        "start_point": "spi_miso",
+        "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D"
+      }
+    }
+  ],
+  "collector": {
+    "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
+    "sha256": "80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd",
+    "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
+  }
+}

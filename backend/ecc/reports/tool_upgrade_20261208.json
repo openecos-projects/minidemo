@@ -1,6 +1,6 @@
 {
   "scope": "Isolated official20261208 release evaluation, separate from pinned20261207 campaign evidence. Tool upgrade is not an accepted result. Keep main PDK daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e and unchanged source/physical inputs in comparisons.",
-  "status": "ALL_ROUTING_CONTROLS_TERMINAL_DRC_FAILED_EXTERNAL_REPAIRS_SEPARATE",
+  "status": "MATCHED_ROUTING_COMPARISONS_COMPLETE_EXTERNAL_REPAIRS_AND_NEW_BRANCH_CONTROLS_RUNNING",
   "release": {
     "path": "build/ecc/evidence/f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd/releases.json",
     "sha256": "f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd",
@@ -887,10 +887,120 @@
       "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-terminal-collection/record.json"
     }
   },
-  "latest_capture_utc": "2026-12-08T12:30:14.809580+00:00",
+  "latest_capture_utc": "2026-12-08T13:20:28.757377+00:00",
   "wdg_m1_external_via_control": {
-    "path": "build/ecc/evidence/4ca0524f592a3468cf55ce2079fc8c5d9b43fd82ed2bc43d933bd59fbf4e2c03/wdg_physical_repair.json",
-    "sha256": "4ca0524f592a3468cf55ce2079fc8c5d9b43fd82ed2bc43d933bd59fbf4e2c03",
+    "path": "build/ecc/evidence/84e0af51dc9d5c44b8832c2ed9d4f97e077fd5fc8cebacd02d3599aae0d8a8e9/wdg_physical_repair.json",
+    "sha256": "84e0af51dc9d5c44b8832c2ed9d4f97e077fd5fc8cebacd02d3599aae0d8a8e9",
     "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
+  },
+  "remaining_incremental_hard_pg_controls": {
+    "captured_utc": "2026-12-08T13:20:28.757377+00:00",
+    "driver": {
+      "path": "build/ecc/evidence/f10a3265db6e3215c758d70d2b8c7349df4c1b0e377a53181be40527f2aa4453/launch_incremental_hard_pg_controls.py",
+      "sha256": "f10a3265db6e3215c758d70d2b8c7349df4c1b0e377a53181be40527f2aa4453",
+      "observed_path": "build/ecc/diagnostics/launch_incremental_hard_pg_controls.py"
+    },
+    "cases": {
+      "plic": {
+        "status_at_capture": "RUNNING",
+        "launch": {
+          "path": "build/ecc/evidence/2a1771ee0ea47eb5234a69aff343ed25725526943145402226f7aa71eeb4a153/record.json",
+          "sha256": "2a1771ee0ea47eb5234a69aff343ed25725526943145402226f7aa71eeb4a153",
+          "observed_path": "build/ecc/experiments/ecc20261208-plic-hard-pg/record.json"
+        },
+        "component_snapshot": {
+          "path": "build/ecc/evidence/69ad0fa2620cf252ad8569a8f7d2e2d123679d294a109e41f3b371f4d0815eb3/record.json",
+          "sha256": "69ad0fa2620cf252ad8569a8f7d2e2d123679d294a109e41f3b371f4d0815eb3",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-plic-hard-pg/record.json"
+        },
+        "original_preroute_drc": 29,
+        "original_drc_result": {
+          "path": "build/ecc/evidence/e7b320b502901caa29c9ffdfbd1d5ebdd696a44c493eaa1642120e3c60547bc8/result.json",
+          "sha256": "e7b320b502901caa29c9ffdfbd1d5ebdd696a44c493eaa1642120e3c60547bc8",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-plic-original-preroute-drc/result.json"
+        },
+        "original_violation_map": {
+          "path": "build/ecc/evidence/d0b805fcf1c65005e3409c89c27edd96488858717e3efc13c81daa00d658b8e7/violation_map.json",
+          "sha256": "d0b805fcf1c65005e3409c89c27edd96488858717e3efc13c81daa00d658b8e7",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-plic-original-preroute-drc/drc/violation_map.json"
+        },
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+      },
+      "gpio": {
+        "status_at_capture": "RUNNING",
+        "launch": {
+          "path": "build/ecc/evidence/ffe8cfbc789e828ddcb7cf1da00935479d6997a65096ca0c39306560cbd6bf09/record.json",
+          "sha256": "ffe8cfbc789e828ddcb7cf1da00935479d6997a65096ca0c39306560cbd6bf09",
+          "observed_path": "build/ecc/experiments/ecc20261208-gpio-hard-pg/record.json"
+        },
+        "component_snapshot": {
+          "path": "build/ecc/evidence/679fbf3e15f01cd8fcaeffadc5d4c8f820b8cc5b1340aec8787ba21768fca019/record.json",
+          "sha256": "679fbf3e15f01cd8fcaeffadc5d4c8f820b8cc5b1340aec8787ba21768fca019",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-gpio-hard-pg/record.json"
+        },
+        "original_preroute_drc": 74,
+        "original_drc_result": {
+          "path": "build/ecc/evidence/e6edfdf20bfd6f0fe842d7c84ddc479b60857b85ae149ce90754f3d4040c6e0d/result.json",
+          "sha256": "e6edfdf20bfd6f0fe842d7c84ddc479b60857b85ae149ce90754f3d4040c6e0d",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-gpio-original-preroute-drc/result.json"
+        },
+        "original_violation_map": {
+          "path": "build/ecc/evidence/8b821fd4992fa993969a20a97cb0eed44282d02a88d45c2e440b07ad9a68589e/violation_map.json",
+          "sha256": "8b821fd4992fa993969a20a97cb0eed44282d02a88d45c2e440b07ad9a68589e",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-gpio-original-preroute-drc/drc/violation_map.json"
+        },
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+      },
+      "timer": {
+        "status_at_capture": "RUNNING",
+        "launch": {
+          "path": "build/ecc/evidence/4a6976828b24997ebe05f43fb9af5e8135109f2647a43042f367c04778e3849a/record.json",
+          "sha256": "4a6976828b24997ebe05f43fb9af5e8135109f2647a43042f367c04778e3849a",
+          "observed_path": "build/ecc/experiments/ecc20261208-timer-hard-pg/record.json"
+        },
+        "component_snapshot": {
+          "path": "build/ecc/evidence/770c46979d8ce136a7a2d58a19715821acb7231d99fd687313f68a4609971232/record.json",
+          "sha256": "770c46979d8ce136a7a2d58a19715821acb7231d99fd687313f68a4609971232",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-timer-hard-pg/record.json"
+        },
+        "original_preroute_drc": 38,
+        "original_drc_result": {
+          "path": "build/ecc/evidence/517111e69d3635afe4dd45a7c1fcd22bbe8bcac2132d2495fe62ef8f026b9f48/result.json",
+          "sha256": "517111e69d3635afe4dd45a7c1fcd22bbe8bcac2132d2495fe62ef8f026b9f48",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-timer-original-preroute-drc/result.json"
+        },
+        "original_violation_map": {
+          "path": "build/ecc/evidence/ae8040cd7c7d5c1ea555b0b52d948c5e82e12619d2bd9b03242044bfd4de7c2c/violation_map.json",
+          "sha256": "ae8040cd7c7d5c1ea555b0b52d948c5e82e12619d2bd9b03242044bfd4de7c2c",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-timer-original-preroute-drc/drc/violation_map.json"
+        },
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+      },
+      "pwm": {
+        "status_at_capture": "RUNNING",
+        "launch": {
+          "path": "build/ecc/evidence/b48366e449535c4232f3de149abf09ef23f899bf2d44d0b77a5466668a5a7271/record.json",
+          "sha256": "b48366e449535c4232f3de149abf09ef23f899bf2d44d0b77a5466668a5a7271",
+          "observed_path": "build/ecc/experiments/ecc20261208-pwm-hard-pg/record.json"
+        },
+        "component_snapshot": {
+          "path": "build/ecc/evidence/ac23181f647c3abf695844cf546ff015de54fd542e93d96b3ce06baaf6d099c3/record.json",
+          "sha256": "ac23181f647c3abf695844cf546ff015de54fd542e93d96b3ce06baaf6d099c3",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-pwm-hard-pg/record.json"
+        },
+        "original_preroute_drc": 105,
+        "original_drc_result": {
+          "path": "build/ecc/evidence/ec7013bb6e033bbb7df221d8a9ec897c05eda42c9cdff488ff39e621a95111fa/result.json",
+          "sha256": "ec7013bb6e033bbb7df221d8a9ec897c05eda42c9cdff488ff39e621a95111fa",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-pwm-original-preroute-drc/result.json"
+        },
+        "original_violation_map": {
+          "path": "build/ecc/evidence/a865e9d6747b33d50de904af9e6cf09ee07e22cc3f2991ef081d19d5f212dec7/violation_map.json",
+          "sha256": "a865e9d6747b33d50de904af9e6cf09ee07e22cc3f2991ef081d19d5f212dec7",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-pwm-original-preroute-drc/drc/violation_map.json"
+        },
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+      }
+    }
   }
 }
