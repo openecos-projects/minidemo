@@ -1147,5 +1147,38 @@
       }
     ],
     "finding": "Two SRAM A[8] sink slew failures in MAX/Cbest and MAX/RCworst; driven by BUFX24_9TLVT buffer_coord1344, already the largest library buffer. Net distribution/placement, not another same-family upsizing, is the next candidate."
+  },
+  "round5_placement_candidate": {
+    "scope": "Prior 25 master changes retained; one existing BUFX24 buffer moved from (1123800,1197200) FS to (1123800,529400) N. No electrical endpoint or master inventory changes. Full route and checks pending.",
+    "proposal": {
+      "path": "build/ecc/evidence/8054ebcb9ae0d4d23eb9c72a16732eedb77df98365e7a915694c19aa4ce320d4/record.json",
+      "sha256": "8054ebcb9ae0d4d23eb9c72a16732eedb77df98365e7a915694c19aa4ce320d4",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round5-proposal-placement/record.json"
+    },
+    "legalization": {
+      "path": "build/ecc/evidence/a0211e6309499def190dd2096626d00baa989c963f8e233b88cf6e56a2e371a8/record.json",
+      "sha256": "a0211e6309499def190dd2096626d00baa989c963f8e233b88cf6e56a2e371a8",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round5-legalization/record.json"
+    },
+    "adapter": {
+      "path": "build/ecc/evidence/4fbc41884cc488ea96d721a693179d200ff360fecac99d00a456594093d26a66/adapter.json",
+      "sha256": "4fbc41884cc488ea96d721a693179d200ff360fecac99d00a456594093d26a66",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round5-legalization/adapter.json"
+    },
+    "launcher_failed_before_implementation": "First systemd environment selected Python 3.10 without tomllib; separate resumed execution uses explicit Python 3.12.2. Not an ECC stage failure.",
+    "resume_log": {
+      "path": "build/ecc/evidence/c53d8f10a40e894a85707e0d73b25f1d21c63b7e4298c046781c73ba8223bd4a/timer-drv-round5-resume-systemd.log",
+      "sha256": "c53d8f10a40e894a85707e0d73b25f1d21c63b7e4298c046781c73ba8223bd4a",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round5-resume-systemd.log"
+    },
+    "status": "RUNNING_NOT_ACCEPTED"
+  },
+  "round4_secondary_sizer_probe": {
+    "record": {
+      "path": "build/ecc/evidence/ec4c9c7670ef3591abfd02badd8970b1650693593b839b8c6b6343139218fe1e/record.json",
+      "sha256": "ec4c9c7670ef3591abfd02badd8970b1650693593b839b8c6b6343139218fe1e",
+      "observed_path": "build/ecc/diagnostics/timer-round4-max-rcworst-sizer/record.json"
+    },
+    "interpretation": "No cells added/removed/resized. 278 missing-SPEF diagnostics remain classified as failed at generic wrapper; no new candidate accepted."
   }
 }

@@ -328,5 +328,23 @@
     "non_slew_commands_byte_identical": true,
     "all_exported_command_multiset_identical": true,
     "timing_result_parity": "NOT_YET_ESTABLISHED; original diagnostic run was interrupted, new control running"
+  },
+  "formal_power_tail": {
+    "driver": {
+      "path": "build/ecc/evidence/a44c8a8219ee9a8bd54474f2cda643324deca87f54ee8df0602d4bf6e696c7da/replay_power_patterns.py",
+      "sha256": "a44c8a8219ee9a8bd54474f2cda643324deca87f54ee8df0602d4bf6e696c7da",
+      "observed_path": "backend/ecc/replay_power_patterns.py"
+    },
+    "wrong_source_negative_control": {
+      "path": "build/ecc/evidence/11dd8282f59f86817bf50e155e3cfb52ebfe398cf41eeb26f2089e84784d0417/power-tail-wrong-proof-control.json",
+      "sha256": "11dd8282f59f86817bf50e155e3cfb52ebfe398cf41eeb26f2089e84784d0417",
+      "observed_path": "build/ecc/diagnostics/power-tail-wrong-proof-control.json"
+    },
+    "workspaces": [
+      "plic/chip-fixed-output-pg-m4-100/power-pattern-validated",
+      "wdg/chip-fixed-output-pg-m4-100/power-pattern-validated"
+    ],
+    "status": "RUNNING_NOT_ACCEPTED",
+    "scope": "Reuses original routed checkpoints and their failing upstream STA/physical checks. Only native power plus downstream tail rerun with the actual-netlist target-equivalent expression."
   }
 }

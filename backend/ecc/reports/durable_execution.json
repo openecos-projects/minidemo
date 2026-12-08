@@ -1,0 +1,11 @@
+{
+  "scope": "Operational job ownership for long ECC evaluation; no design or tool acceptance",
+  "snapshot": {
+    "path": "build/ecc/evidence/0a278a4396b93b85b5097343f7707c658946d33c9c44bfc12d7813f38051c52b/durable-service-snapshot.json",
+    "sha256": "0a278a4396b93b85b5097343f7707c658946d33c9c44bfc12d7813f38051c52b",
+    "observed_path": "build/ecc/experiments/durable-service-snapshot.json"
+  },
+  "python_version": "3.12.2",
+  "initial_failures": "Default user-manager PATH selected Python 3.10, missing tomllib. Explicit Python and inherited PATH applied in replacement services. Original failed commands retained.",
+  "tool_or_design_failure": false
+}
