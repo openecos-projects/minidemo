@@ -195,3 +195,9 @@ power 及后续阶段，保留原实现和 STA 结论。PLIC/WDG 的该正式功
 应显式指定 Python 3.11 或更新版和工具 PATH；用户服务默认环境可能不同于终端。
 恢复前检查 `/proc` 与工作区锁，不重复启动存活任务。当前作业记录见
 [执行记录](reports/durable_execution.json)，服务状态不代表设计质量通过。
+
+新整芯片参数实验可以在 `--sizer-conservative-slew` 基础上显式增加
+`--native-pattern-slew`，使原生功耗/STA 使用经对照验证的目标表达式。
+该开关写入输入清单，保存适配脚本哈希；不会重写既有案例。
+完整约束下的 M2 pitch 24 µm 实验与旧约束实验分开记录在
+[电源条诊断](reports/pg_legalization.json)。

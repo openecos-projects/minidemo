@@ -321,5 +321,29 @@
     "short_count": 63,
     "spacing_count": 12,
     "interpretation": "Full constraint loading alone does not resolve pre-route PG geometry conflicts; independent full routing remains in progress"
+  },
+  "pitch24_complete_constraint_experiment": {
+    "record": {
+      "path": "build/ecc/evidence/bca0666ba272b02828de05cfbf56cb04da5eb6d85e4608328b0c3e3194555fb5/record.json",
+      "sha256": "bca0666ba272b02828de05cfbf56cb04da5eb6d85e4608328b0c3e3194555fb5",
+      "observed_path": "build/ecc/experiments/i2c-pitch24-complete-sdc/record.json"
+    },
+    "manifest": {
+      "path": "build/ecc/evidence/064ae7409e7f7762a54608828a4c92dc249181fbc1df4783c6afeb95069b8d59/inputs.json",
+      "sha256": "064ae7409e7f7762a54608828a4c92dc249181fbc1df4783c6afeb95069b8d59",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-pitch24-sdc-pattern-100/inputs.json"
+    },
+    "mapped_sdc": {
+      "path": "build/ecc/evidence/79336961b4a1f589323f972245a991240c464f27aa3e3c63dcc9f86c31ba3414/mapped_constraints.sdc",
+      "sha256": "79336961b4a1f589323f972245a991240c464f27aa3e3c63dcc9f86c31ba3414",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-pitch24-sdc-pattern-100/mapped_constraints.sdc"
+    },
+    "pdn": {
+      "path": "build/ecc/evidence/c2453113b6e2aea8d8a85601076f0f855658eb1802128079869f97e4138b5565/pdn.json",
+      "sha256": "c2453113b6e2aea8d8a85601076f0f855658eb1802128079869f97e4138b5565",
+      "observed_path": "build/ecc/experiments/i2c-m2-pitch24/pdn.json"
+    },
+    "status": "RUNNING_NOT_ACCEPTED",
+    "scope": "Full original-capacity chip and PAD ring; preserved macro positions. Corrected Sizer constraint loading and validated native pattern expression. M2 width0.4/pitch24 is a geometric experiment, not validated supply equivalence."
   }
 }

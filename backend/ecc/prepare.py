@@ -156,6 +156,8 @@ def main():
                         help="Use ECC's existing-workspace full-SDC loader via a recorded workspace input adapter")
     parser.add_argument("--sizer-conservative-slew", action="store_true",
                         help="Use a stricter global slew target inside Sizer/OpenROAD while retaining native STA pin scope")
+    parser.add_argument("--native-pattern-slew", action="store_true",
+                        help="Use reviewed native target patterns to avoid power-parser collection scaling; requires the Sizer compatibility branch")
     parser.add_argument("--static-io-cases", action="store_true",
                         help="Explicitly constrain only the nine RTL-fixed CDG IE/OE mode pairs")
     parser.add_argument("--generated-clock-in-io", action="store_true",
@@ -173,6 +175,8 @@ def main():
     args = parser.parse_args()
     if args.sizer_conservative_slew and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--sizer-conservative-slew requires --boundary chip --frozen-sdc")
+    if args.native_pattern_slew and not args.sizer_conservative_slew:
+        parser.error("--native-pattern-slew requires --sizer-conservative-slew")
     if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--static-io-cases requires --boundary chip --frozen-sdc")
     if args.io_core_pdn and args.boundary != "chip":
@@ -276,6 +280,9 @@ def main():
         if args.sizer_conservative_slew:
             from sdc_compat import conservative_sizer_slew
             mapped = conservative_sizer_slew(mapped)
+        if args.native_pattern_slew:
+            from native_slew_patterns import native_pattern_slew
+            mapped = native_pattern_slew(mapped)
         (project / "mapped_constraints.sdc").write_text(mapped)
     timing = timing_fields(sdc, args.frequency)
     if args.generated_clock_in_io:
@@ -369,6 +376,13 @@ def main():
             'script_sha256': sha256(ROOT / 'backend/ecc/sdc_compat.py'),
             'native_signoff_target_unchanged': True,
             'source_io_budgets_fanout_exceptions_unchanged': True,
+        }
+    if args.native_pattern_slew:
+        record['native_slew_pattern_adapter'] = {
+            'scope': 'Same native core-pin patterns and 0.75ns limit; filter empty alternatives. Sizer global branch unchanged.',
+            'script_sha256': sha256(ROOT / 'backend/ecc/native_slew_patterns.py'),
+            'validation_reference': 'backend/ecc/reports/power_constraint_scaling.json',
+            'acceptance': 'Input adaptation only; full implementation and native gates remain required',
         }
     if chip:
         record["io_definition_sha256"] = sha256(project / "io.json")
