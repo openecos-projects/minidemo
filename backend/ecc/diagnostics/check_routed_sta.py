@@ -117,7 +117,7 @@ def main():
                          f'report_checks -{option} $target -path_delay min_max -format full_clock_expanded -fields {{slew cap fanout}} -digits 9']
     if args.report_worst_paths:
         commands += ['puts "DIAGNOSTIC_WORST_PATHS"',
-                     'report_checks -path_delay min_max -group_path_count 2 -format full_clock_expanded -fields {slew cap fanout} -digits 9']
+                     'report_checks -path_delay min_max -group_count 2 -format full_clock_expanded -fields {slew cap fanout} -digits 9']
     commands += ['report_check_types -min_delay -max_delay -max_slew -max_capacitance -max_fanout -violators -digits 9',
                  'report_worst_slack -min -digits 9', 'report_worst_slack -max -digits 9', 'exit']
     script = out/'run.tcl'

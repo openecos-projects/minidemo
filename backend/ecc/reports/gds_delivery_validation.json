@@ -102,15 +102,17 @@
   ],
   "historical_scripts": [
     {
-      "path": "backend/ecc/audit_hardened_gds.py",
+      "path": "build/ecc/evidence/534353bdae879a95df4d9caf16c718f6e0dd477408b576dac570063ee4bfdbea/audit_hardened_gds.py",
       "sha256": "534353bdae879a95df4d9caf16c718f6e0dd477408b576dac570063ee4bfdbea",
       "note": "Checker SHA for initial count and master-XOR checks; historical record, see current revalidation below.",
-      "git_revision": "027808e"
+      "git_revision": "027808e",
+      "historical_path": "backend/ecc/audit_hardened_gds.py"
     },
     {
-      "path": "backend/ecc/diagnostics/restore_gds_masters.py",
+      "path": "build/ecc/evidence/b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a/restore_gds_masters.py",
       "sha256": "b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a",
-      "git_revision": "027808e"
+      "git_revision": "027808e",
+      "historical_path": "backend/ecc/diagnostics/restore_gds_masters.py"
     }
   ],
   "integrity_revalidation": {

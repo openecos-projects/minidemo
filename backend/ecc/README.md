@@ -149,3 +149,13 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 单独调用 ECC 自带 Sizer 生成候选，审核连接及缺失寄生提示后，仅将单元替换重放到
 布线前检查点，再合法化、布线并运行全部后续检查。原始输入和原综合网表保留；
 修复命令退出成功不能代替最终 DRC/LVS/等价/多角时序验收。
+
+`diagnostics/probe_pg_legalization.py` 在独立目录调用原版 DreamPlace，比较跳过、
+强制 soft 和强制 hard 电源条避让。它通过 `frozen_modules.py` 读取 ECC 原封不动
+的 PyInstaller 模块，需以 `--archive-reader` 指定独立安装的 PyInstaller 读取器。
+该入口只生成候选；检查阶段定位和相同输入复现见
+[电源条合法化诊断](reports/pg_legalization.json)。原厂宏复查脚本对声明的视图角色
+核对冻结哈希，派生视图只能显式标为 `derived_diagnostic`，不计为原厂视图验收。
+`diagnostics/prepare_pg_spacing_eco.py` 只接受已核对的 90/100 nm 电源边界间距问题，
+生成一站点位移候选，拒绝移动固定单元或造成单元重叠。它属于外部 placement ECO，
+须重新执行原生布线及后续检查，不能计为 ECC 自动修复。

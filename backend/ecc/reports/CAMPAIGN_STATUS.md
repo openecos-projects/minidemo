@@ -1,10 +1,11 @@
 # ECC 运行快照
 
-采集时间：2026-12-08T03:10:37.810806+00:00。此表是阶段状态，不是签核通过报告。
+采集时间：2026-12-08T04:06:51.486421+00:00。此表是阶段状态，不是签核通过报告。
 
 | 案例 | 工作区 | 源版本 | 状态 | 当前/失败阶段 |
 |---|---|---|---|---|
-| base/chip-bonded-rail-100 | bonded | 9c57bc79 | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| base/chip-bonded-rail-100 | bonded | 9c57bc79 | INCOMPLETE | routing |
+| base/chip-bonded-rail-100 | bonded-route-t4m2 | 9c57bc79 | RUNNING_PROCESS_OBSERVED | timing_optimization |
 | base/chip-bonded-rail-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | base/chip-contract-100 | full | 63d5fef0 | INCOMPLETE | cts |
 | base/chip-fixed-output-pg-m4-100 | full | 9c57bc79 | INCOMPLETE | routing |
@@ -15,21 +16,23 @@
 | base/core-clock-input-100 | full | 32057efe | INCOMPLETE | cts |
 | base/core-pg-blocked-noicg-100 | full | 32057efe | INCOMPLETE | routing |
 | base/core-pg-blocked-noicg-100 | route-top-t4m2 | 32057efe | INTERRUPTED_NO_LIVE_PROCESS | diff_sizing |
-| gpio/chip-bonded-rail-100 | bonded | 7024b254 | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| gpio/chip-bonded-rail-100 | bonded | 7024b254 | INCOMPLETE | routing |
+| gpio/chip-bonded-rail-100 | bonded-route-t4m2 | 7024b254 | RUNNING_PROCESS_OBSERVED | legalization |
 | gpio/chip-bonded-rail-100 | full | 7024b254 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | gpio/chip-contract-100 | full | f6bebc41 | INCOMPLETE | cts |
 | gpio/chip-fixed-output-pg-m4-100 | full | 7024b254 | INTERRUPTED_NO_LIVE_PROCESS | timing_optimization |
 | gpio/core-aligned-pg-m4-100 | full | dbdd6033 | INCOMPLETE | emir |
 | gpio/core-aligned-pg-m4-100 | macro-escape-50nm | dbdd6033 | INCOMPLETE | emir |
 | gpio/core-clock-input-100 | full | dbdd6033 | INCOMPLETE | cts |
-| i2c/chip-bonded-rail-100 | bonded | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | routing |
+| i2c/chip-bonded-rail-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/chip-bonded-rail-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-contract-100 | full | 1f0e51f9 | INCOMPLETE | cts |
 | i2c/chip-fixed-output-pg-m4-100 | full | 5bfc1f6e | INCOMPLETE | cts |
 | i2c/chip-pdn-noicg-100 | full | 5bfc1f6e | INCOMPLETE | routing |
 | i2c/core-aligned-pg-m4-100 | full | 38373e59 | INCOMPLETE | emir |
 | i2c/core-clock-input-100 | full | 38373e59 | INCOMPLETE | cts |
-| plic/chip-bonded-rail-100 | bonded | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| plic/chip-bonded-rail-100 | bonded | 0adfb7c5 | INCOMPLETE | routing |
+| plic/chip-bonded-rail-100 | bonded-route-t4m2 | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | diff_opt |
 | plic/chip-bonded-rail-100 | full | 0adfb7c5 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | plic/chip-contract-100 | full | 07f1627a | INCOMPLETE | cts |
 | plic/chip-fixed-output-pg-m4-100 | full | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | sta, power_analysis |
@@ -37,7 +40,7 @@
 | plic/core-clock-input-100 | full | 63e7ca1e | INCOMPLETE | cts |
 | plic/core-pg-blocked-noicg-100 | full | 63e7ca1e | INCOMPLETE | routing |
 | plic/core-pg-blocked-noicg-100 | route-top-t4m2 | 63e7ca1e | INTERRUPTED_NO_LIVE_PROCESS | diff_sizing |
-| pwm/chip-bonded-rail-100 | bonded | 8fd16437 | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| pwm/chip-bonded-rail-100 | bonded | 8fd16437 | INCOMPLETE | routing |
 | pwm/chip-bonded-rail-100 | full | 8fd16437 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | pwm/chip-contract-100 | full | 25aba3ed | INCOMPLETE | cts |
 | pwm/chip-fixed-output-pg-m4-100 | full | 8fd16437 | INCOMPLETE | cts |
@@ -47,17 +50,18 @@
 | pwm/chip-pdn-noicg-100 | right-pg24 | 8fd16437 | INTERRUPTED_NO_LIVE_PROCESS | routing |
 | pwm/core-aligned-pg-m4-100 | full | 3de11c7d | INTERRUPTED_NO_LIVE_PROCESS | timing_optimization |
 | pwm/core-clock-input-100 | full | 3de11c7d | INCOMPLETE | cts |
-| timer/chip-bonded-both-edge24-100 | bonded | 769e1afc | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| timer/chip-bonded-both-edge24-100 | bonded | 769e1afc | INCOMPLETE | routing |
 | timer/chip-bonded-both-edge24-100 | full | 769e1afc | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | timer/chip-bonded-rail-100 | full | 769e1afc | INCOMPLETE | post_floorplan |
 | timer/chip-contract-100 | full | 07a5a66b | INCOMPLETE | cts |
 | timer/chip-fixed-output-pg-m4-100 | full | 769e1afc | INCOMPLETE | routing |
 | timer/core-aligned-pg-m4-100 | full | cff83529 | INCOMPLETE | emir |
 | timer/core-clock-input-100 | full | cff83529 | INCOMPLETE | cts |
-| timer/core-pg-blocked-noicg-100 | .drv-round2.staging-guvtek42 | cff83529 | INCOMPLETE | emir |
-| timer/core-pg-blocked-noicg-100 | drv-size14 | cff83529 | RUNNING_PROCESS_OBSERVED | sta |
+| timer/core-pg-blocked-noicg-100 | drv-round2 | cff83529 | INCOMPLETE | emir |
+| timer/core-pg-blocked-noicg-100 | drv-round3 | cff83529 | RUNNING_PROCESS_OBSERVED | filler |
+| timer/core-pg-blocked-noicg-100 | drv-size14 | cff83529 | INCOMPLETE | emir |
 | timer/core-pg-blocked-noicg-100 | full | cff83529 | INCOMPLETE | emir |
-| wdg/chip-bonded-rail-100 | bonded | b950e090 | RUNNING_PROCESS_OBSERVED | timing_optimization |
+| wdg/chip-bonded-rail-100 | bonded | b950e090 | INCOMPLETE | routing |
 | wdg/chip-bonded-rail-100 | full | b950e090 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | wdg/chip-cdg-100 | full | 2999559b | INCOMPLETE | cts |
 | wdg/chip-contract-100 | full | 09220c01 | INCOMPLETE | cts |

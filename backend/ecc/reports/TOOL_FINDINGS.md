@@ -424,6 +424,27 @@ ECC 110 的最大延迟降为 2.976920 ns，OpenSTA 保持 2.986466 ns。
 当前 CDG PAD 的相关最大延迟保留工具语义限制；不修改发布库来取得签核通过。
 完整输入、工具与结果见 [cdg_output_arcs.json](cdg_output_arcs.json)。
 
+## F15：常规合法化检查通过仍可能遗留 MET2 电源条冲突
+
+I²C 带键合 PAD 的整芯片候选在详细布线第 7 轮仍有 11,744 条违例而提前停止。
+逐阶段用原生 DRC 和原厂 SRAM LEF 重载：placement 为 37 条，diff_sizing/CTS
+各 8 条，legalization 为 9 条，而 timing_optimization 增至 106 条（88 short、
+18 spacing）。后者换用保守 SRAM 视图仍为 106 条，说明该组布线前冲突不能
+归因于两种宏视图的区别；也不能将这 106 条直接等同于最终布线的全部违例。
+
+最后一轮 DreamPlace 日志确认 M2 soft 避让已启用，但因普通单元合法性检查
+通过而跳过合法化。隔离调用同一发布版原生组件，保持 skip=1，得到与原流程
+逐字节相同的 DEF 和相同的 106 条 DRC，验证了诊断入口。强制 soft 后为 14 条
+（4 short），soft+pin-access refine 为 20 条（9 short）；只做 refine 为 32 条。
+强制 hard 后无 short，但有 6 条 spacing，均是 GXNOR2X1 单元边缘的 MET2 OBS
+距电源条 90 nm，小于要求的 100 nm。对这 6 个单元及一个相邻单元各右移一站点
+（200 nm），原厂宏视图重载 DRC 为零。完整候选共移动 18,269 个单元；54,132
+个实例的 master、18,096 个固定位置、所有网络和电源网格均保持不变。
+固定目标的负向控制已确认会在写出候选之前拒绝。此候选已在独立工作区重跑布线
+及完整下游检查，布线前零 DRC 不等于布线后 clean。
+脚本从原 ECC 可执行文件的 PYZ 读取原版 Python 模块；没有修改已安装工具。
+阶段输入、原厂/派生视图的正反控制见 [pg_legalization.json](pg_legalization.json)。
+
 ## 局部布线修正实验
 
 内部 Timer `core-pg-blocked-noicg-100` 已完成 17 角布线后 STA：setup 最差
@@ -442,7 +463,20 @@ GDS 的检查尝试不计为图形验证通过。
 负向检查确认会被拒绝。候选仅重放这 14 处替换到原布线前 DEF/Verilog，保留
 独立综合网表，重新合法化和完整布线检查。初次合法化因未指定 routing layer
 出现 EST-0015，即使退出零仍被拒绝；显式设置原有层范围后复跑无该错误。
-证据见 [drv_size_experiment.json](drv_size_experiment.json)，结果尚未验收。
+首轮重新布线后原生 DRC/LVS 均为零，等价通过，原厂 SRAM LEF DRC 为零。
+17 角 setup 最差 0.877 ns，hold −0.484 ns；transition 违例降至 74、cap 降至 1。
+负 hold 仍全部是 MISO 捕获，不能据此忽略 ECC 的失败门限。
+第二轮增加 5 次单元替换，17 角原生 transition 降至 64、cap 为 1，setup
+回退至 0.603 ns。SS/Cworst 独立诊断的 slew 为 2、cap 为 1，setup 从首轮的
+0.908199 ns 回退到 0.693407 ns；不能只看 DRV 数量选择最佳方案。
+第三轮另换两个驱动单元，SS/Cworst 独立诊断 setup 回到 0.902992 ns，hold 为
+0.433978 ns，slew/cap 均为零；FF/Cbest hold 为 0.086110 ns，也无 DRV。
+原生布线 DRC/LVS、等价及原厂宏复查通过，17 角原生 STA 仍在运行。
+其中剩余弱驱动的实际 master 是 GOAI31X1_9TSVT，实例名字仍含 OAI31X0P5；
+已从逐阶段 DEF 核对其在 placement 阶段被替换。原厂 Liberty 对该 GOAI master
+设有 dont_use/dont_touch，不能按实例名推测实际驱动能力，也不能把其用途限制
+解释为已经获得工艺使用批准。第三轮仅用函数/引脚一致的正常 OAI master 替换。
+证据见 [drv_size_experiment.json](drv_size_experiment.json)，各轮均未取得完整签核通过。
 
 保留低层 PG 金属阻挡后的内部 base、PLIC 案例在全局布线拥塞检查提前停止：
 最大边 overflow 分别为 10、9，门限要求小于 4；总 overflow 为 536、490。

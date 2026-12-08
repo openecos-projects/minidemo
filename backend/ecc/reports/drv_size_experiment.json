@@ -586,5 +586,77 @@
     "lec": "proven",
     "original_lef_drc_count": 0,
     "acceptance": "FAIL_HOLD_AND_DRV; 17 corners completed, no tapeout approval"
+  },
+  "round2_native_completed": {
+    "evidence": {
+      "path": "build/ecc/diagnostics/timer-drv-round2-native-summary.json",
+      "sha256": "ea8741e8a0e6b7ac0ba38af700bc9eed316391465a343871e9c967e383b2c426"
+    },
+    "metrics": {
+      "lvs_count": 0,
+      "drc_count": 0,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 43035,
+      "antenna_gate_pin_count": 102441,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": 0.603,
+      "sta_setup_tns": 0,
+      "sta_setup_violation_count": 0,
+      "sta_hold_wns": -0.5,
+      "sta_hold_tns": -0.5,
+      "sta_hold_violation_count": 17,
+      "sta_max_transition_violation_count": 64,
+      "sta_max_capacitance_violation_count": 1,
+      "sta_max_fanout_violation_count": 0
+    },
+    "interpretation": "Drc/Lvs/LEC pass; transition count falls from 74 to 64 but setup worsens 0.877 to 0.603ns; cap 1 and hold 17 remain. Not accepted."
+  },
+  "round3_proposal": {
+    "master_trace": {
+      "path": "build/ecc/diagnostics/timer-goai-master-trace/record.json",
+      "sha256": "f23876abf75bfd040a68b84ceb04c69a51d779d6baca37aafcf31efe9293d4c9"
+    },
+    "proposal": {
+      "path": "build/ecc/diagnostics/timer-drv-round3-proposal-library-checked/record.json",
+      "sha256": "09a4d11bbd85eb34f566124b1267949e634a0c7b2fe8b7d34c716d31409803e9"
+    },
+    "legalization": {
+      "path": "build/ecc/diagnostics/timer-drv-round3-legalization/record.json",
+      "sha256": "9aa0df091ab661b128613c0a2f9ec1ff1f5b9391209e19b5f2955fdcf014ea9e"
+    },
+    "status": "FULL_IMPLEMENTATION_RUNNING_NOT_ACCEPTED"
+  },
+  "round3_diagnostics": {
+    "original_macro_drc": {
+      "path": "build/ecc/diagnostics/timer-drv-round3-original-lef-checked/result.json",
+      "sha256": "e72f88dac71a6b3e602c616fa065a5dc2385c23f1fa12a8efdd6202eb0f99ecb"
+    },
+    "original_macro_drc_count": 0,
+    "corners": [
+      {
+        "corner": "max-cworst",
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv-round3-max-cworst/record.json",
+          "sha256": "815ca653bd3782f8f889d718c007f7bd3e37c3cbba4b260197fc2483ec32ebf7"
+        },
+        "hold_ns": 0.433977932,
+        "setup_ns": 0.902992368,
+        "timing_and_drv_violation_lines": 0
+      },
+      {
+        "corner": "min-cbest",
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv-round3-min-cbest/record.json",
+          "sha256": "004bb99a33b6c2ebcc20df10db3fa1775874edc5d17193a5403838d9d8742af7"
+        },
+        "hold_ns": 0.086109653,
+        "setup_ns": 3.984308481,
+        "timing_and_drv_violation_lines": 0
+      }
+    ],
+    "status": "Two diagnostic corners clean; native 17-corner STA remains pending, no native acceptance"
   }
 }

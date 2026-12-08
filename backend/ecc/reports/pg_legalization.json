@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "scope": "Native pre-route stage localization; not final routed DRC or tapeout acceptance",
+  "project_inputs": {
+    "path": "build/ecc/projects/i2c/chip-bonded-rail-100/inputs.json",
+    "sha256": "2d4aa487c077e3e2f1ca682c4d05ed1668e69b40e06982ae4bf37bc04d7a1510"
+  },
+  "stages": [
+    {
+      "stage": "placement",
+      "violations": 37,
+      "types": {
+        "metal_short": 29,
+        "parallel_run_length_spacing": 8
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/i2c-bonded-preroute-placement-original-lef/result.json",
+        "sha256": "5fa65c9f92c3088ab2a66b8323d3aa23eeb00652fd5d7bc10344427a44fc2bc0"
+      }
+    },
+    {
+      "stage": "diff_sizing",
+      "violations": 8,
+      "types": {
+        "parallel_run_length_spacing": 8
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/i2c-bonded-preroute-diff_sizing-original-lef/result.json",
+        "sha256": "2640ccefab1e463c38a77ecfb4f45befe32469109a430b21de98e059de22e772"
+      }
+    },
+    {
+      "stage": "cts",
+      "violations": 8,
+      "types": {
+        "parallel_run_length_spacing": 8
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/i2c-bonded-preroute-cts-original-lef/result.json",
+        "sha256": "22139ebaac6abde89f83c353fd13ad2afe51b1a6615cbee44a2eabc02f2fd021"
+      }
+    },
+    {
+      "stage": "legalization",
+      "violations": 9,
+      "types": {
+        "parallel_run_length_spacing": 9
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/i2c-bonded-preroute-legalization-original-lef/result.json",
+        "sha256": "c6289c56263f294cff8ef17701aeb172fc0438bec41b25b7ccc4656016f15e92"
+      }
+    },
+    {
+      "stage": "timing_optimization",
+      "macro_view": "original",
+      "violations": 106,
+      "types": {
+        "metal_short": 88,
+        "parallel_run_length_spacing": 18
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/i2c-bonded-preroute-original-lef/result.json",
+        "sha256": "bdf6234eba4a520daadfe55926581b876041cb0ba8a2aed2a724b38ad1df702c"
+      }
+    },
+    {
+      "stage": "timing_optimization",
+      "macro_view": "derived",
+      "violations": 106,
+      "types": {
+        "metal_short": 88,
+        "parallel_run_length_spacing": 18
+      },
+      "evidence": {
+        "path": "build/ecc/diagnostics/i2c-bonded-preroute-derived-lef/result.json",
+        "sha256": "97358d434d005b869ac1591e3f1da555dd231025a2e9f965c296bea1ec8614bb"
+      }
+    }
+  ],
+  "last_legalizer_log": {
+    "path": "build/ecc/diagnostics/i2c-bonded-preroute-timingopt-legalizer.log",
+    "sha256": "85766e406c08cff953439c514102e03b34bc01bd504209cb9b64f55ed84c873e"
+  },
+  "finding": "Timing optimization output has 88 metal shorts after prior stage had none. Its final geometry legalizer skipped because ordinary cell legality passed. Root-cause repair requires controlled re-legalization, native DRC and complete flow.",
+  "macro_view_role_validation": {
+    "positive_original": {
+      "path": "build/ecc/diagnostics/i2c-bonded-preroute-role-checked-original/result.json",
+      "sha256": "52b8cd200e4200edb5773e259411dbba451c457dfd099b0f08f8b92152e5c1cc"
+    },
+    "positive_derived": {
+      "path": "build/ecc/diagnostics/i2c-bonded-preroute-role-checked-derived_diagnostic/result.json",
+      "sha256": "4f221a923d995790cb29f192222c960cc783d78ef93c3c3c87c9b70a483286a4"
+    },
+    "negative_wrong_role": {
+      "path": "build/ecc/diagnostics/drc-macro-role-negative.json",
+      "sha256": "d8c069a8daa13f72660c01e862824c7c87755270fa7c07250f17a309a070bd92"
+    }
+  },
+  "native_skip_control": {
+    "proposal": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-skip-control/record.json",
+      "sha256": "652105a95039bc65d48d3d1111988f01f2783f71b5cf032e32f9685c7b5de586"
+    },
+    "drc": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-skip-drc/result.json",
+      "sha256": "0040a5e6d1eca653b6586e59c2d97e08aa3c9fbdbaa70f5c7a820f255038652b"
+    },
+    "def_byte_identical_to_timing_optimization": true,
+    "violation_count": 106,
+    "purpose": "Validate isolated driver reproduces original native output before forced-legalization experiments"
+  },
+  "forced_soft": {
+    "proposal": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-force-complete/record.json",
+      "sha256": "68cc7df2de45921b98dee6c2aa67bac4bd75028c5e82a397b323c5c1fd92bf66"
+    },
+    "geometry_review": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-force-complete/geometry_review.json",
+      "sha256": "d0bd516c10061be5ee58079fb62d918368d889a1ea2b00c4821a1a0d3dc536c9"
+    },
+    "drc": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-force-drc/result.json",
+      "sha256": "4740a26b0ac758e73e75c0bf73b1acc7cd4dbc809e4691e53ec475b1fd004194"
+    },
+    "violations": 14,
+    "types": {
+      "metal_short": 4,
+      "parallel_run_length_spacing": 10
+    },
+    "verdict": "FAIL: reduction is not clean, needs further repair and downstream implementation"
+  },
+  "parameter_controls": [
+    {
+      "name": "soft-skip-pa",
+      "proposal": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-skip-pa/record.json",
+        "sha256": "7abdf1c89d5e7ed34a90f2c917ad4b4a30a0020c1a75832d0cf91b1877f70918"
+      },
+      "drc": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-skip-pa-drc/result.json",
+        "sha256": "1b6329cb4cceddaa44d9ef40261f14180cdb49204165abb5499fb3bea12fea0a"
+      },
+      "violation_count": 32,
+      "distribution": {
+        "metal_short": 19,
+        "parallel_run_length_spacing": 13
+      },
+      "status": "FAIL_NOT_CLEAN"
+    },
+    {
+      "name": "soft-force-pa",
+      "proposal": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-force-pa/record.json",
+        "sha256": "b6836b8d21d61bdca544ebb25081ea085077803d7d2bbc282394448ffe5f50bc"
+      },
+      "drc": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-soft-force-pa-drc/result.json",
+        "sha256": "4793fae19e8cdb0cfbc0e4239ad31b634dfb4367ac9c10152f00097c36352d1e"
+      },
+      "violation_count": 20,
+      "distribution": {
+        "metal_short": 9,
+        "parallel_run_length_spacing": 11
+      },
+      "status": "FAIL_NOT_CLEAN"
+    },
+    {
+      "name": "hard-force",
+      "proposal": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-hard-force/record.json",
+        "sha256": "4b3cc00ba16099bf92297878a111bdaa9fe318ebc9ce6d4913f202cb9fa9f8b8"
+      },
+      "drc": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-hard-force-drc/result.json",
+        "sha256": "a5fc9f07edfc58a9711b7d1edb7116e778ea28a0030dd47e9e654aced987a0e5"
+      },
+      "violation_count": 6,
+      "distribution": {
+        "parallel_run_length_spacing": 6
+      },
+      "status": "FAIL_NOT_CLEAN",
+      "driver_recovery": {
+        "path": "build/ecc/diagnostics/i2c-bonded-pg-hard-force/driver_recovery_review.json",
+        "sha256": "b5c7a8f0f872748e5a2a9f1687d2772b4d4af5c4ba44fa0ca1e7bb66c5ebc6d6"
+      }
+    }
+  ],
+  "external_spacing_eco": {
+    "proposal": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-hard-spacing-eco/record.json",
+      "sha256": "4da72fe9c68464684a566e6d4e68838bd487cbc8a850ca9f1da32d0b3171d1ac"
+    },
+    "drc": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-hard-spacing-eco-drc/result.json",
+      "sha256": "de25898c7e3dbfd7725967850b5ff14e7d53c9a5ec0626bc8800b8a8d37ff56d"
+    },
+    "violation_count": 0,
+    "scope": "Pre-route native DRC with original SRAM LEF only; 7 one-site external cell moves after native hard legalization. Requires full routing/LEC/LVS/STA.",
+    "geometry_review": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-hard-spacing-eco/combined_geometry_review.json",
+      "sha256": "9cd1c774f447e7e5cefec6b6962f4cab63ea507d4066f4f3f03f0e0b220bf9dd"
+    },
+    "negative_fixed_target": {
+      "path": "build/ecc/diagnostics/i2c-pg-spacing-eco-negative/record.json",
+      "sha256": "e4b1db3b8ee8a4a248ec700763e433e0227def6390d5acc1d8c1104918a8909b"
+    },
+    "workspace": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded-pg-hard-7site",
+    "status": "FULL_ROUTING_RUNNING_NOT_ACCEPTED"
+  },
+  "current_driver_revalidation": {
+    "record": {
+      "path": "build/ecc/diagnostics/i2c-bonded-pg-current-driver-control/record.json",
+      "sha256": "33be2119cd0031649c7ed5404265e3c12e4ad8686d10255d599821c3b1122560"
+    },
+    "candidate_def_matches_original_byte_for_byte": true,
+    "purpose": "Current driver snapshot and frozen-module importer reproduce exact native input layout with skip=1; no new DRC pass claimed"
+  }
+}

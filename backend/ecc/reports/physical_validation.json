@@ -2110,5 +2110,166 @@
     "capacitance_violations": 7,
     "original_macro_lef_drc": "NOT_RUN_NATIVE_ALREADY_FAILS",
     "acceptance": "FAIL_NOT_SIGNOFF"
+  },
+  "base_bonded_global_congestion": {
+    "workspace": "build/ecc/projects/base/chip-bonded-rail-100/bonded",
+    "max_edge_overflow": 40,
+    "required_max_edge_overflow_less_than": 4,
+    "total_overflow": 3013,
+    "detailed_routing_started": false,
+    "evidence": [
+      {
+        "path": "build/ecc/diagnostics/base-bonded-congestion/routing.log",
+        "sha256": "32f490294e4b78c13d6d8783894bc6a160db0e51eadaa0c0b07373226d24267e"
+      },
+      {
+        "path": "build/ecc/diagnostics/base-bonded-congestion/routing_ecc.json",
+        "sha256": "e36446a7f1bc0e2cff21d140c04d7ecf8495852d697a133d89edb40bfde30925"
+      },
+      {
+        "path": "build/ecc/diagnostics/base-bonded-congestion/flow.json",
+        "sha256": "1c9304e9639464051920454f2585cee611d7ff4a7c980f6860553d8302f36cbe"
+      }
+    ],
+    "next_experiment": "Same checkpoint with route.top_layer=T4M2 in bonded-route-t4m2; acceptance checks remain enabled",
+    "acceptance": "ROUTING_INCOMPLETE_NOT_DRC_CLEAN"
+  },
+  "seven_bonded_candidates_terminal_routing": {
+    "scope": "Seven full capacity chip candidates; routing early-stop metrics are not final DRC or proof of a size limit",
+    "cases": {
+      "base": {
+        "workspace": "build/ecc/projects/base/chip-bonded-rail-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "global_routing",
+          "max_edge_overflow": 40.0,
+          "total_overflow": 3013.0,
+          "max_edge_threshold_exclusive": 4
+        },
+        "log": {
+          "path": "build/ecc/evidence/32f490294e4b78c13d6d8783894bc6a160db0e51eadaa0c0b07373226d24267e/routing.log",
+          "sha256": "32f490294e4b78c13d6d8783894bc6a160db0e51eadaa0c0b07373226d24267e"
+        },
+        "not_final_drc": true
+      },
+      "i2c": {
+        "workspace": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "detailed_routing",
+          "iteration": 7,
+          "violations": 11744,
+          "threshold": 5000
+        },
+        "log": {
+          "path": "build/ecc/evidence/cc4cf89010a9993fd64fe9d205309266847f97ff1db04e0d5049724e94671933/routing.log",
+          "sha256": "cc4cf89010a9993fd64fe9d205309266847f97ff1db04e0d5049724e94671933"
+        },
+        "not_final_drc": true
+      },
+      "plic": {
+        "workspace": "build/ecc/projects/plic/chip-bonded-rail-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "global_routing",
+          "max_edge_overflow": 5.0,
+          "total_overflow": 94.5,
+          "max_edge_threshold_exclusive": 4
+        },
+        "log": {
+          "path": "build/ecc/evidence/a966fdef44ef417ae6e7806686b7e776cf4ed4d25e79850d75999c807e50611c/routing.log",
+          "sha256": "a966fdef44ef417ae6e7806686b7e776cf4ed4d25e79850d75999c807e50611c"
+        },
+        "not_final_drc": true
+      },
+      "gpio": {
+        "workspace": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "global_routing",
+          "max_edge_overflow": 5.0,
+          "total_overflow": 281.0,
+          "max_edge_threshold_exclusive": 4
+        },
+        "log": {
+          "path": "build/ecc/evidence/d5aff4ac5ebf680143f45cfe7b0b43bf67a36b5642275734c8e7f1d7c176f304/routing.log",
+          "sha256": "d5aff4ac5ebf680143f45cfe7b0b43bf67a36b5642275734c8e7f1d7c176f304"
+        },
+        "not_final_drc": true
+      },
+      "timer": {
+        "workspace": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "global_routing",
+          "max_edge_overflow": 13.0,
+          "total_overflow": 1950.0,
+          "max_edge_threshold_exclusive": 4
+        },
+        "log": {
+          "path": "build/ecc/evidence/10e9cd496a6055d654b1e3faca9aa2231f507139551869d6a7f9384aaf2c88c9/routing.log",
+          "sha256": "10e9cd496a6055d654b1e3faca9aa2231f507139551869d6a7f9384aaf2c88c9"
+        },
+        "not_final_drc": true
+      },
+      "pwm": {
+        "workspace": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "detailed_routing",
+          "iteration": 7,
+          "violations": 15304,
+          "threshold": 5000
+        },
+        "log": {
+          "path": "build/ecc/evidence/3b1061e3da7b64f0a3b6bd03dc506b29ba8f76cc32dc55de35a90a10f8693a99/routing.log",
+          "sha256": "3b1061e3da7b64f0a3b6bd03dc506b29ba8f76cc32dc55de35a90a10f8693a99"
+        },
+        "not_final_drc": true
+      },
+      "wdg": {
+        "workspace": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded",
+        "routing_state": "Incomplete",
+        "stop": {
+          "stage": "detailed_routing",
+          "iteration": 7,
+          "violations": 14486,
+          "threshold": 5000
+        },
+        "log": {
+          "path": "build/ecc/evidence/3102acc3a4a1fe4dff1b9f97c0835110fadbe7b20f0fee6a28ae543a68e22e6a/routing.log",
+          "sha256": "3102acc3a4a1fe4dff1b9f97c0835110fadbe7b20f0fee6a28ae543a68e22e6a"
+        },
+        "not_final_drc": true
+      }
+    }
+  },
+  "plic_unbonded_completed": {
+    "scope": "Older full-chip boundary without bonding overlays, older PG view; not main bonded candidate",
+    "summary": {
+      "path": "build/ecc/diagnostics/plic-unbonded-native-summary.json",
+      "sha256": "5198fa5c83cd250aec8db8b89a7f31810883b0e873ce9af1d141503b87c1ef6d"
+    },
+    "metrics": {
+      "lvs_count": 4,
+      "drc_count": 30,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 40447,
+      "antenna_gate_pin_count": 92949,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": -3.576,
+      "sta_setup_tns": -3.6,
+      "sta_setup_violation_count": 9,
+      "sta_hold_wns": -1.303,
+      "sta_hold_tns": -1.3,
+      "sta_hold_violation_count": 17,
+      "sta_max_transition_violation_count": 1785,
+      "sta_max_capacitance_violation_count": 26,
+      "sta_max_fanout_violation_count": 11118
+    },
+    "verdict": "FAIL physical and electrical gates; generated-clock and conditional-arc tool diagnostics do not waive these violations"
   }
 }
