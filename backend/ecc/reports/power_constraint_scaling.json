@@ -327,7 +327,7 @@
     },
     "non_slew_commands_byte_identical": true,
     "all_exported_command_multiset_identical": true,
-    "timing_result_parity": "NOT_YET_ESTABLISHED; original diagnostic run was interrupted, new control running"
+    "timing_result_parity": "Established in the recovered native STA component control; see full_native_sta_completed_parity"
   },
   "formal_power_tail": {
     "driver": {
@@ -344,7 +344,128 @@
       "plic/chip-fixed-output-pg-m4-100/power-pattern-validated",
       "wdg/chip-fixed-output-pg-m4-100/power-pattern-validated"
     ],
-    "status": "RUNNING_NOT_ACCEPTED",
-    "scope": "Reuses original routed checkpoints and their failing upstream STA/physical checks. Only native power plus downstream tail rerun with the actual-netlist target-equivalent expression."
+    "status": "NATIVE_POWER_COMPLETED_SIGNOFF_STILL_BLOCKED",
+    "scope": "Reuses original routed checkpoints and their failing upstream STA/physical checks. Only native power plus downstream tail rerun with the actual-netlist target-equivalent expression.",
+    "results": {
+      "plic": {
+        "adapter": {
+          "path": "build/ecc/evidence/56dfd1b43c812eb982903719204fa22f9576d93249ee968b5cbbd6fbbd858640/adapter.json",
+          "sha256": "56dfd1b43c812eb982903719204fa22f9576d93249ee968b5cbbd6fbbd858640",
+          "observed_path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/experiments/power-pattern-validated/adapter.json"
+        },
+        "attempt": {
+          "path": "build/ecc/evidence/fc983d5a42f86bb97ad0092269c0450452e6f8ad6a60191cb1619198c2819b77/result.json",
+          "sha256": "fc983d5a42f86bb97ad0092269c0450452e6f8ad6a60191cb1619198c2819b77",
+          "observed_path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/attempts/4/result.json"
+        },
+        "flow": {
+          "path": "build/ecc/evidence/2229798a2193ff510733565de692c4bbd257a0754199baebd9ac6eef79fae1fa/flow.json",
+          "sha256": "2229798a2193ff510733565de692c4bbd257a0754199baebd9ac6eef79fae1fa",
+          "observed_path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/power-pattern-validated/home/flow.json"
+        },
+        "power_report": {
+          "path": "build/ecc/evidence/a98cdce893e23e0fa9bcb6494675fd4bf47e30e4df8119069fc31a83fa9db52d/power.rpt",
+          "sha256": "a98cdce893e23e0fa9bcb6494675fd4bf47e30e4df8119069fc31a83fa9db52d",
+          "observed_path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/power-pattern-validated/20_power_analysis_ecc/data/pw/power_reporter/power.rpt"
+        },
+        "component_power_report": {
+          "path": "build/ecc/evidence/a98cdce893e23e0fa9bcb6494675fd4bf47e30e4df8119069fc31a83fa9db52d/power.rpt",
+          "sha256": "a98cdce893e23e0fa9bcb6494675fd4bf47e30e4df8119069fc31a83fa9db52d",
+          "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-power-pattern/native/power_reporter/power.rpt"
+        },
+        "power_report_byte_identical": true,
+        "inspect": {
+          "path": "build/ecc/evidence/95cc4b6b290810e4bc8b219226e286a16847f0b8ce5948624b2f73a34d99a795/signoff_inspect.log",
+          "sha256": "95cc4b6b290810e4bc8b219226e286a16847f0b8ce5948624b2f73a34d99a795",
+          "observed_path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/attempts/4/signoff_inspect.log"
+        },
+        "export": {
+          "path": "build/ecc/evidence/4dc79624ceea90040b620efb6380ce61a09290722e430ff7e8f0465292e5e421/signoff_export.log",
+          "sha256": "4dc79624ceea90040b620efb6380ce61a09290722e430ff7e8f0465292e5e421",
+          "observed_path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/attempts/4/signoff_export.log"
+        },
+        "verdict": "Power stage executed; EMIR incomplete and inherited STA/physical failures still block signoff. Default vectorless power is not a workload-qualified package/IR model."
+      },
+      "wdg": {
+        "adapter": {
+          "path": "build/ecc/evidence/ca595d6b94a668fd0d4adb802c0229a5db070d692432f9d440b346d6ee6d4688/adapter.json",
+          "sha256": "ca595d6b94a668fd0d4adb802c0229a5db070d692432f9d440b346d6ee6d4688",
+          "observed_path": "build/ecc/projects/wdg/chip-fixed-output-pg-m4-100/experiments/power-pattern-validated/adapter.json"
+        },
+        "attempt": {
+          "path": "build/ecc/evidence/3c3014bcc3e0ed9b3dc310ed3cec46a7523b23d6aa009ab795ec1ba30723352b/result.json",
+          "sha256": "3c3014bcc3e0ed9b3dc310ed3cec46a7523b23d6aa009ab795ec1ba30723352b",
+          "observed_path": "build/ecc/projects/wdg/chip-fixed-output-pg-m4-100/attempts/4/result.json"
+        },
+        "flow": {
+          "path": "build/ecc/evidence/a62125c333c3bfc7ec8540166842afd629da6c0b5d47f27be5008a006f188804/flow.json",
+          "sha256": "a62125c333c3bfc7ec8540166842afd629da6c0b5d47f27be5008a006f188804",
+          "observed_path": "build/ecc/projects/wdg/chip-fixed-output-pg-m4-100/power-pattern-validated/home/flow.json"
+        },
+        "power_report": {
+          "path": "build/ecc/evidence/2ed43692799701d146a25fd57d40b983e73760ca15485d4fde5fe1797868f1d0/power.rpt",
+          "sha256": "2ed43692799701d146a25fd57d40b983e73760ca15485d4fde5fe1797868f1d0",
+          "observed_path": "build/ecc/projects/wdg/chip-fixed-output-pg-m4-100/power-pattern-validated/20_power_analysis_ecc/data/pw/power_reporter/power.rpt"
+        },
+        "component_power_report": {
+          "path": "build/ecc/evidence/2ed43692799701d146a25fd57d40b983e73760ca15485d4fde5fe1797868f1d0/power.rpt",
+          "sha256": "2ed43692799701d146a25fd57d40b983e73760ca15485d4fde5fe1797868f1d0",
+          "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/wdg-power-pattern/native/power_reporter/power.rpt"
+        },
+        "power_report_byte_identical": true,
+        "inspect": {
+          "path": "build/ecc/evidence/c239b19675ce3bb881a212e43ecd736d9fc6b34e6eca000d6acb3027a9232297/signoff_inspect.log",
+          "sha256": "c239b19675ce3bb881a212e43ecd736d9fc6b34e6eca000d6acb3027a9232297",
+          "observed_path": "build/ecc/projects/wdg/chip-fixed-output-pg-m4-100/attempts/4/signoff_inspect.log"
+        },
+        "export": {
+          "path": "build/ecc/evidence/552634961bc2c8c2756abaf10107c4b40dae0f086a367bbceedb4758b4259c04/signoff_export.log",
+          "sha256": "552634961bc2c8c2756abaf10107c4b40dae0f086a367bbceedb4758b4259c04",
+          "observed_path": "build/ecc/projects/wdg/chip-fixed-output-pg-m4-100/attempts/4/signoff_export.log"
+        },
+        "verdict": "Power stage executed; EMIR incomplete and inherited STA/physical failures still block signoff. Default vectorless power is not a workload-qualified package/IR model."
+      }
+    }
+  },
+  "full_native_sta_completed_parity": {
+    "original_control": {
+      "path": "build/ecc/evidence/ec43d7f67e1e05b20a72d75cb3d18237bbe60efb94a8417404a832e98882695f/record.json",
+      "sha256": "ec43d7f67e1e05b20a72d75cb3d18237bbe60efb94a8417404a832e98882695f",
+      "observed_path": "build/ecc/diagnostics/native-slew-recovered-controls/plic-sta-original/record.json"
+    },
+    "pattern_control": {
+      "path": "build/ecc/evidence/d37912e246f772356e39c360e54bcfb6f3a42192f975532e6152573912884c54/record.json",
+      "sha256": "d37912e246f772356e39c360e54bcfb6f3a42192f975532e6152573912884c54",
+      "observed_path": "build/ecc/diagnostics/native-slew-recovered-controls/plic-sta-pattern/record.json"
+    },
+    "results": {
+      "qor_summary.json": {
+        "original": {
+          "path": "build/ecc/evidence/2ee40726a5c15d943463c4cdf903998f38fd63018092546c6ff11db96ecf4d85/qor_summary.json",
+          "sha256": "2ee40726a5c15d943463c4cdf903998f38fd63018092546c6ff11db96ecf4d85",
+          "observed_path": "build/ecc/diagnostics/native-slew-recovered-controls/plic-sta-original/native/timing_reporter/qor_summary.json"
+        },
+        "pattern": {
+          "path": "build/ecc/evidence/2ee40726a5c15d943463c4cdf903998f38fd63018092546c6ff11db96ecf4d85/qor_summary.json",
+          "sha256": "2ee40726a5c15d943463c4cdf903998f38fd63018092546c6ff11db96ecf4d85",
+          "observed_path": "build/ecc/diagnostics/native-slew-recovered-controls/plic-sta-pattern/native/timing_reporter/qor_summary.json"
+        },
+        "byte_identical": true
+      },
+      "timing_paths.json": {
+        "original": {
+          "path": "build/ecc/evidence/04f87216609892e808e64187c3d5c4ae5d1e9ddec536514acd3533cf00219892/timing_paths.json",
+          "sha256": "04f87216609892e808e64187c3d5c4ae5d1e9ddec536514acd3533cf00219892",
+          "observed_path": "build/ecc/diagnostics/native-slew-recovered-controls/plic-sta-original/native/timing_reporter/timing_paths.json"
+        },
+        "pattern": {
+          "path": "build/ecc/evidence/04f87216609892e808e64187c3d5c4ae5d1e9ddec536514acd3533cf00219892/timing_paths.json",
+          "sha256": "04f87216609892e808e64187c3d5c4ae5d1e9ddec536514acd3533cf00219892",
+          "observed_path": "build/ecc/diagnostics/native-slew-recovered-controls/plic-sta-pattern/native/timing_reporter/timing_paths.json"
+        },
+        "byte_identical": true
+      }
+    },
+    "interpretation": "Same full routed PLIC design, TT/TYPICAL, all effective target pins equal; exported non-slew commands unchanged and native STA reports byte identical. This is adapter validation, not passing design timing."
   }
 }

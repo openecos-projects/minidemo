@@ -187,7 +187,9 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 `diagnostics/check_native_slew_patterns.py` 用 ECC 随附 Python 在独立目录比较
 原查询与导出的有效目标，检查实际 PLIC/WDG 网表中的集合完全一致。
 `native_slew_patterns.py` 只改写已审核的这一条命令，过滤空匹配项；原生最终
-门限、IO 预算和其他例外不变。此组件结果尚不代替正式工作区的功耗和签核状态。
+门限、IO 预算和其他例外不变。`replay_power_patterns.py` 可在验证控制输入和真实目标集合后，只分叉重跑
+power 及后续阶段，保留原实现和 STA 结论。PLIC/WDG 的该正式功耗阶段已完成，
+签核导出仍被其余失败阻止；参见同一规模诊断报告。
 
 长任务可交给本机用户级 systemd 管理，原始日志仍写入 `build/ecc/`。
 应显式指定 Python 3.11 或更新版和工具 PATH；用户服务默认环境可能不同于终端。

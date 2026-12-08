@@ -588,7 +588,11 @@ PLIC 完整布线输入的隔离追踪中，`get_pins` 在 524 ms 内返回，�
 [power_constraint_scaling.json](power_constraint_scaling.json)。对 raw pattern 写法过滤空匹配后，完整 PLIC/WDG 网表分别核对
 122,463 / 136,419 个有效 slew 引脚集合一致；隔离原生 power 初始化和计算
 均完成。变更门限、删增目标、重复目标和错误对象类型的负向输入已被拒绝。
-正式工作区未以这些组件诊断结果替换；完整 STA 导出/结果等价对照仍在进行。
+完整 PLIC TT/TYPICAL 对照的原生 QoR 和 timing_paths 文件逐字节一致。
+随后在独立正式工作区仅重跑 power 及后续步骤，PLIC/WDG 的 power 阶段均成功，
+报告与组件对照逐字节一致。两组仍因 EMIR 缺输入及继承的时序/物理失败而无法
+导出签核包；没有用诊断结果覆盖这些失败。默认无向量功耗也不是经过工作负载
+验证的封装供电/IR 模型。
 
 ## 检查结果的解释
 
