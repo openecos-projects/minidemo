@@ -36,6 +36,8 @@ def main():
     p.add_argument('--to-pin', action='append', default=[])
     p.add_argument('--to-port', action='append', default=[])
     p.add_argument('--from-port', action='append', default=[])
+    p.add_argument('--report-worst-paths', action='store_true',
+                   help='Include the worst min/max paths in each clock group for optimization diagnosis')
     p.add_argument('--netlist-kind', choices=['lec', 'filler'], default='lec',
                    help='LEC comparison netlist or the original post-filler Verilog')
     p.add_argument('--escape-spef-scalar', action='append', default=[],
@@ -113,6 +115,9 @@ def main():
                          f'if {{[llength $target] != 1}} {{error "target count is not one: {option} {i}"}}',
                          f'puts "DIAGNOSTIC_PATH {option} {i}"',
                          f'report_checks -{option} $target -path_delay min_max -format full_clock_expanded -fields {{slew cap fanout}} -digits 9']
+    if args.report_worst_paths:
+        commands += ['puts "DIAGNOSTIC_WORST_PATHS"',
+                     'report_checks -path_delay min_max -group_path_count 2 -format full_clock_expanded -fields {slew cap fanout} -digits 9']
     commands += ['report_check_types -min_delay -max_delay -max_slew -max_capacitance -max_fanout -violators -digits 9',
                  'report_worst_slack -min -digits 9', 'report_worst_slack -max -digits 9', 'exit']
     script = out/'run.tcl'

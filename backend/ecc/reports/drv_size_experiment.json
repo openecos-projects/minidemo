@@ -141,7 +141,7 @@
     ]
   },
   "workspace": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-size14",
-  "acceptance": "NOT_ESTABLISHED_RESIDUAL_DRV_AND_NATIVE_TIMING_PENDING",
+  "acceptance": "NOT_ESTABLISHED_RESIDUAL_DRV_TOOL_TIMING_LIMITS_AND_SECOND_NATIVE_STA_PENDING",
   "physical_review": {
     "captured_utc": "2026-12-08T03:03:40.309309+00:00",
     "stages": [
@@ -508,6 +508,83 @@
       ]
     },
     "workspace": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round2",
-    "acceptance": "NOT_ESTABLISHED_REIMPLEMENTATION_RUNNING"
+    "acceptance": "NOT_ESTABLISHED_REIMPLEMENTATION_RUNNING",
+    "original_lef_drc": {
+      "path": "build/ecc/diagnostics/timer-drv-round2-original-lef/result.json",
+      "sha256": "5c451f8bcb6d447c10828d8cf6e498b90208228647c887ba815764ae4a4542ee"
+    },
+    "diagnostics": [
+      {
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv-round2-max-cworst/record.json",
+          "sha256": "0bf56ce198f39a1f37ce171a10dcdcd2d69357d79982d12ea2d48dcf9f8b924e"
+        },
+        "hold_setup_slacks_ns": [
+          "0.433977932",
+          "0.693407118"
+        ],
+        "violations": {
+          "max slew": 2,
+          "max capacitance": 1,
+          "max fanout": 0
+        },
+        "errors": []
+      },
+      {
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv-round2-min-cbest/record.json",
+          "sha256": "f6b3b75b1f09f45e0ab8e85fddc4853d199cfefa9db7bf1c4e117cf751d386f2"
+        },
+        "hold_setup_slacks_ns": [
+          "0.086109653",
+          "3.984308481"
+        ],
+        "violations": {
+          "max slew": 0,
+          "max capacitance": 0,
+          "max fanout": 0
+        },
+        "errors": []
+      }
+    ],
+    "assessment": "MAX/Cworst slew/cap reduced to 2/1; setup regressed from 0.908199 to 0.693407 ns. Not accepted; inspect worst path before additional sizing."
+  },
+  "first_round_native_result": {
+    "summary": {
+      "path": "build/ecc/diagnostics/timer-drv14-native-summary.json",
+      "sha256": "0c828f2f434e9a21585e45e6e8e86d09a898f97cdd6ea9eb70dfcfa28f37c85d"
+    },
+    "metrics": {
+      "lvs_count": 0,
+      "drc_count": 0,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 43035,
+      "antenna_gate_pin_count": 102441,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": 0.877,
+      "sta_setup_tns": 0,
+      "sta_setup_violation_count": 0,
+      "sta_hold_wns": -0.484,
+      "sta_hold_tns": -0.5,
+      "sta_hold_violation_count": 17,
+      "sta_max_transition_violation_count": 74,
+      "sta_max_capacitance_violation_count": 1,
+      "sta_max_fanout_violation_count": 0
+    },
+    "coverage": {
+      "status": "pass",
+      "expected_count": 17,
+      "available_count": 17,
+      "missing_count": 0,
+      "unparseable_count": 0,
+      "missing_corners": [],
+      "unparseable_corners": []
+    },
+    "lec": "proven",
+    "original_lef_drc_count": 0,
+    "acceptance": "FAIL_HOLD_AND_DRV; 17 corners completed, no tapeout approval"
   }
 }

@@ -128,6 +128,9 @@ python3 backend/ecc/run_bonded_case.py build/ecc/projects/wdg/chip-bonded-rail-1
 副本中省略已核对的这一条命令；此时结果只用于时序路径诊断，不能用于 DRV 验收。
 生成时钟的输入和输出参考路径差异分别见
 [输入诊断](reports/generated_input_latency.json)和[输出诊断](reports/generated_output_latency.json)。
+`diagnostics/check_cdg_output_arcs.py` 使用 ECC 随附 Python 运行 CDG 条件弧、默认弧
+及负载控制实验；其隔离的默认弧删除对照不进入任何实现或签核工作区。
+六组结果见 [CDG 输出弧诊断](reports/cdg_output_arcs.json)。
 
 PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖区别见
 [签核覆盖审计](reports/signoff_coverage.json)。已发布但未执行的规则列为工具限制，

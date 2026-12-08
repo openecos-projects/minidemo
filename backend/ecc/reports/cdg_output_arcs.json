@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "scope": "CDG conditional versus default output timing arc diagnostic; not design or signoff acceptance",
+  "toolchain": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "reproducer": {
+    "path": "backend/ecc/diagnostics/check_cdg_output_arcs.py",
+    "sha256": "6689f7b84470710da54998870ddd60315285263ad2ba1fa1b11b288b4415fe8c"
+  },
+  "record": {
+    "path": "build/ecc/diagnostics/cdg-output-arcs-reproducible/record.json",
+    "sha256": "78e7cf6e70ce7a7ed2967e2e3d6f3d835e728135170f9b1dedb86c6e77e99af8"
+  },
+  "cases": [
+    {
+      "drive_select_S0_S1_S2": "110",
+      "load_pf": 5.0,
+      "case_analysis": false,
+      "modified_diagnostic_library": false,
+      "native_arrival_ns": {
+        "setup": 4.736103763393021,
+        "hold": 2.917048784285369
+      },
+      "opensta_arrival_ns": {
+        "min": 2.927994967,
+        "max": 2.986466169
+      },
+      "case": "ties_110_5pf"
+    },
+    {
+      "drive_select_S0_S1_S2": "110",
+      "load_pf": 5.0,
+      "case_analysis": true,
+      "modified_diagnostic_library": false,
+      "native_arrival_ns": {
+        "setup": 4.736103763393021,
+        "hold": 2.917048784285369
+      },
+      "opensta_arrival_ns": {
+        "min": 2.927994967,
+        "max": 2.986466169
+      },
+      "case": "explicit_110_5pf"
+    },
+    {
+      "drive_select_S0_S1_S2": "000",
+      "load_pf": 5.0,
+      "case_analysis": false,
+      "modified_diagnostic_library": false,
+      "native_arrival_ns": {
+        "setup": 4.736103763393021,
+        "hold": 4.526968436367921
+      },
+      "opensta_arrival_ns": {
+        "min": 4.537905216,
+        "max": 4.745643139
+      },
+      "case": "ties_000_5pf"
+    },
+    {
+      "drive_select_S0_S1_S2": "111",
+      "load_pf": 5.0,
+      "case_analysis": false,
+      "modified_diagnostic_library": false,
+      "native_arrival_ns": {
+        "setup": 4.736103763393021,
+        "hold": 2.694482965748591
+      },
+      "opensta_arrival_ns": {
+        "min": 2.705431223,
+        "max": 2.708091974
+      },
+      "case": "ties_111_5pf"
+    },
+    {
+      "drive_select_S0_S1_S2": "110",
+      "load_pf": 5.0,
+      "case_analysis": false,
+      "modified_diagnostic_library": true,
+      "native_arrival_ns": {
+        "setup": 2.97691963415047,
+        "hold": 2.917048784285369
+      },
+      "opensta_arrival_ns": {
+        "min": 2.927994967,
+        "max": 2.986466169
+      },
+      "case": "no_default_110_5pf"
+    },
+    {
+      "drive_select_S0_S1_S2": "110",
+      "load_pf": 20.0,
+      "case_analysis": false,
+      "modified_diagnostic_library": false,
+      "native_arrival_ns": {
+        "setup": 9.383578729835971,
+        "hold": 4.115921871533692
+      },
+      "opensta_arrival_ns": {
+        "min": 4.126861572,
+        "max": 4.150564671
+      },
+      "case": "inrange_110_20pf"
+    }
+  ],
+  "observations": [
+    "ECC MAX arrival remains 4.736103763 ns for S0/S1/S2 = 000, 110 and 111, while minimum delay follows the selected mode.",
+    "Explicit case analysis on all mode pins does not change the 110 result.",
+    "Removing exactly one unconditional A-to-PAD timing block in an isolated diagnostic library changes ECC 110 MAX arrival to 2.976919634 ns; OpenSTA remains 2.986466169 ns. Original PDK libraries are byte-identical before and after.",
+    "The 5pF external-load probe is below the first output capacitance table entry (11.4451pF including pad load). A 20pF external-load control is within the table range and still shows 9.383578730 ns versus 4.150564671 ns, excluding extrapolation as the cause of the large difference."
+  ],
+  "conclusion": "TOOL_SEMANTIC_DIFFERENCE: native MAX includes the unconditional slow output arc despite an enabled conditional drive-mode arc. Large discrepancy isolated without routing or generated clocks. Residual 9.5-11ps delay difference remains unclassified. No modified library is used in any implementation flow.",
+  "scale_implication": "Reproduces with one PDBSDU and two tie cells; not evidence of a SoC size ceiling."
+}
