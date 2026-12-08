@@ -1,6 +1,6 @@
 # ECC 运行快照
 
-采集时间：2026-12-07T12:18:01.727328+00:00。此表是阶段状态，不是签核通过报告。
+采集时间：2026-12-08T02:33:32.222138+00:00。此表是阶段状态，不是签核通过报告。
 
 | 案例 | 工作区 | 源版本 | 状态 | 当前/失败阶段 |
 |---|---|---|---|---|
@@ -10,12 +10,12 @@
 | base/chip-fixed-output-pg-m4-100 | full | 9c57bc79 | INCOMPLETE | routing |
 | base/core-aligned-pg-m4-100 | full | 32057efe | INCOMPLETE | routing |
 | base/core-aligned-pg-m4-100 | route-top-met6 | 32057efe | NOT_FINISHED | — |
-| base/core-aligned-pg-m4-100 | route-top-t4m2 | 32057efe | RUNNING | sta, power_analysis |
+| base/core-aligned-pg-m4-100 | route-top-t4m2 | 32057efe | RUNNING | sta |
 | base/core-clock-input-100 | cts-layer34 | 32057efe | INCOMPLETE | cts |
 | base/core-clock-input-100 | full | 32057efe | INCOMPLETE | cts |
 | base/core-pg-blocked-noicg-100 | full | 32057efe | INCOMPLETE | routing |
-| base/core-pg-blocked-noicg-100 | route-top-t4m2 | 32057efe | RUNNING | post_floorplan |
-| gpio/chip-bonded-rail-100 | bonded | 7024b254 | RUNNING | legalization |
+| base/core-pg-blocked-noicg-100 | route-top-t4m2 | 32057efe | RUNNING | diff_opt |
+| gpio/chip-bonded-rail-100 | bonded | 7024b254 | RUNNING | timing_optimization |
 | gpio/chip-bonded-rail-100 | full | 7024b254 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | gpio/chip-contract-100 | full | f6bebc41 | INCOMPLETE | cts |
 | gpio/chip-fixed-output-pg-m4-100 | full | 7024b254 | RUNNING | timing_optimization |
@@ -36,7 +36,7 @@
 | plic/core-aligned-pg-m4-100 | full | 63e7ca1e | INCOMPLETE | routing |
 | plic/core-clock-input-100 | full | 63e7ca1e | INCOMPLETE | cts |
 | plic/core-pg-blocked-noicg-100 | full | 63e7ca1e | INCOMPLETE | routing |
-| plic/core-pg-blocked-noicg-100 | route-top-t4m2 | 63e7ca1e | RUNNING | post_floorplan |
+| plic/core-pg-blocked-noicg-100 | route-top-t4m2 | 63e7ca1e | RUNNING | diff_sizing |
 | pwm/chip-bonded-rail-100 | bonded | 8fd16437 | RUNNING | timing_optimization |
 | pwm/chip-bonded-rail-100 | full | 8fd16437 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | pwm/chip-contract-100 | full | 25aba3ed | INCOMPLETE | cts |
@@ -47,13 +47,15 @@
 | pwm/chip-pdn-noicg-100 | right-pg24 | 8fd16437 | RUNNING | routing |
 | pwm/core-aligned-pg-m4-100 | full | 3de11c7d | RUNNING | timing_optimization |
 | pwm/core-clock-input-100 | full | 3de11c7d | INCOMPLETE | cts |
-| timer/chip-bonded-both-edge24-100 | full | 769e1afc | RUNNING | synthesis |
+| timer/chip-bonded-both-edge24-100 | bonded | 769e1afc | RUNNING | diff_sizing |
+| timer/chip-bonded-both-edge24-100 | full | 769e1afc | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | timer/chip-bonded-rail-100 | full | 769e1afc | INCOMPLETE | post_floorplan |
 | timer/chip-contract-100 | full | 07a5a66b | INCOMPLETE | cts |
 | timer/chip-fixed-output-pg-m4-100 | full | 769e1afc | INCOMPLETE | routing |
 | timer/core-aligned-pg-m4-100 | full | cff83529 | INCOMPLETE | emir |
 | timer/core-clock-input-100 | full | cff83529 | INCOMPLETE | cts |
-| timer/core-pg-blocked-noicg-100 | full | cff83529 | RUNNING | sta |
+| timer/core-pg-blocked-noicg-100 | drv-size14 | cff83529 | RUNNING | routing |
+| timer/core-pg-blocked-noicg-100 | full | cff83529 | INCOMPLETE | emir |
 | wdg/chip-bonded-rail-100 | bonded | b950e090 | RUNNING | timing_optimization |
 | wdg/chip-bonded-rail-100 | full | b950e090 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | wdg/chip-cdg-100 | full | 2999559b | INCOMPLETE | cts |
@@ -61,10 +63,10 @@
 | wdg/chip-fixed-output-pg-m4-100 | full | b950e090 | RUNNING | sta, power_analysis |
 | wdg/chip-pdn-adjacent-100 | — | b950e090 | NOT_STARTED_OR_CREATION_FAILED | — |
 | wdg/chip-pdn-m2-narrow-100 | full | b950e090 | INCOMPLETE | routing |
-| wdg/chip-pdn-noicg-100 | full | b950e090 | RUNNING | routing |
+| wdg/chip-pdn-noicg-100 | full | b950e090 | INCOMPLETE | routing |
 | wdg/chip-pg-blocked-noicg-100 | full | b950e090 | RUNNING | routing |
 | wdg/chip-static-modes-100 | full | e0e1987a | INCOMPLETE | cts |
-| wdg/core-aligned-pg-m4-100 | cts-m23-slew100ps | 2de554b2 | RUNNING | timing_optimization |
+| wdg/core-aligned-pg-m4-100 | cts-m23-slew100ps | 2de554b2 | RUNNING | routing |
 | wdg/core-aligned-pg-m4-100 | cts-m45-slew100ps | 2de554b2 | INCOMPLETE | cts |
 | wdg/core-aligned-pg-m4-100 | full | 2de554b2 | INCOMPLETE | cts |
 | wdg/core-aligned-pg-m4-noicg-100 | full | 2de554b2 | INCOMPLETE | emir |

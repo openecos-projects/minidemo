@@ -106,6 +106,9 @@ python3 backend/ecc/run_bonded_case.py build/ecc/projects/wdg/chip-bonded-rail-1
 
 该入口先停在 post_floorplan 检查 IO 电源连通，审计并插入物理 PAD，再在 `bonded`
 工作区执行全部后续阶段及原厂宏 LEF DRC 复查；`full` 是保留的 floorplan 检查点。
+若进程确实退出，可用同一入口加 `--resume-after-interruption` 恢复已完成 PAD
+接入的案例。恢复前验证源输入、交接日志及现有工作进程，并保存原记录和未完成阶段
+的日志快照；ECC 从未完成阶段继续。不能仅凭日志停更重启仍活跃的进程。
 `prepare.py --m2-rail-legalization` 记录原生 DreamPlace 的 M2 soft 避让选项。
 工具公用参数 schema 未公开这两个字段，runner 通过有哈希记录的持久化输入设置；
 没有修改工具二进制。必须审核新案例的实际 DRC/LVS/STA，不能仅凭配置视为通过。
@@ -132,3 +135,8 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 增加单元金属、移动 PAD、镜像单元、修改布线五项负向检查均已执行。
 这些检查不等同于顶层 GDS 电气连通或工艺 DRC/LVS，结果见
 [GDS 交付验证](reports/gds_delivery_validation.json)。
+
+布线后 DRV 修正探索见 [单元替换实验](reports/drv_size_experiment.json)。该实验
+单独调用 ECC 自带 Sizer 生成候选，审核连接及缺失寄生提示后，仅将单元替换重放到
+布线前检查点，再合法化、布线并运行全部后续检查。原始输入和原综合网表保留；
+修复命令退出成功不能代替最终 DRC/LVS/等价/多角时序验收。

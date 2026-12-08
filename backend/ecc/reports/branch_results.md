@@ -1,6 +1,6 @@
 # ECC 分支结果
 
-采集时间：2026-12-07T12:18:01.928443+00:00。缺失数据用 — 表示，不代表零违例。
+采集时间：2026-12-08T02:33:32.392721+00:00。缺失数据用 — 表示，不代表零违例。
 本表汇总选定整芯片案例，其他参数实验保留在 campaign_status.json 和原始目录。
 
 | 分支 | 执行状态 | 综合实例数 | DRC / 原厂 LEF 复查 | LVS | LEC | setup / hold (ns) | slew / cap / fanout |
@@ -8,8 +8,8 @@
 | base | timing_optimization | 31370 | — / — | — | — | — / — | — / — / — |
 | i2c | timing_optimization | 31762 | — / — | — | — | — / — | — / — / — |
 | plic | timing_optimization | 33772 | — / — | — | — | — / — | — / — / — |
-| gpio | legalization | 34663 | — / — | — | — | — / — | — / — / — |
-| timer | RUNNING | — | — / — | — | — | — / — | — / — / — |
+| gpio | timing_optimization | 34663 | — / — | — | — | — / — | — / — / — |
+| timer | diff_sizing | 36674 | — / — | — | — | — / — | — / — / — |
 | pwm | timing_optimization | 37466 | — / — | — | — | — / — | — / — / — |
 | wdg | timing_optimization | 38616 | — / — | — | — | — / — | — / — / — |
 

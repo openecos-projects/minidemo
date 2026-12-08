@@ -11,6 +11,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -29,21 +30,74 @@ def main():
     p.add_argument('--tool-python', type=Path, required=True)
     p.add_argument('--tool-internal', type=Path, required=True)
     p.add_argument('--ecc', type=Path, default=ROOT/'.local/ecc_campaign/bin/ecc')
+    p.add_argument('--resume-after-interruption', action='store_true',
+                   help='Resume an interrupted bonded implementation after validating its completed PAD handoff')
     args = p.parse_args()
     project = args.project.resolve()
     manifest = project/'inputs.json'
     inputs = json.loads(manifest.read_text())
     if inputs.get('io_count_expected', 0) <= 0:
         raise ValueError('prepared project has no IO boundary')
-    if (project/'full').exists() or (project/'bonded').exists():
+    if not args.resume_after_interruption and ((project/'full').exists() or (project/'bonded').exists()):
         raise ValueError('use a fresh prepared project; refusing to replace an existing workspace')
     out = project/'bonded_flow'
-    out.mkdir(exist_ok=False)
+    if args.resume_after_interruption:
+        old = json.loads((out/'record.json').read_text())
+        if old['input_manifest_sha256'] != sha(manifest) or old['source_sha'] != inputs['source_sha']:
+            raise ValueError('interrupted run inputs changed')
+        completed = {c['label']: c for c in old['commands']}
+        for label in ['floorplan', 'propose_pads', 'insert_pads']:
+            c = completed.get(label)
+            if not c or c['exit_code'] or sha(out/(label+'.log')) != c['log_sha256']:
+                raise ValueError('PAD handoff incomplete or changed: '+label)
+        if not (project/'bonded/home/flow.json').is_file():
+            raise ValueError('missing bonded workspace')
+        # Never trust an Ongoing state alone. Reject a competing live command;
+        # the native workspace lock supplies the final concurrency guard.
+        for entry in Path('/proc').iterdir():
+            if not entry.name.isdigit() or int(entry.name) == __import__('os').getpid():
+                continue
+            try:
+                argv = (entry/'cmdline').read_bytes().split(b'\0')
+            except OSError:
+                continue
+            if any(str(project).encode() == arg for arg in argv):
+                if any(Path(arg.decode(errors='replace')).name in ['ecc', 'run_case.py', 'run_bonded_case.py'] for arg in argv[:3]):
+                    raise RuntimeError('live competing command: '+entry.name)
+        snapshot = out/'interruptions'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        snapshot.mkdir(parents=True, exist_ok=False)
+        for f in out.glob('*'):
+            if f.is_file():
+                shutil.copy2(f, snapshot/f.name)
+        ws = project/'bonded'
+        for relative in ['home/flow.json', 'home/params.toml']:
+            dst = snapshot/'workspace'/relative
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ws/relative, dst)
+        flow = json.loads((ws/'home/flow.json').read_text())
+        for step in flow['steps']:
+            if step['state'] != 'Ongoing':
+                continue
+            for directory in ws.glob('*_'+step['name']+'_*'):
+                for name in ['log', 'script', 'config', 'feature', 'analysis']:
+                    if (directory/name).exists():
+                        shutil.copytree(directory/name, snapshot/'workspace'/directory.name/name)
+                for f in directory.glob('*.json'):
+                    dst = snapshot/'workspace'/directory.name/f.name
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(f, dst)
+        previous = {'snapshot': str(snapshot.relative_to(ROOT)), 'record_sha256': sha(snapshot/'record.json')}
+    else:
+        out.mkdir(exist_ok=False)
+        previous = None
     record_path = out/'record.json'
     record = {'scope': inputs['design_boundary'], 'source_sha': inputs['source_sha'],
               'input_manifest_sha256': sha(manifest), 'script_sha256': sha(Path(__file__)),
               'started_utc': datetime.now(timezone.utc).isoformat(), 'commands': [],
               'status': 'RUNNING_NOT_ACCEPTED'}
+    if previous:
+        record['resumed_interruption'] = previous
+        record['commands'] = [completed[k] for k in ['floorplan', 'propose_pads', 'insert_pads']]
 
     def save():
         record_path.write_text(json.dumps(record, indent=2)+'\n')
@@ -65,7 +119,8 @@ def main():
     native_scope = ['--tool-internal', str(args.tool_internal.resolve())]
     save()
     try:
-        call('floorplan', runner+['--floorplan-only'])
+        if not args.resume_after_interruption:
+            call('floorplan', runner+['--floorplan-only'])
         flow = json.loads((project/'full/home/flow.json').read_text())
         states = {s['name']: s['state'] for s in flow['steps']}
         if any(states.get(s) != 'Success' for s in ['synthesis', 'pre_floorplan', 'macro_placement', 'post_floorplan']):
@@ -84,9 +139,10 @@ def main():
         design = tomllib.loads((project/'ecc.toml').read_text())['design']['name']
         floorplan = project/'full/04_post_floorplan_ecc/output'/f'{design}_post_floorplan.def.gz'
         proposal = out/'pad_proposal'
-        call('propose_pads', native+[str(ROOT/'backend/ecc/diagnostics/propose_bondpads.py'),
+        if not args.resume_after_interruption:
+            call('propose_pads', native+[str(ROOT/'backend/ecc/diagnostics/propose_bondpads.py'),
                                     str(project), str(floorplan), *native_scope, '--output', str(proposal)])
-        call('insert_pads', native+[str(ROOT/'backend/ecc/diagnostics/insert_bondpads.py'),
+            call('insert_pads', native+[str(ROOT/'backend/ecc/diagnostics/insert_bondpads.py'),
                                    str(project), '--source-workspace', 'full', '--workspace', 'bonded',
                                    '--proposal', str(proposal/'audit.json'), *native_scope,
                                    '--model-physical-pads', '--ecc', str(args.ecc.resolve())])

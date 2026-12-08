@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-07T12:18:01.928443+00:00",
+  "captured_utc": "2026-12-08T02:33:32.392721+00:00",
   "collector": {
     "path": "backend/ecc/summarize_results.py",
     "sha256": "ce6a29e483fc3e3803aae49d6e25324d4bfc18f28a1c299be38ee04dcad824fb"
@@ -131,7 +131,7 @@
         },
         {
           "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/config/db_ecc.json",
-          "sha256": "a16a224d3173c393262e7ac70265692c1cf82ec0cf62982249d4c9dc3dc5ff6f"
+          "sha256": "2d8aa5324c9a51938c1a9145910b4524093001d5d6f54e1ef3f510872684e1b2"
         },
         {
           "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/config/drc_ecc.json",
@@ -197,7 +197,7 @@
         },
         {
           "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/home/flow.json",
-          "sha256": "8634ad6544a5dc4c0d5a2b4af95392cc8e2f48e024d01b072da0c45fbf9472ea"
+          "sha256": "c1dfc8ac4997df1ce6034d3e91946ef862c6cbaa7283b9d2a8f5d8969e9d9d26"
         },
         {
           "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
@@ -233,7 +233,7 @@
         },
         {
           "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded_flow/record.json",
-          "sha256": "c69b291cd28d0dee597b7fd06b8e552cd62e362632ff4a668154b5f9b878a665"
+          "sha256": "735a3d5268b7ab13440c4ed347f09f54d78edc9f897a3d030e4d3ec3a501fcc2"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"
@@ -344,7 +344,7 @@
         },
         {
           "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/config/db_ecc.json",
-          "sha256": "b6606eb5d3e7b49fd098d854e6b2bc4d994b3c15d6e792a347f614ef0d7bc929"
+          "sha256": "0f65c379577bc8003569e70a562d93c2f15fd97f40a45c45171e73ab0d4b6234"
         },
         {
           "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/config/drc_ecc.json",
@@ -410,7 +410,7 @@
         },
         {
           "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/home/flow.json",
-          "sha256": "d4d6a48e3640a9426c8d06243563ba61cda79c99f01b9f25300a27dc397bf585"
+          "sha256": "d93bfa857694c4079bc48c3b425de1f16b25d955eb83214fe8b099589641f367"
         },
         {
           "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
@@ -446,7 +446,7 @@
         },
         {
           "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded_flow/record.json",
-          "sha256": "2d67e5f70b77fea33b29ee5bc0c95683e219e9668c52fecf5e940c7f96b83c6f"
+          "sha256": "203e3756f09f608bd7bc0fcdc4ba02f7ff9983f0b9553517f9220db42699a745"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"
@@ -558,7 +558,7 @@
         },
         {
           "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/config/db_ecc.json",
-          "sha256": "24bb19bb2a3e7b9cfc2a6f67e14fc9163af918a705dee7c8d05b90ef5fd1ae6a"
+          "sha256": "98a9f76fcfefc6c29e371f2f4676f4b27cac7eae9cc2ae2ad3d25d130e733dee"
         },
         {
           "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/config/drc_ecc.json",
@@ -624,7 +624,7 @@
         },
         {
           "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/home/flow.json",
-          "sha256": "459e7ff46f34267a558f73c77ed56c79b58554accf1cf229ba4bd0bdf5be6571"
+          "sha256": "c4e2b4492e1cff843f12cff05eefb72a81aa2f9a32f3c8acef221795acf204c0"
         },
         {
           "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
@@ -660,7 +660,7 @@
         },
         {
           "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded_flow/record.json",
-          "sha256": "57991ae4019c247890af55aa681883b4e622f9f4ab1a9a8be72d91cdce51f5f1"
+          "sha256": "eb01deba00df9d0031fe523e99a5a6a96ba9d89664a52170e4f5e21794fd56a8"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"
@@ -718,7 +718,7 @@
       },
       "execution": "RUNNING",
       "active": [
-        "legalization"
+        "timing_optimization"
       ],
       "failed_stages": [],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
@@ -755,7 +755,8 @@
         "post_floorplan": "pass",
         "preplace": "pass",
         "placement": "pass",
-        "cts": "pass"
+        "cts": "pass",
+        "legalization": "pass"
       },
       "quality_failures": [],
       "lec": null,
@@ -772,7 +773,7 @@
         },
         {
           "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/config/db_ecc.json",
-          "sha256": "adcd0732fc6a153ffacde4d72c03cc81039c6e3556711955d3f2278d7e80324b"
+          "sha256": "0c20fd3f6f0e6c7daf9c60693337d49cb12c5d7f6e27a34f0f7b8c00f21b8bd0"
         },
         {
           "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/config/drc_ecc.json",
@@ -838,7 +839,7 @@
         },
         {
           "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/home/flow.json",
-          "sha256": "101c684cd03c950705c7eb9b68f0841cf69c6915edf932b14ee174d1b4b82696"
+          "sha256": "62aad7072589f57a0b78438cf5925f6c2fae4576e1b013b90576a481239f220c"
         },
         {
           "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
@@ -861,6 +862,10 @@
           "sha256": "32b1bad7010b8a3a51598ca9f626f07b37ff93e0d5f103bf89fab7383e1ea6f4"
         },
         {
+          "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/10_legalization_dreamplace/analysis/qor_summary.json",
+          "sha256": "1819a9b6060fa5c28feb759cfc27fddfa5c2e5c616d5d01a49576098f1b49e97"
+        },
+        {
           "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json",
           "sha256": "7bd6d4a5639cbfc4c2095f1610d16a430af5b52b74cde40da5b1b604eade239b"
         },
@@ -870,7 +875,7 @@
         },
         {
           "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded_flow/record.json",
-          "sha256": "abdf2f5b8caa50a15c6708a206101e68aa2fa742d8e6aeb9c1434676b134e7d3"
+          "sha256": "d19a828af123948e9dfe5c009e99cc2d0963f2d27eec2f9389b8bdaf127ec1b6"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"
@@ -928,17 +933,24 @@
         "m2_rail_legalization": true
       },
       "execution": "RUNNING",
-      "active": [],
+      "active": [
+        "diff_sizing"
+      ],
       "failed_stages": [],
       "orchestration_status": "RUNNING_NOT_ACCEPTED",
       "orchestration_error": null,
-      "synthesis_cells_including_sram_io": null,
-      "synthesis_instance_area_um2": null,
+      "synthesis_cells_including_sram_io": 36674,
+      "synthesis_instance_area_um2": 686533.8528,
       "final_instances_including_physical_fillers": null,
       "layout": null,
       "cts_quality": null,
       "metrics": {},
-      "stage_quality": {},
+      "stage_quality": {
+        "synthesis": "pass",
+        "post_floorplan": "pass",
+        "preplace": "pass",
+        "placement": "pass"
+      },
       "quality_failures": [],
       "lec": null,
       "sta_coverage": null,
@@ -947,7 +959,68 @@
         "native": null,
         "restored_check": null
       },
-      "config_evidence": [],
+      "config_evidence": [
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/db_ecc.json",
+          "sha256": "846eadffddc2c8aa89e8c3250070629b082d466e31be2974780e507d7c4379a2"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/dreamplace_ecc.json",
+          "sha256": "1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/emir_ecc.json",
+          "sha256": "bc7008ea15267207cd95d376a0c7ec4b60b4313ae792bfe39c5d829c9ebd65bf"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/floorplan_ecc.json",
+          "sha256": "8a80358c992ef70aa0343dc16152b0855cfba49ba02eb7fa9d53c7c1a7bf1afd"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/floorplan_ecc_simple.json",
+          "sha256": "187429950cdd036fb04438ce88aa4f63711acd99962929eff46a366664c54854"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/macro_location.tcl",
+          "sha256": "10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/rcx_ecc.json",
+          "sha256": "d1106b11671da6128579a2b1fb064cd0aa794a62c602a87987f776e8e7b57011"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/routing_ecc.json",
+          "sha256": "8d9a42f5258f9675ca17f2ffae94a4c82a69f5dc7595524799ea39d91c99f4e4"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/config/sta_ecc.json",
+          "sha256": "68a80aa342a2fc2be38e49820a205a2100dbd5e6731121ee105c441893625192"
+        }
+      ],
       "evidence": [
         {
           "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/inputs.json",
@@ -958,8 +1031,32 @@
           "sha256": "7f3114b9d0011a2133bbd40bf481f9ee4ef264d1b25bc6545861fd6267230271"
         },
         {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/home/flow.json",
+          "sha256": "e2f0f8a2ac6690eec05f4edaaaf7c2fe3d2820141feeee2845163330b1519e7a"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
+          "sha256": "8c8b552fa2515b3340fb002da6017e932b288b792280bd0a444ad855c767db40"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/04_post_floorplan_ecc/analysis/qor_summary.json",
+          "sha256": "bc5f9f12c3d2d9a92d9cf1103edb965f7e7167b52a984aea57c34a0464e108a9"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/05_preplace_sizer/analysis/qor_summary.json",
+          "sha256": "497d56104c1ae7012de53ba505eff9c9afb06f898fd0e637e567a5f43442d1f1"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/06_placement_dreamplace/analysis/qor_summary.json",
+          "sha256": "fd3f719f61b7c12b881175d4990aa313f05caefedfc26ad863968c8342e3c659"
+        },
+        {
+          "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json",
+          "sha256": "7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211"
+        },
+        {
           "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded_flow/record.json",
-          "sha256": "3e6d4ec0ad171636ee931c2d5d4d6acd5900651bc370e244e6ceaee75649e68f"
+          "sha256": "33e836c2e4b52db28240183965480be2a6c51e2184a812eb301c41017b54bdeb"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"
@@ -1074,7 +1171,7 @@
         },
         {
           "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/config/db_ecc.json",
-          "sha256": "b541d6c485aeef21ebf96e57a348fbc884272deec516cfc979d957c0d4db5bbd"
+          "sha256": "7b7361d4f5aa1801c8017968780cee6c81abd7d4e820b11bc5cce97203a0ea91"
         },
         {
           "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/config/drc_ecc.json",
@@ -1140,7 +1237,7 @@
         },
         {
           "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/home/flow.json",
-          "sha256": "d50432982c30db2b225a9fe2a858a54f7e845cb35b92894407828a5bd399f4af"
+          "sha256": "004868328fa5369e668d09d0b85d22ea673123d8e19f3380573aaaa142d8c567"
         },
         {
           "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
@@ -1176,7 +1273,7 @@
         },
         {
           "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded_flow/record.json",
-          "sha256": "92416b2e7755c4b1390f1e1dd7d378a6ef77efdf757b725d76d42b3b9dce9777"
+          "sha256": "4daf85e5f4756aa6c422ed4df36de8038075ef348cb6b9dc7d8efb6da8d85302"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"
@@ -1292,7 +1389,7 @@
         },
         {
           "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/config/db_ecc.json",
-          "sha256": "7b0db3e3ef640f8f680e6b817fc692c089231183fb46a5a844b51c6a6e2643b8"
+          "sha256": "3b6f6a99b183b3589ecca3cd257fa0aa9f55868e05837ffa0270fb927dbcd6ab"
         },
         {
           "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/config/drc_ecc.json",
@@ -1358,7 +1455,7 @@
         },
         {
           "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/home/flow.json",
-          "sha256": "d749782a2ba98b11b1d9f9f871061edcf4d658ce16f0a45f11be76cc90d0e6c3"
+          "sha256": "d4dac4577a4f634571ff87d4076ce0bfa87cf4f3a876ba478e9a2fd5554e4b79"
         },
         {
           "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/01_synthesis_yosys/analysis/qor_summary.json",
@@ -1394,7 +1491,7 @@
         },
         {
           "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded_flow/record.json",
-          "sha256": "93ca7f4c93d5f585b03b931cd94bf66201931c99bd6f6a148c982e98b942f70d"
+          "sha256": "a6701f5ccc6296461b4a34367aa865e32f2a9dc1810bf81cf7fc6df68bb74f8b"
         }
       ],
       "tapeout_verdict": "NOT_ESTABLISHED_SEE_SIGNOFF_COVERAGE"

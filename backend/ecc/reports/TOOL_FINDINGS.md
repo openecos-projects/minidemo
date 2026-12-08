@@ -225,6 +225,9 @@ floorplan 检查中仍有左侧 `IO_POWER_vdd_left_1/VDD` 和
 24.12/24.05 µm，独立检查确认无重叠、Y/方向不变、平移为整数 M2 pitch。
 该候选重新运行完整流程；几何通道成立不提前等同电源连接通过。
 
+该 Timer 双侧通道候选已通过严格 IO PG 检查：38 个目标端口接通，0 个未连接；
+PAD 插入完成，整芯片后续实现继续运行。原先仅预留右通道的失败记录保留。
+
 ## F11：时序优化产物就绪不代表 hold 闭合
 
 完整 WDG `core-contract-100/clk-track-aligned` 的 Sizer 两轮分别插入
@@ -389,6 +392,24 @@ master，保留原生文件。它核对顶层引用和所有非 master 的直接
 [gds_delivery_validation.json](gds_delivery_validation.json)。七分支最终文件将接受同样检查。
 
 ## 局部布线修正实验
+
+内部 Timer `core-pg-blocked-noicg-100` 已完成 17 角布线后 STA：setup 最差
+0.735 ns、hold −0.488 ns，hold 17 项、transition 196 项、capacitance 40 项。
+全部报告的负 hold 路径均为 MISO 输入捕获。相同布线网表/SDC/SPEF 的独立诊断在
+FF/−40°C/Cbest、SS/125°C/Cbest 分别得到最差 hold 0.085633、0.401308 ns；
+MISO hold 分别为 0.243448、0.944043 ns，支持 F12 的生成输入时钟问题。
+SS 仍有 9 条 slew 和 3 条 cap 违例，FF 有 1 条 cap 违例，不能因为 hold 语义
+差异而忽略真实 DRV。原生 harden 因 STA 门限失败被阻止，未生成 GDS；缺少
+GDS 的检查尝试不计为图形验证通过。
+
+独立 DRV 候选由 ECC Sizer 的 `-preplace` 修复组件读取布线后 SPEF 产生。
+此模式采用理想时钟与零 fallback wire RC，因此仅作为候选生成，不作为布线后
+时序验收。产生 14 处 master 替换、无增删实例。278 条 no-SPEF-pin 提示逐一
+核对为单端、无布线的 LEF OUTPUT 悬空网；额外错误和缺少寄生的带负载网均由
+负向检查确认会被拒绝。候选仅重放这 14 处替换到原布线前 DEF/Verilog，保留
+独立综合网表，重新合法化和完整布线检查。初次合法化因未指定 routing layer
+出现 EST-0015，即使退出零仍被拒绝；显式设置原有层范围后复跑无该错误。
+证据见 [drv_size_experiment.json](drv_size_experiment.json)，结果尚未验收。
 
 保留低层 PG 金属阻挡后的内部 base、PLIC 案例在全局布线拥塞检查提前停止：
 最大边 overflow 分别为 10、9，门限要求小于 4；总 overflow 为 536、490。

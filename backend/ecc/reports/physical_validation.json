@@ -1889,7 +1889,7 @@
     "native_gds_limitation": "F13 retained abstract master metal; independent GDS delivery audits required"
   },
   "timer_both_edge_candidate": {
-    "scope": "Full Timer chip candidate; baseline stopped with two unconnected left IO PG ports; new full flow pending",
+    "scope": "Full Timer chip floorplan PG connectivity passed; bonded implementation running",
     "baseline_inputs": {
       "path": "build/ecc/projects/timer/chip-bonded-rail-100/inputs.json",
       "sha256": "ed48280989abadf180fce055a59e543d92feec8d1cf76241f50361e0ad6fab48"
@@ -1922,7 +1922,13 @@
       "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/inputs.json",
       "sha256": "bb69c092fb1dd964264c54910772f707025343feb86168eddb05a2216207ee5a"
     },
-    "acceptance": "NOT_ESTABLISHED"
+    "acceptance": "NOT_ESTABLISHED",
+    "io_connections": {
+      "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/full/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt",
+      "sha256": "fadf5ba284ee1e0bfb58a6f1389d0238b9a2c4436dc877a4c5ee719b00d4a5f6"
+    },
+    "connected_io_ports": 38,
+    "unresolved_io_ports": 0
   },
   "blocked_core_routing_limits": [
     {
@@ -1950,9 +1956,14 @@
         "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/experiments/route-top-t4m2/commands.json",
         "sha256": "7a94c8ccc3297def8b9cba1c111bbb96b8e57da0effeb6f30dfba53fc5e5a250"
       },
-      "candidate_routing_config": {
-        "path": "build/ecc/projects/base/core-pg-blocked-noicg-100/route-top-t4m2/config/routing_ecc.json",
-        "sha256": "b2644139a1c744c1f8216eeb515c460c79fccca9307969bf28fd402f72e6ca1b"
+      "resumed_routing_config": {
+        "path": "build/ecc/experiments/recovery-20261208/config-audit/base-resumed.json",
+        "sha256": "8052c1b37ac41ff850e8464b6a7fd2949b33e85174933676bf4f2e1baba03940"
+      },
+      "initial_config_observation": {
+        "observed_path": "build/ecc/projects/base/core-pg-blocked-noicg-100/route-top-t4m2/config/routing_ecc.json",
+        "observed_sha256": "b2644139a1c744c1f8216eeb515c460c79fccca9307969bf28fd402f72e6ca1b",
+        "note": "Historical observation before native resume; live generated file was rematerialized. No preserved byte copy, so this observation is not a currently verifiable frozen artifact. See resumed_routing_config."
       }
     },
     {
@@ -1980,9 +1991,14 @@
         "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/experiments/route-top-t4m2/commands.json",
         "sha256": "931eca2148064603e79a0e3b1cbca0aae60a5051fb45a5c8a5b02e19719b3966"
       },
-      "candidate_routing_config": {
-        "path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/route-top-t4m2/config/routing_ecc.json",
-        "sha256": "02b206a27f5e7177b89bb8a8fd074384209e6a1a5e03a85c095c2d6d5ed935b5"
+      "resumed_routing_config": {
+        "path": "build/ecc/experiments/recovery-20261208/config-audit/plic-resumed.json",
+        "sha256": "de099e72b3a413a4beb0586ea1a0559c2c23c17284500eb6422372ee0ff09a7d"
+      },
+      "initial_config_observation": {
+        "observed_path": "build/ecc/projects/plic/core-pg-blocked-noicg-100/route-top-t4m2/config/routing_ecc.json",
+        "observed_sha256": "02b206a27f5e7177b89bb8a8fd074384209e6a1a5e03a85c095c2d6d5ed935b5",
+        "note": "Historical observation before native resume; live generated file was rematerialized. No preserved byte copy, so this observation is not a currently verifiable frozen artifact. See resumed_routing_config."
       }
     }
   ],
@@ -2002,6 +2018,73 @@
     "cts_config": {
       "path": "build/ecc/projects/wdg/core-contract-100/cts-input-slew100ps/config/cts_ecc.json",
       "sha256": "355f5b8999522521112a73ba296fdb17ff43c0bbbc73baa685ae4b143e219260"
+    }
+  },
+  "timer_blocked_completed_sta": {
+    "scope": "Full internal Timer SoC; original-view DRC clean, native STA fails, harden correctly blocked",
+    "sta": {
+      "path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/full/19_sta_ecc/feature/sta.step.json",
+      "sha256": "a451eb4053bf39ddacfc7368cada150900c91b34e78e314d5b26cb9f7e3d7580"
+    },
+    "quality_gates": {
+      "path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/full/19_sta_ecc/analysis/qor_summary.json",
+      "sha256": "4c11219117c4f2d7ce22484643f8b3971b0d45311162c1ef3c9f153f1776c615"
+    },
+    "setup_wns_ns": 0.735,
+    "hold_wns_ns": -0.488,
+    "hold_violations": 17,
+    "transition_violations": 196,
+    "capacitance_violations": 40,
+    "hold_path_inventory": {
+      "path": "build/ecc/diagnostics/timer-blocked-hold-paths/result.json",
+      "sha256": "e1ca93212527da236ede7443d0b2c35ba699cdd82575fdbefc76f0ede3620b37"
+    },
+    "crosschecks": [
+      {
+        "record": {
+          "path": "build/ecc/diagnostics/timer-blocked-routed-sta-min/record.json",
+          "sha256": "d41e98a9742822c88a962be0baffe5eba5f94ff0d5f2397a2d8623b6bf76ba3d"
+        },
+        "worst_hold_setup_ns": [
+          "0.085632920",
+          "3.984780550"
+        ],
+        "errors": 0,
+        "warnings": 49,
+        "spef_warnings": 0,
+        "drv_rows": {
+          "max capacitance": 1
+        },
+        "miso_hold_setup_ns": [
+          "0.243447930",
+          "11.203420639"
+        ]
+      },
+      {
+        "record": {
+          "path": "build/ecc/diagnostics/timer-blocked-routed-sta-max/record.json",
+          "sha256": "fecb3eb56e15908ae58fe8bd9c4b5d72b6ddb34f78c6a0a3f13cb22d2eeea87a"
+        },
+        "worst_hold_setup_ns": [
+          "0.401308209",
+          "2.047610044"
+        ],
+        "errors": 0,
+        "warnings": 49,
+        "spef_warnings": 0,
+        "drv_rows": {
+          "max slew": 9,
+          "max capacitance": 3
+        },
+        "miso_hold_setup_ns": [
+          "0.944043100",
+          "10.411064148"
+        ]
+      }
+    ],
+    "harden_not_run_evidence": {
+      "path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/attempts/1/run.log",
+      "sha256": "daae9ae8d535cc73815145b8e76067284d4151784d856f0f2353f93256c8c23f"
     }
   }
 }

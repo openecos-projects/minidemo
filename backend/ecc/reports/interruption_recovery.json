@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-08T02:31:55.036378+00:00",
+  "scope": "Campaign processes absent on recovery; stale Ongoing states do not indicate live work. Native resume used with original logs preserved.",
+  "cases": [
+    {
+      "branch": "base",
+      "snapshot_record": {
+        "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743824258Z/record.json",
+        "sha256": "c69b291cd28d0dee597b7fd06b8e552cd62e362632ff4a668154b5f9b878a665"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/base/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743824258Z/workspace/home/flow.json",
+        "sha256": "8634ad6544a5dc4c0d5a2b4af95392cc8e2f48e024d01b072da0c45fbf9472ea"
+      },
+      "restarted_stage": [
+        "timing_optimization"
+      ],
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    },
+    {
+      "branch": "i2c",
+      "snapshot_record": {
+        "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743835376Z/record.json",
+        "sha256": "2d67e5f70b77fea33b29ee5bc0c95683e219e9668c52fecf5e940c7f96b83c6f"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743835376Z/workspace/home/flow.json",
+        "sha256": "d4d6a48e3640a9426c8d06243563ba61cda79c99f01b9f25300a27dc397bf585"
+      },
+      "restarted_stage": [
+        "timing_optimization"
+      ],
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    },
+    {
+      "branch": "plic",
+      "snapshot_record": {
+        "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743835493Z/record.json",
+        "sha256": "57991ae4019c247890af55aa681883b4e622f9f4ab1a9a8be72d91cdce51f5f1"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743835493Z/workspace/home/flow.json",
+        "sha256": "459e7ff46f34267a558f73c77ed56c79b58554accf1cf229ba4bd0bdf5be6571"
+      },
+      "restarted_stage": [
+        "timing_optimization"
+      ],
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    },
+    {
+      "branch": "gpio",
+      "snapshot_record": {
+        "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743824259Z/record.json",
+        "sha256": "abdf2f5b8caa50a15c6708a206101e68aa2fa742d8e6aeb9c1434676b134e7d3"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743824259Z/workspace/home/flow.json",
+        "sha256": "19e95c1bc69fb78918a9c6bf768dca140a63a42812874e49833ebaf857f64a2e"
+      },
+      "restarted_stage": [
+        "timing_optimization"
+      ],
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    },
+    {
+      "branch": "timer",
+      "snapshot_record": {
+        "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded_flow/interruptions/20261208T021743835357Z/record.json",
+        "sha256": "b6d3f68e3b524b535be032589d2b6c34cca2223bbf0ff62535a3af54c971dea3"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded_flow/interruptions/20261208T021743835357Z/workspace/home/flow.json",
+        "sha256": "2abccb15281ec4cefdaedc0dcbc88783fb3422a7a257459bc0a3f373d851cf5e"
+      },
+      "restarted_stage": [
+        "placement"
+      ],
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    },
+    {
+      "branch": "pwm",
+      "snapshot_record": {
+        "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743835353Z/record.json",
+        "sha256": "92416b2e7755c4b1390f1e1dd7d378a6ef77efdf757b725d76d42b3b9dce9777"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021743835353Z/workspace/home/flow.json",
+        "sha256": "d50432982c30db2b225a9fe2a858a54f7e845cb35b92894407828a5bd399f4af"
+      },
+      "restarted_stage": [
+        "timing_optimization"
+      ],
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    },
+    {
+      "branch": "wdg",
+      "snapshot_record": {
+        "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021700427553Z/record.json",
+        "sha256": "93ca7f4c93d5f585b03b931cd94bf66201931c99bd6f6a148c982e98b942f70d"
+      },
+      "snapshot_flow": {
+        "path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded_flow/interruptions/20261208T021700427553Z/workspace/home/flow.json",
+        "sha256": "d749782a2ba98b11b1d9f9f871061edcf4d658ce16f0a45f11be76cc90d0e6c3"
+      },
+      "restarted_stage": [
+        "timing_optimization"
+      ],
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "resume_script_sha256": "9e78bd48a80f1e40a5ecdfe412a92fbd5ede437e1114b714887884dd91ae50db"
+    }
+  ],
+  "duplicate_live_guard": {
+    "path": "build/ecc/diagnostics/recovery-guards/result.json",
+    "sha256": "c87c4bb9b611bbd3f64bc09a0cf9f26c02ec08422078683ded3c0cce2ac5593a"
+  },
+  "launches": {
+    "path": "build/ecc/experiments/recovery-20261208/launch.json",
+    "sha256": "8b32563494852630e418d9183c73ab6c53a198976e62633558fe5607753a3770"
+  },
+  "additional_launches": {
+    "path": "build/ecc/experiments/recovery-20261208/additional_jobs.json",
+    "sha256": "a795a97f4a4d4ab2e9a6fd4d78950623b8d02bc9152ba2bab267b9b673405cae"
+  },
+  "signoff_claim": "NONE"
+}

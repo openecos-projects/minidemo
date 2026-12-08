@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-07T12:18:01.727328+00:00",
+  "captured_utc": "2026-12-08T02:33:32.222138+00:00",
   "toolchain_lock_sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
   "collector_sha256": "fb776804780919049a87d2f15eb339413e7ace6bcd736f0002ad8c62bfc815dc",
   "cases": [
@@ -17,7 +17,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "8634ad6544a5dc4c0d5a2b4af95392cc8e2f48e024d01b072da0c45fbf9472ea",
+      "flow_sha256": "c1dfc8ac4997df1ce6034d3e91946ef862c6cbaa7283b9d2a8f5d8969e9d9d26",
       "steps": [
         {
           "name": "synthesis",
@@ -1899,12 +1899,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "sta",
-        "power_analysis"
+        "sta"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "b665a53bff0fa8b6f67c7d1c5abefd46f2ec51fa352ae6b14b3742c38e500d8b",
+      "flow_sha256": "22ac3f03fac54ccedc1ed87f563ce6f572242835fa5418a1aa6765dd6bf33c15",
       "steps": [
         {
           "name": "synthesis",
@@ -2298,9 +2297,23 @@
         {
           "name": "power_analysis",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:2:32",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "20_power_analysis_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:29:06.565952Z"
+          }
         },
         {
           "name": "emir",
@@ -3297,11 +3310,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "post_floorplan"
+        "diff_opt"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "9be0b6acbb6818cbabadb371c6c3eb407bc695a6fb7bc8f3a2f9ebaefaae6fd1",
+      "flow_sha256": "1f23fe0c9c99947c7636ea9aa959d5b20f575c7d8be8b712bb64b30df3766c7f",
       "steps": [
         {
           "name": "synthesis",
@@ -3369,8 +3382,8 @@
         {
           "name": "post_floorplan",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:0:29",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -3384,14 +3397,14 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:04:13.746868Z"
+            "updated_at": "2026-12-07T12:18:07.171351Z"
           }
         },
         {
           "name": "preplace",
           "tool": "sizer",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:0:26",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -3405,14 +3418,14 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:04:44.035240Z"
+            "updated_at": "2026-12-07T12:18:33.517736Z"
           }
         },
         {
           "name": "placement",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:5:28",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -3426,13 +3439,13 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:10:20.536883Z"
+            "updated_at": "2026-12-07T12:24:03.492247Z"
           }
         },
         {
           "name": "diff_opt",
           "tool": "dreamplace",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": {
             "status": "passed",
@@ -3640,11 +3653,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "legalization"
+        "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "101c684cd03c950705c7eb9b68f0841cf69c6915edf932b14ee174d1b4b82696",
+      "flow_sha256": "62aad7072589f57a0b78438cf5925f6c2fae4576e1b013b90576a481239f220c",
       "steps": [
         {
           "name": "synthesis",
@@ -3838,14 +3851,28 @@
         {
           "name": "legalization",
           "tool": "dreamplace",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:1:9",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "10_legalization_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:18:11.528843Z"
+          }
         },
         {
           "name": "timing_optimization",
           "tool": "sizer",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -6063,7 +6090,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "d4d6a48e3640a9426c8d06243563ba61cda79c99f01b9f25300a27dc397bf585",
+      "flow_sha256": "d93bfa857694c4079bc48c3b425de1f16b25d955eb83214fe8b099589641f367",
       "steps": [
         {
           "name": "synthesis",
@@ -8359,7 +8386,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "459e7ff46f34267a558f73c77ed56c79b58554accf1cf229ba4bd0bdf5be6571",
+      "flow_sha256": "c4e2b4492e1cff843f12cff05eefb72a81aa2f9a32f3c8acef221795acf204c0",
       "steps": [
         {
           "name": "synthesis",
@@ -9207,7 +9234,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "ab25b37a45082ee67796ab97f778e634006abb9ed1db951bc67a4df1e5738eb4",
+      "flow_sha256": "3aae384aa0687d254015e04e1e963682f8381ed895eed245d3fca6dc0f42b1a8",
       "steps": [
         {
           "name": "synthesis",
@@ -10639,11 +10666,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "post_floorplan"
+        "diff_sizing"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "6643da7cb84dee8c655329bba7e6bf34733701c0504e046bd0756c61a3bef3b7",
+      "flow_sha256": "8d0c18f62a988151918327ddc400598f91dc3fd964643d2159585a1459952863",
       "steps": [
         {
           "name": "synthesis",
@@ -10711,8 +10738,8 @@
         {
           "name": "post_floorplan",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:0:28",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -10726,14 +10753,14 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:04:49.843369Z"
+            "updated_at": "2026-12-07T12:18:08.176940Z"
           }
         },
         {
           "name": "preplace",
           "tool": "sizer",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:0:29",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -10747,14 +10774,14 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:05:19.142803Z"
+            "updated_at": "2026-12-07T12:18:37.693472Z"
           }
         },
         {
           "name": "placement",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:5:59",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -10768,14 +10795,14 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:11:24.824581Z"
+            "updated_at": "2026-12-07T12:24:38.948001Z"
           }
         },
         {
           "name": "diff_opt",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:6:42",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -10789,13 +10816,13 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:17:20.723532Z"
+            "updated_at": "2026-12-08T02:33:20.007699Z"
           }
         },
         {
           "name": "diff_sizing",
           "tool": "dreamplace",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": {
             "status": "passed",
@@ -10986,7 +11013,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "d50432982c30db2b225a9fe2a858a54f7e845cb35b92894407828a5bd399f4af",
+      "flow_sha256": "004868328fa5369e668d09d0b85d22ea673123d8e19f3380573aaaa142d8c567",
       "steps": [
         {
           "name": "synthesis",
@@ -12853,7 +12880,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "005b221929bf7a295f60fe035b5c8b7831b389092db4f7df92a367284700cf83",
+      "flow_sha256": "bba643b8106f0c89061883cfaddf70857ae6c165a717feea5be28560665d09b3",
       "steps": [
         {
           "name": "synthesis",
@@ -13790,46 +13817,370 @@
     },
     {
       "project": "build/ecc/projects/timer/chip-bonded-both-edge24-100",
-      "workspace": "full",
+      "workspace": "bonded",
       "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
       "input_manifest_sha256": "bb69c092fb1dd964264c54910772f707025343feb86168eddb05a2216207ee5a",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "synthesis"
+        "diff_sizing"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "cb557cb7a591587247ec7780d88886b330a0cf8154f966049f2024624fa7f219",
+      "flow_sha256": "e2f0f8a2ac6690eec05f4edaaaf7c2fe3d2820141feeee2845163330b1519e7a",
       "steps": [
         {
           "name": "synthesis",
           "tool": "yosys",
+          "state": "Success",
+          "runtime": "0:8:35",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "01_synthesis_yosys/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:10.168396Z"
+          }
+        },
+        {
+          "name": "pre_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:17",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:27.468771Z"
+          }
+        },
+        {
+          "name": "macro_placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:0:21",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:48.794423Z"
+          }
+        },
+        {
+          "name": "post_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:33",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:22:22.212817Z"
+          }
+        },
+        {
+          "name": "preplace",
+          "tool": "sizer",
+          "state": "Success",
+          "runtime": "0:0:28",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "05_preplace_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:23:24.898176Z"
+          }
+        },
+        {
+          "name": "placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:5:56",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "06_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:23:50.317942Z"
+          }
+        },
+        {
+          "name": "diff_opt",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:6:57",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "07_diff_opt_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:30:48.471153Z"
+          }
+        },
+        {
+          "name": "diff_sizing",
+          "tool": "dreamplace",
           "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
         {
-          "name": "pre_floorplan",
+          "name": "cts",
           "tool": "ecc",
           "state": "Unstart",
           "runtime": "",
           "checklist_status": null
         },
         {
-          "name": "macro_placement",
+          "name": "legalization",
           "tool": "dreamplace",
           "state": "Unstart",
           "runtime": "",
           "checklist_status": null
         },
         {
-          "name": "post_floorplan",
+          "name": "timing_optimization",
+          "tool": "sizer",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "routing",
           "tool": "ecc",
           "state": "Unstart",
           "runtime": "",
           "checklist_status": null
+        },
+        {
+          "name": "filler",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "lvs",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "drc",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "antenna_check",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "post_route_lec",
+          "tool": "kepler_formal",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "rcx",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "sta",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "power_analysis",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "emir",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        },
+        {
+          "name": "harden",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": null
+        }
+      ],
+      "signoff_verdict": "NOT_ESTABLISHED_REQUIRES_COVERAGE_AND_ARTIFACT_REVIEW"
+    },
+    {
+      "project": "build/ecc/projects/timer/chip-bonded-both-edge24-100",
+      "workspace": "full",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "input_manifest_sha256": "bb69c092fb1dd964264c54910772f707025343feb86168eddb05a2216207ee5a",
+      "boundary": "chip_signal_io_with_padframe_exploration",
+      "macro_count_expected": 32,
+      "execution": "FLOORPLAN_CHECKPOINT_COMPLETE",
+      "active": [],
+      "failed": [],
+      "diagnostics": [],
+      "flow_sha256": "0e7908b76c2cae5fa57b5403a0df2ac7d6b8a0adabbf13f7da8a8bcadde0393b",
+      "steps": [
+        {
+          "name": "synthesis",
+          "tool": "yosys",
+          "state": "Success",
+          "runtime": "0:8:35",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "01_synthesis_yosys/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:10.168396Z"
+          }
+        },
+        {
+          "name": "pre_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:17",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:27.468771Z"
+          }
+        },
+        {
+          "name": "macro_placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:0:21",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:48.794423Z"
+          }
+        },
+        {
+          "name": "post_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:33",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:22:22.212817Z"
+          }
         },
         {
           "name": "preplace",
@@ -15648,18 +15999,499 @@
     },
     {
       "project": "build/ecc/projects/timer/core-pg-blocked-noicg-100",
-      "workspace": "full",
+      "workspace": "drv-size14",
       "source_sha": "cff835290dcb6309200f08b3f2a706967007d866",
       "input_manifest_sha256": "60c4ca324d64c5c59eae0642871308dbf21020999d87db4acf4f0c8e37d7e9c8",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "sta"
+        "routing"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "16037e97f6e26c558121614ee2075a86af498745a8f28441817845c05ecd3027",
+      "flow_sha256": "767f818c8b29e4c45bf75302bc9233b09420b0e5b70b84b61b98a6c34c6c259e",
+      "steps": [
+        {
+          "name": "synthesis",
+          "tool": "yosys",
+          "state": "Success",
+          "runtime": "0:2:11",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "01_synthesis_yosys/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:56:01.575832Z"
+          }
+        },
+        {
+          "name": "pre_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:13",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:56:14.837824Z"
+          }
+        },
+        {
+          "name": "macro_placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:0:17",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:56:32.512208Z"
+          }
+        },
+        {
+          "name": "post_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:33",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:57:05.797077Z"
+          }
+        },
+        {
+          "name": "preplace",
+          "tool": "sizer",
+          "state": "Success",
+          "runtime": "0:0:33",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "05_preplace_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:57:39.412811Z"
+          }
+        },
+        {
+          "name": "placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:5:24",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "06_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:03:04.844615Z"
+          }
+        },
+        {
+          "name": "diff_opt",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:5:54",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "07_diff_opt_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:08:59.856714Z"
+          }
+        },
+        {
+          "name": "diff_sizing",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:4:3",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "08_diff_sizing_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:13:03.807059Z"
+          }
+        },
+        {
+          "name": "cts",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:5:46",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "09_cts_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:18:50.857829Z"
+          }
+        },
+        {
+          "name": "legalization",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:0:59",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "10_legalization_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:19:50.233613Z"
+          }
+        },
+        {
+          "name": "timing_optimization",
+          "tool": "sizer",
+          "state": "Success",
+          "runtime": "0:11:48",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "11_timing_optimization_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:31:38.788947Z"
+          }
+        },
+        {
+          "name": "routing",
+          "tool": "ecc",
+          "state": "Ongoing",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "12_routing_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:40:27.251403Z"
+          }
+        },
+        {
+          "name": "filler",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "13_filler_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:43:06.731597Z"
+          }
+        },
+        {
+          "name": "lvs",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "14_lvs_ecc/checklist.json",
+            "summary": {
+              "passed": 6,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:45:18.727280Z"
+          }
+        },
+        {
+          "name": "drc",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "15_drc_ecc/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:45:10.700288Z"
+          }
+        },
+        {
+          "name": "antenna_check",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "attention",
+            "blocked": false,
+            "failed_items": [],
+            "source": "16_antenna_check_ecc/checklist.json",
+            "summary": {
+              "passed": 3,
+              "blocked": 0,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:45:04.761755Z"
+          }
+        },
+        {
+          "name": "post_route_lec",
+          "tool": "kepler_formal",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "17_post_route_lec_kepler_formal/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:46:26.921865Z"
+          }
+        },
+        {
+          "name": "rcx",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "18_rcx_ecc/checklist.json",
+            "summary": {
+              "passed": 3,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:48:49.065320Z"
+          }
+        },
+        {
+          "name": "sta",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "quality.sta.hold_closed"
+            ],
+            "source": "19_sta_ecc/checklist.json",
+            "summary": {
+              "passed": 4,
+              "blocked": 1,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:19:34.766651Z"
+          }
+        },
+        {
+          "name": "power_analysis",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "20_power_analysis_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:52:16.779061Z"
+          }
+        },
+        {
+          "name": "emir",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "attention",
+            "blocked": false,
+            "failed_items": [],
+            "source": "21_emir_ecc/checklist.json",
+            "summary": {
+              "passed": 0,
+              "blocked": 0,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:00.392499Z"
+          }
+        },
+        {
+          "name": "harden",
+          "tool": "ecc",
+          "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "prerequisite:sta"
+            ],
+            "source": "home/flow.json"
+          }
+        }
+      ],
+      "signoff_verdict": "NOT_ESTABLISHED_REQUIRES_COVERAGE_AND_ARTIFACT_REVIEW"
+    },
+    {
+      "project": "build/ecc/projects/timer/core-pg-blocked-noicg-100",
+      "workspace": "full",
+      "source_sha": "cff835290dcb6309200f08b3f2a706967007d866",
+      "input_manifest_sha256": "60c4ca324d64c5c59eae0642871308dbf21020999d87db4acf4f0c8e37d7e9c8",
+      "boundary": "internal_soc_not_full_chip",
+      "macro_count_expected": 32,
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed": [
+        "emir"
+      ],
+      "diagnostics": [
+        {
+          "log": "build/ecc/projects/timer/core-pg-blocked-noicg-100/full/21_emir_ecc/log/emir.log",
+          "sha256": "a7bc479a9bcc6e29e32a4ef3ebee6b2c6a33bd21d4fb48e4c89371adb5025bd2",
+          "diagnostics": []
+        }
+      ],
+      "flow_sha256": "05a4445867a92a1cc9f68010b0180d28acf4309137c5313389d23e4b6686d79b",
       "steps": [
         {
           "name": "synthesis",
@@ -16042,9 +16874,25 @@
         {
           "name": "sta",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:30:44",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "quality.sta.hold_closed"
+            ],
+            "source": "19_sta_ecc/checklist.json",
+            "summary": {
+              "passed": 4,
+              "blocked": 1,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:19:34.766651Z"
+          }
         },
         {
           "name": "power_analysis",
@@ -16070,16 +16918,37 @@
         {
           "name": "emir",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Incomplete",
+          "runtime": "0:1:25",
+          "checklist_status": {
+            "status": "attention",
+            "blocked": false,
+            "failed_items": [],
+            "source": "21_emir_ecc/checklist.json",
+            "summary": {
+              "passed": 0,
+              "blocked": 0,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:00.392499Z"
+          }
         },
         {
           "name": "harden",
           "tool": "ecc",
           "state": "Unstart",
           "runtime": "",
-          "checklist_status": null
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "prerequisite:sta"
+            ],
+            "source": "home/flow.json"
+          }
         }
       ],
       "signoff_verdict": "NOT_ESTABLISHED_REQUIRES_COVERAGE_AND_ARTIFACT_REVIEW"
@@ -16097,7 +16966,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "d749782a2ba98b11b1d9f9f871061edcf4d658ce16f0a45f11be76cc90d0e6c3",
+      "flow_sha256": "d4dac4577a4f634571ff87d4076ce0bfa87cf4f3a876ba478e9a2fd5554e4b79",
       "steps": [
         {
           "name": "synthesis",
@@ -17254,7 +18123,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "4fbbff08adab67469a157db5b72c7173cd0a87cc3e32d92c75c379359b800bfd",
+      "flow_sha256": "68d02500b40d2908dfbe099f931e93fa9ce1c749a71712e5996ed5979c87e663",
       "steps": [
         {
           "name": "synthesis",
@@ -18029,13 +18898,19 @@
       "input_manifest_sha256": "74c10a920f4c6173c31773ed8164afef09a7fd3d6f4ec375589fab18560a23b6",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
-      "active": [
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed": [
         "routing"
       ],
-      "failed": [],
-      "diagnostics": [],
-      "flow_sha256": "c2e62ec928f908f944d3fb76d57396ce3472e3fe1ec02a3a349ac380a0d9fb76",
+      "diagnostics": [
+        {
+          "log": "build/ecc/projects/wdg/chip-pdn-noicg-100/full/12_routing_ecc/log/routing.log",
+          "sha256": "fc628a69696a4a446f36b01c731a72910427f87639f897afeab963e431d12733",
+          "diagnostics": []
+        }
+      ],
+      "flow_sha256": "6154f95063a9bc0fbcf9d197b70c5f067a5bd3c74882f4b1d239825e60649926",
       "steps": [
         {
           "name": "synthesis",
@@ -18271,9 +19146,26 @@
         {
           "name": "routing",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Incomplete",
+          "runtime": "0:47:39",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "artifact.routing.def",
+              "artifact.routing.verilog"
+            ],
+            "source": "12_routing_ecc/checklist.json",
+            "summary": {
+              "passed": 0,
+              "blocked": 2,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:23:16.532350Z"
+          }
         },
         {
           "name": "filler",
@@ -18361,7 +19253,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "2a06742fad9d686d10b754e020f0bb048d137deef304e803d14e52453d9a8a4a",
+      "flow_sha256": "6ad7bdadafbb9156c1908673fb2c198c2b4d6ecae9bf7ea4beea6152b895e4d5",
       "steps": [
         {
           "name": "synthesis",
@@ -18992,11 +19884,11 @@
       "macro_count_expected": 32,
       "execution": "RUNNING",
       "active": [
-        "timing_optimization"
+        "routing"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "c731af9bf06bafb4f6a6bae944325958b69a26f38ff951df61e0d75ee1a11f4f",
+      "flow_sha256": "1b89e358c2ca47ba78f4fea3281563517e23d5a6b0531413e25e2ee46d14291e",
       "steps": [
         {
           "name": "synthesis",
@@ -19211,14 +20103,28 @@
         {
           "name": "timing_optimization",
           "tool": "sizer",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:17:27",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "11_timing_optimization_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:24:07.394260Z"
+          }
         },
         {
           "name": "routing",
           "tool": "ecc",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -22889,7 +23795,7 @@
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "b4ee54f592e90e2e9bf0d93ad5b6ff3759306d37ef3ad43887fcdd6a5086bb42",
+      "flow_sha256": "fc55231a9ccb6e0ce290cb125d374b9493ee8b4f5467020878d9a90bb306b624",
       "steps": [
         {
           "name": "synthesis",

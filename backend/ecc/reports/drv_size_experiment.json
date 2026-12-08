@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "scope": "ECC native Sizer proposed cell swaps replayed in an isolated pre-route workspace; no RTL change or acceptance yet",
+  "toolchain": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "source_inputs": {
+    "path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/inputs.json",
+    "sha256": "60c4ca324d64c5c59eae0642871308dbf21020999d87db4acf4f0c8e37d7e9c8"
+  },
+  "original_probe": {
+    "path": "build/ecc/diagnostics/timer-routed-native-drv-repair/record.json",
+    "sha256": "bafe2f7961d9512f61804a864a21de63a905d1fb1e13866f8ef607a97c4409aa"
+  },
+  "probe_interpretation": "Native exit zero with 278 no-SPEF-pin diagnostics; initially rejected. Independent review proves all refer to LEF OUTPUT pins on single-terminal unrouted nets. Unknown errors or loaded nets remain hard failures.",
+  "review": {
+    "path": "build/ecc/diagnostics/timer-drv-size-proposal-direction-check/record.json",
+    "sha256": "d4b97520d30bf88089876d57cafa8f5e1b72eb101004ad92a6841bdea0651dcc"
+  },
+  "changes": [
+    {
+      "instance": "cpu.muldiv_unit.divider.q_correct.gp_10__BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y",
+      "before": "NOR2X1_9TSVT",
+      "after": "NOR2X3_9TSVT"
+    },
+    {
+      "instance": "cpu.muldiv_unit.divider.q_correct.gp_25__BUFX6_9TLVT_Y_A_CLKINVX1_9TSVT_Y_A_NAND4X0P5_9TSVT_Y",
+      "before": "NAND4X3_9TLVT",
+      "after": "NAND4X6_9TLVT"
+    },
+    {
+      "instance": "cpu.muldiv_unit.divider.q_negative_29__reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y",
+      "before": "NOR2X1_9TSVT",
+      "after": "NOR2X2_9TLVT"
+    },
+    {
+      "instance": "cpu.muldiv_unit.divider.unsigned_quotient_13__reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y",
+      "before": "NOR2X1_9TSVT",
+      "after": "NOR2X2_9THVT"
+    },
+    {
+      "instance": "cpu.muldiv_unit.multiplier.level2_32__BUFX6_9TLVT_Y_A_AOI211X1_9TLVT_Y",
+      "before": "AOI211X1_9TLVT",
+      "after": "AOI211X2_9THVT"
+    },
+    {
+      "instance": "cpu.x_r1_30__reg_p_D_BUFX8_9TLVT_Y_A_AOI21BBX1_9TLVT_Y_B0_AOI221X1_9TLVT_Y_B0_AOI221X1_9TLVT_Y_A1_AOI221X0P5_9TSVT_Y",
+      "before": "AOI221X0P5_9TSVT",
+      "after": "AOI221X0P5_9TLVT"
+    },
+    {
+      "instance": "cpu.x_r2_0__reg_p_D_BUFX6_9TLVT_Y_A_OAI21X1_9TLVT_Y_A1_AOI22X1_9TLVT_Y_B1_AOI21X0P5_9TLVT_Y",
+      "before": "AOI21X1_9THVT",
+      "after": "AOI21X1_9TSVT"
+    },
+    {
+      "instance": "cpu.x_r2_5__reg_p_D_CLKBUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_B0_AOI221X1_9TLVT_Y_B1_AOI21X0P5_9TLVT_Y",
+      "before": "AOI21X0P5_9TLVT",
+      "after": "AOI21X1_9TSVT"
+    },
+    {
+      "instance": "cpu.x_result_21__BUFX10_9TLVT_Y_A_OAI221X2_9TLVT_Y_B0_MXI2X2_9TLVT_Y_A_AO221X1_9TLVT_Y_C0_AO31X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_B0_OAI32X0P5_9TSVT_Y",
+      "before": "OAI32X0P5_9TSVT",
+      "after": "OAI32X1_9TSVT"
+    },
+    {
+      "instance": "cpu.x_tval_19__BUFX10_9TLVT_Y_A_AO31X1_9TLVT_Y_A2_AO221X1_9TLVT_Y_A1_NOR2X0P5_9TSVT_B_Y_OAI22X0P5_9TSVT_B1_B0_AOI211X0P5_9TSVT_Y",
+      "before": "AOI211X0P5_9TSVT",
+      "after": "AOI211X0P5_9TLVT"
+    },
+    {
+      "instance": "cpu.x_write_reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y_B_NOR2BX0P5_9TSVT_Y",
+      "before": "NOR2BX1_9THVT",
+      "after": "NOR2BX1_9TSVT"
+    },
+    {
+      "instance": "targets[1].ram.memory.web_0__BUFX6_9TLVT_Y_A_CLKNAND2X1_9TSVT_Y",
+      "before": "CLKNAND2X0P5_9TLVT",
+      "after": "NAND2X1_9TLVT"
+    },
+    {
+      "instance": "targets[1].ram.memory.web_10__BUFX6_9TLVT_Y_A_CLKNAND2X1_9TSVT_Y",
+      "before": "CLKNAND2X0P5_9TSVT",
+      "after": "NAND2X0P5_9TSVT"
+    },
+    {
+      "instance": "targets[2].apb.peripherals.uart.registers.receiver.fifo_rx.rfifo.ram[4]_0__MX4X0P5_9TSVT_A_Y_AOI211X0P5_9TSVT_A1_Y_OAI31X0P5_9TSVT_A1_Y_CLKNAND2X0P5_9TSVT_B_Y_OAI211X0P5_9TSVT_C0_Y_CLKNAND2X0P5_9TSVT_B",
+      "before": "CLKNAND2X0P5_9TSVT",
+      "after": "NAND2X1_9TLVT"
+    }
+  ],
+  "negative_controls": {
+    "path": "build/ecc/diagnostics/drv-proposal-negative-controls/result-direction-check.json",
+    "sha256": "4687398c2600ec0106c47118a54e61f357caf1dcc44ab0b1d6f0175a8c5c0a34"
+  },
+  "first_legalization": {
+    "path": "build/ecc/diagnostics/timer-drv-size-legalization/record.json",
+    "sha256": "b7fb4a81d23117baf25c2009d457e01ca2473988cf512a062dbbd8a1ea4e1793"
+  },
+  "first_legalization_accepted": false,
+  "first_legalization_reason": "Missing explicit routing layer caused two EST-0015 errors despite exit zero; candidate rejected",
+  "legalization": {
+    "path": "build/ecc/diagnostics/timer-drv-size-legalization-rc/record.json",
+    "sha256": "4b1a9bc489a62bab966c79e798dfc14b9952f669753bee5964f2006540335847"
+  },
+  "adapter_snapshot": {
+    "scope": "External replay of 14 native-Sizer proposed master swaps at pre-route checkpoint; complete routing and all downstream gates required",
+    "driver_sha256": "df268e53f0bd4bf029677a25218cccdf0106b84eddc70a7841989fffdafb91c7",
+    "proposal_record": {
+      "path": "${REPO_ROOT}/build/ecc/diagnostics/timer-drv-size-proposal/record.json",
+      "sha256": "0235d251958cb9bf31b2d60cffaa04fdf2b3e54ee38855989ffd4c2c3ebbfcfa"
+    },
+    "legalization_record": {
+      "path": "${REPO_ROOT}/build/ecc/diagnostics/timer-drv-size-legalization-rc/record.json",
+      "sha256": "4b1a9bc489a62bab966c79e798dfc14b9952f669753bee5964f2006540335847"
+    },
+    "validated_instances": 58765,
+    "fixed_placements_unchanged": 16768,
+    "connectivity_unchanged": true,
+    "original_inputs": {
+      "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/full/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.def.gz": "437a7263682a0bd0a0ad356d741b48448c6b2b2a0f0e32b9dc6c2a0f01c1d6b0",
+      "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/full/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.v.gz": "65b9cdf57aa67f25522eaebad79755bff3fd8851e22cf1ecacdd6d65efc3be02"
+    },
+    "golden_synthesis_unchanged": "4d47bb3be3f2ad0dcad039e204be433d98fa42bfab570a6aa389e447b302ecc0",
+    "candidate_inputs": {
+      "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-size14/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.def.gz": "6deb06555d51a6e2154e9b528fc64b904e001f2ef2771222fa83e7825cd85790",
+      "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-size14/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.v.gz": "b788119ba3e3eadf09cd5b9b4cb0f5b1f670cfbadb5e451dc32e7bde74e91d7c"
+    },
+    "status": "APPLIED_NOT_ACCEPTED",
+    "run_argv": [
+      "python3",
+      "-u",
+      "${REPO_ROOT}/backend/ecc/run_case.py",
+      "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100",
+      "--workspace",
+      "drv-size14",
+      "--resume",
+      "--cpus",
+      "80-95"
+    ]
+  },
+  "workspace": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-size14",
+  "acceptance": "NOT_ESTABLISHED_ROUTING_AND_ALL_CHECKS_PENDING"
+}
