@@ -668,7 +668,7 @@ timing JSON writer，没有调用该 electrical writer。
 未通过状态，不继续用盲目增强驱动替代定位。证据见
 [native_electrical_reporting.json](native_electrical_reporting.json)。
 
-## F20：详细布线的修复预算没有公开参数入口
+## F20：20261207 版详细布线的修复预算没有公开参数入口
 
 完整约束 I²C 去除 G 单元的候选在 16 轮普通详细布线后，原生日志明确记录：
 内部过程计数 645 大于 100，跳过最终修复。最终 router reporter 与独立原生 DRC
@@ -696,9 +696,19 @@ pass。因此此前的微型 IO 环“原生门限通过”仍是实际观察，
 时序签核，也不能用它证明只有较大设计才会遇到该问题。
 
 固定公开源码 WireDelayCalculator 在这类计算失败时返回零线延迟和源 slew，
-并给弧设置失败标记；这不是同时保守覆盖 setup/hold 的界限。目前尚未确定
-触发根因及延迟误差，不能将全部负 slack 或电气违例都归因于此。未修改库、
-删除路径或接受回退值。逐日志、逐弧证据见
+并给弧设置失败标记；这不是同时保守覆盖 setup/hold 的界限。最小 TT 对照进一步定位了一个触发机制：PDBSDU 的 A 引脚关联 VDD/COREVDD
+1.2 V，但库级 nom_voltage 为 3.3 V。源码接收端阈值计算取单元级标称电压，
+没有在此入口解析引脚的电源关联。50% 阈值因此成为 1.65 V，超过 1.2 V 驱动。
+
+四单元、两节点 100 Ω/10 fF 线网模型上，原始库产生 4 次回退；仅在私有诊断副本
+把 nom_voltage 改成 1.2 V 后为零。核心单元负载和无 RC 对照也为零。原始案例
+的 timing JSON 明确标记 rc_nonbounding，load:A 线延迟为零；该属性修改对照中
+恢复为非零。原 PDK 没有改动，这个改变库级电压的副本不能正确代表全部 IO
+电压域，不可作为签核修复。
+
+完整 I²C 的 17 个时序 JSON 中有 76 条已报告路径携带 RC 失败标记；这是报告
+范围内的计数，不是全设计路径总数。最小对照仅隔离一个 TT A 引脚触发机制，
+尚不能量化整芯片误差或解释其他时序问题。逐日志、逐弧证据见
 [native_rc_fallback.json](native_rc_fallback.json)。
 
 ## 检查结果的解释
@@ -720,3 +730,18 @@ no-ICG 内部 SoC 检查 45,546 个网、107,724 个 gate pin，均为零违例�
 skipped_segments、partial_areas_dropped、pins_missing_antenna_info 均为零。
 这证明原生 LEF 检查执行成功，尚未证明与发布的完整 Calibre deck 等价。
 真实 EMIR、缺失 PAD 使用说明和封装批准仍单独列为缺失输入。
+
+## F22：允许 MET1 后，默认后插 filler 引入大批新冲突
+
+同一去除 G 逻辑 master 的 I²C 布局在 20261207 原生 MET1→MET5 布线后为
+19 条 DRC，正式 filler 后为 206,304 条；原厂 SRAM LEF 复查逐条一致。
+原有 55,127 个实例的 master、位置和信号端点保持一致，新增 141,534 个填充
+实例包含 FILLCAP、TAPX1 和 GFILLCAP。175,969 条 MET1 短路中，175,630 条
+标记与新增实例的 MET1 pin/OBS 正面积重叠，另 339 条保留为未匹配。
+
+这说明组件级布线低违例数不能代替最终填充版图检查。等价通过只证明逻辑，
+LVS 与物理门仍失败。显式普通 filler 名单的候选通过原厂宏复查后仍是 19 条，
+与填充前清单一致；普通填充与默认填充的逐行覆盖区域完全相同，正式后续检查
+正在重跑。这个对照并未确立 decap、tap 或 EMIR 策略；
+不会通过删除 filler、屏蔽其障碍或省略最终检查来取得通过。该问题当前证据
+绑定 20261207，不能假定新版的同一参数也已验证。见 [填充检查证据](filler_stage_integration.json)。

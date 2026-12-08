@@ -1,0 +1,416 @@
+{
+  "scope": "Isolated official20261208 release evaluation, separate from pinned20261207 campaign evidence. Tool upgrade is not an accepted result. Keep main PDK daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e and unchanged source/physical inputs in comparisons.",
+  "status": "INSTALLED_RC_ISSUE_UNCHANGED_M1_REGRESSION_M2_AND_SCALE_CONTROLS_RUNNING",
+  "release": {
+    "path": "build/ecc/evidence/f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd/releases.json",
+    "sha256": "f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd",
+    "observed_path": "build/ecc/diagnostics/installer-release-check-20261208/releases.json"
+  },
+  "release_probe": {
+    "path": "build/ecc/evidence/0103294f5647367502f2be2272aeb1ee8a408fe5725840198cdd88056939d07a/record.json",
+    "sha256": "0103294f5647367502f2be2272aeb1ee8a408fe5725840198cdd88056939d07a",
+    "observed_path": "build/ecc/diagnostics/installer-release-check-20261208/record.json"
+  },
+  "ecc_diff": {
+    "path": "build/ecc/evidence/12233b9e3769d9184147612aed07278f9f907236c88c7be635d895ebd70f20ce/ecc_compare.json",
+    "sha256": "12233b9e3769d9184147612aed07278f9f907236c88c7be635d895ebd70f20ce",
+    "observed_path": "build/ecc/diagnostics/installer-release-check-20261208/ecc_compare.json"
+  },
+  "ecc_tools_diff": {
+    "path": "build/ecc/evidence/ba9a380e18517f5b6e2bb0bb9db9cbfde8458bbc1aa43cad33cf11f8c1466d29/ecc_tools_compare.json",
+    "sha256": "ba9a380e18517f5b6e2bb0bb9db9cbfde8458bbc1aa43cad33cf11f8c1466d29",
+    "observed_path": "build/ecc/diagnostics/installer-release-check-20261208/ecc_tools_compare.json"
+  },
+  "ecc_commit": "f69d94b003bad25a5f0c5f0341495b327a85b31c",
+  "ecc_tools_submodule_commit": "fda11a98afec5ebf68131e5b35f3fa848b3a0d28",
+  "upstream_changes": [
+    "Routing refinement, alternate pin access and spacing optimization; compare actual emitted geometry under unchanged final DRC rules.",
+    "Required-propagation frontier retirement and CTS repair-policy change. Receiver-voltage code is not among this diff."
+  ],
+  "prior_install": {
+    "path": "build/ecc/evidence/45bea23122a4c49c379a22062aadb1e84e64cf950321ba8c2a56d68afd711bd1/record.json",
+    "sha256": "45bea23122a4c49c379a22062aadb1e84e64cf950321ba8c2a56d68afd711bd1",
+    "observed_path": "build/ecc/diagnostics/ecc-install-20261208/record.json"
+  },
+  "asset_access_controls": {
+    "path": "build/ecc/evidence/8caacb6326721e83971a37e2880a8f1307e2d06e7cfaff33cfc4d4189f13fc77/asset_access_probes.json",
+    "sha256": "8caacb6326721e83971a37e2880a8f1307e2d06e7cfaff33cfc4d4189f13fc77",
+    "observed_path": "build/ecc/diagnostics/installer-release-check-20261208/asset_access_probes.json"
+  },
+  "api_transport_install": {
+    "path": "build/ecc/evidence/8ec938dd5329e70fb4a930657584c2bea2329540ab16156cb4bff6e4e7e45dcc/record.json",
+    "sha256": "8ec938dd5329e70fb4a930657584c2bea2329540ab16156cb4bff6e4e7e45dcc",
+    "observed_path": "build/ecc/diagnostics/ecc-install-20261208-api/record.json"
+  },
+  "api_transport_driver": {
+    "path": "build/ecc/evidence/e55933858127ecf9b4484ed8dd0789c95933815ff118457c20cd0162d1e80831/retry_install_ecc_20261208_api.py",
+    "sha256": "e55933858127ecf9b4484ed8dd0789c95933815ff118457c20cd0162d1e80831",
+    "observed_path": "build/ecc/diagnostics/retry_install_ecc_20261208_api.py"
+  },
+  "download_transport": {
+    "path": "build/ecc/evidence/4203a4d3aafeab58be75c70baa70185419f2fbc50f3d05a7edea1fb717c9b2fe/curl",
+    "sha256": "4203a4d3aafeab58be75c70baa70185419f2fbc50f3d05a7edea1fb717c9b2fe",
+    "observed_path": ".local/ecc_campaign/nightly_20261208/api_transport/curl"
+  },
+  "download_transport_map": {
+    "path": "build/ecc/evidence/aaebe0dc61a05dfa298cd009773424706670252467395d5aee28bc7a91d9fb2f/map.json",
+    "sha256": "aaebe0dc61a05dfa298cd009773424706670252467395d5aee28bc7a91d9fb2f",
+    "observed_path": ".local/ecc_campaign/nightly_20261208/api_transport/map.json"
+  },
+  "bundle_expected_sha256": "7c74a9c21629415f272e356e94c5d2c06458ff9a8789f9f65c4dd16166be2b10",
+  "original_baseline_lock": {
+    "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
+    "observed_path": "backend/ecc/toolchain.lock.json"
+  },
+  "required_controls": [
+    "Verify actual executable/native binary SHA and release manifest before evaluating.",
+    "Run identical no-G I2C frozen placement with original PG, SRAM capacity and PDK; new routing at MET1..MET5 and MET2..MET5 separately.",
+    "Check exact masters/endpoints/fixed placement/pin/PG geometry and all original frozen input hashes.",
+    "Recheck routed candidate with both new and original20261207 native DRC using original SRAM LEF, plus full downstream gates before acceptance.",
+    "Replay minimal RC voltage controls on new native binary; source change list alone is not runtime verification."
+  ],
+  "install_log": {
+    "path": "build/ecc/evidence/5db0594a608e16a23a05574cfc495bfbe486377beb93acf1c9bbc0da1f3a0b78/install.log",
+    "sha256": "5db0594a608e16a23a05574cfc495bfbe486377beb93acf1c9bbc0da1f3a0b78",
+    "observed_path": "build/ecc/diagnostics/ecc-install-20261208-api/install.log"
+  },
+  "binary_verification": {
+    "path": "build/ecc/evidence/109cebbaa55fb36f5148625ee5b16e60f940aeedc9df7898f831f8a9412fc593/binary_verification.json",
+    "sha256": "109cebbaa55fb36f5148625ee5b16e60f940aeedc9df7898f831f8a9412fc593",
+    "observed_path": "build/ecc/diagnostics/ecc-install-20261208-api/binary_verification.json"
+  },
+  "native_import": {
+    "path": "build/ecc/evidence/4213a8f8414756dd0cdcd69fe20dba4a549f18848a8a99cb15d284fa3c3e1470/native_import.json",
+    "sha256": "4213a8f8414756dd0cdcd69fe20dba4a549f18848a8a99cb15d284fa3c3e1470",
+    "observed_path": "build/ecc/diagnostics/ecc-install-20261208-api/native_import.json"
+  },
+  "control_launcher": {
+    "path": "build/ecc/evidence/b3d2e0afb0403fc73c583a05fa644c187d53f13f67dde8c8c90b11b74359d483/launch_ecc20261208_controls.py",
+    "sha256": "b3d2e0afb0403fc73c583a05fa644c187d53f13f67dde8c8c90b11b74359d483",
+    "observed_path": "build/ecc/diagnostics/launch_ecc20261208_controls.py"
+  },
+  "control_jobs": {
+    "path": "build/ecc/evidence/98038dc35996f4a61f21b5c1e741fe00155a7585e5228dc5a04d2766c7c78112/record.json",
+    "sha256": "98038dc35996f4a61f21b5c1e741fe00155a7585e5228dc5a04d2766c7c78112",
+    "observed_path": "build/ecc/experiments/ecc20261208-controls/record.json"
+  },
+  "rc_voltage_control": {
+    "status": "REPRODUCED_UNCHANGED_NOT_SIGNOFF_VALIDATED",
+    "record": {
+      "path": "build/ecc/evidence/a070bd703ecb919e87a952608a48f44c38ce9f899a4be7ef60f9715fb3ce5a86/record.json",
+      "sha256": "a070bd703ecb919e87a952608a48f44c38ce9f899a4be7ef60f9715fb3ce5a86",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/record.json"
+    },
+    "old_record": {
+      "path": "build/ecc/evidence/b73d6b9244f1f44f64d31da098a51a3c2e92e53cfd9f4778843fcda57ddaa712/record.json",
+      "sha256": "b73d6b9244f1f44f64d31da098a51a3c2e92e53cfd9f4778843fcda57ddaa712",
+      "observed_path": "build/ecc/diagnostics/rc-voltage-portable/record.json"
+    },
+    "scope": "Actual new binary replay of four identical TT controls. Entire timing_paths JSON identical, including failed/nonbounding flags. Diagnostic nom_voltage copy never used in implementation or acceptance.",
+    "cases": {
+      "cdg_original_rc": {
+        "warnings": 4,
+        "reported_paths": [
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "setup",
+            "arrival_ns": 1.806344538744113
+          },
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "hold",
+            "arrival_ns": 1.442378947694354
+          }
+        ],
+        "entire_timing_json_equal_to_old": true,
+        "evidence": [
+          {
+            "path": "build/ecc/evidence/dd582b38230006a39f96c3441abb6d0dde115c75d48a3b87cb9d6566f26926b2/calls.json",
+            "sha256": "dd582b38230006a39f96c3441abb6d0dde115c75d48a3b87cb9d6566f26926b2",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/calls.json"
+          },
+          {
+            "path": "build/ecc/evidence/032f1e1361d516dc2b54cd9c2f5b3cf6699f683adf57b1069a8f7527d5c1bd1d/run.log",
+            "sha256": "032f1e1361d516dc2b54cd9c2f5b3cf6699f683adf57b1069a8f7527d5c1bd1d",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/run.log"
+          },
+          {
+            "path": "build/ecc/evidence/cddec422bf7173143135a5d4eeda574b14725557d935312a6da53bd83ac13250/timing_paths.json",
+            "sha256": "cddec422bf7173143135a5d4eeda574b14725557d935312a6da53bd83ac13250",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/native/timing_reporter/timing_paths.json"
+          },
+          {
+            "path": "build/ecc/evidence/37a5f100c0f79775cd84affeb7ecd6020f6d6a817ab95bde28ce3d0f699a6115/db.json",
+            "sha256": "37a5f100c0f79775cd84affeb7ecd6020f6d6a817ab95bde28ce3d0f699a6115",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/db.json"
+          },
+          {
+            "path": "build/ecc/evidence/aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2/constraints.sdc",
+            "sha256": "aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/constraints.sdc"
+          },
+          {
+            "path": "build/ecc/evidence/5fcc2bd53009fbe78df8be3586c32532cb0bdbfd2eb13bba9497bbaa6f44627c/probe.v",
+            "sha256": "5fcc2bd53009fbe78df8be3586c32532cb0bdbfd2eb13bba9497bbaa6f44627c",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/probe.v"
+          },
+          {
+            "path": "build/ecc/evidence/0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14/probe.spef",
+            "sha256": "0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_rc/probe.spef"
+          }
+        ]
+      },
+      "cdg_nom12_rc": {
+        "warnings": 0,
+        "reported_paths": [
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "setup",
+            "arrival_ns": 1.811120145715524
+          },
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "hold",
+            "arrival_ns": 1.447279104405817
+          }
+        ],
+        "entire_timing_json_equal_to_old": true,
+        "evidence": [
+          {
+            "path": "build/ecc/evidence/80a546d9c7ff07d51acf8a11d4940e09d9ee86dd9900ac01b295d2d8f5ec658b/calls.json",
+            "sha256": "80a546d9c7ff07d51acf8a11d4940e09d9ee86dd9900ac01b295d2d8f5ec658b",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/calls.json"
+          },
+          {
+            "path": "build/ecc/evidence/2abdf3a0728b2e5b810e80b6ee28059d06c7eaad85720b912df62d7af87d8a2e/run.log",
+            "sha256": "2abdf3a0728b2e5b810e80b6ee28059d06c7eaad85720b912df62d7af87d8a2e",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/run.log"
+          },
+          {
+            "path": "build/ecc/evidence/e72a4d707431bc1a631511fdbf700ad09b5dc8b7f1d2599e1564a263ddce079a/timing_paths.json",
+            "sha256": "e72a4d707431bc1a631511fdbf700ad09b5dc8b7f1d2599e1564a263ddce079a",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/native/timing_reporter/timing_paths.json"
+          },
+          {
+            "path": "build/ecc/evidence/3f2b778926133de2fea7becc47eaa0c822eb5591507182160c0fae6ca7e323f6/db.json",
+            "sha256": "3f2b778926133de2fea7becc47eaa0c822eb5591507182160c0fae6ca7e323f6",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/db.json"
+          },
+          {
+            "path": "build/ecc/evidence/aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2/constraints.sdc",
+            "sha256": "aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/constraints.sdc"
+          },
+          {
+            "path": "build/ecc/evidence/5fcc2bd53009fbe78df8be3586c32532cb0bdbfd2eb13bba9497bbaa6f44627c/probe.v",
+            "sha256": "5fcc2bd53009fbe78df8be3586c32532cb0bdbfd2eb13bba9497bbaa6f44627c",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/probe.v"
+          },
+          {
+            "path": "build/ecc/evidence/0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14/probe.spef",
+            "sha256": "0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_nom12_rc/probe.spef"
+          }
+        ]
+      },
+      "core_only_rc": {
+        "warnings": 0,
+        "reported_paths": [
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "setup",
+            "arrival_ns": 0.127740747315276
+          },
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "hold",
+            "arrival_ns": 0.116388312771107
+          }
+        ],
+        "entire_timing_json_equal_to_old": true,
+        "evidence": [
+          {
+            "path": "build/ecc/evidence/d4c55d57ed5d061c3af83dda6432247e1652914e502d07c78201457c21d9ae57/calls.json",
+            "sha256": "d4c55d57ed5d061c3af83dda6432247e1652914e502d07c78201457c21d9ae57",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/calls.json"
+          },
+          {
+            "path": "build/ecc/evidence/7816c8800800e7d40bcc4f8da5aabbacf2087c54a1c82510d7c8dcdc6f9c4c84/run.log",
+            "sha256": "7816c8800800e7d40bcc4f8da5aabbacf2087c54a1c82510d7c8dcdc6f9c4c84",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/run.log"
+          },
+          {
+            "path": "build/ecc/evidence/70b014b7dff4779f3797bee10a4bf1a2eff1c2d20efc1644734daa533e5c0b7b/timing_paths.json",
+            "sha256": "70b014b7dff4779f3797bee10a4bf1a2eff1c2d20efc1644734daa533e5c0b7b",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/native/timing_reporter/timing_paths.json"
+          },
+          {
+            "path": "build/ecc/evidence/52c3c1efa1a255ccfc067b62b4eb0a9d6b17da551d8fcd28ede9fa796fec41ed/db.json",
+            "sha256": "52c3c1efa1a255ccfc067b62b4eb0a9d6b17da551d8fcd28ede9fa796fec41ed",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/db.json"
+          },
+          {
+            "path": "build/ecc/evidence/aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2/constraints.sdc",
+            "sha256": "aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/constraints.sdc"
+          },
+          {
+            "path": "build/ecc/evidence/35259d7f96296c7acd5f682bec9d531459cac90fd1eb53c1dbb931ea45b674c8/probe.v",
+            "sha256": "35259d7f96296c7acd5f682bec9d531459cac90fd1eb53c1dbb931ea45b674c8",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/probe.v"
+          },
+          {
+            "path": "build/ecc/evidence/0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14/probe.spef",
+            "sha256": "0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/core_only_rc/probe.spef"
+          }
+        ]
+      },
+      "cdg_original_no_rc": {
+        "warnings": 0,
+        "reported_paths": [
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "setup",
+            "arrival_ns": 1.80103974311768
+          },
+          {
+            "start": "din",
+            "end": "dout",
+            "type": "hold",
+            "arrival_ns": 1.436238477476517
+          }
+        ],
+        "entire_timing_json_equal_to_old": true,
+        "evidence": [
+          {
+            "path": "build/ecc/evidence/0c9c0c36f04bfb3f85925f86f9f462cbca43097896d608ffa2e41f56a7111077/calls.json",
+            "sha256": "0c9c0c36f04bfb3f85925f86f9f462cbca43097896d608ffa2e41f56a7111077",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/calls.json"
+          },
+          {
+            "path": "build/ecc/evidence/b92be855e8406e33f6ae2625033227196f894023ca3e949ef11cf1c32edc7933/run.log",
+            "sha256": "b92be855e8406e33f6ae2625033227196f894023ca3e949ef11cf1c32edc7933",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/run.log"
+          },
+          {
+            "path": "build/ecc/evidence/272e7d66f2ff9d6dbae46ce524763636f88953d1b8ff261f3f2de718f68a8326/timing_paths.json",
+            "sha256": "272e7d66f2ff9d6dbae46ce524763636f88953d1b8ff261f3f2de718f68a8326",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/native/timing_reporter/timing_paths.json"
+          },
+          {
+            "path": "build/ecc/evidence/3628ced6c820e1ca3e73b66aa379bd360a3e962e77d4459efee558a13321a3d7/db.json",
+            "sha256": "3628ced6c820e1ca3e73b66aa379bd360a3e962e77d4459efee558a13321a3d7",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/db.json"
+          },
+          {
+            "path": "build/ecc/evidence/aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2/constraints.sdc",
+            "sha256": "aaf90d931422578663b1a034c495106adea1d124cc6bedf3d04278c566e34dd2",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/constraints.sdc"
+          },
+          {
+            "path": "build/ecc/evidence/5fcc2bd53009fbe78df8be3586c32532cb0bdbfd2eb13bba9497bbaa6f44627c/probe.v",
+            "sha256": "5fcc2bd53009fbe78df8be3586c32532cb0bdbfd2eb13bba9497bbaa6f44627c",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/probe.v"
+          },
+          {
+            "path": "build/ecc/evidence/0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14/probe.spef",
+            "sha256": "0a38d38a7a9842bc5b8ab5c5894320b9f8e3a74af5841eb7933d532a21078b14",
+            "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/cdg_original_no_rc/probe.spef"
+          }
+        ]
+      }
+    }
+  },
+  "isolated_tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "routing_m1_terminal": {
+    "status": "REJECTED_ROUTING_COMPONENT_REGRESSION_NOT_FULL_WORKFLOW",
+    "record": {
+      "path": "build/ecc/evidence/597ddf9c6faa841b6fbc64e162f9d9cc7bafd2716008b0dab5eb9743c6b99cc6/record.json",
+      "sha256": "597ddf9c6faa841b6fbc64e162f9d9cc7bafd2716008b0dab5eb9743c6b99cc6",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/record.json"
+    },
+    "geometry_review": {
+      "path": "build/ecc/evidence/0d7323d1614101580109d6a78f05de3a1015a46bf4372cb3c9460f58cc57026b/geometry_review.json",
+      "sha256": "0d7323d1614101580109d6a78f05de3a1015a46bf4372cb3c9460f58cc57026b",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/geometry_review.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/9424c358ec0fed382e73cf4eb4478a59803fc229a65f6f4a2c265c2051af2f46/rt.log",
+      "sha256": "9424c358ec0fed382e73cf4eb4478a59803fc229a65f6f4a2c265c2051af2f46",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/rt/rt.log"
+    },
+    "dual_drc_launcher": {
+      "path": "build/ecc/evidence/2681e1f9b46863f1e48ae2773575a635bb485f5d8b6ddc10289d3d798541535f/dual-drc-launch.json",
+      "sha256": "2681e1f9b46863f1e48ae2773575a635bb485f5d8b6ddc10289d3d798541535f",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/dual-drc-launch.json"
+    },
+    "checks": [
+      {
+        "path": "build/ecc/evidence/acb1a3402f75c0d64b020b8fd7021d70154482bebb360d6c9c771d10df48969b/result.json",
+        "sha256": "acb1a3402f75c0d64b020b8fd7021d70154482bebb360d6c9c771d10df48969b",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/original-drc-20261207/result.json"
+      },
+      {
+        "path": "build/ecc/evidence/51253a6bac6a979bb1f2305f112849cdf370696c184c1502f1d40555d6562f92/result.json",
+        "sha256": "51253a6bac6a979bb1f2305f112849cdf370696c184c1502f1d40555d6562f92",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/original-drc-20261208/result.json"
+      },
+      {
+        "path": "build/ecc/evidence/0a3f9a4b321a346727f446ddb27c2a5173da8a7a0d199b5cba04eb28ae4155e6/violation_map.json",
+        "sha256": "0a3f9a4b321a346727f446ddb27c2a5173da8a7a0d199b5cba04eb28ae4155e6",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/original-drc-20261207/drc/violation_map.json"
+      },
+      {
+        "path": "build/ecc/evidence/0a3f9a4b321a346727f446ddb27c2a5173da8a7a0d199b5cba04eb28ae4155e6/violation_map.json",
+        "sha256": "0a3f9a4b321a346727f446ddb27c2a5173da8a7a0d199b5cba04eb28ae4155e6",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-i2c-m1/original-drc-20261208/drc/violation_map.json"
+      }
+    ],
+    "identical_original_macro_drc_multisets_both_versions": true,
+    "new_router_drc": 45,
+    "new_distribution": {
+      "metal_short": 3,
+      "parallel_run_length_spacing": 42
+    },
+    "old_router_same_input_drc": 19,
+    "old_result": {
+      "path": "build/ecc/evidence/6a85a8aa16207d4fa4720734342cb82eabcdf9e92357460bdeacb2e0464695a4/result.json",
+      "sha256": "6a85a8aa16207d4fa4720734342cb82eabcdf9e92357460bdeacb2e0464695a4",
+      "observed_path": "build/ecc/diagnostics/i2c-no-g-bottom-m1-original-drc/result.json"
+    },
+    "boundary": "Both compared before filler, same55127instances and unchanged endpoints/PG. New candidate has not passed filled workflow LVS/LEC/STA/signoff. Strict wrapper failed only harmless PG serialization; independent geometric normalization preserved actual geometry. This result does not establish a global version ranking."
+  },
+  "scale_controls": {
+    "status": "RUNNING",
+    "driver": {
+      "path": "build/ecc/evidence/dbbcca45df01c51863449b7a3bea4dd25785dee2125e8a1ae2e77550b65faf54/launch_ecc20261208_scale_controls_v2.py",
+      "sha256": "dbbcca45df01c51863449b7a3bea4dd25785dee2125e8a1ae2e77550b65faf54",
+      "observed_path": "build/ecc/diagnostics/launch_ecc20261208_scale_controls_v2.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/a6a2226a7e29aac49360437b89bf2cef109e67296bda97ea16f7a691086e9562/record.json",
+      "sha256": "a6a2226a7e29aac49360437b89bf2cef109e67296bda97ea16f7a691086e9562",
+      "observed_path": "build/ecc/experiments/ecc20261208-scale-controls-v2/record.json"
+    },
+    "preflight_correction": "Initial launcher expected terminal state Failed, but ECC records tool-aborted routing as Incomplete. Its assertion fired before any native job. Corrected launcher preserves all final acceptance checks.",
+    "initial_driver": {
+      "path": "build/ecc/evidence/535b1fdf1efeabe7423423f3231b3379fea4e1e1de8a7841881dc7f1ba3a2971/launch_ecc20261208_scale_controls.py",
+      "sha256": "535b1fdf1efeabe7423423f3231b3379fea4e1e1de8a7841881dc7f1ba3a2971",
+      "observed_path": "build/ecc/diagnostics/launch_ecc20261208_scale_controls.py"
+    }
+  }
+}

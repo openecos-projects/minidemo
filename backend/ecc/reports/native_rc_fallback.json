@@ -96,5 +96,307 @@
       "observed_path": "build/ecc/diagnostics/cdg-related-clock/bonded-m2-soft/config/db_ecc.json"
     },
     "note": "Separate control with bonding PAD overlays also has68 warnings over17 logs and native timing gates pass."
+  },
+  "voltage_domain_trigger": {
+    "scope": "Native solver mechanism reproduced on a four-cell mapped circuit and synthetic2-node100ohm10fF wire. Diagnostic nom_voltage copy is not a valid replacement multi-voltage IO library or tapeout fix. Does not quantify full-chip error.",
+    "status": "MINIMAL_TRIGGER_REPRODUCED",
+    "driver": {
+      "path": "build/ecc/evidence/f6c12a536868083bd2824d21db3c10e4c5139b971dec7c720bec04d72bc0f35f/probe_rc_voltage_domain.py",
+      "sha256": "f6c12a536868083bd2824d21db3c10e4c5139b971dec7c720bec04d72bc0f35f",
+      "observed_path": "backend/ecc/diagnostics/probe_rc_voltage_domain.py"
+    },
+    "prototype_driver": {
+      "path": "build/ecc/evidence/fef640345d65f1098043f0a39264cc5f91b9db0fe59266639b7968345fadb907/probe_rc_voltage_domain.py",
+      "sha256": "fef640345d65f1098043f0a39264cc5f91b9db0fe59266639b7968345fadb907",
+      "observed_path": "build/ecc/diagnostics/probe_rc_voltage_domain.py"
+    },
+    "prototype_record": {
+      "path": "build/ecc/evidence/d092907f45dc2116cb91364b08cebd59ebc1e86227cad511d4c483e007102586/record.json",
+      "sha256": "d092907f45dc2116cb91364b08cebd59ebc1e86227cad511d4c483e007102586",
+      "observed_path": "build/ecc/diagnostics/rc-voltage-probe/record.json"
+    },
+    "validated_portable_record": {
+      "path": "build/ecc/evidence/b73d6b9244f1f44f64d31da098a51a3c2e92e53cfd9f4778843fcda57ddaa712/record.json",
+      "sha256": "b73d6b9244f1f44f64d31da098a51a3c2e92e53cfd9f4778843fcda57ddaa712",
+      "observed_path": "build/ecc/diagnostics/rc-voltage-portable/record.json"
+    },
+    "reference_library": {
+      "path": "build/ecc/evidence/ccfe43643564346e3a0d3a37d62112db077ed36e947e29c562823d265f22aae1/ic055l_gpio3p3v_cdg_tt_v1p20_v3p30_25c_nldm.lib",
+      "sha256": "ccfe43643564346e3a0d3a37d62112db077ed36e947e29c562823d265f22aae1",
+      "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/IP/IO/liberty/ic055l_gpio3p3v_cdg_tt_v1p20_v3p30_25c_nldm.lib"
+    },
+    "pin_power_domain": {
+      "cell": "PDBSDU",
+      "pin": "A",
+      "related_power_pin": "VDD",
+      "voltage_name": "COREVDD",
+      "voltage_v": 1.2,
+      "library_nom_voltage_v": 3.3,
+      "driver_nom_voltage_v": 1.2,
+      "library_based_50pct_threshold_v": 1.65
+    },
+    "cases": {
+      "cdg_original_rc": {
+        "warnings": 4,
+        "timing": {
+          "path": "build/ecc/evidence/cddec422bf7173143135a5d4eeda574b14725557d935312a6da53bd83ac13250/timing_paths.json",
+          "sha256": "cddec422bf7173143135a5d4eeda574b14725557d935312a6da53bd83ac13250",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_original_rc/native/timing_reporter/timing_paths.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/31bef71582d55fcb009f0e5f85ef752fdddecc2b024dabe70eb140f40451f10c/run.log",
+          "sha256": "31bef71582d55fcb009f0e5f85ef752fdddecc2b024dabe70eb140f40451f10c",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_original_rc/run.log"
+        },
+        "calls": {
+          "path": "build/ecc/evidence/ef1076961cb653c4d7d386b0364f83b3464c8fc671d015fedac332cbebfb7cdf/calls.json",
+          "sha256": "ef1076961cb653c4d7d386b0364f83b3464c8fc671d015fedac332cbebfb7cdf",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_original_rc/calls.json"
+        },
+        "path_controls": [
+          {
+            "analysis": "setup",
+            "rc_nonbounding": true,
+            "load_wire": [
+              {
+                "arrival_ns": 0.076303750703519,
+                "cell": "PDBSDU",
+                "incremental_delay_ns": 0.0,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "rc_failed": true,
+                "rc_nonbounding": true,
+                "transition": "fall"
+              }
+            ]
+          },
+          {
+            "analysis": "hold",
+            "rc_nonbounding": true,
+            "load_wire": [
+              {
+                "arrival_ns": 0.064982342174707,
+                "cell": "PDBSDU",
+                "incremental_delay_ns": 0.0,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "rc_failed": true,
+                "rc_nonbounding": true,
+                "transition": "rise"
+              }
+            ]
+          }
+        ]
+      },
+      "cdg_nom12_rc": {
+        "warnings": 0,
+        "timing": {
+          "path": "build/ecc/evidence/e72a4d707431bc1a631511fdbf700ad09b5dc8b7f1d2599e1564a263ddce079a/timing_paths.json",
+          "sha256": "e72a4d707431bc1a631511fdbf700ad09b5dc8b7f1d2599e1564a263ddce079a",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_nom12_rc/native/timing_reporter/timing_paths.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/3a2f2e3fff1b4b41d188c475ee93494d0130848d04588d5e515fd36a60eb57a4/run.log",
+          "sha256": "3a2f2e3fff1b4b41d188c475ee93494d0130848d04588d5e515fd36a60eb57a4",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_nom12_rc/run.log"
+        },
+        "calls": {
+          "path": "build/ecc/evidence/20b3b932cf39934342d902e3a9a21f4b3b339c0d60ad6a120a20b1a509b68f52/calls.json",
+          "sha256": "20b3b932cf39934342d902e3a9a21f4b3b339c0d60ad6a120a20b1a509b68f52",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_nom12_rc/calls.json"
+        },
+        "path_controls": [
+          {
+            "analysis": "setup",
+            "rc_nonbounding": false,
+            "load_wire": [
+              {
+                "arrival_ns": 0.078609664587852,
+                "cell": "PDBSDU",
+                "incremental_delay_ns": 0.002305913884333169,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "transition": "fall"
+              }
+            ]
+          },
+          {
+            "analysis": "hold",
+            "rc_nonbounding": false,
+            "load_wire": [
+              {
+                "arrival_ns": 0.067273483815105,
+                "cell": "PDBSDU",
+                "incremental_delay_ns": 0.0022911416403975093,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "transition": "rise"
+              }
+            ]
+          }
+        ]
+      },
+      "core_only_rc": {
+        "warnings": 0,
+        "timing": {
+          "path": "build/ecc/evidence/70b014b7dff4779f3797bee10a4bf1a2eff1c2d20efc1644734daa533e5c0b7b/timing_paths.json",
+          "sha256": "70b014b7dff4779f3797bee10a4bf1a2eff1c2d20efc1644734daa533e5c0b7b",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/core_only_rc/native/timing_reporter/timing_paths.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/65b1b51bc72e296e35910da595cdcd26776e30e5331486f10118b6388db0b5c8/run.log",
+          "sha256": "65b1b51bc72e296e35910da595cdcd26776e30e5331486f10118b6388db0b5c8",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/core_only_rc/run.log"
+        },
+        "calls": {
+          "path": "build/ecc/evidence/fce8c20e238fca5eec11a6d864366027826f29e8e43150b5f99c3db83139f9b3/calls.json",
+          "sha256": "fce8c20e238fca5eec11a6d864366027826f29e8e43150b5f99c3db83139f9b3",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/core_only_rc/calls.json"
+        },
+        "path_controls": [
+          {
+            "analysis": "setup",
+            "rc_nonbounding": false,
+            "load_wire": [
+              {
+                "arrival_ns": 0.071294576111945,
+                "cell": "BUFX8_9TSVT",
+                "incremental_delay_ns": 0.0005728445559019612,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "transition": "fall"
+              }
+            ]
+          },
+          {
+            "analysis": "hold",
+            "rc_nonbounding": false,
+            "load_wire": [
+              {
+                "arrival_ns": 0.059547550947844,
+                "cell": "BUFX8_9TSVT",
+                "incremental_delay_ns": 0.0006180495355765392,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "transition": "rise"
+              }
+            ]
+          }
+        ]
+      },
+      "cdg_original_no_rc": {
+        "warnings": 0,
+        "timing": {
+          "path": "build/ecc/evidence/272e7d66f2ff9d6dbae46ce524763636f88953d1b8ff261f3f2de718f68a8326/timing_paths.json",
+          "sha256": "272e7d66f2ff9d6dbae46ce524763636f88953d1b8ff261f3f2de718f68a8326",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_original_no_rc/native/timing_reporter/timing_paths.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/c9c9de9623c6c13a55b74d684dffb8a4ffb070aa118b144a76aa0a8aad0aa96d/run.log",
+          "sha256": "c9c9de9623c6c13a55b74d684dffb8a4ffb070aa118b144a76aa0a8aad0aa96d",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_original_no_rc/run.log"
+        },
+        "calls": {
+          "path": "build/ecc/evidence/f9a05957effb17c36ed9454a2915803c9c9d8ca8f6115979af61f1f585c27c66/calls.json",
+          "sha256": "f9a05957effb17c36ed9454a2915803c9c9d8ca8f6115979af61f1f585c27c66",
+          "observed_path": "build/ecc/diagnostics/rc-voltage-portable/cdg_original_no_rc/calls.json"
+        },
+        "path_controls": [
+          {
+            "analysis": "setup",
+            "rc_nonbounding": false,
+            "load_wire": [
+              {
+                "arrival_ns": 0.072608180631619,
+                "cell": "PDBSDU",
+                "incremental_delay_ns": 0.0,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "transition": "fall"
+              }
+            ]
+          },
+          {
+            "analysis": "hold",
+            "rc_nonbounding": false,
+            "load_wire": [
+              {
+                "arrival_ns": 0.060725465532399,
+                "cell": "PDBSDU",
+                "incremental_delay_ns": 0.0,
+                "instance": "load",
+                "kind": "net_arc",
+                "pin": "load:A",
+                "transition": "rise"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "source_files": [
+      {
+        "path": "build/ecc/evidence/997e27ba511769ddf474899791635bb6af9543d43161def89f07c71c8b325a33/ReceiverThresholdCalculator.cpp",
+        "sha256": "997e27ba511769ddf474899791635bb6af9543d43161def89f07c71c8b325a33",
+        "observed_path": "build/ecc/diagnostics/native-rc-fallback/source/ReceiverThresholdCalculator.cpp"
+      },
+      {
+        "path": "build/ecc/evidence/b3da30c20dce14b293fd3a7330fcfa6c6f1168d7629844e67d7debc84b96d1b8/NetThresholdAdjustment.cpp",
+        "sha256": "b3da30c20dce14b293fd3a7330fcfa6c6f1168d7629844e67d7debc84b96d1b8",
+        "observed_path": "build/ecc/diagnostics/native-rc-fallback/source/NetThresholdAdjustment.cpp"
+      },
+      {
+        "path": "build/ecc/evidence/5e32d76c8f7fd5708e04997b0c5df56485193d980330f5a4444c67d4c348af8c/fetch.json",
+        "sha256": "5e32d76c8f7fd5708e04997b0c5df56485193d980330f5a4444c67d4c348af8c",
+        "observed_path": "build/ecc/diagnostics/native-rc-fallback/source/fetch.json"
+      }
+    ],
+    "source_finding": "ReceiverThresholdCalculator voltageRatio uses source TimingArc.nom_voltage and load LibertyCell.nom_voltage. This entry does not resolve load-pin related_power_pin/voltage_map; getThresholdTimingCell selects the owner cell. Original core-side A is mapped to CORE1.2 but library nominal is IO3.3, producing unreachable1.65V50% threshold from1.2V driver in this model.",
+    "limits": "The original8 arcs and all17 corners were inventoried. Only one TT source-to-pad-A minimal mechanism is isolated here; other path/model differences remain separate."
+  },
+  "timing_failure_metadata": {
+    "scope": "Available native timing-path JSON flags, not an exhaustive path count or a substitute for warning audit. The small clock-output probes emit warnings even though their reported path JSON contains no flagged path.",
+    "i2c": {
+      "path": "build/ecc/evidence/310d24268be121eb7a428fc10eda8a82bf4ae4b9a73a04f0262e4cd657d6bf21/i2c-no-g-flags.json",
+      "sha256": "310d24268be121eb7a428fc10eda8a82bf4ae4b9a73a04f0262e4cd657d6bf21",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/i2c-no-g-flags.json"
+    },
+    "bonded_micro": {
+      "path": "build/ecc/evidence/71a0267865a97185a376a444503e27bf5fcb442aceafeb1aa60a7e520a4b0303/micro-bonded-flags.json",
+      "sha256": "71a0267865a97185a376a444503e27bf5fcb442aceafeb1aa60a7e520a4b0303",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/micro-bonded-flags.json"
+    },
+    "unbonded_micro": {
+      "path": "build/ecc/evidence/44b55a6a06b5eb096db9065b434cb46554557a8267cb486b50b0e835a31f6719/micro-unbonded-flags.json",
+      "sha256": "44b55a6a06b5eb096db9065b434cb46554557a8267cb486b50b0e835a31f6719",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/micro-unbonded-flags.json"
+    },
+    "parser_controls": {
+      "path": "build/ecc/evidence/f6fbe4b67c2bdb5de623d1a282d8339993429a30de315744a3ff2bc884b4cf9f/flag_parser_controls.json",
+      "sha256": "f6fbe4b67c2bdb5de623d1a282d8339993429a30de315744a3ff2bc884b4cf9f",
+      "observed_path": "build/ecc/diagnostics/native-rc-fallback/flag_parser_controls.json"
+    },
+    "i2c_flagged_reported_paths": 76
+  },
+  "nightly_20261208_retest": {
+    "record": {
+      "path": "build/ecc/evidence/a070bd703ecb919e87a952608a48f44c38ce9f899a4be7ef60f9715fb3ce5a86/record.json",
+      "sha256": "a070bd703ecb919e87a952608a48f44c38ce9f899a4be7ef60f9715fb3ce5a86",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-rc-voltage/record.json"
+    },
+    "binary_verification": {
+      "path": "build/ecc/evidence/109cebbaa55fb36f5148625ee5b16e60f940aeedc9df7898f831f8a9412fc593/binary_verification.json",
+      "sha256": "109cebbaa55fb36f5148625ee5b16e60f940aeedc9df7898f831f8a9412fc593",
+      "observed_path": "build/ecc/diagnostics/ecc-install-20261208-api/binary_verification.json"
+    },
+    "result": "All four control timings and flags unchanged; original CDG RC case still4warnings,3controls0. No fix established.",
+    "details_report": "backend/ecc/reports/tool_upgrade_20261208.json"
   }
 }

@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "installer": {
+    "repository": "https://github.com/openecos-projects/ecos-installer",
+    "sha": "b37696e7895a487b1cea3f8c8be35415fa24bbcb",
+    "download_url": "https://release.openecos.com/installers/ecc/latest/ecc-installer.sh",
+    "script_sha256": "fe869f19b53cfcee5508c45d5208c6fd3bf973eb9703a79574cd8a48e6b90315",
+    "requested_channel": "nightly",
+    "resolved_tag": "v0.1.0-nightly.20261208"
+  },
+  "nightly_bundle_sha256": "7c74a9c21629415f272e356e94c5d2c06458ff9a8789f9f65c4dd16166be2b10",
+  "build_manifest": {
+    "tag": "v0.1.0-nightly.20261208",
+    "tools": {
+      "ecc": {
+        "version": "0.1.0-alpha.13-nightly.20261208.gf69d94b",
+        "commit": "f69d94b003bad25a5f0c5f0341495b327a85b31c"
+      },
+      "ecc-sizer": {
+        "version": "0.1.0-alpha.2-nightly.20261202.g0103e5a",
+        "commit": "0103e5a9bcdc9b2ecf0e5eb648d07dd1ae055729"
+      },
+      "kepler-formal": {
+        "version": "0.5.0-nightly.20260929",
+        "commit": "92759a6cbf58aafb4905de099c862698b2d686fc"
+      },
+      "ecos-studio": {
+        "version": "0.1.0-alpha.10-nightly.20261208.g05f20d7",
+        "commit": "05f20d7d69c290ff2e9927f432ab5618aa7ae11f"
+      },
+      "pdk": {
+        "version": "1.10.103",
+        "commit": "2d72857e14a6d479339c073070df78547b852eb7"
+      }
+    },
+    "pdk": {
+      "tech_lef": "prtech/techLEF/N551P6M_ecos.lef",
+      "cell_lefs": [
+        "IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CR/lef/ics55_LLSC_H7CR_ecos.lef",
+        "IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CL/lef/ics55_LLSC_H7CL_ecos.lef"
+      ],
+      "liberty_files": [
+        "IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CH/liberty/ics55_LLSC_H7CH_ss_rcworst_1p08_125_nldm.lib",
+        "IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CL/liberty/ics55_LLSC_H7CL_ss_rcworst_1p08_125_nldm.lib",
+        "IP/STD_cell/ics55_LLSC_H7C_V1p10C100/ics55_LLSC_H7CR/liberty/ics55_LLSC_H7CR_ss_rcworst_1p08_125_nldm.lib"
+      ]
+    }
+  },
+  "runtime_version_output": [
+    "ecc 0.1.0a12"
+  ],
+  "oss_cad_suite": {
+    "release": "20260827",
+    "sha256": "c3ffafe1549d5bf321b85e6ac30b3bc6af0af72093d5f45117380bcc0645a8e2"
+  },
+  "active_pdk": {
+    "source_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "views": "all released NLDM and GDS; unused CCS omitted",
+    "archives": {
+      "ICsprout55_SC9T_BASIC_SVT_liberty_nldm.tar.bz2": "8ce6157b70e9e85e03b66525ed2fd3a88f630393483b40d3799555cb869c125c",
+      "ICsprout55_SC9T_BASIC_SVT_gds.tar.bz2": "d1a144f52280cff147f4cf9db4182844e5575470d102153ff447473ec35381da",
+      "ICsprout55_SC9T_BASIC_LVT_liberty_nldm.tar.bz2": "74268fa209ff53150538a6ad21d040396bfaf9e24867899a987aa415396e5418",
+      "ICsprout55_SC9T_BASIC_LVT_gds.tar.bz2": "4ad67827660f2da4fb8796913d0399d97e3bd7283f613d5c2f3d90c374f251f4",
+      "ICsprout55_SC9T_BASIC_HVT_liberty_nldm.tar.bz2": "16e02950ac4a7e5acce93d16a6ef6969eba850945ae9f58fc44fefb7d0cbcb23",
+      "ICsprout55_SC9T_BASIC_HVT_gds.tar.bz2": "f6d35ce66ef81a0c0df55095ce5c2a3f203fe168ae5fbeca3b8ceddfa5ea8e52",
+      "ICsprout_55LLULP1225_IO_0901_gds.tar.bz2": "75279cf7e322b8a10094c5d1c5741450e1de1e592b64c64aecb3b21de990c0bf"
+    },
+    "files": {
+      "IP/IO/gds/IC055L_GPIO3P3V_CDG_6M_0901.gds": "441fc56559d23c4fe3641e09739e4ed52cc4d3de226c490db650c05497b02012",
+      "IP/IO/gds/IC055L_PAD_1P6M_5IM_T4M2.gds": "caf6f7315a5beca396d173214dfc1d9828bdb9cf747b10005e871396470bdfc0",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/gds/ICsprout55_9THVT_basic.gds": "16740a08006585cf8ae89b21520a179f9f3d3be8d11bec718abaa09d89810f4a",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ff_v1p1_-40c_basic_nldm.lib": "57918145b7708469274d7a4b2b27c8dbb53be33c3e9e05864181300c52d11729",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ff_v1p1_125c_basic_nldm.lib": "38d0767ae129dc865a3ecbc98649b79641f974eb3db18cdb027966b0707b48c6",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ff_v1p1_85c_basic_nldm.lib": "71fa12d7b20686fa2c21967220654d3bca4852ae3f482a59d418555e88781d18",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ff_v1p32_-40c_basic_nldm.lib": "b2d23df49ae33be2d10426d7dcbe967216f0b34e430c61242e0d65f14b0fe627",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ff_v1p32_125c_basic_nldm.lib": "d5533e76108112574733110d105f2fca62cf4734b7246f06396341f7ffc994df",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ff_v1p32_85c_basic_nldm.lib": "e91b1319c3d7cb668e261da38bb41c53c247e050ae0450f06ab8b33b62cb4ac4",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ss_v0p9_-40c_basic_nldm.lib": "b957a31b3efedc4d93774384fe2d194723ccb1ef57dc2d89ad400cd5d8c8497b",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ss_v0p9_125c_basic_nldm.lib": "d83368c9ae73ac7e9618cb40f48794f73cd3feef62629d5029d57304229dc57f",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ss_v0p9_85c_basic_nldm.lib": "41e577aaf759060a98a8343f9c21bb880b413104fe307c9e8231b84a00b3d7f2",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ss_v1p08_-40c_basic_nldm.lib": "44e7a11bb4393e98f5cad3358a441b4f03e1e70895a9d81530e42aa499c1eaa3",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ss_v1p08_125c_basic_nldm.lib": "fc825a6aa0ebbad47b150d4a5ee781d905a98d3a97c28cf26fa7462ab5b6ddda",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_ss_v1p08_85c_basic_nldm.lib": "49d285e20c4ca29a617dd62f45769d7285bc604519337476be40d0466cf7038c",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_tt_v1p0_25c_basic_nldm.lib": "1441f5f09fedf5c40cc7b6ae8096e2441c610de6887ee8e070f6f0be2662583c",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_tt_v1p0_85c_basic_nldm.lib": "aa69d2df5449ae933e148c502e360b6d363a75ac2a43958c20393dace4a39bf8",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_tt_v1p2_25c_basic_nldm.lib": "cba3fa94922851c0d245e799f827681a505388516768fd9efb466f6f8433e364",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/liberty/ICsprout55_9THVT_tt_v1p2_85c_basic_nldm.lib": "84dbb42ecb927c4d729309a4e1f626f17008bfb81e845e68a501bc430797e358",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/gds/ICsprout55_9TLVT_basic.gds": "d43862a8ae451904ddd0a94965a75ebd985d753e3ccdfcb2c8e6c0bfcaaf85d2",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ff_v1p1_-40c_basic_nldm.lib": "113f3f8ad4f62f4eee127e0c7916c17def6bbfc172098dffdadd41f55fb4f431",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ff_v1p1_125c_basic_nldm.lib": "d9640b5be6168e92af646c6840805663e44a4d0f5dccf92abf0f89eae3df2d26",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ff_v1p1_85c_basic_nldm.lib": "8a4da491e598ee1f36a3a2467b9f172095152a427273e69969c13112a9320dd7",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ff_v1p32_-40c_basic_nldm.lib": "39ec2bbfcb24110522dec13ae24ae8c5b12c6f27cace691d714799631b2220f2",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ff_v1p32_125c_basic_nldm.lib": "34cf5b5b3cb03215beecfbd2229eeb1a4d0e95153ba7dd02beda3d1e5740ba18",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ff_v1p32_85c_basic_nldm.lib": "11d7cd56cc4cc44b6f43e034d79e1194f6e17cfa33b2e119aa261d10f41dcc3a",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ss_v0p9_-40c_basic_nldm.lib": "acea27fbb88b6accfa43b315c49d79a0615fab451782899ff7d2e1ae092933d4",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ss_v0p9_125c_basic_nldm.lib": "e50f34eb049dcf00f5b80cd3360a120a4a0800f18bb2204ab1f92f676ec47418",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ss_v0p9_85c_basic_nldm.lib": "f72779e709b355c295c83e5a23acf283a733316c4f9514a25d0ad53a07426530",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ss_v1p08_-40c_basic_nldm.lib": "f17edabfc373140366abf674e45450cbfe23286001b7495f96d79a13a47fc25f",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ss_v1p08_125c_basic_nldm.lib": "17967689fc0e80bd62c6f86174f741564c1a88bf0a0f5c0b7eb0d9d753660cc3",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_ss_v1p08_85c_basic_nldm.lib": "2733c5b82d13338ead60456f610c9515dc937e6db8a0e8ba1c86b524cb19830f",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_tt_v1p0_25c_basic_nldm.lib": "f0007726998935ae6dd1d69c17cf5830a2555d6c3743ea7514fd64a313f10e1c",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_tt_v1p0_85c_basic_nldm.lib": "75c5abe15240846e92761f200ff6c721092ac735d3ff011c207752d322ab3984",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_tt_v1p2_25c_basic_nldm.lib": "8c92cd211f71acbab0fea5bf689b1e08e182f193ca54ac7a39fd5cf9bae2fbea",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/liberty/ICsprout55_9TLVT_tt_v1p2_85c_basic_nldm.lib": "35faaf650d2d3cd75df9f0a137dfb84af8afc02f5e9592f287482cd7e21e3543",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/gds/ICsprout55_9TSVT_basic.gds": "b3b47c357fea3d3fc73b68ec481d94a23c3788c2356a7a1a87b89168691578ba",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ff_v1p1_-40c_basic_nldm.lib": "ebc52cd4c412524c9e89e6b9a2f4da230134473ea82f7da922f59c449aece1f1",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ff_v1p1_125c_basic_nldm.lib": "1293616d653aba437f7f6743bf6a7f8a5a8578c23f9351296f74cb5f870ba905",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ff_v1p1_85c_basic_nldm.lib": "3e1b2dd48dcc61a0d1af91b17a43fe469aa017af855d7c58754b1f98329b1ee5",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ff_v1p32_-40c_basic_nldm.lib": "73d3cb93272bc835bd63971a335b2468020686a6e781612bf9eff5cc5c04ea58",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ff_v1p32_125c_basic_nldm.lib": "9c99c768d1253581cc4c453b5e3acb0e09a8eb655596d7e63df61b2d8e58c574",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ff_v1p32_85c_basic_nldm.lib": "5089ca6e310fa1c07aab464c4ddd3fa89f05649bcbdf82705161621e30f8e972",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ss_v0p9_-40c_basic_nldm.lib": "107f7399123a3163e22a91dbc3561b44005fc8a89547d65e0d1be15d86eb2ca9",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ss_v0p9_125c_basic_nldm.lib": "1943b270c8f096f147916942afcebd9eb2382dadcbb95214d1e9cc18aa32c0b9",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ss_v0p9_85c_basic_nldm.lib": "4d77040df8fb04c51dff3d1e9163efe93476d21eaf58ba87734437a0d852db1a",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ss_v1p08_-40c_basic_nldm.lib": "236747037273f90f82c0ed8e930d5dc39dd9006375bac13de9d55d3558b9daa5",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ss_v1p08_125c_basic_nldm.lib": "5514129f090ec6e6b20ec38e89e4b971db98184a796c0b2324dcffd8121d961c",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_ss_v1p08_85c_basic_nldm.lib": "4cb6416af421c706d523d15487668b3b014c5cf6127ae713fbc7ff3481546143",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_tt_v1p0_25c_basic_nldm.lib": "c2871e8c2dd271fc361e2d1439c07bba1d4135f9c79c6825f21b4c98b4ffb7a4",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_tt_v1p0_85c_basic_nldm.lib": "e938467e0fcdf015c73fa26cad56f52bf427a8ef3cc07446df8b3a8f6751dff8",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_tt_v1p2_25c_basic_nldm.lib": "3b1f37c3a9f2a51bb88e9d89414605d3a52a7b0aec69971b57715cc404a4c08a",
+      "IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_tt_v1p2_85c_basic_nldm.lib": "d4b4ba4932378a9fcbba90e121f0b45438b2fdc41a1fa500a038c68b8b81d680"
+    }
+  },
+  "note": "Isolated official20261208 release comparison. Original toolchain.lock.json remains campaign baseline. Actual binary hashes and manifest override unchanged CLI version label. Bundled7T PDK is not the active main9T/CDG PDK. Full-chip final gates not passed.",
+  "executable_sha256": {
+    ".local/ecc_campaign/nightly_20261208/toolchain/nightly/v0.1.0-nightly.20261208/ecc/ecc": "03eb59b3224776417bbdd146718ce40b45d2db17407902f28f5dcd24b2ea144f",
+    ".local/ecc_campaign/nightly_20261208/toolchain/nightly/v0.1.0-nightly.20261208/ecc/_internal/ecc_tools_bin/ecc_py.cpython-311-x86_64-linux-gnu.so": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+  },
+  "native_source_commit": "fda11a98afec5ebf68131e5b35f3fa848b3a0d28"
+}
