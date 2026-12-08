@@ -512,6 +512,12 @@ hold −0.500 ns；transition 仍有 62 项，cap/fanout 为零，尚未闭合�
 ML/125°C/RCworst 独立检查无违例，而原生有两条 transition。第四轮据此提出
 五个同驱动规格的 HVT→LVT 替换，继续检查全部原生角及快角 hold。不能以先前
 两个角通过宣称闭合。证据见 [drv_size_experiment.json](drv_size_experiment.json)，
+第四轮完成 17 角：最差 setup 1.009 ns、hold −0.500 ns，transition 降至 34，
+cap/fanout 为零；DRC/LVS/等价及原厂宏 DRC 通过。WCL/Cworst 的 26 条 slew
+已经消除，独立快角 hold 仍为 0.086110 ns。剩余原生 transition 位于
+MAX/Cbest、MAX/Cworst、MAX/RCworst 和 ML/RCworst，独立 17 角复查确认 MAX/Cbest 与 MAX/RCworst 各有两个 SRAM A[8] slew
+违例，最差超出约 0.017858 ns。其 BUFX24_9TLVT 驱动已经达到库内最大规格，
+需要调整缓冲分布或位置。不能将剩余原生 DRV 全部归为工具差异。
 各轮均未取得完整签核通过。
 
 保留低层 PG 金属阻挡后的内部 base、PLIC 案例在全局布线拥塞检查提前停止：
@@ -521,7 +527,7 @@ ML/125°C/RCworst 独立检查无违例，而原生有两条 transition。第四
 实验通过全局布线，但详细布线第 7 轮因 38,607 条过程违例超过 5,000 提前停止。
 这组仍有原 Sizer SDC 载入问题，也不是固定布局的纯布线层比较，不能据此宣称
 更多层保证收敛。GPIO 的同类完整分叉也在详细布线第 7 轮以 40,060 条
-过程违例提前停止；仍不是最终 DRC 结果。
+过程违例提前停止；PLIC 同类分叉为 44,001 条。均不是最终 DRC 结果。
 
 GPIO 内部 SoC 原生布线和独立原厂 LEF 检查均发现 1 条 MET2 spacing：
 SRAM WEB 总线过孔到 Q[0] 引出线只有 65 nm，tech LEF 要求 100 nm。
@@ -565,6 +571,24 @@ LVS 的独立网表读取已在当前 Python 调用链中确认；同版 `idm.h`
 Verilog service 与 DEF service，LVSInterface 分别读取两者。仓库 README 关于临时
 共享 DEF 的描述已过时。实际运行仍需核对其输入，并进行错误注入验证检查能力；
 DEF/LEF 连通检查并不等于晶体管级 GDS/CDL LVS。
+
+## F17：功耗入口的大集合 slew 约束加载耗时
+
+同一 ECC 二进制、同一视图和小型 buffer bank，对比 STA 与 power 的入口。
+200 / 2,000 / 8,000 个引脚的 `set_max_transition`，power 分别耗时
+37 / 3,470 / 73,522 ms；STA 分别为 0 / 6 / 71 ms（毫秒时钟分辨率）。
+这是本机这一组独立进程的测量，显示 power 入口明显超线性的载入成本，
+不能把它归因于网表功耗计算本身，也不把这些时间外推为所有机器的上限。
+
+PLIC 完整布线输入的隔离追踪中，`get_pins` 在 524 ms 内返回，随后进入
+`set_max_transition`，到 180 秒测试预算结束仍未返回。旧 PLIC/WDG 正式运行
+的抽样栈也位于 Tcl 调用中；保留其原始日志和未完成状态，不虚报功耗结果。
+小样例脚本为 `diagnostics/probe_sdc_loading_scaling.py`；它同时记录输入、
+查询数量、命令前后时间戳和原生库哈希。证据见
+[power_constraint_scaling.json](power_constraint_scaling.json)。对 raw pattern 写法过滤空匹配后，完整 PLIC/WDG 网表分别核对
+122,463 / 136,419 个有效 slew 引脚集合一致；隔离原生 power 初始化和计算
+均完成。变更门限、删增目标、重复目标和错误对象类型的负向输入已被拒绝。
+正式工作区未以这些组件诊断结果替换；完整 STA 导出/结果等价对照仍在进行。
 
 ## 检查结果的解释
 

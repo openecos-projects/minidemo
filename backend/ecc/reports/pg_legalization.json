@@ -305,5 +305,21 @@
       "observed_path": "build/ecc/diagnostics/check_forced_legalization_mode.py"
     },
     "finding": "Released force_mode_config LEGALIZATION forces skip_legalize_if_legal_flag back to 1. A persisted skip=0 option alone is insufficient; isolated component repair is explicitly external to native automatic flow."
+  },
+  "corrected_sdc_preroute": {
+    "result": {
+      "path": "build/ecc/evidence/b786fc6667932bd698cc086d1c6dbf0de96381662e6b4dfb4d9b44353988a0a6/result.json",
+      "sha256": "b786fc6667932bd698cc086d1c6dbf0de96381662e6b4dfb4d9b44353988a0a6",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-sdc-preroute-original/result.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/0fd4578aef617a4c76868a4df54f6bc5bb31d1a65315f9295df19604afae3f0f/violation_map.json",
+      "sha256": "0fd4578aef617a4c76868a4df54f6bc5bb31d1a65315f9295df19604afae3f0f",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-sdc-preroute-original/drc/violation_map.json"
+    },
+    "drc_count": 75,
+    "short_count": 63,
+    "spacing_count": 12,
+    "interpretation": "Full constraint loading alone does not resolve pre-route PG geometry conflicts; independent full routing remains in progress"
   }
 }

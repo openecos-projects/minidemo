@@ -181,3 +181,10 @@ PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖
 `diagnostics/prepare_pg_spacing_eco.py` 只接受已核对的 90/100 nm 电源边界间距问题，
 生成一站点位移候选，拒绝移动固定单元或造成单元重叠。它属于外部 placement ECO，
 须重新执行原生布线及后续检查，不能计为 ECC 自动修复。
+
+功耗入口对大规模逐引脚 slew 集合的解析存在显著耗时，见
+[规模诊断](reports/power_constraint_scaling.json)。
+`diagnostics/check_native_slew_patterns.py` 用 ECC 随附 Python 在独立目录比较
+原查询与导出的有效目标，检查实际 PLIC/WDG 网表中的集合完全一致。
+`native_slew_patterns.py` 只改写已审核的这一条命令，过滤空匹配项；原生最终
+门限、IO 预算和其他例外不变。此组件结果尚不代替正式工作区的功耗和签核状态。

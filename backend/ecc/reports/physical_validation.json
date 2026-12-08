@@ -2379,5 +2379,23 @@
     "process_violation_count": 40060,
     "threshold": 5000,
     "tapeout_accepted": false
+  },
+  "plic_bonded_t4m2_terminal": {
+    "scope": "Native full flow with upper routing layer T4M2; dependent placement rerun, original partial-SDC limitation retained",
+    "workspace": "build/ecc/projects/plic/chip-bonded-rail-100/bonded-route-t4m2",
+    "flow": {
+      "path": "build/ecc/evidence/f260a3d0aa78498aadb932ff3c1fa481f6dbb2f5c93f968fdfe28d74aa6e8a74/flow.json",
+      "sha256": "f260a3d0aa78498aadb932ff3c1fa481f6dbb2f5c93f968fdfe28d74aa6e8a74",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded-route-t4m2/home/flow.json"
+    },
+    "routing_log": {
+      "path": "build/ecc/evidence/2e036e07248463805403bb3d41919958c6d5dcede404980a5f006bf39b100e09/routing.log",
+      "sha256": "2e036e07248463805403bb3d41919958c6d5dcede404980a5f006bf39b100e09",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded-route-t4m2/12_routing_ecc/log/routing.log"
+    },
+    "status": "EARLY_STOP_DETAIL_ITERATION_7",
+    "process_violation_count": 44001,
+    "threshold": 5000,
+    "tapeout_accepted": false
   }
 }

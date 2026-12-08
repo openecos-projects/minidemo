@@ -1,0 +1,332 @@
+{
+  "scope": "Native timing versus power SDC loading scaling; no implementation acceptance",
+  "driver": {
+    "path": "build/ecc/evidence/1c9ea7b1f0ef6bd6808cd8de83899fe495da0033a627fc4f2e1ec8025bb8e2ad/probe_sdc_loading_scaling.py",
+    "sha256": "1c9ea7b1f0ef6bd6808cd8de83899fe495da0033a627fc4f2e1ec8025bb8e2ad",
+    "observed_path": "backend/ecc/diagnostics/probe_sdc_loading_scaling.py"
+  },
+  "cases": [
+    {
+      "record": {
+        "path": "build/ecc/evidence/3ce0b7b39ac73dd2ffc047e7bf1909d6b56486b679362a2c69622165456e4b41/record.json",
+        "sha256": "3ce0b7b39ac73dd2ffc047e7bf1909d6b56486b679362a2c69622165456e4b41",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/power-100/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/5dfa711e80de360a604f12a38a00ca2175d5e42ec3787bc10377532523c76e4d/run.log",
+        "sha256": "5dfa711e80de360a604f12a38a00ca2175d5e42ec3787bc10377532523c76e4d",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/power-100/run.log"
+      },
+      "engine": "power",
+      "cells": 100,
+      "status": "MEASURED",
+      "matched_pins": 200,
+      "command_ms": 37,
+      "elapsed_seconds": 8.637004893273115
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/c76b09f5f5df6d4040aee6da8fd91854dc00712daa40b0ec4d2e779b76621bb1/record.json",
+        "sha256": "c76b09f5f5df6d4040aee6da8fd91854dc00712daa40b0ec4d2e779b76621bb1",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/power-1000/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/6cecac5015e7283df256d2f18eb1527b892fd0833c573e8af9f28ba9de23d6d5/run.log",
+        "sha256": "6cecac5015e7283df256d2f18eb1527b892fd0833c573e8af9f28ba9de23d6d5",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/power-1000/run.log"
+      },
+      "engine": "power",
+      "cells": 1000,
+      "status": "MEASURED",
+      "matched_pins": 2000,
+      "command_ms": 3470,
+      "elapsed_seconds": 12.044029862154275
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/c1be034a92fcffe20b9d0507f0f89974005c8997ab899879f0fe82a296f1e82d/record.json",
+        "sha256": "c1be034a92fcffe20b9d0507f0f89974005c8997ab899879f0fe82a296f1e82d",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/power-4000/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/bb643bac27e2ea83a0b122131f940a46647be4861fa99c59cb2ce91938c0892e/run.log",
+        "sha256": "bb643bac27e2ea83a0b122131f940a46647be4861fa99c59cb2ce91938c0892e",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/power-4000/run.log"
+      },
+      "engine": "power",
+      "cells": 4000,
+      "status": "MEASURED",
+      "matched_pins": 8000,
+      "command_ms": 73522,
+      "elapsed_seconds": 82.5106825302355
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/ed6ebcf7e005159c130c7a9fcf0619edc149ff46b0310172a460d14c14da3f09/record.json",
+        "sha256": "ed6ebcf7e005159c130c7a9fcf0619edc149ff46b0310172a460d14c14da3f09",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/sta-100/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/a65f0558971520912b16e8231affd1a1924db180710d4233664f7a911a31791e/run.log",
+        "sha256": "a65f0558971520912b16e8231affd1a1924db180710d4233664f7a911a31791e",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/sta-100/run.log"
+      },
+      "engine": "sta",
+      "cells": 100,
+      "status": "MEASURED",
+      "matched_pins": 200,
+      "command_ms": 0,
+      "elapsed_seconds": 9.58785185823217
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/22c4465343902759dea20ffb2f468123960bc4c0ec6317f3566459b679465bd0/record.json",
+        "sha256": "22c4465343902759dea20ffb2f468123960bc4c0ec6317f3566459b679465bd0",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/sta-1000/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/3185710981de054ca58d60df4ded2ae933d2c3cbc6e3ba424b5bf95c8eac53f1/run.log",
+        "sha256": "3185710981de054ca58d60df4ded2ae933d2c3cbc6e3ba424b5bf95c8eac53f1",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/sta-1000/run.log"
+      },
+      "engine": "sta",
+      "cells": 1000,
+      "status": "MEASURED",
+      "matched_pins": 2000,
+      "command_ms": 6,
+      "elapsed_seconds": 9.888359387870878
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/400c4da7ed16d4c93b298eee8e6c6ed28ebcf54c27dbcf17b52d22fb182a836d/record.json",
+        "sha256": "400c4da7ed16d4c93b298eee8e6c6ed28ebcf54c27dbcf17b52d22fb182a836d",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/sta-4000/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/88fb064398f98942e8908673e8b6b70684d1fafc8ff3ee8d2f1db86e59249302/run.log",
+        "sha256": "88fb064398f98942e8908673e8b6b70684d1fafc8ff3ee8d2f1db86e59249302",
+        "observed_path": "build/ecc/diagnostics/sdc-loading-scaling/sta-4000/run.log"
+      },
+      "engine": "sta",
+      "cells": 4000,
+      "status": "MEASURED",
+      "matched_pins": 8000,
+      "command_ms": 71,
+      "elapsed_seconds": 13.9016879433766
+    }
+  ],
+  "full_plic_bounded_trace": {
+    "record": {
+      "path": "build/ecc/evidence/78444f1db14d5a9701446fd752980111140d0c4552a02c1d498fdf80ebf2dd4f/record.json",
+      "sha256": "78444f1db14d5a9701446fd752980111140d0c4552a02c1d498fdf80ebf2dd4f",
+      "observed_path": "build/ecc/diagnostics/plic-power-sdc-trace-v2/record.json"
+    },
+    "command": {
+      "path": "build/ecc/evidence/d6a7d8ae958c79e0ca5e41b594af57e2a886fca9eb86cd47b3e5f4450180b232/plic-power-sdc-trace-v2.command.json",
+      "sha256": "d6a7d8ae958c79e0ca5e41b594af57e2a886fca9eb86cd47b3e5f4450180b232",
+      "observed_path": "build/ecc/diagnostics/plic-power-sdc-trace-v2.command.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/e296015d053fc68101b44388b0f2c5f1febb883f5a6f72cf9593d49cdea375f6/plic-power-sdc-trace-v2.log",
+      "sha256": "e296015d053fc68101b44388b0f2c5f1febb883f5a6f72cf9593d49cdea375f6",
+      "observed_path": "build/ecc/diagnostics/plic-power-sdc-trace-v2.log"
+    },
+    "interpretation": "get_pins completed in 524 ms; set_max_transition entered, did not return before the overall 180-second timeout. Trace only, no design acceptance."
+  },
+  "live_stack_samples": {
+    "path": "build/ecc/evidence/2eab9112a43be704ab03b0aa11518c152b465e85b78a59840e8996cd50698b03/record.json",
+    "sha256": "2eab9112a43be704ab03b0aa11518c152b465e85b78a59840e8996cd50698b03",
+    "observed_path": "build/ecc/diagnostics/long-power-stack/record.json"
+  },
+  "pattern_controls": {
+    "power": {
+      "collection_record": {
+        "path": "build/ecc/evidence/3898ad830b8069e71584f64cd925349e7335decaf05ac8cb1fed6ccf07b46fe1/record.json",
+        "sha256": "3898ad830b8069e71584f64cd925349e7335decaf05ac8cb1fed6ccf07b46fe1",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/power-collection/record.json"
+      },
+      "pattern_record": {
+        "path": "build/ecc/evidence/bf170271d8399a405cb6b58d75cfdd28fb59289d1ac5d48f8f75d8b7fed1516f/record.json",
+        "sha256": "bf170271d8399a405cb6b58d75cfdd28fb59289d1ac5d48f8f75d8b7fed1516f",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/power-pattern/record.json"
+      },
+      "collection_export": {
+        "path": "build/ecc/evidence/23eaf8d8dfd293bba8789756afc54d21d754e7f80fa1df53379f488dded606eb/loaded.sdc",
+        "sha256": "23eaf8d8dfd293bba8789756afc54d21d754e7f80fa1df53379f488dded606eb",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/power-collection/loaded.sdc"
+      },
+      "pattern_export": {
+        "path": "build/ecc/evidence/23eaf8d8dfd293bba8789756afc54d21d754e7f80fa1df53379f488dded606eb/loaded.sdc",
+        "sha256": "23eaf8d8dfd293bba8789756afc54d21d754e7f80fa1df53379f488dded606eb",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/power-pattern/loaded.sdc"
+      },
+      "loaded_constraints_byte_identical": true
+    },
+    "sta": {
+      "collection_record": {
+        "path": "build/ecc/evidence/46d71232119bbcdfe546dae67c7cff7e04405a6de10b82fcd04c35ed52795243/record.json",
+        "sha256": "46d71232119bbcdfe546dae67c7cff7e04405a6de10b82fcd04c35ed52795243",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/sta-collection/record.json"
+      },
+      "pattern_record": {
+        "path": "build/ecc/evidence/31194994f3ad48a68a4a5d404a249aa05b4432dd9275f74b28d93abc40cc16a1/record.json",
+        "sha256": "31194994f3ad48a68a4a5d404a249aa05b4432dd9275f74b28d93abc40cc16a1",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/sta-pattern/record.json"
+      },
+      "collection_export": {
+        "path": "build/ecc/evidence/91cd54542546dcec527356b922294528937073d4bd39fcde9a4ded4b72f1a340/loaded.sdc",
+        "sha256": "91cd54542546dcec527356b922294528937073d4bd39fcde9a4ded4b72f1a340",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/sta-collection/loaded.sdc"
+      },
+      "pattern_export": {
+        "path": "build/ecc/evidence/91cd54542546dcec527356b922294528937073d4bd39fcde9a4ded4b72f1a340/loaded.sdc",
+        "sha256": "91cd54542546dcec527356b922294528937073d4bd39fcde9a4ded4b72f1a340",
+        "observed_path": "build/ecc/diagnostics/sdc-pattern-controls/sta-pattern/loaded.sdc"
+      },
+      "loaded_constraints_byte_identical": true
+    },
+    "scope": "100-buffer cell-only positive control; full-chip and empty-pattern behavior require separate checks"
+  },
+  "validated_full_power": {
+    "plic": {
+      "record": {
+        "path": "build/ecc/evidence/4a538cec179220d733cf78274ed437e069eee73a3b18605dede123dbeb086d59/record.json",
+        "sha256": "4a538cec179220d733cf78274ed437e069eee73a3b18605dede123dbeb086d59",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-power-pattern/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/7adfbacaee8422c8550b4151ec50d88748eb69ab9391dd5946924bf12c841df5/plic-power-pattern.log",
+        "sha256": "7adfbacaee8422c8550b4151ec50d88748eb69ab9391dd5946924bf12c841df5",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-power-pattern.log"
+      },
+      "effective_constraints": {
+        "path": "build/ecc/evidence/b1613f1e2ae3a77d7a9c3e474721199c91e97a7001da155ad02e4c7df6e1198a/loaded.sdc",
+        "sha256": "b1613f1e2ae3a77d7a9c3e474721199c91e97a7001da155ad02e4c7df6e1198a",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-power-pattern/loaded.sdc"
+      },
+      "expected_targets": {
+        "path": "build/ecc/evidence/e197a01b3f6b457209f8f7f4885e537af3f8eea0802dfbe43aad4e7660725491/expected_pins.txt",
+        "sha256": "e197a01b3f6b457209f8f7f4885e537af3f8eea0802dfbe43aad4e7660725491",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-power-pattern/expected_pins.txt"
+      },
+      "matched_pin_count": 122463,
+      "scope": "Isolated native power result only; formal workspace remains incomplete"
+    },
+    "wdg": {
+      "record": {
+        "path": "build/ecc/evidence/4acd987423c7aa93834a797a0a997a3d9b8d40b8241bc41678aa6d98bafcae2b/record.json",
+        "sha256": "4acd987423c7aa93834a797a0a997a3d9b8d40b8241bc41678aa6d98bafcae2b",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/wdg-power-pattern/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/8428865acff7cf28ad47de1a6f5175fb555980f9f5052ffa1c06eabfe18b13e9/wdg-power-pattern.log",
+        "sha256": "8428865acff7cf28ad47de1a6f5175fb555980f9f5052ffa1c06eabfe18b13e9",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/wdg-power-pattern.log"
+      },
+      "effective_constraints": {
+        "path": "build/ecc/evidence/23f0835bd8ca479333e8d2e49cdbb70a75c302574d14291d046321cdb7aaf4a5/loaded.sdc",
+        "sha256": "23f0835bd8ca479333e8d2e49cdbb70a75c302574d14291d046321cdb7aaf4a5",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/wdg-power-pattern/loaded.sdc"
+      },
+      "expected_targets": {
+        "path": "build/ecc/evidence/31207d43153d8fef814f8cb81a8ec24063172b3c5e43a9f990a334e786164fc5/expected_pins.txt",
+        "sha256": "31207d43153d8fef814f8cb81a8ec24063172b3c5e43a9f990a334e786164fc5",
+        "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/wdg-power-pattern/expected_pins.txt"
+      },
+      "matched_pin_count": 136419,
+      "scope": "Isolated native power result only; formal workspace remains incomplete"
+    }
+  },
+  "guard_controls": {
+    "path": "build/ecc/evidence/4aa257ed85014e8df81a5d3c131ff7d31f193bc287e3ce178f3e5b98953187a8/record.json",
+    "sha256": "4aa257ed85014e8df81a5d3c131ff7d31f193bc287e3ce178f3e5b98953187a8",
+    "observed_path": "build/ecc/diagnostics/native-slew-guard-controls/record.json"
+  },
+  "historical_failed_controls": [
+    {
+      "record": {
+        "path": "build/ecc/evidence/58e75e4a862b7a9ea3b1cb27e71644882e1df3edf3da7c0939dc21aecc894cb3/record.json",
+        "sha256": "58e75e4a862b7a9ea3b1cb27e71644882e1df3edf3da7c0939dc21aecc894cb3",
+        "observed_path": "build/ecc/diagnostics/plic-power-sdc-trace/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/914668a97fdb00c55f74d86f588fea77a712c92a46e1c35f4e700d7b01b351bc/plic-power-sdc-trace.log",
+        "sha256": "914668a97fdb00c55f74d86f588fea77a712c92a46e1c35f4e700d7b01b351bc",
+        "observed_path": "build/ecc/diagnostics/plic-power-sdc-trace.log"
+      },
+      "reason": "First diagnostic used wrapper signature on native binding; rejected before native power initialization"
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/a25f7134ad071740e284e1cf893c5140c1279388b15afeee93798bf4fd585c5b/record.json",
+        "sha256": "a25f7134ad071740e284e1cf893c5140c1279388b15afeee93798bf4fd585c5b",
+        "observed_path": "build/ecc/diagnostics/plic-power-pattern-full/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/eefa3b8f7e7c71df8378fdebd744f688297d66b990f5cb79039b7b086ff34ced/plic-power-pattern-full.log",
+        "sha256": "eefa3b8f7e7c71df8378fdebd744f688297d66b990f5cb79039b7b086ff34ced",
+        "observed_path": "build/ecc/diagnostics/plic-power-pattern-full.log"
+      },
+      "reason": "Raw alternative chip_buf_*/* had no match; native command rejects it, candidate rejected"
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/d6033493e8a6ca49b200656310a79d2f3cb06c123a95bdd0932f8358f69cf490/record.json",
+        "sha256": "d6033493e8a6ca49b200656310a79d2f3cb06c123a95bdd0932f8358f69cf490",
+        "observed_path": "build/ecc/diagnostics/plic-power-pattern-filtered/record.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/48d28fca3ebdfa4aec9fd38da5d721a20abd485c8d411eaad05da1759f42a6b3/plic-power-pattern-filtered.log",
+        "sha256": "48d28fca3ebdfa4aec9fd38da5d721a20abd485c8d411eaad05da1759f42a6b3",
+        "observed_path": "build/ecc/diagnostics/plic-power-pattern-filtered.log"
+      },
+      "reason": "Effective export includes nested Tcl/list/glob escaping; incomplete initial decoder rejected candidate. Later strict decoder separately verifies full target parity"
+    }
+  ],
+  "current_drivers": [
+    {
+      "path": "build/ecc/evidence/1fa64f117290788c2edb54c9f1a82dbfe0940e64334f0b5a1a35982fea16e186/probe_sdc_loading_scaling.py",
+      "sha256": "1fa64f117290788c2edb54c9f1a82dbfe0940e64334f0b5a1a35982fea16e186",
+      "observed_path": "backend/ecc/diagnostics/probe_sdc_loading_scaling.py"
+    },
+    {
+      "path": "build/ecc/evidence/d8276e19c11f39d1d44b8bcbd1d82328edb999df0b09c0c3fa82ad093ff945ae/check_native_slew_patterns.py",
+      "sha256": "d8276e19c11f39d1d44b8bcbd1d82328edb999df0b09c0c3fa82ad093ff945ae",
+      "observed_path": "backend/ecc/diagnostics/check_native_slew_patterns.py"
+    },
+    {
+      "path": "build/ecc/evidence/78e3e3e7ddb58117c5527088761bb3912622b2759ee08be1d1654428c390722b/native_slew_patterns.py",
+      "sha256": "78e3e3e7ddb58117c5527088761bb3912622b2759ee08be1d1654428c390722b",
+      "observed_path": "backend/ecc/native_slew_patterns.py"
+    }
+  ],
+  "sta_control_interruption": {
+    "status": "INTERRUPTED_NO_LIVE_PROCESS",
+    "reason": "Session boundary interrupted both full native STA component controls before run_sta returned; no equivalence acceptance",
+    "original": {
+      "path": "build/ecc/evidence/12bfd83fed0a1a100b9da02c26c630ccb5ea21138d1647ef824f6a96082b8e0f/record.json",
+      "sha256": "12bfd83fed0a1a100b9da02c26c630ccb5ea21138d1647ef824f6a96082b8e0f",
+      "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-sta-original/record.json"
+    },
+    "pattern": {
+      "path": "build/ecc/evidence/2c7fcfd2bcf6682c5c88881e80e7906a0300f5f32a0559af507bb082db56a32c/record.json",
+      "sha256": "2c7fcfd2bcf6682c5c88881e80e7906a0300f5f32a0559af507bb082db56a32c",
+      "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-sta-pattern/record.json"
+    }
+  },
+  "full_sta_loaded_constraint_parity": {
+    "original": {
+      "path": "build/ecc/evidence/f3a41ee5c48392801b332fa474ea28ea9cbf9b82a29dd2d7a0d4e16286c3aa03/loaded.sdc",
+      "sha256": "f3a41ee5c48392801b332fa474ea28ea9cbf9b82a29dd2d7a0d4e16286c3aa03",
+      "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-sta-original/loaded.sdc"
+    },
+    "pattern": {
+      "path": "build/ecc/evidence/1aca060a8f8ddb05c20e2733db4f3b269167e20abb5f28f1bdcdfed754d307b9/loaded.sdc",
+      "sha256": "1aca060a8f8ddb05c20e2733db4f3b269167e20abb5f28f1bdcdfed754d307b9",
+      "observed_path": "build/ecc/diagnostics/native-slew-validated-controls/plic-sta-pattern/loaded.sdc"
+    },
+    "non_slew_commands_byte_identical": true,
+    "all_exported_command_multiset_identical": true,
+    "timing_result_parity": "NOT_YET_ESTABLISHED; original diagnostic run was interrupted, new control running"
+  }
+}
