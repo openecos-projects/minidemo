@@ -1,10 +1,10 @@
 {
   "schema": 2,
-  "captured_utc": "2026-12-08T04:06:53.530818+00:00",
+  "captured_utc": "2026-12-08T04:38:35.945433+00:00",
   "process_scan_access_denied": 0,
   "collector": {
-    "path": "build/ecc/evidence/34790848fb22fdccfe0b0af3ad925565458b250ea85ed39e0ef634e03c09f6da/summarize_results.py",
-    "sha256": "34790848fb22fdccfe0b0af3ad925565458b250ea85ed39e0ef634e03c09f6da",
+    "path": "build/ecc/evidence/1fab99a425477c2b2e1e03fa5649b2892b4ee2ace0712e826f960adbf7805b3a/summarize_results.py",
+    "sha256": "1fab99a425477c2b2e1e03fa5649b2892b4ee2ace0712e826f960adbf7805b3a",
     "observed_path": "backend/ecc/summarize_results.py"
   },
   "selection": [
@@ -16,14 +16,19 @@
     "pwm=build/ecc/projects/pwm/chip-bonded-rail-100:bonded",
     "wdg=build/ecc/projects/wdg/chip-bonded-rail-100:bonded"
   ],
+  "constraint_log_auditor": {
+    "path": "build/ecc/evidence/a0cf769359765a0e8ee7e4bf6d2dec55afa90b8a611613b808a17c21ae2612d7/audit_sizer_constraints.py",
+    "sha256": "a0cf769359765a0e8ee7e4bf6d2dec55afa90b8a611613b808a17c21ae2612d7",
+    "observed_path": "backend/ecc/audit_sizer_constraints.py"
+  },
   "toolchain_lock": {
     "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
     "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
     "observed_path": "backend/ecc/toolchain.lock.json"
   },
   "coverage": {
-    "path": "build/ecc/evidence/348cf750029e4033be36f14b45f2b5a5991c6d427e5d917f0daffaed6ae2981e/signoff_coverage.json",
-    "sha256": "348cf750029e4033be36f14b45f2b5a5991c6d427e5d917f0daffaed6ae2981e",
+    "path": "build/ecc/evidence/16e19f0826d15bbdbbf3f52f2c42795d46569835d35cb6ea09de95a44f206445/signoff_coverage.json",
+    "sha256": "16e19f0826d15bbdbbf3f52f2c42795d46569835d35cb6ea09de95a44f206445",
     "observed_path": "backend/ecc/reports/signoff_coverage.json"
   },
   "legacy_reference": {
@@ -124,6 +129,73 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/f4647c8ed0fff119547d8f76da392f4e30fef306d29508ed5358548f219489bd/preplace.log",
+                  "sha256": "f4647c8ed0fff119547d8f76da392f4e30fef306d29508ed5358548f219489bd",
+                  "observed_path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 211,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 70291,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/5b1908910ef617fd572d37cda1e762b38c8d67bcc6b90778f89238d8b4525ed6/timing_optimization.log",
+                  "sha256": "5b1908910ef617fd572d37cda1e762b38c8d67bcc6b90778f89238d8b4525ed6",
+                  "observed_path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 211,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 8976,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 18557,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 28464,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,
@@ -371,6 +443,77 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/953388d837598d7cb5afa1dccb780b5037435c1e0afd0272948c5e8289677b71/preplace.log",
+                  "sha256": "953388d837598d7cb5afa1dccb780b5037435c1e0afd0272948c5e8289677b71",
+                  "observed_path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 211,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 71080,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/510c36631489e52660d840f85a2bdb6ba4fedbe38c65241835811980ba5cfe49/timing_optimization.log",
+                  "sha256": "510c36631489e52660d840f85a2bdb6ba4fedbe38c65241835811980ba5cfe49",
+                  "observed_path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 211,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 10221,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 16561,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 26245,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 36255,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,
@@ -619,6 +762,73 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/cec4627e3fcb47319a6afe8e6c779c5289c66a06c00131c0c77cb0e675431844/preplace.log",
+                  "sha256": "cec4627e3fcb47319a6afe8e6c779c5289c66a06c00131c0c77cb0e675431844",
+                  "observed_path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 211,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 75114,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/e3209e938e8f4f8bce6b212d7ef892f5bd43f31b8e5b0b0f1fd28e2fcff6de9b/timing_optimization.log",
+                  "sha256": "e3209e938e8f4f8bce6b212d7ef892f5bd43f31b8e5b0b0f1fd28e2fcff6de9b",
+                  "observed_path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 211,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 9870,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 19501,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 29486,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,
@@ -868,6 +1078,73 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/17d0694a8f866ded150f4acdb9cb405866253f715ed22464274de640846e2380/preplace.log",
+                  "sha256": "17d0694a8f866ded150f4acdb9cb405866253f715ed22464274de640846e2380",
+                  "observed_path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 212,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 76903,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/aef7e6d6c4b1695b56c9e6ead0037c4aba75eb1b96502fa7962c2cde83c0c31f/timing_optimization.log",
+                  "sha256": "aef7e6d6c4b1695b56c9e6ead0037c4aba75eb1b96502fa7962c2cde83c0c31f",
+                  "observed_path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 212,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 9566,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 18920,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 29373,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,
@@ -1118,6 +1395,65 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/2947f39ff8235cbe25b2f6e01db68525546d8a69386289ef20bfb56b714f5d33/preplace.log",
+                  "sha256": "2947f39ff8235cbe25b2f6e01db68525546d8a69386289ef20bfb56b714f5d33",
+                  "observed_path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 213,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 80939,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/501428c54b130e57a7651c0bb7e83f3e5e1e28a5b20db7c55f4d3033c2cc2c53/timing_optimization.log",
+                  "sha256": "501428c54b130e57a7651c0bb7e83f3e5e1e28a5b20db7c55f4d3033c2cc2c53",
+                  "observed_path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 213,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 11444,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,
@@ -1369,6 +1705,73 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/b6f7ba825eff12952806f4c2af9df452f810c40d5e25939cfd2aaa5184082be4/preplace.log",
+                  "sha256": "b6f7ba825eff12952806f4c2af9df452f810c40d5e25939cfd2aaa5184082be4",
+                  "observed_path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 213,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 82514,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/f4212112423c8dd1041e37926c8d489bfacd9f2d77af58f146e1e1cf8770d6c8/timing_optimization.log",
+                  "sha256": "f4212112423c8dd1041e37926c8d489bfacd9f2d77af58f146e1e1cf8770d6c8",
+                  "observed_path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 213,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 10291,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 20369,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 31545,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,
@@ -1621,6 +2024,73 @@
         "timing_optimization": "pass"
       },
       "quality_failures": [],
+      "sizer_constraint_log_audit": {
+        "scope": "Sizer error and constraint-load observations; not full semantic coverage",
+        "status": "OBSERVED_TOOL_ERROR",
+        "stages": [
+          {
+            "stage": "preplace",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/7fbcdfc11fe805c5bb6c3ebbee1e8ef474e1fdb3485c69784d2a719b8025f5e3/preplace.log",
+                  "sha256": "7fbcdfc11fe805c5bb6c3ebbee1e8ef474e1fdb3485c69784d2a719b8025f5e3",
+                  "observed_path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/05_preplace_sizer/log/preplace.log"
+                },
+                "errors": [
+                  {
+                    "line": 214,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [
+                  {
+                    "line": 84829,
+                    "text": "preplace: no SDC max_fanout, fall back to 32"
+                  }
+                ],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          },
+          {
+            "stage": "timing_optimization",
+            "native_state": "Success",
+            "logs": [
+              {
+                "evidence": {
+                  "path": "build/ecc/evidence/960a15d44d994546731c80edd7ff129d969671166c24e1d3f6bbfd90aeb74a90/timing_optimization.log",
+                  "sha256": "960a15d44d994546731c80edd7ff129d969671166c24e1d3f6bbfd90aeb74a90",
+                  "observed_path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/11_timing_optimization_sizer/log/timing_optimization.log"
+                },
+                "errors": [
+                  {
+                    "line": 214,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 9652,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 19090,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  },
+                  {
+                    "line": 29622,
+                    "text": "[ERROR STA-0100] unsupported object type Pin."
+                  }
+                ],
+                "fanout_loading": [],
+                "slew_scope": []
+              }
+            ],
+            "status": "OBSERVED_TOOL_ERROR"
+          }
+        ]
+      },
       "lec": null,
       "sta_coverage": null,
       "original_lef_drc_count": null,

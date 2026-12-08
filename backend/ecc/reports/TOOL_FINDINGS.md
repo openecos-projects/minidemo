@@ -441,9 +441,35 @@ I²C 带键合 PAD 的整芯片候选在详细布线第 7 轮仍有 11,744 条�
 （200 nm），原厂宏视图重载 DRC 为零。完整候选共移动 18,269 个单元；54,132
 个实例的 master、18,096 个固定位置、所有网络和电源网格均保持不变。
 固定目标的负向控制已确认会在写出候选之前拒绝。此候选已在独立工作区重跑布线
-及完整下游检查，布线前零 DRC 不等于布线后 clean。
+及完整下游检查。该候选完成布线后，原生及原厂宏复查均为 192 条 DRC：
+183 条 MET2 spacing、9 条 short，其中 185 条涉及 VDD/VSS。布线前零 DRC
+没有保持到布线后，仍未 clean；固定布局的布线层参数对照继续进行。
 脚本从原 ECC 可执行文件的 PYZ 读取原版 Python 模块；没有修改已安装工具。
 阶段输入、原厂/派生视图的正反控制见 [pg_legalization.json](pg_legalization.json)。
+
+## F16：Sizer 读取逐引脚 slew 约束后中断，但阶段仍显示成功
+
+七个带 PAD 的整芯片基线在 preplace 和 timing_optimization 日志中均有
+`STA-0100 unsupported object type Pin`。ECC 原生 STA 支持该逐引脚命令，
+内部 Sizer 的 OpenROAD/OpenSTA 不支持；SDC 从此处中断，后面的 fanout 16、
+SPI multicycle 和其他例外未全部载入。preplace 明确记录回退到 fanout 32，
+而原生阶段状态仍是 Success。因此这些案例不能作为完整约束下的实现验收。
+它们的最终原生 STA 和物理违例仍保留为实际观察，不因发现此问题而删除。
+
+`prepare.py --sizer-conservative-slew` 在检测到 OpenROAD 的 `ord::get_db` 时
+采用全设计 0.75 ns slew 优化目标；该目标比原先仅针对核心引脚更严格。
+ECC 原生最终 STA 仍执行原来的逐引脚命令，所有 IO 预算、fanout、例外均保持。
+没有修改工具、PDK 或放宽签核门限。小模型正反控制验证原版 OpenROAD 在中途
+报错，而适配后能读到末尾；原生 STA 修改前后时序 JSON 逐字节相同。
+实际完整 PLIC preplace 组件检查无错误，并确认读入 fanout 16。整芯片 I2C、
+WDG 新案例的 preplace 也已通过同样检查，七个分支均已启动完整重跑；这些
+前置检查不代表最终通过。
+
+PLIC 未加 PAD 的一个角有 654 个 fanout 违例，独立诊断也得到相同数量；这些网
+在 DEF 中均为 USE SIGNAL，包含 reset/data buffer。CTS 默认 fanout 32 与
+SDC 16 的差异不能单独解释这些违例，仅修改 CTS 上限不足以证明修复。
+报告采集器现在独立审计 Sizer 日志，不再只依据原生阶段 Success。
+证据及脚本见 [sizer_constraint_loading.json](sizer_constraint_loading.json)。
 
 ## 局部布线修正实验
 
@@ -471,7 +497,8 @@ GDS 的检查尝试不计为图形验证通过。
 0.908199 ns 回退到 0.693407 ns；不能只看 DRV 数量选择最佳方案。
 第三轮另换两个驱动单元，SS/Cworst 独立诊断 setup 回到 0.902992 ns，hold 为
 0.433978 ns，slew/cap 均为零；FF/Cbest hold 为 0.086110 ns，也无 DRV。
-原生布线 DRC/LVS、等价及原厂宏复查通过，17 角原生 STA 仍在运行。
+原生布线 DRC/LVS、等价及原厂宏复查通过。17 角原生 STA 最差 setup 0.820 ns、
+hold −0.500 ns；transition 仍有 62 项，cap/fanout 为零，尚未闭合。
 其中剩余弱驱动的实际 master 是 GOAI31X1_9TSVT，实例名字仍含 OAI31X0P5；
 已从逐阶段 DEF 核对其在 placement 阶段被替换。原厂 Liberty 对该 GOAI master
 设有 dont_use/dont_touch，不能按实例名推测实际驱动能力，也不能把其用途限制

@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from campaign_status import process_snapshot, workspace_processes
+from audit_sizer_constraints import audit_workspace
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCHES = ['base', 'i2c', 'plic', 'gpio', 'timer', 'pwm', 'wdg']
@@ -106,6 +107,7 @@ def collect(label, project, workspace, processes, process_access_denied):
                  else 'NOT_FINISHED')
     configs = [ref(f) for f in sorted((ws/'config').glob('*')) if f.is_file()]
     open_gates = [k for k, v in quality.items() if v != 'pass']
+    constraint_audit = audit_workspace(ws, steps, ref)
     return {
         'id': label, 'project': str(project.relative_to(ROOT)), 'workspace': workspace,
         'source_sha': inputs['source_sha'], 'branch': inputs.get('branch'), 'pdk': inputs.get('pdk'),
@@ -120,6 +122,7 @@ def collect(label, project, workspace, processes, process_access_denied):
         'layout': final_db['Design Layout'] if final_db else None,
         'cts_quality': cts.get('cts', {}).get('timing_quality') if cts else None,
         'metrics': metrics, 'stage_quality': quality, 'quality_failures': open_gates,
+        'sizer_constraint_log_audit': constraint_audit,
         'lec': lec.get('status') if lec else None,
         'sta_coverage': sta['sta']['signoff_metrics']['coverage'] if sta else None,
         'original_lef_drc_count': original['violation_count'] if original else None,
@@ -145,6 +148,7 @@ def main():
     report = {'schema': 2, 'captured_utc': datetime.now(timezone.utc).isoformat(),
               'process_scan_access_denied': denied,
               'collector': ref(Path(__file__)), 'selection': selections,
+              'constraint_log_auditor': ref(ROOT/'backend/ecc/audit_sizer_constraints.py'),
               'toolchain_lock': ref(ROOT/'backend/ecc/toolchain.lock.json'),
               'coverage': ref(ROOT/'backend/ecc/reports/signoff_coverage.json'),
               'legacy_reference': ref(ROOT/'backend/ecc/reports/legacy_reference.json'),
@@ -169,6 +173,11 @@ def main():
     lines += ['', '实例数包含综合时 SRAM 和信号 IO，不包含之后的物理填充单元。全部案例仍须审核原生 GDS、工艺规则覆盖和可靠性输入；此表不授予流片通过。',
               '源、PDK、配置与证据哈希保存在同名 JSON；旧流程证据见 legacy_reference.json。', '']
     lines.insert(-1, '报告引用的原始文件按内容哈希保存快照，避免后续运行覆盖配置或阶段记录。')
+    failed_sdc = [r['id'] for r in rows if r['sizer_constraint_log_audit']['status'] in
+                  ['OBSERVED_TOOL_ERROR', 'MISSING_LOG']]
+    if failed_sdc:
+        lines += ['Sizer 日志审计未通过：'+', '.join(failed_sdc)+
+                  '。即使原生阶段显示 Success，也不能视为完整约束下的实现；详见 JSON 的逐阶段错误证据。', '']
     args.output.with_suffix('.md').write_text('\n'.join(lines))
     print('\n'.join(lines))
 

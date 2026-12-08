@@ -1,8 +1,9 @@
 {
   "scope": "Actual-artifact reporting regression and content-addressed evidence controls; no signoff acceptance",
   "collector": {
-    "path": "backend/ecc/summarize_results.py",
-    "sha256": "34790848fb22fdccfe0b0af3ad925565458b250ea85ed39e0ef634e03c09f6da"
+    "path": "build/ecc/evidence/34790848fb22fdccfe0b0af3ad925565458b250ea85ed39e0ef634e03c09f6da/summarize_results.py",
+    "sha256": "34790848fb22fdccfe0b0af3ad925565458b250ea85ed39e0ef634e03c09f6da",
+    "observed_path": "backend/ecc/summarize_results.py"
   },
   "evidence": {
     "path": "build/ecc/diagnostics/result-collector-validation-v2/summary.json",
@@ -15,5 +16,27 @@
     "none_granted_tapeout_approval": true,
     "source_mutation_does_not_rewrite_prior_snapshot": true,
     "corrupted_existing_snapshot_rejected": true
+  },
+  "sizer_log_audit_extension": {
+    "collector": {
+      "path": "build/ecc/evidence/1fab99a425477c2b2e1e03fa5649b2892b4ee2ace0712e826f960adbf7805b3a/summarize_results.py",
+      "sha256": "1fab99a425477c2b2e1e03fa5649b2892b4ee2ace0712e826f960adbf7805b3a",
+      "observed_path": "backend/ecc/summarize_results.py"
+    },
+    "auditor": {
+      "path": "build/ecc/evidence/a0cf769359765a0e8ee7e4bf6d2dec55afa90b8a611613b808a17c21ae2612d7/audit_sizer_constraints.py",
+      "sha256": "a0cf769359765a0e8ee7e4bf6d2dec55afa90b8a611613b808a17c21ae2612d7",
+      "observed_path": "backend/ecc/audit_sizer_constraints.py"
+    },
+    "controls": {
+      "path": "build/ecc/evidence/a4ee709ac412f6569784cfda9e938ef69336eaa9ff782bd0e3e38cfbf7bc0c19/record.json",
+      "sha256": "a4ee709ac412f6569784cfda9e938ef69336eaa9ff782bd0e3e38cfbf7bc0c19",
+      "observed_path": "build/ecc/diagnostics/sizer-log-audit-negative-controls/record.json"
+    },
+    "actual_seven_branches": {
+      "path": "build/ecc/evidence/77760fabd4fcfae1bbc50703723a7c2518e37bcf0515e3a86900a52b5fcc7cdd/sizer_constraint_loading.json",
+      "sha256": "77760fabd4fcfae1bbc50703723a7c2518e37bcf0515e3a86900a52b5fcc7cdd",
+      "observed_path": "backend/ecc/reports/sizer_constraint_loading.json"
+    }
   }
 }

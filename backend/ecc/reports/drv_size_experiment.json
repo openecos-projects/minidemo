@@ -657,6 +657,36 @@
         "timing_and_drv_violation_lines": 0
       }
     ],
-    "status": "Two diagnostic corners clean; native 17-corner STA remains pending, no native acceptance"
+    "status": "Native 17-corner checks complete: setup 0.820ns, hold -0.500ns, 62 transition violations, zero cap/fanout; two independent diagnostic corners clean do not replace native acceptance"
+  },
+  "round3_native_completed": {
+    "report": {
+      "path": "build/ecc/evidence/4b0e54d6722648e0c8bdf04cc08c1bada108f58ebb9a2e524e8214a400bc5e75/timer-drv-round3-native-summary.json",
+      "sha256": "4b0e54d6722648e0c8bdf04cc08c1bada108f58ebb9a2e524e8214a400bc5e75",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round3-native-summary.json"
+    },
+    "metrics": {
+      "lvs_count": 0,
+      "drc_count": 0,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 43035,
+      "antenna_gate_pin_count": 102441,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": 0.82,
+      "sta_setup_tns": 0,
+      "sta_setup_violation_count": 0,
+      "sta_hold_wns": -0.5,
+      "sta_hold_tns": -0.5,
+      "sta_hold_violation_count": 17,
+      "sta_max_transition_violation_count": 62,
+      "sta_max_capacitance_violation_count": 0,
+      "sta_max_fanout_violation_count": 0
+    },
+    "lec": "proven",
+    "sizer_constraint_log_audit": "NO_OBSERVED_LOG_ERROR",
+    "scope": "Internal SoC only; all native STA failures retained, not full signoff"
   }
 }

@@ -154,6 +154,8 @@ def main():
     parser.add_argument("--padding", type=int, default=1)
     parser.add_argument("--frozen-sdc", action="store_true",
                         help="Use ECC's existing-workspace full-SDC loader via a recorded workspace input adapter")
+    parser.add_argument("--sizer-conservative-slew", action="store_true",
+                        help="Use a stricter global slew target inside Sizer/OpenROAD while retaining native STA pin scope")
     parser.add_argument("--static-io-cases", action="store_true",
                         help="Explicitly constrain only the nine RTL-fixed CDG IE/OE mode pairs")
     parser.add_argument("--generated-clock-in-io", action="store_true",
@@ -169,6 +171,8 @@ def main():
     parser.add_argument("--m2-rail-legalization", action="store_true",
                         help="Enable native soft M2 power-rail legalization through a recorded workspace input adapter")
     args = parser.parse_args()
+    if args.sizer_conservative_slew and (args.boundary != "chip" or not args.frozen_sdc):
+        parser.error("--sizer-conservative-slew requires --boundary chip --frozen-sdc")
     if args.static_io_cases and (args.boundary != "chip" or not args.frozen_sdc):
         parser.error("--static-io-cases requires --boundary chip --frozen-sdc")
     if args.io_core_pdn and args.boundary != "chip":
@@ -268,7 +272,11 @@ def main():
     sdc += sdc_source.read_text()
     (project / "constraints.sdc").write_text(sdc)
     if args.frozen_sdc:
-        (project / "mapped_constraints.sdc").write_text(mapped_constraints(sdc, args.branch, chip, args.static_io_cases))
+        mapped = mapped_constraints(sdc, args.branch, chip, args.static_io_cases)
+        if args.sizer_conservative_slew:
+            from sdc_compat import conservative_sizer_slew
+            mapped = conservative_sizer_slew(mapped)
+        (project / "mapped_constraints.sdc").write_text(mapped)
     timing = timing_fields(sdc, args.frequency)
     if args.generated_clock_in_io:
         timing["io_constraints"] = timing["generated_clocks"] + "\n" + timing["io_constraints"]
@@ -354,6 +362,14 @@ def main():
     if args.frozen_sdc:
         record["mapped_constraint_sha256"] = sha256(project / "mapped_constraints.sdc")
         record["constraint_method"] = "frozen full SDC through recorded workspace adapter; no auto IO budgets or multicycles"
+    if args.sizer_conservative_slew:
+        record['sizer_slew_adapter'] = {
+            'scope': 'Stricter global 0.75ns target only inside OpenROAD/Sizer; native STA retains original core-pin target',
+            'implementation_detection': 'ord::get_db exists',
+            'script_sha256': sha256(ROOT / 'backend/ecc/sdc_compat.py'),
+            'native_signoff_target_unchanged': True,
+            'source_io_budgets_fanout_exceptions_unchanged': True,
+        }
     if chip:
         record["io_definition_sha256"] = sha256(project / "io.json")
         record["physical_open_items"] = ["bonding PAD overlay not yet inserted", "POC/PG connectivity requires audit",

@@ -215,5 +215,64 @@
     },
     "candidate_def_matches_original_byte_for_byte": true,
     "purpose": "Current driver snapshot and frozen-module importer reproduce exact native input layout with skip=1; no new DRC pass claimed"
+  },
+  "hard_plus_spacing_eco_routed": {
+    "original_lef_drc": {
+      "path": "build/ecc/evidence/92df6ae8f1dfef1f8f5c0979d420be63b9df33c587356a7a48cbed2b1b6227e6/result.json",
+      "sha256": "92df6ae8f1dfef1f8f5c0979d420be63b9df33c587356a7a48cbed2b1b6227e6",
+      "observed_path": "build/ecc/diagnostics/i2c-pg-hard-7site-routed-original/result.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/137ebef8dd339a6fc8402ae5075875ae5a0ee8029362974564a2201da995c541/violation_map.json",
+      "sha256": "137ebef8dd339a6fc8402ae5075875ae5a0ee8029362974564a2201da995c541",
+      "observed_path": "build/ecc/diagnostics/i2c-pg-hard-7site-routed-original/drc/violation_map.json"
+    },
+    "violation_count": 192,
+    "distribution": {
+      "metal_short": 9,
+      "parallel_run_length_spacing": 183
+    },
+    "pg_involved_count": 185,
+    "status": "192 final DRC violations; native pre-route zero does not establish routed clean. Remaining full flow still pending."
+  },
+  "fixed_placement_routing_trials": {
+    "driver": {
+      "path": "build/ecc/evidence/29b71cb8336ca81605d3d4097a4b9c794080c759d6319a41a7048ecb73a8fd95/probe_routing_layers.py",
+      "sha256": "29b71cb8336ca81605d3d4097a4b9c794080c759d6319a41a7048ecb73a8fd95",
+      "observed_path": "backend/ecc/diagnostics/probe_routing_layers.py"
+    },
+    "controls": {
+      "path": "build/ecc/evidence/e6d904bb8c9cabfa07912b56e117f803be08b16f4ea26dc468c78617349d17d6/routing-geometry-signature-controls.json",
+      "sha256": "e6d904bb8c9cabfa07912b56e117f803be08b16f4ea26dc468c78617349d17d6",
+      "observed_path": "build/ecc/diagnostics/routing-geometry-signature-controls.json"
+    },
+    "baseline": "bonded-pg-hard-7site, MET2 through MET5",
+    "met3_met5": {
+      "command": {
+        "path": "build/ecc/evidence/93502f9fd170b7f59c9adf4cd305b998cfb2d0ebef90c298975710279a217976/met3-met5.command.json",
+        "sha256": "93502f9fd170b7f59c9adf4cd305b998cfb2d0ebef90c298975710279a217976",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met3-met5.command.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/00d0abe84bca9a53880478f401454f88c18bb48e39fd72350bc1ffae26d3995c/met3-met5.log",
+        "sha256": "00d0abe84bca9a53880478f401454f88c18bb48e39fd72350bc1ffae26d3995c",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met3-met5.log"
+      },
+      "parameters": {
+        "path": "build/ecc/evidence/0ce3f51fc049b80047b82c84eb7442122f048f2d024e6b75bfd017abcff0eb01/routing.json",
+        "sha256": "0ce3f51fc049b80047b82c84eb7442122f048f2d024e6b75bfd017abcff0eb01",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met3-met5/routing.json"
+      },
+      "status": "NATIVE_SIGABRT_NO_PIN_ACCESS_PATH",
+      "candidate_accepted": false
+    },
+    "met2_t4m2": {
+      "parameters": {
+        "path": "build/ecc/evidence/adf01c95df4f29632212ac157b758c0804d5598bb5349fb1ddeedb2e2dccbb22/routing.json",
+        "sha256": "adf01c95df4f29632212ac157b758c0804d5598bb5349fb1ddeedb2e2dccbb22",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met2-t4m2/routing.json"
+      },
+      "status": "RUNNING_NOT_ACCEPTED"
+    }
   }
 }

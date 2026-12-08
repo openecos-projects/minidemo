@@ -75,6 +75,11 @@ run 保存命令、退出状态、资源用量，随后调用 ECC 原生 report/
 最终结论必须审核证据，不能由退出码自动生成 tapeout PASS。
 
 `--frozen-sdc` 使用有记录的完整 SDC 工作区适配；该模式与五字段模板案例分开。
+整芯片还应使用 `--sizer-conservative-slew`：Sizer 的 OpenROAD 前端不接受原生
+STA 支持的逐引脚 slew 命令，会中断后续 SDC。适配只对 Sizer 采用更严格的全设计
+slew 优化目标，原生最终 STA 约束不变。组件正反检查和完整重跑范围见
+[SDC 载入验证](reports/sizer_constraint_loading.json)。采集器单独列出 Sizer 日志
+错误；没有观察到错误也不等于已经证明所有约束的语义覆盖。
 已有运行使用 `--resume` 明确续跑，或通过 `fork_case.py` 从指定步骤创建参数实验，
 避免批量调度覆盖已经执行的案例。`audit_geometry.py` 与 `audit_padframe.py` 是
 补充证据审计，分别检查实例占地面积和 CDG 环的抽象连接，不替代 ECC 或 foundry 签核。
