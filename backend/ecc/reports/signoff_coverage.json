@@ -157,8 +157,9 @@
       "status": "FAIL",
       "reason": "F13: abstract master metal retained when merging released GDS; isolated restoration is an external repair, not a native pass",
       "evidence": {
-        "path": "backend/ecc/reports/gds_delivery_validation.json",
-        "sha256": "32981d1222c0d1a2c696c385c6fd17f15815589b34752d71d7ab3f859c2aa063"
+        "path": "build/ecc/evidence/32981d1222c0d1a2c696c385c6fd17f15815589b34752d71d7ab3f859c2aa063/gds_delivery_validation.json",
+        "sha256": "32981d1222c0d1a2c696c385c6fd17f15815589b34752d71d7ab3f859c2aa063",
+        "observed_path": "backend/ecc/reports/gds_delivery_validation.json"
       }
     },
     {
@@ -181,5 +182,10 @@
       "status": "MISSING_INPUT",
       "reason": "referenced PAD document is absent; geometric overlay audit does not prove package or ESD acceptance"
     }
-  ]
+  ],
+  "current_fullfilled_i2c_delivery_review": {
+    "path": "build/ecc/evidence/62c789aca86547d43854068fcd49f0c5a513ce6a9a4610cc86b7ff4a8385c0ad/gds_delivery_validation.json",
+    "sha256": "62c789aca86547d43854068fcd49f0c5a513ce6a9a4610cc86b7ff4a8385c0ad",
+    "observed_path": "backend/ecc/reports/gds_delivery_validation.json"
+  }
 }

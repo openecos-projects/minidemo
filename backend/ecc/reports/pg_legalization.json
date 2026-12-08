@@ -901,5 +901,17 @@
       "sha256": "29b34d3a33c09c5e4160e426e9f6acf999181779484174b70412f4513bc61e72",
       "observed_path": "backend/ecc/reports/m1_physical_repair.json"
     }
+  },
+  "fullfilled_m1_repair_latest": {
+    "path": "build/ecc/evidence/16259903a188954fc8455f0fe664495c21f5b0ece45bb034324c75c7816db1ad/m1_physical_repair.json",
+    "sha256": "16259903a188954fc8455f0fe664495c21f5b0ece45bb034324c75c7816db1ad",
+    "observed_path": "backend/ecc/reports/m1_physical_repair.json"
+  },
+  "base_newrelease_hard_pg_control": {
+    "tool_upgrade_evidence": {
+      "path": "build/ecc/evidence/913435b09da6a559263694a67f34289e06c7bbe77a9d60f97be18099a555ad96/tool_upgrade_20261208.json",
+      "sha256": "913435b09da6a559263694a67f34289e06c7bbe77a9d60f97be18099a555ad96",
+      "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+    }
   }
 }

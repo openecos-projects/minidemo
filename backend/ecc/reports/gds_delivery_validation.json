@@ -164,5 +164,124 @@
       "path": "build/ecc/diagnostics/bonded-native-gds-integrity/result.json",
       "sha256": "df142f1ff6e0a6d1b126b654078039d561d840239491758d29aefd1a6e4e2ea3"
     }
+  },
+  "i2c_fullfilled_physical_clean": {
+    "scope": "Isolated native GDS component export of fullfilled DRC0 I2C layout. Shadowproject directorynames do not mean fullworkflow harden orsignoffpassed. Exact original export preserved.",
+    "captured_utc": "2026-12-08T11:43:54.460027+00:00",
+    "status": "EXTERNAL_DELIVERY_GEOMETRY_VERIFIED_NOT_SIGNOFF",
+    "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+    "native_acceptance": "FAIL_DELIVERY_GEOMETRY",
+    "native_mismatching_masters": [
+      "PCORNER",
+      "PDBSDU",
+      "PFILL1",
+      "PFILL10",
+      "PVDD1",
+      "PVDD2",
+      "PVDDPOC",
+      "PVSS1",
+      "PVSS2",
+      "ics55_ecos_sram_512x32_m4_vt2_ports"
+    ],
+    "restored_acceptance": "PASS_DELIVERY_GEOMETRY_NOT_SIGNOFF",
+    "instances": 207627,
+    "masters": 591,
+    "placement_transform_count": 207627,
+    "native_routing_cells_checked": 37787,
+    "changed_routing_cells": [],
+    "native_result": {
+      "path": "build/ecc/evidence/99e97e36d86596e4dc479974396dd83d5c36f0b746bc665af0de3f63e906fc30/result.json",
+      "sha256": "99e97e36d86596e4dc479974396dd83d5c36f0b746bc665af0de3f63e906fc30",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/native/result.json"
+    },
+    "restoration": {
+      "path": "build/ecc/evidence/450981bcaa2c1b744d3a5873dc116e58f6522e69311aa9da1991de0dbb7107e8/record.json",
+      "sha256": "450981bcaa2c1b744d3a5873dc116e58f6522e69311aa9da1991de0dbb7107e8",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/restored/record.json"
+    },
+    "independent_recheck": {
+      "path": "build/ecc/evidence/7b13cef2d4c4fa0e5ae67e33db1ed6ee2e9fc566c091397eedc6c728f78a2c2b/result.json",
+      "sha256": "7b13cef2d4c4fa0e5ae67e33db1ed6ee2e9fc566c091397eedc6c728f78a2c2b",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/restored_check/result.json"
+    },
+    "export_record": {
+      "path": "build/ecc/evidence/853b06b6f16b114505a502d4118ee8b858bb664f69dc99851c47aedc63b4d86b/record.json",
+      "sha256": "853b06b6f16b114505a502d4118ee8b858bb664f69dc99851c47aedc63b4d86b",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/export/record.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/cfa965a022a1e984bfe65e5070e298f9fc50f564bfafb05bbb73c5c096969760/record.json",
+      "sha256": "cfa965a022a1e984bfe65e5070e298f9fc50f564bfafb05bbb73c5c096969760",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/9fac6dbe746a39f5be176b7d1289c43107b94aabba9ac693b8f6527886f3ae97/run_i2c_clean_gds_component_v2.py",
+      "sha256": "9fac6dbe746a39f5be176b7d1289c43107b94aabba9ac693b8f6527886f3ae97",
+      "observed_path": "build/ecc/diagnostics/run_i2c_clean_gds_component_v2.py"
+    },
+    "exporter": {
+      "path": "build/ecc/evidence/88316f44d8bdb041a88440249e3397d02923677137485f323705576a43127ead/export_layout_component.py",
+      "sha256": "88316f44d8bdb041a88440249e3397d02923677137485f323705576a43127ead",
+      "observed_path": "backend/ecc/diagnostics/export_layout_component.py"
+    },
+    "auditor": {
+      "path": "build/ecc/evidence/a34934bf91ed514a215475b0e26778d443db418038de5b91258cc39ccdcf6282/audit_hardened_gds.py",
+      "sha256": "a34934bf91ed514a215475b0e26778d443db418038de5b91258cc39ccdcf6282",
+      "observed_path": "backend/ecc/audit_hardened_gds.py"
+    },
+    "restorer": {
+      "path": "build/ecc/evidence/b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a/restore_gds_masters.py",
+      "sha256": "b390a885328d8ab1120f180cdf085bb74d59e65f2b610f9f27cd3ea2edd9982a",
+      "observed_path": "backend/ecc/diagnostics/restore_gds_masters.py"
+    },
+    "local_pg_and_patch_geometry": {
+      "native": {
+        "path": "build/ecc/evidence/1a496a1011e11c4a2aff144fbb5a081c28fd759062b4c1d2d53f735ecbf3cc5e/native_local_eco_spec_review.json",
+        "sha256": "1a496a1011e11c4a2aff144fbb5a081c28fd759062b4c1d2d53f735ecbf3cc5e",
+        "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/native_local_eco_spec_review.json"
+      },
+      "restored": {
+        "path": "build/ecc/evidence/9128758b8c2b070125fd90a1fe632bd2090bc21d5c898582f6e78c07c9cd86e5/restored_local_eco_spec_review.json",
+        "sha256": "9128758b8c2b070125fd90a1fe632bd2090bc21d5c898582f6e78c07c9cd86e5",
+        "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/restored_local_eco_spec_review.json"
+      }
+    },
+    "local_geometry_auditor": {
+      "path": "build/ecc/evidence/ae955752483197ff32dddb8f786ca895d7952fbfb355a6a99288210e920e9f7b/audit_i2c_clean_gds_ecos_v4.py",
+      "sha256": "ae955752483197ff32dddb8f786ca895d7952fbfb355a6a99288210e920e9f7b",
+      "observed_path": "build/ecc/diagnostics/audit_i2c_clean_gds_ecos_v4.py"
+    },
+    "initial_export_driver_failure": {
+      "path": "build/ecc/evidence/c7f696d8d47fdd20ca450be0e7c75370e9a8a6cb99e015e8233440a5a88cee7b/record.json",
+      "sha256": "c7f696d8d47fdd20ca450be0e7c75370e9a8a6cb99e015e8233440a5a88cee7b",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review/record.json"
+    },
+    "initial_export_failure_log": {
+      "path": "build/ecc/evidence/7a3eda65de2ce01737a79dcee538da2ef2701375cc0a286e3b4d21266a01c1cd/export.log",
+      "sha256": "7a3eda65de2ce01737a79dcee538da2ef2701375cc0a286e3b4d21266a01c1cd",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review/export.log"
+    },
+    "initial_local_reviewer": {
+      "path": "build/ecc/evidence/a18d94fc46d295a9a548ef3e61f5d520484002f8a16840138f722847b0740770/audit_i2c_clean_gds_ecos_v3.py",
+      "sha256": "a18d94fc46d295a9a548ef3e61f5d520484002f8a16840138f722847b0740770",
+      "observed_path": "build/ecc/diagnostics/audit_i2c_clean_gds_ecos_v3.py"
+    },
+    "initial_local_halfwidth_result": {
+      "path": "build/ecc/evidence/7ab094d2e9a15930bc01bfeb253d55b10bd28a3f3641df3b76c8cf339df322da/native_local_eco_review.json",
+      "sha256": "7ab094d2e9a15930bc01bfeb253d55b10bd28a3f3641df3b76c8cf339df322da",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review-v2/native_local_eco_review.json"
+    },
+    "reviewer_corrections": "Component import uses unmodified installed Python archive. Local checker normalizes DEF escaped brackets and unambiguous GDS bracket naming; SPECIALNETS default endpoint extension is zero, unlike regularNETS halfwidth. Initial wronghalfwidth reviewer failed5XORs. Original GDS/DEF neverchanged to satisfychecker. WrongstraightPG and missing20DBUextension negativecontrols stillfail.",
+    "limitations": [
+      "Native uncorrected GDS delivery fails despite physical DEFDRC0.",
+      "External master restoration has no foundry/full-layer GDS DRC ordevice-level LVS/ERC acceptance.",
+      "Exact PG segment widths300DBU and zeroendpoint-extension geometry checked; this doesnot prove currentdensity,IRdrop,tap/decap orpackage sufficiency.",
+      "No finalworkflow harden orsignoff result hasbeenoverridden."
+    ],
+    "initial_exporter_snapshot": {
+      "path": "build/ecc/evidence/13c846b77ee26b2eb5cb163af01c510c7c5af661f40fc17795469f56709e2a2a/exporter_initial_snapshot.py",
+      "sha256": "13c846b77ee26b2eb5cb163af01c510c7c5af661f40fc17795469f56709e2a2a",
+      "observed_path": "build/ecc/diagnostics/i2c-clean-gds-review/exporter_initial_snapshot.py"
+    }
   }
 }

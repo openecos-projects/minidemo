@@ -2838,5 +2838,181 @@
     "unique_warning_arcs": 8,
     "flagged_reported_paths": 76,
     "verdict": "No setup/hold/electrical/signoff acceptance. Runtime exit0 is not a signoff gate pass."
+  },
+  "i2c_fullfilled_m1_clean_native_physical": {
+    "scope": "Same exact207627-instance fullfilled I2C PG/routing ECO, original synthesisgolden, physicalchecks completed; no timing/power/foundry signoff claim.",
+    "captured_utc": "2026-12-08T11:43:54.460027+00:00",
+    "execution": {
+      "path": "build/ecc/evidence/ae6e186666673ee25b246f586006f863b8938bcb1d10b19a5ed6080441c3d18e/record.json",
+      "sha256": "ae6e186666673ee25b246f586006f863b8938bcb1d10b19a5ed6080441c3d18e",
+      "observed_path": "build/ecc/experiments/i2c-m1-physical-clean/record.json"
+    },
+    "flow_snapshot": {
+      "path": "build/ecc/evidence/07990f78f1c3c5543a67135206bb0bbbc8fc19617533b1935c6fd655668414c6/flow.json",
+      "sha256": "07990f78f1c3c5543a67135206bb0bbbc8fc19617533b1935c6fd655668414c6",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/home/flow.json"
+    },
+    "stages": {
+      "lvs": {
+        "checklist": {
+          "path": "build/ecc/evidence/278606c7bcdea043e900a7a31dab3ea38ad3b29632caf3b12dd72b65f83542f4/checklist.json",
+          "sha256": "278606c7bcdea043e900a7a31dab3ea38ad3b29632caf3b12dd72b65f83542f4",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/14_lvs_ecc/checklist.json"
+        },
+        "checklist_status": "ready",
+        "checklist_summary": {
+          "passed": 6,
+          "blocked": 0,
+          "attention": 0,
+          "unavailable": 0
+        },
+        "feature": [
+          {
+            "path": "build/ecc/evidence/59178693f10ebd203aeeec9db2d8f9002b1a7832af17390709e82b670088d0c1/lvs.step.json",
+            "sha256": "59178693f10ebd203aeeec9db2d8f9002b1a7832af17390709e82b670088d0c1",
+            "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/14_lvs_ecc/feature/lvs.step.json"
+          }
+        ],
+        "qor": {
+          "path": "build/ecc/evidence/e116e7e18bab07061dac843a20948d281b98071d190ce869851ba66ffac37a6e/qor_summary.json",
+          "sha256": "e116e7e18bab07061dac843a20948d281b98071d190ce869851ba66ffac37a6e",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/14_lvs_ecc/analysis/qor_summary.json"
+        },
+        "qor_quality": "pass"
+      },
+      "drc": {
+        "checklist": {
+          "path": "build/ecc/evidence/f701e32a41480671e9e3c9aeae7c7c56b102db5991f8ecc8c7dfeeb99d6fe397/checklist.json",
+          "sha256": "f701e32a41480671e9e3c9aeae7c7c56b102db5991f8ecc8c7dfeeb99d6fe397",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/15_drc_ecc/checklist.json"
+        },
+        "checklist_status": "ready",
+        "checklist_summary": {
+          "passed": 1,
+          "blocked": 0,
+          "attention": 0,
+          "unavailable": 0
+        },
+        "feature": [
+          {
+            "path": "build/ecc/evidence/196cc6e91c4bb8cd271f014491ac5a8d2878fa4c4fbd1547c9316d3c02ed1b0c/drc.step.json",
+            "sha256": "196cc6e91c4bb8cd271f014491ac5a8d2878fa4c4fbd1547c9316d3c02ed1b0c",
+            "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/15_drc_ecc/feature/drc.step.json"
+          }
+        ],
+        "qor": {
+          "path": "build/ecc/evidence/8d5e9d6d5d325a323378236fe4c2c87e85d228b30cca6bc69f836b1ed3111202/qor_summary.json",
+          "sha256": "8d5e9d6d5d325a323378236fe4c2c87e85d228b30cca6bc69f836b1ed3111202",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/15_drc_ecc/analysis/qor_summary.json"
+        },
+        "qor_quality": "pass"
+      },
+      "antenna": {
+        "checklist": {
+          "path": "build/ecc/evidence/43341c88ecf05842fb8145a8082cdc39f7dc4adf18bfe9c3e11e70f1a5242c24/checklist.json",
+          "sha256": "43341c88ecf05842fb8145a8082cdc39f7dc4adf18bfe9c3e11e70f1a5242c24",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/16_antenna_check_ecc/checklist.json"
+        },
+        "checklist_status": "attention",
+        "checklist_summary": {
+          "passed": 3,
+          "blocked": 0,
+          "attention": 1,
+          "unavailable": 0
+        },
+        "feature": [
+          {
+            "path": "build/ecc/evidence/486da1b21aa644bd3251565860bc9fb75bb457c4e34b8f684594bcf0ead7b320/antenna_check.step.json",
+            "sha256": "486da1b21aa644bd3251565860bc9fb75bb457c4e34b8f684594bcf0ead7b320",
+            "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/16_antenna_check_ecc/feature/antenna_check.step.json"
+          }
+        ],
+        "qor": {
+          "path": "build/ecc/evidence/ac27666f5bbe0b899d86bbd42d300bc904ac59ff057ebae2111027ca04dd217e/qor_summary.json",
+          "sha256": "ac27666f5bbe0b899d86bbd42d300bc904ac59ff057ebae2111027ca04dd217e",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/16_antenna_check_ecc/analysis/qor_summary.json"
+        },
+        "qor_quality": "pass"
+      },
+      "lec": {
+        "checklist": {
+          "path": "build/ecc/evidence/42ef42202e56148dea2b3fbed1a7d8a15f86847bc0793900b48f7427d5cec8f3/checklist.json",
+          "sha256": "42ef42202e56148dea2b3fbed1a7d8a15f86847bc0793900b48f7427d5cec8f3",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/17_post_route_lec_kepler_formal/checklist.json"
+        },
+        "checklist_status": "ready",
+        "checklist_summary": {
+          "passed": 1,
+          "blocked": 0,
+          "attention": 0,
+          "unavailable": 0
+        },
+        "feature": [],
+        "result": {
+          "path": "build/ecc/evidence/9562b61f9740284e80e79bdd5c702c7db3f97fa7d142e55c72e4570ec6bb52a6/minidemo_i2c_post_route_lec_result.json",
+          "sha256": "9562b61f9740284e80e79bdd5c702c7db3f97fa7d142e55c72e4570ec6bb52a6",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/17_post_route_lec_kepler_formal/output/minidemo_i2c_post_route_lec_result.json"
+        }
+      },
+      "rcx": {
+        "checklist": {
+          "path": "build/ecc/evidence/61931cc651fc3b532aa664bf06e85e919a6b88c13393e91192dc3b239298e258/checklist.json",
+          "sha256": "61931cc651fc3b532aa664bf06e85e919a6b88c13393e91192dc3b239298e258",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/18_rcx_ecc/checklist.json"
+        },
+        "checklist_status": "ready",
+        "checklist_summary": {
+          "passed": 3,
+          "blocked": 0,
+          "attention": 0,
+          "unavailable": 0
+        },
+        "feature": [
+          {
+            "path": "build/ecc/evidence/e6f7e9380412b04d7fe7a7835c0b268a05c1a8e84158aff7e7f94d697628762f/rcx.step.json",
+            "sha256": "e6f7e9380412b04d7fe7a7835c0b268a05c1a8e84158aff7e7f94d697628762f",
+            "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/18_rcx_ecc/feature/rcx.step.json"
+          }
+        ],
+        "qor": {
+          "path": "build/ecc/evidence/dfb6212669a44930f6f3c5df0a5be3ff221db96e678a18ecc85903455575e867/qor_summary.json",
+          "sha256": "dfb6212669a44930f6f3c5df0a5be3ff221db96e678a18ecc85903455575e867",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/18_rcx_ecc/analysis/qor_summary.json"
+        },
+        "qor_quality": "pass"
+      }
+    },
+    "native_antenna_advisory": true,
+    "timing_status": "ALL17_NATIVE_STA_RUNNING_NO_INHERITED_RESULT",
+    "actual_layout_electrical_target_parity": {
+      "path": "build/ecc/evidence/5df9f7a30c6c5781c21a8b87c1d5f5f5abc83a3227a2eebfa656a88664644bee/record.json",
+      "sha256": "5df9f7a30c6c5781c21a8b87c1d5f5f5abc83a3227a2eebfa656a88664644bee",
+      "observed_path": "build/ecc/diagnostics/i2c-m1-clean-native-power-pattern/record.json"
+    },
+    "target_count": 117013,
+    "formal_power": {
+      "scope": "Native formal power stage completed on actual repaired layout and exact-target adaptedSDC. Activity/process/package inputs are not tapeoutqualified; this does not close real power/EMIR.",
+      "state": "Success",
+      "checklist": {
+        "path": "build/ecc/evidence/e7e128ca14da092d4fb306a049b889a894f4b8d1cc667cdd8a62f2d2247050a8/checklist.json",
+        "sha256": "e7e128ca14da092d4fb306a049b889a894f4b8d1cc667cdd8a62f2d2247050a8",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/20_power_analysis_ecc/checklist.json"
+      },
+      "qor": {
+        "path": "build/ecc/evidence/b3358fd18af5f99ffbb7e05ba5a4932a98ada43037a09b285482a5019fc43640/qor_summary.json",
+        "sha256": "b3358fd18af5f99ffbb7e05ba5a4932a98ada43037a09b285482a5019fc43640",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/20_power_analysis_ecc/analysis/qor_summary.json"
+      },
+      "feature": {
+        "path": "build/ecc/evidence/2a0ce27ed43dee13cb74be6edea582a58cfca5ac36e5ef6971d3a6cec7c20c3e/power_analysis.step.json",
+        "sha256": "2a0ce27ed43dee13cb74be6edea582a58cfca5ac36e5ef6971d3a6cec7c20c3e",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/20_power_analysis_ecc/feature/power_analysis.step.json"
+      },
+      "summary": {
+        "path": "build/ecc/evidence/32db11731f43c5bad9a012cf2ae7540841343373f818018ae5c335ad343cd7aa/power_summary.json",
+        "sha256": "32db11731f43c5bad9a012cf2ae7540841343373f818018ae5c335ad343cd7aa",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-physical-clean/20_power_analysis_ecc/feature/power_summary.json"
+      }
+    }
   }
 }

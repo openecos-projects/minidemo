@@ -496,5 +496,168 @@
       "sha256": "29b34d3a33c09c5e4160e426e9f6acf999181779484174b70412f4513bc61e72",
       "observed_path": "backend/ecc/reports/m1_physical_repair.json"
     }
+  },
+  "fixed_layout_terminal_results": {
+    "base": {
+      "scope": "Same originalcompleteSDC preroute layout andunmodifiedPG; native20261208 routingcomponentfinished, nofullfilledorfinaltimingacceptance.",
+      "violation_count": 4412,
+      "supply_involved_count": 3795,
+      "dual_engine_exact_multiset_parity": true,
+      "record": {
+        "path": "build/ecc/evidence/5b73c80740737f5e8a09352e89cfa5741084ea5acbab9819427dc80d92f0d3a5/record.json",
+        "sha256": "5b73c80740737f5e8a09352e89cfa5741084ea5acbab9819427dc80d92f0d3a5",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/record.json"
+      },
+      "geometry_review": {
+        "path": "build/ecc/evidence/eca003bef3d2bae73c2374a850b7482307721a9806f3eeaf4f18ce218d817e72/geometry_review.json",
+        "sha256": "eca003bef3d2bae73c2374a850b7482307721a9806f3eeaf4f18ce218d817e72",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/geometry_review.json"
+      },
+      "classifier": {
+        "path": "build/ecc/evidence/146e5a1ab7602debde6fa385928830eb9df3a4e821e15ddbca981988f2753da4/classify_router_drc.py",
+        "sha256": "146e5a1ab7602debde6fa385928830eb9df3a4e821e15ddbca981988f2753da4",
+        "observed_path": "backend/ecc/diagnostics/classify_router_drc.py"
+      },
+      "classification": {
+        "path": "build/ecc/evidence/0081befb342d9c4e19dfde8ca9cc6c2c63643c641ffc80acc1e86b62a60c2335/dual_engine_classification.json",
+        "sha256": "0081befb342d9c4e19dfde8ca9cc6c2c63643c641ffc80acc1e86b62a60c2335",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/dual_engine_classification.json"
+      },
+      "old_engine": {
+        "path": "build/ecc/evidence/406a461557339ed3f8c3be865c600e5c70fcc1e49563fd236e7d8c74d50808fc/result.json",
+        "sha256": "406a461557339ed3f8c3be865c600e5c70fcc1e49563fd236e7d8c74d50808fc",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/original-drc-20261207/result.json"
+      },
+      "new_engine": {
+        "path": "build/ecc/evidence/3615a93e7d55d93af56add49fc053e5532bc52782590112ed28863b4a169c67f/result.json",
+        "sha256": "3615a93e7d55d93af56add49fc053e5532bc52782590112ed28863b4a169c67f",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/original-drc-20261208/result.json"
+      },
+      "new_rtlog": {
+        "path": "build/ecc/evidence/34343deb7baf095f18119e53e97f16f3024e59e3bbf7af2b1fbe919f10e6b5cf/rt.log",
+        "sha256": "34343deb7baf095f18119e53e97f16f3024e59e3bbf7af2b1fbe919f10e6b5cf",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/rt/rt.log"
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/1a0e4083718440a741ce024e0157de300decc0872dde9a2734cde6c1adfb76c8/candidate.def.gz",
+        "sha256": "1a0e4083718440a741ce024e0157de300decc0872dde9a2734cde6c1adfb76c8",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-m2/candidate.def.gz"
+      }
+    },
+    "wdg": {
+      "scope": "Same originalcompleteSDC preroute layout andunmodifiedPG; native20261208 routingcomponentfinished, nofullfilledorfinaltimingacceptance.",
+      "violation_count": 4937,
+      "supply_involved_count": 4778,
+      "dual_engine_exact_multiset_parity": true,
+      "record": {
+        "path": "build/ecc/evidence/d1b562caaff22c90017ccb31f142b592da180c8e49d865eb2a1c3f643c902829/record.json",
+        "sha256": "d1b562caaff22c90017ccb31f142b592da180c8e49d865eb2a1c3f643c902829",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/record.json"
+      },
+      "geometry_review": {
+        "path": "build/ecc/evidence/67e50568464fd53c8254a6b375893566d35a5e227b2af2d59467617fe800e38b/geometry_review.json",
+        "sha256": "67e50568464fd53c8254a6b375893566d35a5e227b2af2d59467617fe800e38b",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/geometry_review.json"
+      },
+      "classifier": {
+        "path": "build/ecc/evidence/146e5a1ab7602debde6fa385928830eb9df3a4e821e15ddbca981988f2753da4/classify_router_drc.py",
+        "sha256": "146e5a1ab7602debde6fa385928830eb9df3a4e821e15ddbca981988f2753da4",
+        "observed_path": "backend/ecc/diagnostics/classify_router_drc.py"
+      },
+      "classification": {
+        "path": "build/ecc/evidence/0f3a41bafe14b79942cf7ec8eff8f7e242dc675cf07bac6b0cc543bcb0cbf293/dual_engine_classification.json",
+        "sha256": "0f3a41bafe14b79942cf7ec8eff8f7e242dc675cf07bac6b0cc543bcb0cbf293",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/dual_engine_classification.json"
+      },
+      "old_engine": {
+        "path": "build/ecc/evidence/1faff4c1b27dbea7ef0733d7d778dbdad2bc61bde16583971c0fa6009f5a3207/result.json",
+        "sha256": "1faff4c1b27dbea7ef0733d7d778dbdad2bc61bde16583971c0fa6009f5a3207",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/original-drc-20261207/result.json"
+      },
+      "new_engine": {
+        "path": "build/ecc/evidence/b75c3da4f206d2dc3bf62c378f61f9358f67a06588fd5ddaee7aad199705dba3/result.json",
+        "sha256": "b75c3da4f206d2dc3bf62c378f61f9358f67a06588fd5ddaee7aad199705dba3",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/original-drc-20261208/result.json"
+      },
+      "new_rtlog": {
+        "path": "build/ecc/evidence/3cf6630de95be4372e1014cca0240e9ca4f76731710cf3081149a3df87d4f12b/rt.log",
+        "sha256": "3cf6630de95be4372e1014cca0240e9ca4f76731710cf3081149a3df87d4f12b",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/rt/rt.log"
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/2a084fb14f7fc001963e7897272ab2d5638d50dce21a55db3f4f1f2c5e5688d1/candidate.def.gz",
+        "sha256": "2a084fb14f7fc001963e7897272ab2d5638d50dce21a55db3f4f1f2c5e5688d1",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-m2/candidate.def.gz"
+      }
+    }
+  },
+  "base_hard_pg_followup": {
+    "scope": "Native20261208 hardM2PGavoidance component, same originalbasepreroute source; then explicit5one-siteplacement ECO tofix2spacing, originalmacroDRC0 before routing. Fixedmasters,PG,pins,endpointsunchanged. NewMET1/MET2 routing controlsrunning, nofull-chipacceptance.",
+    "launch": {
+      "path": "build/ecc/evidence/5def7ffae9a9597f7b2db9fb43b573aa94864f0eeaf2c62327ff7640e58631cb/launch.json",
+      "sha256": "5def7ffae9a9597f7b2db9fb43b573aa94864f0eeaf2c62327ff7640e58631cb",
+      "observed_path": "build/ecc/experiments/ecc20261208-base-hard-pg/launch.json"
+    },
+    "original_preroute_drc": {
+      "path": "build/ecc/evidence/1b311b7bc35562ab66dfde1226912f2a8164af343ae874aeb040b2a95f8f145a/result.json",
+      "sha256": "1b311b7bc35562ab66dfde1226912f2a8164af343ae874aeb040b2a95f8f145a",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-original-preroute-drc/result.json"
+    },
+    "original_preroute_drc_count": 56,
+    "execution": {
+      "path": "build/ecc/evidence/bbdbd3842e3b4c1c8fdf3f744b558c146f51ed6007cbc42236587b9840aa324e/record.json",
+      "sha256": "bbdbd3842e3b4c1c8fdf3f744b558c146f51ed6007cbc42236587b9840aa324e",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-pg/record.json"
+    },
+    "native_moved_count": 18477,
+    "hard_preroute_drc_count": 2,
+    "local_eco_moved_count": 5,
+    "local_eco_preroute_drc_count": 0,
+    "geometry_review": {
+      "path": "build/ecc/evidence/725a431d1c1b02397c8d28b8e5c4f7200724483fc8f4500917b192dab2e9c7ee/geometry_review.json",
+      "sha256": "725a431d1c1b02397c8d28b8e5c4f7200724483fc8f4500917b192dab2e9c7ee",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-pg/geometry_review.json"
+    },
+    "geometry_reviewer": {
+      "path": "build/ecc/evidence/b02515bcc40801bbe1f33d1ca6699c62b6d393a7b77793d4f3e8b9da127f8dee/review_base_hard_pg.py",
+      "sha256": "b02515bcc40801bbe1f33d1ca6699c62b6d393a7b77793d4f3e8b9da127f8dee",
+      "observed_path": "build/ecc/diagnostics/review_base_hard_pg.py"
+    },
+    "hard_original_drc": {
+      "path": "build/ecc/evidence/b78e65e16d69eccf7f7b3916fb7ea8209971cbfd70adcef31699b5ad540d7a21/result.json",
+      "sha256": "b78e65e16d69eccf7f7b3916fb7ea8209971cbfd70adcef31699b5ad540d7a21",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-pg/original-drc/result.json"
+    },
+    "hard_original_drc_violations": {
+      "path": "build/ecc/evidence/f59dcd218caf8903ff1d8553cda8b72c70998fa1f74425a5eee37792a4f68a9e/violation_map.json",
+      "sha256": "f59dcd218caf8903ff1d8553cda8b72c70998fa1f74425a5eee37792a4f68a9e",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-pg/original-drc/drc/violation_map.json"
+    },
+    "placement_eco": {
+      "path": "build/ecc/evidence/696d748d94575adf1aa88f00d7bc8a6c9e2cec5cf0dfccedf5c44d4921a0bfb5/record.json",
+      "sha256": "696d748d94575adf1aa88f00d7bc8a6c9e2cec5cf0dfccedf5c44d4921a0bfb5",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-two-site-eco/record.json"
+    },
+    "eco_original_drc": {
+      "path": "build/ecc/evidence/c5b4a83e301f4e58a1b761e89f6a3fe3c10a38b3b2ecaf6e5be5bf5e93da8c1d/result.json",
+      "sha256": "c5b4a83e301f4e58a1b761e89f6a3fe3c10a38b3b2ecaf6e5be5bf5e93da8c1d",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-two-site-eco/original-drc/result.json"
+    },
+    "eco_driver": {
+      "path": "build/ecc/evidence/c1c54cb3a437b5860dbf210f28e3ce7b1c6d2968e1fe7f0b5ede15b430e0ca17/prepare_base_hard_spacing_v2.py",
+      "sha256": "c1c54cb3a437b5860dbf210f28e3ce7b1c6d2968e1fe7f0b5ede15b430e0ca17",
+      "observed_path": "build/ecc/diagnostics/prepare_base_hard_spacing_v2.py"
+    },
+    "routing_controls": {
+      "path": "build/ecc/evidence/bc54406e4a1147749432367fd5b1cd7e48a527f954e4971ec6cf5ac52f2a5d4a/record.json",
+      "sha256": "bc54406e4a1147749432367fd5b1cd7e48a527f954e4971ec6cf5ac52f2a5d4a",
+      "observed_path": "build/ecc/experiments/ecc20261208-base-hard-routing/record.json"
+    },
+    "routing_driver": {
+      "path": "build/ecc/evidence/d2a745c24fbf82f04a597bc4493d6fce34e5d879ec2001cf66f8662a1f9e951d/launch_base_hard_routing_controls.py",
+      "sha256": "d2a745c24fbf82f04a597bc4493d6fce34e5d879ec2001cf66f8662a1f9e951d",
+      "observed_path": "build/ecc/diagnostics/launch_base_hard_routing_controls.py"
+    },
+    "status": "PREROUTE_CLEAN_NATIVE_ROUTING_LAYER_CONTROLS_RUNNING"
   }
 }
