@@ -2339,5 +2339,45 @@
       },
       "baseline_native_drc": 30
     }
-  ]
+  ],
+  "base_bonded_t4m2_terminal": {
+    "summary": {
+      "path": "build/ecc/evidence/32ffbec4e11b150a858639ef48d1a85a140acbefd8c176c156cbd375d7af52b1/base-bonded-t4m2-native-summary.json",
+      "sha256": "32ffbec4e11b150a858639ef48d1a85a140acbefd8c176c156cbd375d7af52b1",
+      "observed_path": "build/ecc/diagnostics/base-bonded-t4m2-native-summary.json"
+    },
+    "routing_log": {
+      "path": "build/ecc/evidence/216baf42936933a7d0872c8a46a8611935a82ca30c34deb2c92f98d9c9e262d1/routing.log",
+      "sha256": "216baf42936933a7d0872c8a46a8611935a82ca30c34deb2c92f98d9c9e262d1",
+      "observed_path": "build/ecc/projects/base/chip-bonded-rail-100/bonded-route-t4m2/12_routing_ecc/log/routing.log"
+    },
+    "routing_state": {
+      "path": "build/ecc/evidence/17e438f25e3eeb37c95a6f4b0b187fcebaa4e12983ed4ca934bdf850908e56fa/state.json",
+      "sha256": "17e438f25e3eeb37c95a6f4b0b187fcebaa4e12983ed4ca934bdf850908e56fa",
+      "observed_path": "build/ecc/projects/base/chip-bonded-rail-100/bonded-route-t4m2/12_routing_ecc/state.json"
+    },
+    "detailed_routing_early_stop_iteration": 7,
+    "early_stop_violations": 38607,
+    "threshold": 5000,
+    "final_drc_count": null,
+    "conclusion": "Additional top layer allowed global routing but did not achieve detailed routing convergence. This experiment reran placement per native parameter dependencies; not fixed-placement layer-only comparison. Its original Sizer SDC load error is retained."
+  },
+  "gpio_bonded_t4m2_terminal": {
+    "scope": "Native full flow with upper routing layer T4M2; dependent placement rerun, original partial-SDC limitation retained",
+    "workspace": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded-route-t4m2",
+    "flow": {
+      "path": "build/ecc/evidence/79d304aeb3ceeed57c7a4c0e6b4ffa53770256c1dc6fcb03639590ec69150619/flow.json",
+      "sha256": "79d304aeb3ceeed57c7a4c0e6b4ffa53770256c1dc6fcb03639590ec69150619",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded-route-t4m2/home/flow.json"
+    },
+    "routing_log": {
+      "path": "build/ecc/evidence/2634ae83cb3f2737afb042eaf9e97069f3f4ac43ea7113812f857043ea4cc04f/routing.log",
+      "sha256": "2634ae83cb3f2737afb042eaf9e97069f3f4ac43ea7113812f857043ea4cc04f",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded-route-t4m2/12_routing_ecc/log/routing.log"
+    },
+    "status": "EARLY_STOP_DETAIL_ITERATION_7",
+    "process_violation_count": 40060,
+    "threshold": 5000,
+    "tapeout_accepted": false
+  }
 }

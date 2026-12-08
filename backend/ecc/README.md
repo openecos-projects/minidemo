@@ -56,7 +56,9 @@ CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.
 `python3 backend/ecc/campaign_status.py` 刷新；快照会标注采集时间，并核对 Ongoing
 工作区是否有对应的存活进程。遗留阶段状态不再直接标为正在运行。
 选定整芯片案例的实际质量指标见 [分支结果](reports/branch_results.md)，由
-`python3 backend/ecc/summarize_results.py` 采集。该表只读取已完成阶段的证据，
+`python3 backend/ecc/summarize_results.py` 采集，默认指向修正 SDC 后的七分支矩阵。
+存在 Sizer 载入问题的原基线保留在 [基线结果](reports/baseline_partial_sdc_results.md)，
+不与新矩阵混算。该表只读取已完成阶段的证据，
 缺失数据不计为零；原生门限、原厂宏复查及 GDS 交付检查分别记录。
 
 ## 运行入口

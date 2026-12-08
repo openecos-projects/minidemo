@@ -272,7 +272,25 @@
         "sha256": "adf01c95df4f29632212ac157b758c0804d5598bb5349fb1ddeedb2e2dccbb22",
         "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met2-t4m2/routing.json"
       },
-      "status": "RUNNING_NOT_ACCEPTED"
+      "status": "EARLY_STOP_DETAIL_ITERATION_7",
+      "command": {
+        "path": "build/ecc/evidence/537f99b02c695b20d6c03a57dd90eba416bfc7d9921a62191c6e802f670204af/met2-t4m2.command.json",
+        "sha256": "537f99b02c695b20d6c03a57dd90eba416bfc7d9921a62191c6e802f670204af",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met2-t4m2.command.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/0344852a21f31ba5dbab6b2068ae2fe2c8a18d33942faba1e997d90be4487279/met2-t4m2.log",
+        "sha256": "0344852a21f31ba5dbab6b2068ae2fe2c8a18d33942faba1e997d90be4487279",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met2-t4m2.log"
+      },
+      "record": {
+        "path": "build/ecc/evidence/7cdcc641acbd86a5da92eb1b72f362114fd28ecc3e0744a8bc2490156e3caa77/record.json",
+        "sha256": "7cdcc641acbd86a5da92eb1b72f362114fd28ecc3e0744a8bc2490156e3caa77",
+        "observed_path": "build/ecc/experiments/i2c-fixed-placement-routing-layers/met2-t4m2/record.json"
+      },
+      "process_violation_count": 37361,
+      "threshold": 5000,
+      "candidate_accepted": false
     }
   },
   "native_mode_override": {

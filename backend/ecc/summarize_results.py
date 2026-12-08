@@ -136,9 +136,8 @@ def main():
     p.add_argument('--case', action='append', help='label=repo-relative-project:workspace; repeat for explicit selection')
     p.add_argument('--output', type=Path, default=ROOT/'backend/ecc/reports/branch_results.json')
     args = p.parse_args()
-    selections = args.case or [f'{b}=build/ecc/projects/{b}/'+
-                              ('chip-bonded-both-edge24-100' if b == 'timer' else 'chip-bonded-rail-100')+
-                              ':bonded' for b in BRANCHES]
+    selections = args.case or [f'{b}=build/ecc/projects/{b}/chip-bonded-sdc-compatible-100:bonded'
+                              for b in BRANCHES]
     rows = []
     processes, denied = process_snapshot()
     for value in selections:
