@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "scope": "Generated output-clock propagation differential diagnostic; no change to implementation constraints and no tapeout acceptance",
+  "captured_utc": "2026-12-08T02:56:21.245963+00:00",
+  "toolchain": {
+    "path": "backend/ecc/toolchain.lock.json",
+    "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e"
+  },
+  "micro_probe": {
+    "path": "build/ecc/diagnostics/generated-output-latency-cell-sta/result.json",
+    "sha256": "b9d207124060690f85b56c95c5735bd99610776f18cff733fb8793ca2ffee403"
+  },
+  "cases": [
+    {
+      "case": "ideal",
+      "native_paths": [
+        {
+          "analysis_type": "setup",
+          "slack_ns": 4.109260740879034,
+          "capture_clock_network_delay_ns": 0.0,
+          "launch_clock_network_delay_ns": 0.0
+        },
+        {
+          "analysis_type": "hold",
+          "slack_ns": 5.266095927113065,
+          "capture_clock_network_delay_ns": 0.0,
+          "launch_clock_network_delay_ns": 0.0
+        }
+      ],
+      "opensta_paths": [
+        {
+          "analysis": "min",
+          "slack_ns": 5.266096115
+        },
+        {
+          "analysis": "max",
+          "slack_ns": 4.109259605
+        }
+      ],
+      "native_path_report": {
+        "path": "build/ecc/diagnostics/generated-output-latency-cell-sta/ideal/native/timing_reporter/timing_paths.json",
+        "sha256": "e6753e2b2892a4b80aee848a0e1c90344b8b3b257318edf15ba4cc8fbcc77172"
+      },
+      "opensta_report": {
+        "path": "build/ecc/diagnostics/generated-output-latency-cell-sta/ideal/opensta.log",
+        "sha256": "5dde3d47e348f646bacba3e3455c6fc6a9fba437fe25a6f48074d859e02ba535"
+      }
+    },
+    {
+      "case": "propagated",
+      "native_paths": [
+        {
+          "analysis_type": "setup",
+          "slack_ns": 3.935744185829296,
+          "capture_clock_network_delay_ns": 0.0,
+          "launch_clock_network_delay_ns": 0.2196307163772051
+        },
+        {
+          "analysis_type": "hold",
+          "slack_ns": 5.439090207550588,
+          "capture_clock_network_delay_ns": 0.0,
+          "launch_clock_network_delay_ns": 0.2196307163772051
+        }
+      ],
+      "opensta_paths": [
+        {
+          "analysis": "min",
+          "slack_ns": 4.87191391
+        },
+        {
+          "analysis": "max",
+          "slack_ns": 4.502920151
+        }
+      ],
+      "native_path_report": {
+        "path": "build/ecc/diagnostics/generated-output-latency-cell-sta/propagated/native/timing_reporter/timing_paths.json",
+        "sha256": "1cd21cf3a069cb0c83cdc21712465c225798a487cf487ffcf4ef9deac2840313"
+      },
+      "opensta_report": {
+        "path": "build/ecc/diagnostics/generated-output-latency-cell-sta/propagated/opensta.log",
+        "sha256": "225ed18c53d3753a54df7a8b8c6df05beec361ca564b5530e415fac33ac88db2"
+      }
+    }
+  ],
+  "probe_invocation_failure": {
+    "evidence": {
+      "path": "build/ecc/diagnostics/generated-output-latency-cell-only/result.json",
+      "sha256": "fba8cd6abd188981ace12a206800e02df46d26f66c8bb8369c6db8fe3889ef15"
+    },
+    "classification": "DIAGNOSTIC_DRIVER_ERROR",
+    "reason": "OpenROAD executable needs read_lef before link_design; corrected run uses the standalone OpenSTA executable required by this cell-only script"
+  },
+  "routed_case": {
+    "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+    "corner": "MAX_125/Cworst",
+    "workspace": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/full",
+    "inputs": {
+      "path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/inputs.json",
+      "sha256": "8b83af2550988c9c325ded0898719a1200b2bd6a0455ff34a1ba63f414d91623"
+    },
+    "native_request_snapshot": {
+      "path": "build/ecc/diagnostics/plic-chip-generated-clock-evidence/req.json",
+      "sha256": "3c1656cfc5852539822983c7c76b5b6523ba292bcae136283d65a8473730a7cf"
+    },
+    "native_runtime_log": {
+      "path": "build/ecc/diagnostics/plic-chip-generated-clock-evidence/native_corner_initial.log",
+      "sha256": "2b6fb63111b4967fb80c9d0ac0a1e6dcb318f5cedfa5ff07ecad43b3402b8297"
+    },
+    "native_paths": {
+      "path": "build/ecc/diagnostics/plic-chip-generated-clock-evidence/timing_paths.json",
+      "sha256": "b929eb121b870e5ebc2938c626368ecbed83a5ddd079bacbce40fac2e78091e5"
+    },
+    "native_report": {
+      "path": "build/ecc/diagnostics/plic-chip-generated-clock-evidence/timing_max_reg2out.rpt",
+      "sha256": "e7e13a71425b5a92147bdd7fc62986c9bf06d6ec1ee1025027000c2e25faffef"
+    },
+    "native_mosi_setup": {
+      "slack_ns": -3.55944178540106,
+      "arrival_ns": 13.259441785401062,
+      "required_ns": 9.700000000000003,
+      "capture_clock_network_delay_ns": 0.0,
+      "launch_clock_network_delay_ns": 2.14686417872524
+    },
+    "native_report_has_nonbounding_rc_warning": true,
+    "runtime_spef": {
+      "path": "build/ecc/projects/plic/chip-fixed-output-pg-m4-100/full/18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef",
+      "sha256": "db2e7d97b732ff3867d077597aed76bbb817c0604e3cb44028fe2b9f6dde7d8c"
+    },
+    "request_path_note": "req.json lists the historical data path; actual native runtime log reads the preserved RCX output SPEF, identical to the diagnostic source file",
+    "standalone_comparison": {
+      "path": "build/ecc/diagnostics/plic-chip-routed-spi-max-path-only/record.json",
+      "sha256": "504f3449558efe075f6cc282a2ff64642195fb5e1a24459d830f4166e28f6f0f"
+    },
+    "standalone_mosi_setup_ns": 3.9345541,
+    "standalone_mosi_hold_ns": 5.534523487,
+    "standalone_min_max_slack_ns": [
+      "0.289876342",
+      "1.157586932"
+    ],
+    "scope_limit": "Standalone diagnostic omitted only unsupported per-pin max_transition in an isolated SDC copy; cannot compare DRV acceptance. Same libraries, filler netlist, original timing exceptions/IO budgets and normalized SPEF electrical content."
+  },
+  "conclusion": "Native generated output reference omits propagation. Setup becomes more pessimistic and output hold becomes more optimistic in the controlled test; neither is accepted as signoff. Routed pad-delay and nonbounding RC differences require separate analysis."
+}

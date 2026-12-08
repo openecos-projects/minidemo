@@ -128,5 +128,11 @@
     "path": "build/ecc/experiments/recovery-20261208/additional_jobs.json",
     "sha256": "a795a97f4a4d4ab2e9a6fd4d78950623b8d02bc9152ba2bab267b9b673405cae"
   },
-  "signoff_claim": "NONE"
+  "signoff_claim": "NONE",
+  "later_recovery": {
+    "observed_utc": "2026-12-08T02:41:00Z",
+    "reason": "All earlier campaign processes absent; stale Ongoing states retained. Resumed seven bonded cases, Timer drv-size14, and three routed STA cases with prior log snapshots.",
+    "launch_path": "build/ecc/experiments/recovery-20261208-0243/launch.json",
+    "live_status_policy": "Schema 2 checks /proc; absence is distinct from an Ongoing state. Inaccessible process metadata is reported as unverified."
+  }
 }

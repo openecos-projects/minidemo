@@ -141,5 +141,373 @@
     ]
   },
   "workspace": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-size14",
-  "acceptance": "NOT_ESTABLISHED_ROUTING_AND_ALL_CHECKS_PENDING"
+  "acceptance": "NOT_ESTABLISHED_RESIDUAL_DRV_AND_NATIVE_TIMING_PENDING",
+  "physical_review": {
+    "captured_utc": "2026-12-08T03:03:40.309309+00:00",
+    "stages": [
+      {
+        "name": "routing",
+        "state": "Success",
+        "checklist_status": {
+          "status": "passed",
+          "blocked": false,
+          "failed_items": [],
+          "source": "12_routing_ecc/checklist.json",
+          "summary": {
+            "passed": 2,
+            "blocked": 0,
+            "attention": 0,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-08T02:51:40.297413Z"
+        }
+      },
+      {
+        "name": "filler",
+        "state": "Success",
+        "checklist_status": {
+          "status": "passed",
+          "blocked": false,
+          "failed_items": [],
+          "source": "13_filler_ecc/checklist.json",
+          "summary": {
+            "passed": 2,
+            "blocked": 0,
+            "attention": 0,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-08T02:54:31.942950Z"
+        }
+      },
+      {
+        "name": "lvs",
+        "state": "Success",
+        "checklist_status": {
+          "status": "passed",
+          "blocked": false,
+          "failed_items": [],
+          "source": "14_lvs_ecc/checklist.json",
+          "summary": {
+            "passed": 6,
+            "blocked": 0,
+            "attention": 0,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-08T02:56:51.685342Z"
+        }
+      },
+      {
+        "name": "drc",
+        "state": "Success",
+        "checklist_status": {
+          "status": "passed",
+          "blocked": false,
+          "failed_items": [],
+          "source": "15_drc_ecc/checklist.json",
+          "summary": {
+            "passed": 1,
+            "blocked": 0,
+            "attention": 0,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-08T02:56:41.159935Z"
+        }
+      },
+      {
+        "name": "post_route_lec",
+        "state": "Success",
+        "checklist_status": {
+          "status": "passed",
+          "blocked": false,
+          "failed_items": [],
+          "source": "17_post_route_lec_kepler_formal/checklist.json",
+          "summary": {
+            "passed": 1,
+            "blocked": 0,
+            "attention": 0,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-08T02:58:11.287383Z"
+        }
+      },
+      {
+        "name": "rcx",
+        "state": "Success",
+        "checklist_status": {
+          "status": "passed",
+          "blocked": false,
+          "failed_items": [],
+          "source": "18_rcx_ecc/checklist.json",
+          "summary": {
+            "passed": 3,
+            "blocked": 0,
+            "attention": 0,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-08T03:00:29.386962Z"
+        }
+      },
+      {
+        "name": "sta",
+        "state": "Ongoing",
+        "checklist_status": {
+          "status": "blocked",
+          "blocked": true,
+          "failed_items": [
+            "quality.sta.hold_closed"
+          ],
+          "source": "19_sta_ecc/checklist.json",
+          "summary": {
+            "passed": 4,
+            "blocked": 1,
+            "attention": 1,
+            "unavailable": 0
+          },
+          "requirements_status": "present",
+          "revision": "signoff-v1",
+          "updated_at": "2026-12-07T12:19:34.766651Z"
+        }
+      }
+    ],
+    "checklist_snapshots": [
+      {
+        "path": "build/ecc/diagnostics/timer-drv14-physical-snapshot/12_routing_ecc.json",
+        "sha256": "71e1f07bc3a5c7a57f8af0168b5fc1d3eaf00c44919c6395289ede45e82e37fc"
+      },
+      {
+        "path": "build/ecc/diagnostics/timer-drv14-physical-snapshot/13_filler_ecc.json",
+        "sha256": "f7bd11f27fe933c47fde8887e66d09faec907b7df01ee109a7f773f0e9b39c09"
+      },
+      {
+        "path": "build/ecc/diagnostics/timer-drv14-physical-snapshot/14_lvs_ecc.json",
+        "sha256": "51af3e0db396ba30aefac9f43bc788b8e0d1116b5aefabe4296d7d39b5b8f188"
+      },
+      {
+        "path": "build/ecc/diagnostics/timer-drv14-physical-snapshot/15_drc_ecc.json",
+        "sha256": "cd9e6c64bbbbedf8ddda933c064f50a00673ebea39f9ddddbc69bdaf57575640"
+      }
+    ],
+    "original_macro_lef_drc": {
+      "path": "build/ecc/diagnostics/timer-drv14-original-lef/result.json",
+      "sha256": "b38cb8a642f0c151edd9cc6ea759ab39fed3eaaf9580eedb060c69bd819a2d91"
+    },
+    "original_macro_lef_drc_count": 0,
+    "acceptance": "DRC/LVS/LEC completed; native 17-corner STA still required"
+  },
+  "diagnostic_comparison": {
+    "scope": "Same internal source, libraries, 100MHz SDC, MAX/Cworst or MIN/Cbest; independent OpenSTA diagnostic, not native ECC acceptance",
+    "cases": [
+      {
+        "case": "timer-drv14-baseline-max-cworst",
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv14-baseline-max-cworst/record.json",
+          "sha256": "7edf21c20d97fcd495c981cb8035f51c0944de7511f058848dda7f375724a8fd"
+        },
+        "hold_setup_slacks_ns": [
+          "0.430314749",
+          "0.809690118"
+        ],
+        "violations": {
+          "max slew": 35,
+          "max capacitance": 9,
+          "max fanout": 0
+        },
+        "errors": [],
+        "warning_count": 49
+      },
+      {
+        "case": "timer-drv14-candidate-max-cworst",
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv14-candidate-max-cworst/record.json",
+          "sha256": "5aeb99ea2772c507bd72a2af35c0d65f9ef4a3491dd9a5507ca3b7d7ce96255a"
+        },
+        "hold_setup_slacks_ns": [
+          "0.434013069",
+          "0.908198893"
+        ],
+        "violations": {
+          "max slew": 12,
+          "max capacitance": 1,
+          "max fanout": 0
+        },
+        "errors": [],
+        "warning_count": 49
+      },
+      {
+        "case": "timer-drv14-candidate-min-cbest",
+        "record": {
+          "path": "build/ecc/diagnostics/timer-drv14-candidate-min-cbest/record.json",
+          "sha256": "464f4f9919b11986b48140a192465323a2d76eb1f0cbbc4105835a14146906d1"
+        },
+        "hold_setup_slacks_ns": [
+          "0.085729755",
+          "3.984054565"
+        ],
+        "violations": {
+          "max slew": 0,
+          "max capacitance": 0,
+          "max fanout": 0
+        },
+        "errors": [],
+        "warning_count": 49
+      }
+    ]
+  },
+  "second_round": {
+    "scope": "Five additional native master swaps; 19 cumulative changes affecting 18 unique instances from the original full workspace",
+    "proposal": {
+      "path": "build/ecc/diagnostics/timer-drv19-size-proposal/record.json",
+      "sha256": "900496a92b6f7e8f7c61e9cd3b6593864cdf693bc59bb322f44fd675a5c4cd0b"
+    },
+    "legalization": {
+      "path": "build/ecc/diagnostics/timer-drv19-legalization/record.json",
+      "sha256": "389c79c67c7a0d54b381e191fd4b3774be17b59c48d65ec9602631f6b474bf3f"
+    },
+    "driver": {
+      "path": "build/ecc/diagnostics/timer-drv19-legalization/apply_and_run.py",
+      "sha256": "5265a5b245e82826f1b0ddd0f61458f99570fc04153dcbb5b39fd29b01f6f763"
+    },
+    "adapter_snapshot": {
+      "scope": "External replay of 19 cumulative native-Sizer proposed master swaps affecting 18 instances at pre-route checkpoint; complete routing and all downstream gates required",
+      "driver_sha256": "5265a5b245e82826f1b0ddd0f61458f99570fc04153dcbb5b39fd29b01f6f763",
+      "proposal_record": {
+        "path": "${REPO_ROOT}/build/ecc/diagnostics/timer-drv19-size-proposal/record.json",
+        "sha256": "900496a92b6f7e8f7c61e9cd3b6593864cdf693bc59bb322f44fd675a5c4cd0b"
+      },
+      "legalization_record": {
+        "path": "${REPO_ROOT}/build/ecc/diagnostics/timer-drv19-legalization/record.json",
+        "sha256": "389c79c67c7a0d54b381e191fd4b3774be17b59c48d65ec9602631f6b474bf3f"
+      },
+      "cumulative_changes": [
+        {
+          "instance": "cpu.fetch.next_pc_30__reg_p_D_BUFX8_9TLVT_Y_A_NOR3BX2_9TLVT_Y_AN_AOI21X0P5_9TSVT_Y_A1_OAI21X0P5_9TSVT_Y",
+          "before": "OAI21X0P5_9TSVT",
+          "after": "OAI21X0P5_9TLVT"
+        },
+        {
+          "instance": "cpu.muldiv_unit.divider.q_correct.gp_10__BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y",
+          "before": "NOR2X1_9TSVT",
+          "after": "NOR2X3_9TSVT"
+        },
+        {
+          "instance": "cpu.muldiv_unit.divider.q_correct.gp_25__BUFX6_9TLVT_Y_A_CLKINVX1_9TSVT_Y_A_NAND4X0P5_9TSVT_Y",
+          "before": "NAND4X3_9TLVT",
+          "after": "NAND4X6_9TLVT"
+        },
+        {
+          "instance": "cpu.muldiv_unit.divider.q_negative_29__reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y",
+          "before": "NOR2X1_9TSVT",
+          "after": "NOR2X2_9TLVT"
+        },
+        {
+          "instance": "cpu.muldiv_unit.divider.unsigned_quotient_13__reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y",
+          "before": "NOR2X1_9TSVT",
+          "after": "NOR2X2_9THVT"
+        },
+        {
+          "instance": "cpu.muldiv_unit.multiplier.level2_32__BUFX6_9TLVT_Y_A_AOI211X1_9TLVT_Y",
+          "before": "AOI211X1_9TLVT",
+          "after": "AOI211X2_9TSVT"
+        },
+        {
+          "instance": "cpu.x_r1_30__reg_p_D_BUFX8_9TLVT_Y_A_AOI21BBX1_9TLVT_Y_B0_AOI221X1_9TLVT_Y_B0_AOI221X1_9TLVT_Y_A1_AOI221X0P5_9TSVT_Y",
+          "before": "AOI221X0P5_9TSVT",
+          "after": "AOI221X0P5_9TLVT"
+        },
+        {
+          "instance": "cpu.x_r2_0__reg_p_D_BUFX6_9TLVT_Y_A_OAI21X1_9TLVT_Y_A1_AOI22X1_9TLVT_Y_B1_AOI21X0P5_9TLVT_Y",
+          "before": "AOI21X1_9THVT",
+          "after": "AOI21X1_9TSVT"
+        },
+        {
+          "instance": "cpu.x_r2_5__reg_p_D_CLKBUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_B0_AOI221X1_9TLVT_Y_B1_AOI21X0P5_9TLVT_Y",
+          "before": "AOI21X0P5_9TLVT",
+          "after": "AOI21X1_9TSVT"
+        },
+        {
+          "instance": "cpu.x_result_21__BUFX10_9TLVT_Y_A_OAI221X2_9TLVT_Y_B0_MXI2X2_9TLVT_Y_A_AO221X1_9TLVT_Y_C0_AO31X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_B0_OAI32X0P5_9TSVT_Y",
+          "before": "OAI32X0P5_9TSVT",
+          "after": "OAI32X1_9TSVT"
+        },
+        {
+          "instance": "cpu.x_tval_19__BUFX10_9TLVT_Y_A_AO31X1_9TLVT_Y_A2_AO221X1_9TLVT_Y_A1_NOR2X0P5_9TSVT_B_Y_OAI22X0P5_9TSVT_B1_B0_AOI211X0P5_9TSVT_Y",
+          "before": "AOI211X0P5_9TSVT",
+          "after": "AOI211X0P5_9TLVT"
+        },
+        {
+          "instance": "cpu.x_tval_5__BUFX8_9TLVT_Y_A_MX2X0P5_9TLVT_Y_A_OAI221X1_9TLVT_Y_B1_AOI22X0P5_9TSVT_Y",
+          "before": "AOI22X0P5_9TSVT",
+          "after": "AOI22X0P5_9TLVT"
+        },
+        {
+          "instance": "cpu.x_write_reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y_B_NOR2BX0P5_9TSVT_Y",
+          "before": "NOR2BX1_9THVT",
+          "after": "NOR2BX1_9TSVT"
+        },
+        {
+          "instance": "targets[0].ram.memory.bank_q_511__MX4X0P5_9TSVT_A",
+          "before": "MX4X0P5_9TLVT",
+          "after": "MX4X1_9THVT"
+        },
+        {
+          "instance": "targets[0].ram.memory.bank_q_75__MX4X0P5_9TSVT_D_Y_MX4X0P5_9TSVT_B",
+          "before": "MX4X0P5_9TSVT",
+          "after": "MX4X1_9THVT"
+        },
+        {
+          "instance": "targets[1].ram.memory.web_0__BUFX6_9TLVT_Y_A_CLKNAND2X1_9TSVT_Y",
+          "before": "CLKNAND2X0P5_9TLVT",
+          "after": "NAND2X1_9TLVT"
+        },
+        {
+          "instance": "targets[1].ram.memory.web_10__BUFX6_9TLVT_Y_A_CLKNAND2X1_9TSVT_Y",
+          "before": "CLKNAND2X0P5_9TSVT",
+          "after": "NAND2X0P5_9TSVT"
+        },
+        {
+          "instance": "targets[2].apb.peripherals.uart.registers.receiver.fifo_rx.rfifo.ram[4]_0__MX4X0P5_9TSVT_A_Y_AOI211X0P5_9TSVT_A1_Y_OAI31X0P5_9TSVT_A1_Y_CLKNAND2X0P5_9TSVT_B_Y_OAI211X0P5_9TSVT_C0_Y_CLKNAND2X0P5_9TSVT_B",
+          "before": "CLKNAND2X0P5_9TSVT",
+          "after": "NAND2X1_9TLVT"
+        }
+      ],
+      "validated_instances": 58765,
+      "fixed_placements_unchanged": 16768,
+      "connectivity_unchanged": true,
+      "original_inputs": {
+        "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/full/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.def.gz": "437a7263682a0bd0a0ad356d741b48448c6b2b2a0f0e32b9dc6c2a0f01c1d6b0",
+        "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/full/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.v.gz": "65b9cdf57aa67f25522eaebad79755bff3fd8851e22cf1ecacdd6d65efc3be02"
+      },
+      "golden_synthesis_unchanged": "4d47bb3be3f2ad0dcad039e204be433d98fa42bfab570a6aa389e447b302ecc0",
+      "candidate_inputs": {
+        "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round2/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.def.gz": "5ad7626b0ad454cb6f8b7858111f12cbece0c0ffa006a7490e486cb1dbdea86c",
+        "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round2/11_timing_optimization_sizer/output/minidemo_timer_timing_optimization.v.gz": "ca1a75f8cb2caab451853907fb2726b78399a5d4eb639c6ed83c5b85d0d3a7c7"
+      },
+      "status": "APPLIED_NOT_ACCEPTED",
+      "run_argv": [
+        "python3",
+        "-u",
+        "${REPO_ROOT}/backend/ecc/run_case.py",
+        "${REPO_ROOT}/build/ecc/projects/timer/core-pg-blocked-noicg-100",
+        "--workspace",
+        "drv-round2",
+        "--resume",
+        "--cpus",
+        "320-335"
+      ]
+    },
+    "workspace": "build/ecc/projects/timer/core-pg-blocked-noicg-100/drv-round2",
+    "acceptance": "NOT_ESTABLISHED_REIMPLEMENTATION_RUNNING"
+  }
 }

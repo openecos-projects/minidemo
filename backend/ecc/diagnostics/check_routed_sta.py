@@ -34,11 +34,14 @@ def main():
     p.add_argument('--openroad', type=Path, required=True)
     p.add_argument('--cpus', required=True)
     p.add_argument('--to-pin', action='append', default=[])
+    p.add_argument('--to-port', action='append', default=[])
     p.add_argument('--from-port', action='append', default=[])
     p.add_argument('--netlist-kind', choices=['lec', 'filler'], default='lec',
                    help='LEC comparison netlist or the original post-filler Verilog')
     p.add_argument('--escape-spef-scalar', action='append', default=[],
                    help='Explicit escaped scalar wire name for an isolated SPEF reader compatibility probe')
+    p.add_argument('--omit-pin-slew-limit-for-path-diagnostic', action='store_true',
+                   help='Explicitly omit the unsupported per-pin slew target in an isolated copy; disallows DRV acceptance')
     p.add_argument('--output', type=Path, required=True)
     args = p.parse_args()
     project = args.project.resolve()
@@ -67,18 +70,44 @@ def main():
     if len(sdcs) != 1:
         raise ValueError('expected one frozen full SDC')
     sdc = sdcs[0]
+    # Freeze the actual constraint body too, not only ECC's source wrapper.
+    sources = re.findall(r'^source "([^"\n]+)"$', sdc.read_text(), re.M)
+    if len(sources) != 1:
+        raise ValueError('expected exactly one frozen SDC body')
+    sdc_body = Path(sources[0])
+    if sha(sdc_body) != inputs['mapped_constraint_sha256']:
+        raise ValueError('frozen full SDC does not match the input manifest')
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     read_spef = spef
     name_adapter = None
+    read_sdc = sdc
+    constraint_adapter = None
+    if args.omit_pin_slew_limit_for_path_diagnostic:
+        line = 'set_max_transition 0.75 [get_pins -hierarchical {u_soc.*/* chip_buf_*/* reset_sync_*/*}]'
+        body = sdc_body.read_text()
+        if body.splitlines().count(line) != 1:
+            raise ValueError('expected exactly the known unsupported per-pin transition constraint')
+        adapted_body = out/'path_diagnostic.sdc'
+        adapted_body.write_text(body.replace(line, '# Explicit path diagnostic omission: '+line))
+        read_sdc = out/'post_cts.tcl'
+        read_sdc.write_text(sdc.read_text().replace(str(sdc_body), str(adapted_body)))
+        constraint_adapter = {'omitted_command': line,
+                              'reason': 'OpenSTA STA-0100 rejects Pin objects for set_max_transition',
+                              'scope': 'Arrival/required-time diagnostic only; no DRV acceptance',
+                              'original_sha256': sha(sdc_body),
+                              'adapted_body_sha256': sha(adapted_body),
+                              'adapted_wrapper_sha256': sha(read_sdc)}
     if args.escape_spef_scalar:
         read_spef = out/spef.name
         name_adapter = escape_scalars(spef, net, args.escape_spef_scalar, read_spef)
     commands = ['read_lef '+quoted(v) for v in lefs]
     commands += ['read_liberty '+quoted(v) for v in libs]
     commands += ['read_verilog '+quoted(net), 'link_design '+quoted(top),
-                 'read_spef '+quoted(read_spef), 'source '+quoted(sdc)]
-    for option, names, selector in [('to', args.to_pin, 'get_pins'), ('from', args.from_port, 'get_ports')]:
+                 'read_spef '+quoted(read_spef), 'source '+quoted(read_sdc)]
+    for option, names, selector in [('to', args.to_pin, 'get_pins'),
+                                    ('to', args.to_port, 'get_ports'),
+                                    ('from', args.from_port, 'get_ports')]:
         for i, name in enumerate(names):
             commands += [f'set target [{selector} {quoted(name)}]',
                          f'if {{[llength $target] != 1}} {{error "target count is not one: {option} {i}"}}',
@@ -90,11 +119,12 @@ def main():
     script.write_text('\n'.join(commands)+'\n')
     binary = args.openroad.resolve()
     argv = ['taskset', '-c', args.cpus, str(binary), '-exit', str(script)]
-    paths = [manifest, ws/'config/db_ecc.json', ws/'config/sta_ecc.json', net, spef, sdc, *libs, *lefs, binary, script]
+    paths = [manifest, ws/'config/db_ecc.json', ws/'config/sta_ecc.json', net, spef, sdc, sdc_body, *libs, *lefs, binary, script]
     record = {'scope': __doc__.strip(), 'source_sha': inputs['source_sha'],
               'script_sha256': sha(Path(__file__)), 'corner': args.corner,
               'netlist_kind': args.netlist_kind,
               'spef_name_adapter': name_adapter,
+              'constraint_adapter': constraint_adapter,
               'temperature': corner['temperature'], 'rc': args.rc,
               'inputs': {str(v): sha(v) for v in paths}, 'argv': argv,
               'tool_version': subprocess.check_output([str(binary), '-version'], text=True).strip()}

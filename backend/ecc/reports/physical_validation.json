@@ -2086,5 +2086,29 @@
       "path": "build/ecc/projects/timer/core-pg-blocked-noicg-100/attempts/1/run.log",
       "sha256": "daae9ae8d535cc73815145b8e76067284d4151784d856f0f2353f93256c8c23f"
     }
+  },
+  "base_internal_t4m2_completed": {
+    "scope": "Alternative routing top-layer experiment; native DRC/LVS/STA still fail",
+    "summary": {
+      "path": "build/ecc/diagnostics/base-internal-t4m2-summary.json",
+      "sha256": "b08bfccf8b3f4cade0267707a22d692cfb0c75d26e2e3c56a4b9014df4b03b5b"
+    },
+    "drc_count": 18,
+    "drc_distribution": {
+      "MET5_metal_short": 14,
+      "MET3_metal_short": 1,
+      "MET2_parallel_spacing": 1,
+      "MET3_parallel_spacing": 1,
+      "MET4_parallel_spacing": 1
+    },
+    "lvs_count": 1,
+    "lvs_scope": "One routing short group contains VSS and 15 signal nets",
+    "lec": "proven",
+    "sta_setup_ns": 1.238,
+    "sta_hold_ns": -0.233,
+    "transition_violations": 26,
+    "capacitance_violations": 7,
+    "original_macro_lef_drc": "NOT_RUN_NATIVE_ALREADY_FAILS",
+    "acceptance": "FAIL_NOT_SIGNOFF"
   }
 }

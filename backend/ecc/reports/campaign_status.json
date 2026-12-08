@@ -1,8 +1,9 @@
 {
-  "schema": 1,
-  "captured_utc": "2026-12-08T02:33:32.222138+00:00",
+  "schema": 2,
+  "captured_utc": "2026-12-08T03:10:37.810806+00:00",
   "toolchain_lock_sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
-  "collector_sha256": "fb776804780919049a87d2f15eb339413e7ace6bcd736f0002ad8c62bfc815dc",
+  "collector_sha256": "b59251039ea8382dbd026b04da7fb596fa7eb26a6ea6d68c66b653229b3e9fed",
+  "process_scan_access_denied": 0,
   "cases": [
     {
       "project": "build/ecc/projects/base/chip-bonded-rail-100",
@@ -11,13 +12,23 @@
       "input_manifest_sha256": "1aaceb9c2b7f1c96a3c564df7359e65ac23763e7fb6c6898696ff0d3f8c86688",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "c1dfc8ac4997df1ce6034d3e91946ef862c6cbaa7283b9d2a8f5d8969e9d9d26",
+      "observed_processes": [
+        {
+          "pid": 2353026,
+          "start_ticks": 363212629
+        },
+        {
+          "pid": 2353058,
+          "start_ticks": 363212653
+        }
+      ],
+      "flow_sha256": "f6fa81490babd59657ce470a36150aa7734cb2e8cd8bd69331309c6a0ebd41ba",
       "steps": [
         {
           "name": "synthesis",
@@ -327,6 +338,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "eee4a254cc6bbf4d0b388b275403c2b0c8f4114924d6000550ddfa643a453ecc",
       "steps": [
         {
@@ -563,6 +575,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "bdedae6871cb3dde1387c4dec5f83148c98eb6a4a5dad30823fd209e8a57e7b3",
       "steps": [
         {
@@ -870,6 +883,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "74d358d96a53a70248f4c7b2f170087844a9c056a48b0e98b07f983c411952bc",
       "steps": [
         {
@@ -1219,6 +1233,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "24ce148de8c2cc6ceb57b90c96297e7a41859ba359a47181bbe237f46a948dc0",
       "steps": [
         {
@@ -1560,6 +1575,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "fc0c5833e565f926833d5d2d5b452368babf2039bddc5cb820a0e3b8c2a9fe1d",
       "steps": [
         {
@@ -1897,13 +1913,20 @@
       "input_manifest_sha256": "4db858b0059c8903bb588121ca61e275cd7a8173721801411993b33381e98600",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
-      "active": [
-        "sta"
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed": [
+        "emir"
       ],
-      "failed": [],
-      "diagnostics": [],
-      "flow_sha256": "22ac3f03fac54ccedc1ed87f563ce6f572242835fa5418a1aa6765dd6bf33c15",
+      "diagnostics": [
+        {
+          "log": "build/ecc/projects/base/core-aligned-pg-m4-100/route-top-t4m2/21_emir_ecc/log/emir.log",
+          "sha256": "145e8df7377dc7fbadbd74b2933cb804bf58708b2b51d115390757cb139e3012",
+          "diagnostics": []
+        }
+      ],
+      "observed_processes": [],
+      "flow_sha256": "e261214ccceec534fc03825961db2e5644784bd418218eb586e3616423a54174",
       "steps": [
         {
           "name": "synthesis",
@@ -2290,15 +2313,31 @@
         {
           "name": "sta",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:23:46",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "quality.sta.hold_closed"
+            ],
+            "source": "19_sta_ecc/checklist.json",
+            "summary": {
+              "passed": 4,
+              "blocked": 1,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T03:06:34.701304Z"
+          }
         },
         {
           "name": "power_analysis",
           "tool": "ecc",
           "state": "Success",
-          "runtime": "0:2:32",
+          "runtime": "0:2:10",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -2312,22 +2351,43 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-08T02:29:06.565952Z"
+            "updated_at": "2026-12-08T02:44:57.817418Z"
           }
         },
         {
           "name": "emir",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Incomplete",
+          "runtime": "0:1:9",
+          "checklist_status": {
+            "status": "attention",
+            "blocked": false,
+            "failed_items": [],
+            "source": "21_emir_ecc/checklist.json",
+            "summary": {
+              "passed": 0,
+              "blocked": 0,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T03:07:44.832781Z"
+          }
         },
         {
           "name": "harden",
           "tool": "ecc",
           "state": "Unstart",
           "runtime": "",
-          "checklist_status": null
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "prerequisite:sta"
+            ],
+            "source": "home/flow.json"
+          }
         }
       ],
       "signoff_verdict": "NOT_ESTABLISHED_REQUIRES_COVERAGE_AND_ARTIFACT_REVIEW"
@@ -2354,6 +2414,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "14bd9aa08482bcc3cf4c9280a92e464ea89e2a407093419042124e9c20c81035",
       "steps": [
         {
@@ -2664,6 +2725,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "4dc5141f4b18e618ab53520cfb35bf62d360578af525165e279889d382c5ed81",
       "steps": [
         {
@@ -2971,6 +3033,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "dcea45463a58733eef666ed51fff73416bc5a7c0611cf471f59eb7e7d1d6890c",
       "steps": [
         {
@@ -3308,13 +3371,14 @@
       "input_manifest_sha256": "9be936a5069df1799ed30ade5c0e78764fbbe5adc29b38373972697463d470c6",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
-        "diff_opt"
+        "diff_sizing"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "1f23fe0c9c99947c7636ea9aa959d5b20f575c7d8be8b712bb64b30df3766c7f",
+      "observed_processes": [],
+      "flow_sha256": "35ae775e4d09e2193bf04ca8e9e5ccb7258d0ede6928abe28f56456267328501",
       "steps": [
         {
           "name": "synthesis",
@@ -3445,8 +3509,8 @@
         {
           "name": "diff_opt",
           "tool": "dreamplace",
-          "state": "Ongoing",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:6:55",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -3460,13 +3524,13 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:16:26.624104Z"
+            "updated_at": "2026-12-08T02:33:33.334508Z"
           }
         },
         {
           "name": "diff_sizing",
           "tool": "dreamplace",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": {
             "status": "passed",
@@ -3651,13 +3715,27 @@
       "input_manifest_sha256": "df28435bb2fe524dac744616a047b25f6fefeca989e015b248b3b412b97dc4b8",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "62aad7072589f57a0b78438cf5925f6c2fae4576e1b013b90576a481239f220c",
+      "observed_processes": [
+        {
+          "pid": 2353029,
+          "start_ticks": 363212630
+        },
+        {
+          "pid": 2353062,
+          "start_ticks": 363212653
+        },
+        {
+          "pid": 2668128,
+          "start_ticks": 363361346
+        }
+      ],
+      "flow_sha256": "210d8e0db618753921d6b78b24848dd5b331cea221e4c4f78b3162385ea41e31",
       "steps": [
         {
           "name": "synthesis",
@@ -3967,6 +4045,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "a776f91189ba626797e3c4da26b50df4ca1ae4e2e7520a9c2e2784ef2c6aa830",
       "steps": [
         {
@@ -4203,6 +4282,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c4b462a89d8dded73836afb351d8d521b0ffc780fe0f6f58c6e8cde946bbe8dc",
       "steps": [
         {
@@ -4498,12 +4578,13 @@
       "input_manifest_sha256": "073f271aa40d70eeb46b4c812dd2af76e0745bab4b60595942623bcec8efe785",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "6e8671496b8a8d00750ae7235119468ecd745d0fba8cad4395b67dca3fe7620e",
       "steps": [
         {
@@ -4822,6 +4903,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "41a46f9f1d3299fab49765c067e0783e928a9110a95f776b034733c2ca9055b8",
       "steps": [
         {
@@ -5305,6 +5387,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "7f1dfe145b65da7dea4fdd9c2bfb5b8ffc58a6abfdbdd79d4acb17aff7ad2ea6",
       "steps": [
         {
@@ -5789,6 +5872,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "0d3697d037d958d2b8e5c0582e20873e0ca97fcaf8ddbe5b235a83c11c81ab95",
       "steps": [
         {
@@ -6084,13 +6168,23 @@
       "input_manifest_sha256": "2d4aa487c077e3e2f1ca682c4d05ed1668e69b40e06982ae4bf37bc04d7a1510",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
-        "timing_optimization"
+        "routing"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "d93bfa857694c4079bc48c3b425de1f16b25d955eb83214fe8b099589641f367",
+      "observed_processes": [
+        {
+          "pid": 2353027,
+          "start_ticks": 363212629
+        },
+        {
+          "pid": 2353061,
+          "start_ticks": 363212653
+        }
+      ],
+      "flow_sha256": "16911a4e4c98621b48e2cc5d93b8b7ca3db59fb48e3486906486f988056ff2bb",
       "steps": [
         {
           "name": "synthesis",
@@ -6305,14 +6399,28 @@
         {
           "name": "timing_optimization",
           "tool": "sizer",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:26:3",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "11_timing_optimization_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T03:08:51.132311Z"
+          }
         },
         {
           "name": "routing",
           "tool": "ecc",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -6400,6 +6508,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "2e54a81c91424e524097135b9b3de35c2179a7406ecc2fc80e09db1f4ce1d90f",
       "steps": [
         {
@@ -6636,6 +6745,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "0219e012504f220326d5f9752c03c0367882f47c395f848cdbf7f69559454ead",
       "steps": [
         {
@@ -6945,6 +7055,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "6729aaa89e46036c88674111ed2e06ef80909e3ae0144e92273baf6831cefeaf",
       "steps": [
         {
@@ -7252,6 +7363,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9fd1241b8b62c9e8e912799ffdcf2995b51ef1a08b749bfaf936970c057cbdbb",
       "steps": [
         {
@@ -7601,6 +7713,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "a882f0db87987e9072e895e35ed82479c1166507b083ad1ee4b627c1dff1badf",
       "steps": [
         {
@@ -8085,6 +8198,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "485256c8ab7f9819eb034f3c78560f54627bb8a1ec6ef64bdb37fac5e75a0f6d",
       "steps": [
         {
@@ -8380,13 +8494,27 @@
       "input_manifest_sha256": "d1f8318c81a036d1f0b5dc50962025612d87becfddde27f41030d92517e7ef0f",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "c4e2b4492e1cff843f12cff05eefb72a81aa2f9a32f3c8acef221795acf204c0",
+      "observed_processes": [
+        {
+          "pid": 2353028,
+          "start_ticks": 363212630
+        },
+        {
+          "pid": 2353057,
+          "start_ticks": 363212653
+        },
+        {
+          "pid": 2666336,
+          "start_ticks": 363359692
+        }
+      ],
+      "flow_sha256": "2bc75ecf6db9a1bc817525295e217e4d068f850fedd8cb0c50a5d3b7f2df0729",
       "steps": [
         {
           "name": "synthesis",
@@ -8696,6 +8824,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "1b825aacb9bbda186c70e650ba20a9e9da8aae1a53e5bb47c24bee7bd40cac93",
       "steps": [
         {
@@ -8932,6 +9061,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "8504e28b0be6f72f7b56ff2f66db30931539a50c064fc178778307af72161eb0",
       "steps": [
         {
@@ -9227,14 +9357,20 @@
       "input_manifest_sha256": "8b83af2550988c9c325ded0898719a1200b2bd6a0455ff34a1ba63f414d91623",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "sta",
         "power_analysis"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "3aae384aa0687d254015e04e1e963682f8381ed895eed245d3fca6dc0f42b1a8",
+      "observed_processes": [
+        {
+          "pid": 2353034,
+          "start_ticks": 363212643
+        }
+      ],
+      "flow_sha256": "d346d9c7407f8b565b118f1214fd532f7be041438888894aa5db9d3898685cbe",
       "steps": [
         {
           "name": "synthesis",
@@ -9668,6 +9804,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c49c5779ac845d5e12d39b73e59a5c790fe7e47a94ca9bd2c766f590afb06265",
       "steps": [
         {
@@ -10020,6 +10157,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "ced08eeb36c20e06d52fd024fc1bd218bcb08c199b5f12afcf0a7a44ba82259e",
       "steps": [
         {
@@ -10327,6 +10465,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "e255fa34fdba00ff490449dd0b631eb444775bd59c65d70a8ebe2a81d587d116",
       "steps": [
         {
@@ -10664,12 +10803,13 @@
       "input_manifest_sha256": "eff683993e6889e5f8f2963c58201bdcec4e56983887847de4ea00f5e54a00a1",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "diff_sizing"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "8d0c18f62a988151918327ddc400598f91dc3fd964643d2159585a1459952863",
       "steps": [
         {
@@ -11007,13 +11147,27 @@
       "input_manifest_sha256": "84101ee445a2dc8a8875039374f2f0f07d5da60d5d7d876f0f03bd7027100fff",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "004868328fa5369e668d09d0b85d22ea673123d8e19f3380573aaaa142d8c567",
+      "observed_processes": [
+        {
+          "pid": 2353031,
+          "start_ticks": 363212630
+        },
+        {
+          "pid": 2353060,
+          "start_ticks": 363212653
+        },
+        {
+          "pid": 2678408,
+          "start_ticks": 363367547
+        }
+      ],
+      "flow_sha256": "97f3761795b18b054bd6a5f2d11fb442411565cd831939b2a1bcc89a16c24b06",
       "steps": [
         {
           "name": "synthesis",
@@ -11323,6 +11477,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "9ea87b1efa42ee990289c0015ae60f595a2e5a2db27700397a8d308697486de9",
       "steps": [
         {
@@ -11559,6 +11714,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "ff2f222e465e430195a2e3c22e0386aa7ab5f600df7efb3fb8cb531bdfac2dd1",
       "steps": [
         {
@@ -11868,6 +12024,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "8dcdf9aa3c40714f780c9d782db754ee3510f9302e19a464bbd200a43bb22018",
       "steps": [
         {
@@ -12175,6 +12332,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "72a850993b9011b7c7d762ec796a6609cd96f45ffcc6b15654507ce277421a6f",
       "steps": [
         {
@@ -12412,6 +12570,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "5aca615e86b6c9e40a32827cf3f3408f751b5f12c4a0b54b7f6483491465ed06",
       "steps": [
         {
@@ -12649,6 +12808,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "edb413e5e56a6a8c54fcdb901b124590a69ef83a6b8256d475798570968b0a58",
       "steps": [
         {
@@ -12874,12 +13034,13 @@
       "input_manifest_sha256": "b18481a129b4ab83fc94b93e995be200eb7240dc85d44fadcca207b8d859bf90",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "routing"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "bba643b8106f0c89061883cfaddf70857ae6c165a717feea5be28560665d09b3",
       "steps": [
         {
@@ -13200,12 +13361,13 @@
       "input_manifest_sha256": "1380dc85d78f37671ee6403728b47ba756a4cdcb2659bd92d5e37f5421431dcb",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "f53ec3343377e44c6d5372b113bb6a24c27b85f616c1a0d810cfa9c054297b52",
       "steps": [
         {
@@ -13527,6 +13689,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "71b92185c9ca1147247afb7e42f0aaa070796bc58d6b01baf0433122e3062021",
       "steps": [
         {
@@ -13822,13 +13985,23 @@
       "input_manifest_sha256": "bb69c092fb1dd964264c54910772f707025343feb86168eddb05a2216207ee5a",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
-        "diff_sizing"
+        "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "e2f0f8a2ac6690eec05f4edaaaf7c2fe3d2820141feeee2845163330b1519e7a",
+      "observed_processes": [
+        {
+          "pid": 2353030,
+          "start_ticks": 363212630
+        },
+        {
+          "pid": 2353056,
+          "start_ticks": 363212653
+        }
+      ],
+      "flow_sha256": "f207dd3b4851f16104b568308748b1625073e3785182b105f16c1371b2f6ee5e",
       "steps": [
         {
           "name": "synthesis",
@@ -13980,28 +14153,70 @@
         {
           "name": "diff_sizing",
           "tool": "dreamplace",
-          "state": "Ongoing",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:4:21",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "08_diff_sizing_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:47:12.939979Z"
+          }
         },
         {
           "name": "cts",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:4:30",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "09_cts_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:51:43.720802Z"
+          }
         },
         {
           "name": "legalization",
           "tool": "dreamplace",
-          "state": "Unstart",
-          "runtime": "",
-          "checklist_status": null
+          "state": "Success",
+          "runtime": "0:1:6",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "10_legalization_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:52:50.327233Z"
+          }
         },
         {
           "name": "timing_optimization",
           "tool": "sizer",
-          "state": "Unstart",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": null
         },
@@ -14096,6 +14311,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "0e7908b76c2cae5fa57b5403a0df2ac7d6b8a0adabbf13f7da8a8bcadde0393b",
       "steps": [
         {
@@ -14330,6 +14546,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "f1eac4c98d1608337939a3ce54f2543c1040120ab9fd9a4540fe2464f73a2121",
       "steps": [
         {
@@ -14569,6 +14786,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "60d5c990f1f94320bd60d2f9a51713ff8154b6c460b8c1891d2d76e3f30702bc",
       "steps": [
         {
@@ -14876,6 +15094,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9d41b285bed70b1123708032fce8180faeabe65af03fc3e8823b8bc42376dc49",
       "steps": [
         {
@@ -15225,6 +15444,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c23f04603819409b11b3f3347133004773709352275cbd2b87eef3843b27198a",
       "steps": [
         {
@@ -15709,6 +15929,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "5dc52fffa07f89e2addb6507c98a624da105e7d9092d63bf518f87d8f6b4c139",
       "steps": [
         {
@@ -15999,18 +16220,25 @@
     },
     {
       "project": "build/ecc/projects/timer/core-pg-blocked-noicg-100",
-      "workspace": "drv-size14",
+      "workspace": ".drv-round2.staging-guvtek42",
       "source_sha": "cff835290dcb6309200f08b3f2a706967007d866",
       "input_manifest_sha256": "60c4ca324d64c5c59eae0642871308dbf21020999d87db4acf4f0c8e37d7e9c8",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
-      "active": [
-        "routing"
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed": [
+        "emir"
       ],
-      "failed": [],
-      "diagnostics": [],
-      "flow_sha256": "767f818c8b29e4c45bf75302bc9233b09420b0e5b70b84b61b98a6c34c6c259e",
+      "diagnostics": [
+        {
+          "log": "build/ecc/projects/timer/core-pg-blocked-noicg-100/.drv-round2.staging-guvtek42/21_emir_ecc/log/emir.log",
+          "sha256": "a7bc479a9bcc6e29e32a4ef3ebee6b2c6a33bd21d4fb48e4c89371adb5025bd2",
+          "diagnostics": []
+        }
+      ],
+      "observed_processes": [],
+      "flow_sha256": "05a4445867a92a1cc9f68010b0180d28acf4309137c5313389d23e4b6686d79b",
       "steps": [
         {
           "name": "synthesis",
@@ -16246,8 +16474,8 @@
         {
           "name": "routing",
           "tool": "ecc",
-          "state": "Ongoing",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:8:48",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16267,8 +16495,8 @@
         {
           "name": "filler",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:2:39",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16288,8 +16516,8 @@
         {
           "name": "lvs",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:2:8",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16309,8 +16537,8 @@
         {
           "name": "drc",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:2:3",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16330,8 +16558,8 @@
         {
           "name": "antenna_check",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:1:57",
           "checklist_status": {
             "status": "attention",
             "blocked": false,
@@ -16351,8 +16579,8 @@
         {
           "name": "post_route_lec",
           "tool": "kepler_formal",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:3:19",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16372,8 +16600,8 @@
         {
           "name": "rcx",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:3:43",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16393,7 +16621,488 @@
         {
           "name": "sta",
           "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:30:44",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "quality.sta.hold_closed"
+            ],
+            "source": "19_sta_ecc/checklist.json",
+            "summary": {
+              "passed": 4,
+              "blocked": 1,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:19:34.766651Z"
+          }
+        },
+        {
+          "name": "power_analysis",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:3:27",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "20_power_analysis_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:52:16.779061Z"
+          }
+        },
+        {
+          "name": "emir",
+          "tool": "ecc",
+          "state": "Incomplete",
+          "runtime": "0:1:25",
+          "checklist_status": {
+            "status": "attention",
+            "blocked": false,
+            "failed_items": [],
+            "source": "21_emir_ecc/checklist.json",
+            "summary": {
+              "passed": 0,
+              "blocked": 0,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T12:21:00.392499Z"
+          }
+        },
+        {
+          "name": "harden",
+          "tool": "ecc",
           "state": "Unstart",
+          "runtime": "",
+          "checklist_status": {
+            "status": "blocked",
+            "blocked": true,
+            "failed_items": [
+              "prerequisite:sta"
+            ],
+            "source": "home/flow.json"
+          }
+        }
+      ],
+      "signoff_verdict": "NOT_ESTABLISHED_REQUIRES_COVERAGE_AND_ARTIFACT_REVIEW"
+    },
+    {
+      "project": "build/ecc/projects/timer/core-pg-blocked-noicg-100",
+      "workspace": "drv-size14",
+      "source_sha": "cff835290dcb6309200f08b3f2a706967007d866",
+      "input_manifest_sha256": "60c4ca324d64c5c59eae0642871308dbf21020999d87db4acf4f0c8e37d7e9c8",
+      "boundary": "internal_soc_not_full_chip",
+      "macro_count_expected": 32,
+      "execution": "RUNNING_PROCESS_OBSERVED",
+      "active": [
+        "sta"
+      ],
+      "failed": [],
+      "diagnostics": [],
+      "observed_processes": [
+        {
+          "pid": 2353055,
+          "start_ticks": 363212651
+        }
+      ],
+      "flow_sha256": "7c14f1690a3b494d698acb45460c72f449b461f7db09f9add7d4c7e37616bdfb",
+      "steps": [
+        {
+          "name": "synthesis",
+          "tool": "yosys",
+          "state": "Success",
+          "runtime": "0:2:11",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "01_synthesis_yosys/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:56:01.575832Z"
+          }
+        },
+        {
+          "name": "pre_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:13",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "02_pre_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:56:14.837824Z"
+          }
+        },
+        {
+          "name": "macro_placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:0:17",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "03_macro_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:56:32.512208Z"
+          }
+        },
+        {
+          "name": "post_floorplan",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:0:33",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "04_post_floorplan_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:57:05.797077Z"
+          }
+        },
+        {
+          "name": "preplace",
+          "tool": "sizer",
+          "state": "Success",
+          "runtime": "0:0:33",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "05_preplace_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T10:57:39.412811Z"
+          }
+        },
+        {
+          "name": "placement",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:5:24",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "06_placement_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:03:04.844615Z"
+          }
+        },
+        {
+          "name": "diff_opt",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:5:54",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "07_diff_opt_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:08:59.856714Z"
+          }
+        },
+        {
+          "name": "diff_sizing",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:4:3",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "08_diff_sizing_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:13:03.807059Z"
+          }
+        },
+        {
+          "name": "cts",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:5:46",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "09_cts_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:18:50.857829Z"
+          }
+        },
+        {
+          "name": "legalization",
+          "tool": "dreamplace",
+          "state": "Success",
+          "runtime": "0:0:59",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "10_legalization_dreamplace/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:19:50.233613Z"
+          }
+        },
+        {
+          "name": "timing_optimization",
+          "tool": "sizer",
+          "state": "Success",
+          "runtime": "0:11:48",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "11_timing_optimization_sizer/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-07T11:31:38.788947Z"
+          }
+        },
+        {
+          "name": "routing",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:8:52",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "12_routing_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:51:40.297413Z"
+          }
+        },
+        {
+          "name": "filler",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:2:51",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "13_filler_ecc/checklist.json",
+            "summary": {
+              "passed": 2,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:54:31.942950Z"
+          }
+        },
+        {
+          "name": "lvs",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:2:13",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "14_lvs_ecc/checklist.json",
+            "summary": {
+              "passed": 6,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:56:51.685342Z"
+          }
+        },
+        {
+          "name": "drc",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:2:5",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "15_drc_ecc/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:56:41.159935Z"
+          }
+        },
+        {
+          "name": "antenna_check",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:2:5",
+          "checklist_status": {
+            "status": "attention",
+            "blocked": false,
+            "failed_items": [],
+            "source": "16_antenna_check_ecc/checklist.json",
+            "summary": {
+              "passed": 3,
+              "blocked": 0,
+              "attention": 1,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:56:40.802178Z"
+          }
+        },
+        {
+          "name": "post_route_lec",
+          "tool": "kepler_formal",
+          "state": "Success",
+          "runtime": "0:3:35",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "17_post_route_lec_kepler_formal/checklist.json",
+            "summary": {
+              "passed": 1,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T02:58:11.287383Z"
+          }
+        },
+        {
+          "name": "rcx",
+          "tool": "ecc",
+          "state": "Success",
+          "runtime": "0:3:47",
+          "checklist_status": {
+            "status": "passed",
+            "blocked": false,
+            "failed_items": [],
+            "source": "18_rcx_ecc/checklist.json",
+            "summary": {
+              "passed": 3,
+              "blocked": 0,
+              "attention": 0,
+              "unavailable": 0
+            },
+            "requirements_status": "present",
+            "revision": "signoff-v1",
+            "updated_at": "2026-12-08T03:00:29.386962Z"
+          }
+        },
+        {
+          "name": "sta",
+          "tool": "ecc",
+          "state": "Ongoing",
           "runtime": "",
           "checklist_status": {
             "status": "blocked",
@@ -16416,8 +17125,8 @@
         {
           "name": "power_analysis",
           "tool": "ecc",
-          "state": "Unstart",
-          "runtime": "",
+          "state": "Success",
+          "runtime": "0:2:48",
           "checklist_status": {
             "status": "passed",
             "blocked": false,
@@ -16431,7 +17140,7 @@
             },
             "requirements_status": "present",
             "revision": "signoff-v1",
-            "updated_at": "2026-12-07T11:52:16.779061Z"
+            "updated_at": "2026-12-08T03:03:18.125360Z"
           }
         },
         {
@@ -16491,6 +17200,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "05a4445867a92a1cc9f68010b0180d28acf4309137c5313389d23e4b6686d79b",
       "steps": [
         {
@@ -16960,13 +17670,23 @@
       "input_manifest_sha256": "bb4faf105ef0190562aad5d3be556b8b0552de68068a675318c60a2c80431eb8",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "timing_optimization"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "d4dac4577a4f634571ff87d4076ce0bfa87cf4f3a876ba478e9a2fd5554e4b79",
+      "observed_processes": [
+        {
+          "pid": 2353032,
+          "start_ticks": 363212630
+        },
+        {
+          "pid": 2353063,
+          "start_ticks": 363212654
+        }
+      ],
+      "flow_sha256": "e0cb173687f196069dc6ef987ba49bf130137f565c165f60e42e4eb5300f0254",
       "steps": [
         {
           "name": "synthesis",
@@ -17276,6 +17996,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "a594301f295154a96503d6b6cb8f2c12d6c97811e3a9f793f509e046e4dfe522",
       "steps": [
         {
@@ -17512,6 +18233,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "bb0bc3fed6d3858fdca6f72f2c15cb32d98891a425d4ba2b12a39f2fa7a59dc7",
       "steps": [
         {
@@ -17821,6 +18543,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "6fef915c41e5a363244cf91afb6072be8a4c4ac02b98d0f5ee823940a67ea685",
       "steps": [
         {
@@ -18116,14 +18839,20 @@
       "input_manifest_sha256": "c76b4284df35c363040d9bfe968317490a1b016d4a5b2b6521de28d4051713d9",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "RUNNING_PROCESS_OBSERVED",
       "active": [
         "sta",
         "power_analysis"
       ],
       "failed": [],
       "diagnostics": [],
-      "flow_sha256": "68d02500b40d2908dfbe099f931e93fa9ce1c749a71712e5996ed5979c87e663",
+      "observed_processes": [
+        {
+          "pid": 2353033,
+          "start_ticks": 363212637
+        }
+      ],
+      "flow_sha256": "a6d1098f151d6b023bb85d5d449e128324c219a29ac5e1cbc951026696fa1b1e",
       "steps": [
         {
           "name": "synthesis",
@@ -18561,6 +19290,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c15501189ec2a37dc3ac7e4294f23f7ca5f23d015c731ea8b8d9b66a4bc241a8",
       "steps": [
         {
@@ -18910,6 +19640,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "6154f95063a9bc0fbcf9d197b70c5f067a5bd3c74882f4b1d239825e60649926",
       "steps": [
         {
@@ -19247,12 +19978,13 @@
       "input_manifest_sha256": "58efa8d8e887dff50aee4f9ee87b547b458fd8fc23c1ed684cca4c9e003c6952",
       "boundary": "chip_signal_io_with_padframe_exploration",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "routing"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "6ad7bdadafbb9156c1908673fb2c198c2b4d6ecae9bf7ea4beea6152b895e4d5",
       "steps": [
         {
@@ -19587,6 +20319,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "80b6d1bc7a1816bf0eba99505bdf979de1df9f503c2c82487542c5002b9ecb04",
       "steps": [
         {
@@ -19882,12 +20615,13 @@
       "input_manifest_sha256": "4ab218f5ca97697f8a55f04ae758dc9742f535f25ddb845f2f569ad3ee121dab",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "routing"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "1b89e358c2ca47ba78f4fea3281563517e23d5a6b0531413e25e2ee46d14291e",
       "steps": [
         {
@@ -20222,6 +20956,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "152336503c2be0cbe88a3cb33ff928414d5304c1a3bdb71a8f5dc202a1b812be",
       "steps": [
         {
@@ -20529,6 +21264,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c3d0708c6253d79132264b59ada913547c32f4e95f92cb6102b51aa9173d1415",
       "steps": [
         {
@@ -20836,6 +21572,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "168045c6aac76eae49b2a38bc719fc2f4d8400c46d166bc6f33fea0298ad2234",
       "steps": [
         {
@@ -21326,6 +22063,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "601de3cef26aec2ed88cf9c5a832092f70d9fd2bef0096f4b8508e2cf5408279",
       "steps": [
         {
@@ -21636,6 +22374,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "eb5c3d733a4e77b077e75aa51aa0c423c3287f95a0e687508a9d4b9185f17774",
       "steps": [
         {
@@ -21943,6 +22682,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "a1bd040d0ab44181b29d0bc2409d9c0f68888d5a98ea635d55f08fc909479370",
       "steps": [
         {
@@ -22426,6 +23166,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "0412183556870b1808c15dc5e21f4132168cb19529c5aadd9dc4eb879f60c174",
       "steps": [
         {
@@ -22912,6 +23653,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "e00106cf0d3b5aa5bb892d9455f0a5ce90fbadfc637bad5007024087471be637",
       "steps": [
         {
@@ -23222,6 +23964,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "d4841a8a127488a748b25df7976dbdf7fd69b56bcca9182de59f4936b6b6ac69",
       "steps": [
         {
@@ -23536,6 +24279,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "4e39711ec99ec4ded5f7c65c98da5ed25497c2c242908f43ff12b9ef9f252759",
       "steps": [
         {
@@ -23789,12 +24533,13 @@
       "input_manifest_sha256": "7e1575f3f96c28239ed489be00fbbe3e187c2b1ca7ee118d64e593de2af9673a",
       "boundary": "internal_soc_not_full_chip",
       "macro_count_expected": 32,
-      "execution": "RUNNING",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
         "placement"
       ],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "fc55231a9ccb6e0ce290cb125d374b9493ee8b4f5467020878d9a90bb306b624",
       "steps": [
         {
@@ -24045,6 +24790,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "b2fc62aaaf4e9452da638888a9eae358ca6cbf00e0ae012fcbf9cf62b726ac98",
       "steps": [
         {
@@ -24523,6 +25269,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "84c3e438be1014eb1ba7a284c477a1663a074741b0dbc855033ebcf5f901ca33",
       "steps": [
         {
@@ -24759,6 +25506,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9632f7218e2af856ee1f28b69d2629cbaf7b69231ffef565a8b9774cead4920a",
       "steps": [
         {
@@ -25066,6 +25814,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "42b47ac719e0c926a89da72799910b004e90dd1762e560be6528b7331873de30",
       "steps": [
         {
@@ -25547,6 +26296,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "812c2c4edf332a75e6c7cc286e898c305927cf93377300b273eb48a49168c5de",
       "steps": [
         {
@@ -26033,6 +26783,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "644adb7ea0426242cba9729ee2216a2ea55c55b239dad9ad5791d62fdb650b43",
       "steps": [
         {
@@ -26524,6 +27275,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "a42b76ec2b0d37e4dda5b78cec88b35ceb853511192b8a955c4b254d0522c57c",
       "steps": [
         {
@@ -27000,6 +27752,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "50e66e27a036ec4fd6340896fc060a1fc8ecd81568bb560fde2c6fe18bc1ee41",
       "steps": [
         {
@@ -27484,6 +28237,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "8dec3a947e8e860f44cebe899a2c5f54004a8d72d691cb8bdf9c456f15e2b16f",
       "steps": [
         {
@@ -27968,6 +28722,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "29d3640aebe2fadbe0f30b131b5ce0cf73cceecbe8623cb96fa073cce23d6b22",
       "steps": [
         {
@@ -28451,6 +29206,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c12c03150aa1011d4ecf81d68c11e45abdd292fc3a015188694a9a4cce3a8ed5",
       "steps": [
         {
@@ -28937,6 +29693,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "44f2f5fad6f196c2e7b33f7adeac084b22c50e6c48c4a629155c6171ee94e1e1",
       "steps": [
         {
@@ -29414,6 +30171,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "09cce89512adf89f35d6fd3c0aed41b1d5010429b7dc332659bbfb951bfe0251",
       "steps": [
         {
@@ -29897,6 +30655,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "d4e43fb6016bfae676883c5574b73cc083a236cccbfc205971c94ac6bc7c7591",
       "steps": [
         {
@@ -30378,6 +31137,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "6222710afd8557b1466469ae0a84ab3c9a49581914503eaf788fef0bcc7183f3",
       "steps": [
         {
@@ -30859,6 +31619,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "174f40df850030c81987e893cb183effed783dbe2cbe5fec836d84f52656a8f2",
       "steps": [
         {
@@ -31342,6 +32103,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "171f048a01c1996380727d787937254f4e6db582e1b68f0d771f938dfc005c53",
       "steps": [
         {
@@ -31826,6 +32588,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "77893ad3f99013109cec77e877f2f9b04181b0a17539c4e5a85fd3b78fff6ceb",
       "steps": [
         {
@@ -32312,6 +33075,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "166c282c5ce51f880d0da9ea5eb20f4c495ec61d9978650ed654e2bdad2e7194",
       "steps": [
         {
@@ -32798,6 +33562,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "2c45bcae145f8bb2a409adbe24fa883538df1f2b75cdf7c00c49f1b15aad6627",
       "steps": [
         {
@@ -33281,6 +34046,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9889156ac77c7f4293649c935b5c328f42ea363fa97993176f1cd4ab7a749017",
       "steps": [
         {
@@ -33765,6 +34531,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "c6fecb7908ab7312bb1213419d6d65cf97a61f86b978b8bbf2ba82621206b8ca",
       "steps": [
         {
@@ -34249,6 +35016,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9528ba39dff9ed861810c5d1e2b3ca513a4fa90e76011b5e391d51ac56a2df77",
       "steps": [
         {
@@ -34733,6 +35501,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "b04b1b06437f0e084d14ff32d948bebeacbbcad1866f2dd301b2c36faaaefbe6",
       "steps": [
         {
@@ -35216,6 +35985,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9a5ccfdc591a6715421009d1f6985f8b3e214fc91bb10b99371a36a36b88fb53",
       "steps": [
         {
@@ -35431,6 +36201,7 @@
       "active": [],
       "failed": [],
       "diagnostics": [],
+      "observed_processes": [],
       "flow_sha256": "5433054ea6c4674a744b5262992b122666747096763b484b09bc8d3500a6c95f",
       "steps": [
         {
@@ -35917,6 +36688,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "9610dfd2c3b454ff7d68894b0c5f54f2d058435b1d35699049b55208d9ae5549",
       "steps": [
         {
@@ -36227,6 +36999,7 @@
           ]
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "99c231df7e203c0ea6d7badba44885c380ec6dbd2cf79f40aeb35990ea1d3200",
       "steps": [
         {
@@ -36534,6 +37307,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "eb3af21c54a1be3ac9a4a80ce52634ae72aec8b491fa41230fe8c7679d7c67b3",
       "steps": [
         {
@@ -37020,6 +37794,7 @@
           "diagnostics": []
         }
       ],
+      "observed_processes": [],
       "flow_sha256": "d385ac9682e5e4456dbde6dd8c5acb2e0487272facfffa55b1d6d548e2b1e282",
       "steps": [
         {

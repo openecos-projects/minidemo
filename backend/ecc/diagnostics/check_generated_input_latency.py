@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare generated-clock input timing on one small, identical mapped circuit.
+"""Compare generated-clock I/O timing on one small, identical mapped circuit.
 
 This isolates STA semantics; it is not a replacement for SoC signoff. No wire
 parasitics are used in this probe, so both engines see the same cell loads.
@@ -58,6 +58,8 @@ def main():
     p.add_argument('--opensta', type=Path)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--worker', action='store_true')
+    p.add_argument('--include-output-probe', action='store_true',
+                   help='Add a falling-edge MOSI register referenced to the generated output clock')
     p.add_argument('--cases', nargs='+', choices=['ideal', 'propagated', 'explicit_reference', 'driver_reference'],
                    default=['ideal', 'propagated', 'explicit_reference', 'driver_reference'])
     args = p.parse_args()
@@ -84,6 +86,10 @@ def main():
   DFFNQX1_9TSVT capture (.CKN(c2), .D(miso), .Q(sampled));
 endmodule
 ''')
+    if args.include_output_probe:
+        net.write_text(net.read_text().replace('output spi_sck, output sampled',
+                                               'output spi_sck, output sampled, output mosi')
+                       .replace('endmodule', '  DFFNQX1_9TSVT launch (.CKN(c2), .D(miso), .Q(mosi));\nendmodule'))
     common = '''create_clock -name SYS -period 10 [get_ports clk]
 create_generated_clock -name SPI_SCK -source [get_ports clk] -edges {2 4 6} [get_ports spi_sck]
 set_clock_uncertainty -setup 0.20 [all_clocks]
@@ -98,8 +104,15 @@ set_output_delay 0.5 -max -clock SYS [get_ports sampled]
 set_output_delay 0.0 -min -clock SYS [get_ports sampled]
 set_load 0.05 [get_ports {spi_sck sampled}]
 '''
+    if args.include_output_probe:
+        common += '''set_output_delay 5.1 -max -clock SPI_SCK [get_ports mosi]
+set_output_delay -5.1 -min -clock SPI_SCK [get_ports mosi]
+set_multicycle_path -hold 1 -start -from [get_clocks SYS] -to [get_ports mosi]
+set_load 0.05 [get_ports mosi]
+'''
     record = {'scope': 'STA semantic diagnostic; cell-only parasitics; not SoC acceptance',
               'script_sha256': sha(Path(__file__)), 'netlist_sha256': sha(net),
+              'include_output_probe': args.include_output_probe,
               'opensta_binary_sha256': sha(args.opensta.resolve()),
               'view_sha256': {v: sha(Path(v)) for v in [db['INPUT']['tech_lef_path'],
                                 *db['INPUT']['lef_paths'], *libs]}, 'cases': {}}
@@ -122,7 +135,10 @@ set_load 0.05 [get_ports {spi_sck sampled}]
         (case / 'db.json').write_text(json.dumps(config, indent=2) + '\n')
         tcl = '\n'.join('read_liberty {' + lib + '}' for lib in libs)
         tcl += f'\nread_verilog {{{net}}}\nlink_design generated_input_probe\nsource {{{sdc}}}\n'
-        tcl += 'report_checks -from [get_ports miso] -path_delay min_max -format full_clock_expanded -digits 9\nexit\n'
+        tcl += 'report_checks -from [get_ports miso] -path_delay min_max -format full_clock_expanded -digits 9\n'
+        if args.include_output_probe:
+            tcl += 'report_checks -to [get_ports mosi] -path_delay min_max -format full_clock_expanded -digits 9\n'
+        tcl += 'exit\n'
         (case / 'opensta.tcl').write_text(tcl)
         result = {'constraint_sha256': sha(sdc), 'db_sha256': sha(case / 'db.json'), 'commands': []}
         commands = [('ecc', [sys.executable, str(Path(__file__).resolve()), '--worker',
@@ -136,6 +152,8 @@ set_load 0.05 [get_ports {spi_sck sampled}]
             errors = re.findall(r'^(?:Error:|ValueError:|RuntimeError:).*', text, re.M)
             if engine == 'opensta' and 'Startpoint: miso ' not in text:
                 errors.append('No input timing path was reported')
+            if engine == 'opensta' and args.include_output_probe and 'Endpoint: mosi ' not in text:
+                errors.append('No output timing path was reported')
             result['commands'].append({'engine': engine, 'argv': command, 'returncode': proc.returncode,
                                        'log_sha256': sha(log), 'error_lines': errors})
         record['cases'][mode] = result

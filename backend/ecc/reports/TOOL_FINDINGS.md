@@ -281,7 +281,7 @@ master 没有在此网表中实例化。
 setup 4.272908211/1.986408472 ns，无 SPEF 或 Tcl 错误；库/LEF 的 49 条警告保留。
 原 ECC 产物未修改，读入兼容诊断见 `wdg-routed-sta-scalar-{min,max}`。
 
-## F12：生成时钟输入延迟缺少物理参考延迟
+## F12：生成时钟的 I/O 参考延迟缺少物理传播路径
 
 完整 WDG 布线后 MAX/125°C/Cbest 的 MISO hold 路径，ECC 报告 SPI_SCK
 launch network delay=0、SYS capture network delay=0.992401 ns、slack=−0.591544 ns。
@@ -308,6 +308,21 @@ latency，未取生成时钟的物理源路径；设置 reference pin 时则会�
 不改变 Flash 外部预算，不以添加人工 latency 或 false path 消除违例。
 在该问题解决前，相关 ECC 时序结果保留工具语义限制，不能作为整机 hold 签核。
 哈希绑定的诊断摘要见 [generated_input_latency.json](generated_input_latency.json)。
+
+输出方向也已用八单元小电路单独复现。MOSI 的理想时钟 setup，两者均为
+4.109260 ns；传播时钟下，ECC 为 3.935744 ns，OpenSTA 为 4.502920 ns。
+差值约 0.567176 ns 正是生成时钟经过分频寄存器和输出 buffer 的传播延迟，
+ECC 的 capture network delay 仍为 0。相同实验的 output hold 则由 ECC 报
+5.439090 ns、OpenSTA 报 4.871914 ns，所以该问题并非一律保守，不能豁免。
+
+PLIC 的 `chip-fixed-output-pg-m4-100/full` 在 MAX/125°C/Cworst 下，ECC 的
+MOSI setup 为 −3.559442 ns，输出参考时钟传播延迟为 0。独立诊断读同一
+filler 网表、库和 RCX SPEF，报告 MOSI setup/hold 为 3.934554/5.534523 ns。
+OpenSTA 不支持 SDC 中的 per-pin `set_max_transition`：原调用失败保留，
+修正后的诊断只在隔离副本中注释这一条 slew 目标，保留全部时钟、IO 预算和
+时序例外，因此该对照只用于路径到达/要求时间分析，不能用于 DRV 验收。
+ECC 的该路径同时有 nonbounding RC 警告，PAD 弧延迟也存在差异；整机差值
+不能全部归因于生成时钟。证据见 [generated_output_latency.json](generated_output_latency.json)。
 
 ## 键合 PAD 输入适配实验
 

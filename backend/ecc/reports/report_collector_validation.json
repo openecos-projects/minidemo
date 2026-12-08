@@ -1,17 +1,19 @@
 {
-  "scope": "Actual-artifact validation of selected-case reporting; not implementation acceptance",
+  "scope": "Actual-artifact reporting regression and content-addressed evidence controls; no signoff acceptance",
   "collector": {
     "path": "backend/ecc/summarize_results.py",
-    "sha256": "ce6a29e483fc3e3803aae49d6e25324d4bfc18f28a1c299be38ee04dcad824fb"
+    "sha256": "34790848fb22fdccfe0b0af3ad925565458b250ea85ed39e0ef634e03c09f6da"
   },
   "evidence": {
-    "path": "build/ecc/diagnostics/result-collector-validation/summary.json",
-    "sha256": "9638247af82ab472f71f84bd62ef8b02312060f047838cf4f335eb649cdbfe85"
+    "path": "build/ecc/diagnostics/result-collector-validation-v2/summary.json",
+    "sha256": "844d8a9a1abfdae407c7b358cb11466dbecb031e4c22ffde8a5c07dc32e74d5b"
   },
   "checks": {
     "micro_native_drc_lvs_sta_pass_preserved": true,
     "real_wdg_hold_drv_failures_preserved": true,
     "incomplete_timer_has_no_zero_metrics": true,
-    "none_granted_tapeout_approval": true
+    "none_granted_tapeout_approval": true,
+    "source_mutation_does_not_rewrite_prior_snapshot": true,
+    "corrupted_existing_snapshot_rejected": true
   }
 }

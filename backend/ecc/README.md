@@ -53,7 +53,8 @@ ECC 自身调用的综合、实现和检查组件也必须记录版本；使用 
 工具问题与约束覆盖见 [工具记录](reports/TOOL_FINDINGS.md)，
 CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.json)。
 已采集阶段状态见 [运行快照](reports/CAMPAIGN_STATUS.md)，由
-`python3 backend/ecc/campaign_status.py` 刷新；快照会标注采集时间。
+`python3 backend/ecc/campaign_status.py` 刷新；快照会标注采集时间，并核对 Ongoing
+工作区是否有对应的存活进程。遗留阶段状态不再直接标为正在运行。
 选定整芯片案例的实际质量指标见 [分支结果](reports/branch_results.md)，由
 `python3 backend/ecc/summarize_results.py` 采集。该表只读取已完成阶段的证据，
 缺失数据不计为零；原生门限、原厂宏复查及 GDS 交付检查分别记录。
@@ -118,10 +119,15 @@ python3 backend/ecc/run_bonded_case.py build/ecc/projects/wdg/chip-bonded-rail-1
 不代表其他分支通过。生成时钟的跨工具诊断单独放在 `build/ecc/diagnostics/`，
 只用于定位 ECC 时序语义，不替代 ECC 分支验收。
 `diagnostics/check_routed_sta.py` 对指定 ECC 工作区和 PVT/RC 角执行独立 STA，
-绑定完全相同的网表、约束和寄生文件，记录命令错误与全部警告。该工具用于区分
+默认绑定完全相同的网表、约束和寄生文件，记录命令错误与全部警告。该工具用于区分
 时序语义差异和真实的 hold/DRV 问题，结果仍保存在 ECC 诊断目录中。
 `--netlist-kind filler` 使用实际布线后网表。`--escape-spef-scalar` 仅用于显式选择
 并核对为标量的网名转义诊断，生成独立 SPEF 副本，保持全部寄生数值及连接不变。
+`--to-port` 指定待检查的芯片输出。整芯片的 per-pin slew 目标若被 OpenSTA
+拒绝，可显式选择 `--omit-pin-slew-limit-for-path-diagnostic`，仅在隔离的约束
+副本中省略已核对的这一条命令；此时结果只用于时序路径诊断，不能用于 DRV 验收。
+生成时钟的输入和输出参考路径差异分别见
+[输入诊断](reports/generated_input_latency.json)和[输出诊断](reports/generated_output_latency.json)。
 
 PDK 已发布的 Calibre DRC/LVS/天线规则与当前 ECC 原生检查的覆盖区别见
 [签核覆盖审计](reports/signoff_coverage.json)。已发布但未执行的规则列为工具限制，

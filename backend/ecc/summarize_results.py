@@ -11,13 +11,27 @@ import hashlib
 import json
 from pathlib import Path
 
+from campaign_status import process_snapshot, workspace_processes
+
 ROOT = Path(__file__).resolve().parents[2]
 BRANCHES = ['base', 'i2c', 'plic', 'gpio', 'timer', 'pwm', 'wdg']
 
 
-def ref(path):
-    return {'path': str(path.relative_to(ROOT)),
-            'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+def ref(path, data=None):
+    # Active workspaces rewrite configs and stage records. Preserve the exact
+    # bytes used for this report instead of pointing a historical hash at them.
+    data = path.read_bytes() if data is None else data
+    digest = hashlib.sha256(data).hexdigest()
+    frozen = ROOT/'build/ecc/evidence'/digest/path.name
+    frozen.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with frozen.open('xb') as stream:
+            stream.write(data)
+    except FileExistsError:
+        if frozen.read_bytes() != data:
+            raise ValueError('corrupted evidence snapshot: '+str(frozen))
+    return {'path': str(frozen.relative_to(ROOT)), 'sha256': digest,
+            'observed_path': str(path.relative_to(ROOT))}
 
 
 def portable(value):
@@ -30,21 +44,24 @@ def portable(value):
     return value
 
 
-def collect(label, project, workspace):
+def collect(label, project, workspace, processes, process_access_denied):
     manifest = project/'inputs.json'
-    inputs = json.loads(manifest.read_text())
+    manifest_bytes = manifest.read_bytes()
+    inputs = json.loads(manifest_bytes)
     ws = project/workspace
-    evidence = [ref(manifest), ref(project/'ecc.toml')]
+    evidence = [ref(manifest, manifest_bytes), ref(project/'ecc.toml')]
     flow_path = ws/'home/flow.json'
-    flow = json.loads(flow_path.read_text()) if flow_path.exists() else {'steps': []}
+    flow_bytes = flow_path.read_bytes() if flow_path.exists() else None
+    flow = json.loads(flow_bytes) if flow_bytes is not None else {'steps': []}
     if flow_path.exists():
-        evidence.append(ref(flow_path))
+        evidence.append(ref(flow_path, flow_bytes))
     steps = {s['name']: s for s in flow['steps']}
     def read(path):
         if not path.is_file():
             return None
-        data = json.loads(path.read_text())
-        evidence.append(ref(path))
+        raw = path.read_bytes()
+        data = json.loads(raw)
+        evidence.append(ref(path, raw))
         return data
     def feature(step, filename):
         if steps.get(step, {}).get('state') != 'Success':
@@ -79,7 +96,11 @@ def collect(label, project, workspace):
     active = [k for k, v in steps.items() if v['state'] == 'Ongoing']
     failed = [k for k, v in steps.items() if v['state'] in ['Incomplete', 'Failed', 'Error']]
     # Report upstream floorplan failure even when no bonded workspace exists.
-    execution = ('RUNNING' if active or (record and record['status'] == 'RUNNING_NOT_ACCEPTED')
+    live = workspace_processes(project, ws, processes)
+    ongoing = active or (record and record['status'] == 'RUNNING_NOT_ACCEPTED')
+    execution = (('RUNNING_PROCESS_OBSERVED' if live else
+                  'ONGOING_LIVENESS_UNVERIFIED' if process_access_denied else
+                  'INTERRUPTED_NO_LIVE_PROCESS') if ongoing
                  else 'INCOMPLETE' if failed or (record and record['status'] == 'INCOMPLETE')
                  else 'STAGES_FINISHED_REVIEW_GATES' if steps and all(v['state'] == 'Success' for v in steps.values())
                  else 'NOT_FINISHED')
@@ -90,6 +111,7 @@ def collect(label, project, workspace):
         'source_sha': inputs['source_sha'], 'branch': inputs.get('branch'), 'pdk': inputs.get('pdk'),
         'boundary': inputs['design_boundary'], 'parameters': portable(inputs['parameters']),
         'execution': execution, 'active': active, 'failed_stages': failed,
+        'observed_processes': live,
         'orchestration_status': record.get('status') if record else None,
         'orchestration_error': record.get('error') if record else None,
         'synthesis_cells_including_sram_io': counts.get('num_cells'),
@@ -115,11 +137,13 @@ def main():
                               ('chip-bonded-both-edge24-100' if b == 'timer' else 'chip-bonded-rail-100')+
                               ':bonded' for b in BRANCHES]
     rows = []
+    processes, denied = process_snapshot()
     for value in selections:
         label, location = value.split('=', 1)
         project, ws = location.rsplit(':', 1)
-        rows.append(collect(label, (ROOT/project).resolve(), ws))
-    report = {'schema': 1, 'captured_utc': datetime.now(timezone.utc).isoformat(),
+        rows.append(collect(label, (ROOT/project).resolve(), ws, processes, denied))
+    report = {'schema': 2, 'captured_utc': datetime.now(timezone.utc).isoformat(),
+              'process_scan_access_denied': denied,
               'collector': ref(Path(__file__)), 'selection': selections,
               'toolchain_lock': ref(ROOT/'backend/ecc/toolchain.lock.json'),
               'coverage': ref(ROOT/'backend/ecc/reports/signoff_coverage.json'),
@@ -135,13 +159,16 @@ def main():
              '|---|---|---:|---|---|---|---|---|']
     for row in rows:
         m = row['metrics']
-        values = [row['id'], ', '.join(row['active']) or row['execution'], show(row['synthesis_cells_including_sram_io']),
+        status = (', '.join(row['active']) if row['execution'] == 'RUNNING_PROCESS_OBSERVED'
+                  and row['active'] else row['execution'])
+        values = [row['id'], status, show(row['synthesis_cells_including_sram_io']),
                   show(m.get('drc_count'))+' / '+show(row['original_lef_drc_count']), show(m.get('lvs_count')), show(row['lec']),
                   show(m.get('sta_setup_wns'))+' / '+show(m.get('sta_hold_wns')),
                   ' / '.join(show(m.get('sta_max_'+k+'_violation_count')) for k in ['transition', 'capacitance', 'fanout'])]
         lines.append('| '+' | '.join(values)+' |')
     lines += ['', '实例数包含综合时 SRAM 和信号 IO，不包含之后的物理填充单元。全部案例仍须审核原生 GDS、工艺规则覆盖和可靠性输入；此表不授予流片通过。',
               '源、PDK、配置与证据哈希保存在同名 JSON；旧流程证据见 legacy_reference.json。', '']
+    lines.insert(-1, '报告引用的原始文件按内容哈希保存快照，避免后续运行覆盖配置或阶段记录。')
     args.output.with_suffix('.md').write_text('\n'.join(lines))
     print('\n'.join(lines))
 
