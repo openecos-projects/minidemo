@@ -396,5 +396,149 @@
       "observed_path": "build/ecc/diagnostics/apply_i2c_compatible_hard.py"
     },
     "status": "ONE_SITE_ECO_PREROUTE_DRC_ZERO_FULL_ROUTE_RUNNING"
+  },
+  "corrected_sdc_hard_routed_review": {
+    "scope": "Completed routed original-macro DRC reload; no signoff acceptance. Native step and other gates separately reviewed.",
+    "captured_utc": "2026-12-08T08:21:42.518496+00:00",
+    "recorder": {
+      "path": "build/ecc/evidence/3bcb51268f00aa17cbb6150acd5868cf8a6af2c18787861f23a4db11e921df96/record_i2c_hard_routed_drc.py",
+      "sha256": "3bcb51268f00aa17cbb6150acd5868cf8a6af2c18787861f23a4db11e921df96",
+      "observed_path": "build/ecc/diagnostics/record_i2c_hard_routed_drc.py"
+    },
+    "project_inputs": {
+      "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+      "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "original_macro_check": {
+      "path": "build/ecc/evidence/a4064cd02e906c27181b58068a3451e6cf6c22c991e9d6583ce2cdd67686f6d8/result.json",
+      "sha256": "a4064cd02e906c27181b58068a3451e6cf6c22c991e9d6583ce2cdd67686f6d8",
+      "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-one-site-original-drc/result.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/8e30a2af1ba1c69c06211abdfcb3623d72436be061faf9c325245db783d01227/violation_map.json",
+      "sha256": "8e30a2af1ba1c69c06211abdfcb3623d72436be061faf9c325245db783d01227",
+      "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-one-site-original-drc/drc/violation_map.json"
+    },
+    "native_derived_violations": {
+      "path": "build/ecc/evidence/8e30a2af1ba1c69c06211abdfcb3623d72436be061faf9c325245db783d01227/violation_map.json",
+      "sha256": "8e30a2af1ba1c69c06211abdfcb3623d72436be061faf9c325245db783d01227",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-one-site/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "native_derived_and_original_violation_multisets_equal": true,
+    "final_drc_count": 216,
+    "by_rule_layer": [
+      {
+        "rule": "metal_short",
+        "layer": "MET2",
+        "count": 1
+      },
+      {
+        "rule": "metal_short",
+        "layer": "MET3",
+        "count": 1
+      },
+      {
+        "rule": "parallel_run_length_spacing",
+        "layer": "MET2",
+        "count": 214
+      }
+    ],
+    "power_net_counts": {
+      "VSS": 113,
+      "VDD": 101
+    },
+    "violations_with_power_net": 214,
+    "non_power_violations": [
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.m_result_0__BUFX2_9TLVT_A_Y",
+          "u_soc.cpu.regfile.write_data_1__reg_p_D_BUFX6_9TLVT_Y_A_AOI21X1_9TLVT_Y_A0_OAI211X0P5_9TSVT_Y_A1_MAOI22X0P5_9TSVT_Y_A1"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          800250,
+          936555,
+          800350,
+          936645,
+          "MET2"
+        ],
+        "type": "metal_short"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.x_r2_1__OAI211X1_9TSVT_C0_Y_AO31X1_9TLVT_A1_Y"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          646960,
+          549835,
+          647050,
+          549870,
+          "MET2"
+        ],
+        "type": "parallel_run_length_spacing"
+      }
+    ],
+    "routing_report": {
+      "path": "build/ecc/evidence/2d1ed28a8d6825a1e5a0eea37c9603c2865ba8c7fa9e30e8ed184e0ee121e2da/rt.log",
+      "sha256": "2d1ed28a8d6825a1e5a0eea37c9603c2865ba8c7fa9e30e8ed184e0ee121e2da",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-one-site/12_routing_ecc/data/rt/rt.log"
+    },
+    "routing_qor": {
+      "path": "build/ecc/evidence/7efbf6bd740e372b184e0906b42dcf81cbeef59c5470ac38673aaccfa6f4034f/qor_summary.json",
+      "sha256": "7efbf6bd740e372b184e0906b42dcf81cbeef59c5470ac38673aaccfa6f4034f",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-one-site/12_routing_ecc/analysis/qor_summary.json"
+    },
+    "flow_snapshot": {
+      "path": "build/ecc/evidence/3f6780e94595917f2b6d3ec577922154ceade20e0eee218142f474acb188e8bb/flow.json",
+      "sha256": "3f6780e94595917f2b6d3ec577922154ceade20e0eee218142f474acb188e8bb",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-one-site/home/flow.json"
+    },
+    "finding": "Preroute zero did not remain zero: 216 routed violations, 214 touching VDD/VSS. Derived and original macro checks agree. Two shorts are real reported failures; no rule waiver.",
+    "controlled_followup": {
+      "change": "Bottom signal routing layer MET2 to MET3 on exact same hard-legalized placement; top MET5, geometry, PDK and rule thresholds unchanged",
+      "command": {
+        "path": "build/ecc/evidence/e53c06ae07542c4544db4947845a9fbb14364e7d70b3b7ba7b1fd82b571ec3c8/record.json",
+        "sha256": "e53c06ae07542c4544db4947845a9fbb14364e7d70b3b7ba7b1fd82b571ec3c8",
+        "observed_path": "build/ecc/experiments/i2c-hard-routing-bottom-m3/record.json"
+      },
+      "diagnostic_record": {
+        "path": "build/ecc/evidence/64ed7790c830c43c4d82779d2fa11d23014eb98a7bdef7686fd55db97b01f3eb/record.json",
+        "sha256": "64ed7790c830c43c4d82779d2fa11d23014eb98a7bdef7686fd55db97b01f3eb",
+        "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-route-bottom-m3/record.json"
+      },
+      "status": "FAILED_PIN_ACCESS_NATIVE_ABORT_NO_CANDIDATE"
+    }
+  },
+  "corrected_sdc_hard_bottom_m3_terminal": {
+    "scope": "Exact hard-legalized layout, only bottom signal layer MET2 to MET3. Native pin accessor found no path and process aborted. Does not prove all MET3 layouts impossible.",
+    "terminal": {
+      "path": "build/ecc/evidence/d81d9dc683c140809a658e5abcde8ed189bd2c33728238929d004cf51587c74b/terminal.json",
+      "sha256": "d81d9dc683c140809a658e5abcde8ed189bd2c33728238929d004cf51587c74b",
+      "observed_path": "build/ecc/experiments/i2c-hard-routing-bottom-m3/terminal.json"
+    },
+    "record": {
+      "path": "build/ecc/evidence/79964ebd88f2e4cfd8faf434ae1031fefa74bb57b521c1ba6fbe075189502d24/record.json",
+      "sha256": "79964ebd88f2e4cfd8faf434ae1031fefa74bb57b521c1ba6fbe075189502d24",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-route-bottom-m3/record.json"
+    },
+    "captured_db": {
+      "path": "build/ecc/evidence/6c58a9b780ad4e8e3f8e8444f057e985a78014f0188f2c98318ce811f68cc354/db.json",
+      "sha256": "6c58a9b780ad4e8e3f8e8444f057e985a78014f0188f2c98318ce811f68cc354",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-route-bottom-m3/db.json"
+    },
+    "native_log": {
+      "path": "build/ecc/evidence/82bec1ee66b5c6064754cc54570e7e0d121be82953afb03352ae15069d41d77a/rt.log",
+      "sha256": "82bec1ee66b5c6064754cc54570e7e0d121be82953afb03352ae15069d41d77a",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-route-bottom-m3/rt/rt.log"
+    },
+    "command_log": {
+      "path": "build/ecc/evidence/02c7d4da529a0580af621880154674f9d2e7e4d6115e535809471fa52ca1b5c0/run.log",
+      "sha256": "02c7d4da529a0580af621880154674f9d2e7e4d6115e535809471fa52ca1b5c0",
+      "observed_path": "build/ecc/experiments/i2c-hard-routing-bottom-m3/run.log"
+    }
   }
 }

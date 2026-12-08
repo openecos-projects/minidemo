@@ -2618,5 +2618,47 @@
     "failure": [
       "[RT 20261208 16:09:59 waHLClMD GlobalRouter.cpp:812 Warn reportAndCheckRoutingOverflow] Routing stopped after global routing due to congestion. Max edge overflow: 13 (must be < 4), total overflow: 1889.5 (must be <= 86810.2, 1% of total usable supply 8.68102e+06)."
     ]
+  },
+  "corrected_sdc_pwm_terminal_routing": {
+    "source_inputs": {
+      "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+      "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/2ba028c276811d5e1ba4c042962882f1bd9a158b5902c1e2ac8deba0b7451d6e/flow.json",
+      "sha256": "2ba028c276811d5e1ba4c042962882f1bd9a158b5902c1e2ac8deba0b7451d6e",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/cf70e319204abd36b3b69f7e605a9736e03f885ae1d383b6c6020b57bb73e84a/routing.log",
+      "sha256": "cf70e319204abd36b3b69f7e605a9736e03f885ae1d383b6c6020b57bb73e84a",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/log/routing.log"
+    },
+    "iteration": 7,
+    "process_violation_count": 15275,
+    "native_abort_limit": 5000,
+    "scope": "Native detailed-router early stop with complete Sizer SDC. This is not final DRC. No routing candidate or downstream signoff pass."
+  },
+  "corrected_sdc_wdg_terminal_routing": {
+    "source_inputs": {
+      "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+      "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/14d23fec96e40be610bf516a193374668d12080769717d3a3734cd8be1d6bef8/flow.json",
+      "sha256": "14d23fec96e40be610bf516a193374668d12080769717d3a3734cd8be1d6bef8",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/a4b1fed073588b9a64183ffc22b71a8959e6ade5534fe097a9620e78345bf534/routing.log",
+      "sha256": "a4b1fed073588b9a64183ffc22b71a8959e6ade5534fe097a9620e78345bf534",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/log/routing.log"
+    },
+    "iteration": 7,
+    "process_violation_count": 15918,
+    "native_abort_limit": 5000,
+    "scope": "Native detailed-router early stop with complete Sizer constraints. Not a final DRC count; full downstream implementation remains unavailable."
   }
 }

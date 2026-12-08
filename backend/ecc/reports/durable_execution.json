@@ -9,9 +9,9 @@
   "initial_failures": "Default user-manager PATH selected Python 3.10, missing tomllib. Explicit Python and inherited PATH applied in replacement services. Original failed commands retained.",
   "tool_or_design_failure": false,
   "latest_snapshot": {
-    "path": "build/ecc/evidence/6bc37dfe23dcb0dd65070ed312713d50cae3db48d25d8e30351af03e6b59f3d6/durable-service-snapshot-20261208-0812.json",
-    "sha256": "6bc37dfe23dcb0dd65070ed312713d50cae3db48d25d8e30351af03e6b59f3d6",
-    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-0812.json"
+    "path": "build/ecc/evidence/cef346076a7971e5e87d0199e1146926b9a96ad37b655d592cc072e54ec1fa4a/durable-service-snapshot-20261208-083801.json",
+    "sha256": "cef346076a7971e5e87d0199e1146926b9a96ad37b655d592cc072e54ec1fa4a",
+    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-083801.json"
   },
   "timer_round6_wrapper_recovery": {
     "guard_audit": {

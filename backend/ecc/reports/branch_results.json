@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "captured_utc": "2026-12-08T08:12:04.025031+00:00",
+  "captured_utc": "2026-12-08T08:39:27.330917+00:00",
   "process_scan_access_denied": 0,
   "collector": {
     "path": "build/ecc/evidence/cfd658502d28e381a96039f057de02887fb93c29da544cfc4653d8a17c1c44ca/summarize_results.py",
@@ -1666,22 +1666,13 @@
         "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
         "m2_rail_legalization": true
       },
-      "execution": "RUNNING_PROCESS_OBSERVED",
-      "active": [
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed_stages": [
         "routing"
       ],
-      "failed_stages": [],
-      "observed_processes": [
-        {
-          "pid": 1764547,
-          "start_ticks": 364709364
-        },
-        {
-          "pid": 1764601,
-          "start_ticks": 364709424
-        }
-      ],
-      "orchestration_status": "RUNNING_NOT_ACCEPTED",
+      "observed_processes": [],
+      "orchestration_status": "EVALUATED_REQUIRES_GATE_AND_COVERAGE_REVIEW",
       "orchestration_error": null,
       "synthesis_cells_including_sram_io": 37466,
       "synthesis_instance_area_um2": 688359.0528,
@@ -1887,8 +1878,8 @@
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/ecc.toml"
         },
         {
-          "path": "build/ecc/evidence/c22de776110e44074f0fcf613a3464d5ed1e2927850a4ee8806cfb903fe66366/flow.json",
-          "sha256": "c22de776110e44074f0fcf613a3464d5ed1e2927850a4ee8806cfb903fe66366",
+          "path": "build/ecc/evidence/2ba028c276811d5e1ba4c042962882f1bd9a158b5902c1e2ac8deba0b7451d6e/flow.json",
+          "sha256": "2ba028c276811d5e1ba4c042962882f1bd9a158b5902c1e2ac8deba0b7451d6e",
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
         },
         {
@@ -1937,8 +1928,8 @@
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/09_cts_ecc/feature/cts.step.json"
         },
         {
-          "path": "build/ecc/evidence/93bddc5777c114cfc1347d0b139e92d150237cc0166d4ffd00ade3f1d6f709aa/record.json",
-          "sha256": "93bddc5777c114cfc1347d0b139e92d150237cc0166d4ffd00ade3f1d6f709aa",
+          "path": "build/ecc/evidence/a91aa25434ec6e373bef61058df2c151256622b51cb3fb4a5e23e044ddeb1876/record.json",
+          "sha256": "a91aa25434ec6e373bef61058df2c151256622b51cb3fb4a5e23e044ddeb1876",
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
         }
       ],
@@ -1999,22 +1990,13 @@
         "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
         "m2_rail_legalization": true
       },
-      "execution": "RUNNING_PROCESS_OBSERVED",
-      "active": [
+      "execution": "INCOMPLETE",
+      "active": [],
+      "failed_stages": [
         "routing"
       ],
-      "failed_stages": [],
-      "observed_processes": [
-        {
-          "pid": 1764542,
-          "start_ticks": 364709362
-        },
-        {
-          "pid": 1764595,
-          "start_ticks": 364709414
-        }
-      ],
-      "orchestration_status": "RUNNING_NOT_ACCEPTED",
+      "observed_processes": [],
+      "orchestration_status": "EVALUATED_REQUIRES_GATE_AND_COVERAGE_REVIEW",
       "orchestration_error": null,
       "synthesis_cells_including_sram_io": 38616,
       "synthesis_instance_area_um2": 692760.4128,
@@ -2224,8 +2206,8 @@
           "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/ecc.toml"
         },
         {
-          "path": "build/ecc/evidence/b870ce5e572a602b24915f519fddfc71b4073e3d47fac23f320f5eabfe32e591/flow.json",
-          "sha256": "b870ce5e572a602b24915f519fddfc71b4073e3d47fac23f320f5eabfe32e591",
+          "path": "build/ecc/evidence/14d23fec96e40be610bf516a193374668d12080769717d3a3734cd8be1d6bef8/flow.json",
+          "sha256": "14d23fec96e40be610bf516a193374668d12080769717d3a3734cd8be1d6bef8",
           "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
         },
         {
@@ -2274,8 +2256,8 @@
           "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/09_cts_ecc/feature/cts.step.json"
         },
         {
-          "path": "build/ecc/evidence/a0f7a547e7601b7985c07e3eb8a22bfee0917cca695eece16515b1435c4c8a0f/record.json",
-          "sha256": "a0f7a547e7601b7985c07e3eb8a22bfee0917cca695eece16515b1435c4c8a0f",
+          "path": "build/ecc/evidence/b9ec85e240ae47a4800c2d416264789b0c2546bcdde68a11773e7a9ced51edc5/record.json",
+          "sha256": "b9ec85e240ae47a4800c2d416264789b0c2546bcdde68a11773e7a9ced51edc5",
           "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
         }
       ],

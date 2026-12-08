@@ -21,7 +21,7 @@
     "sha256": "be9aaf9ea633bd27536dc71e87ad8eda6367bbd1a5fd72c1f1c71d05ed95f6a2",
     "observed_path": "build/ecc/diagnostics/prepare_i2c_no_g.py"
   },
-  "status": "PREROUTE_DRC_ZERO_FULL_NATIVE_REROUTE_RUNNING",
+  "status": "ROUTED_DRC_AND_LVS_FAILED_FULL_TIMING_RUNNING",
   "legalization": {
     "path": "build/ecc/evidence/2db47cc3f970922dd0951d1e9381d0f4db0b7b043017ad7ae59d9dc5e437939a/record.json",
     "sha256": "2db47cc3f970922dd0951d1e9381d0f4db0b7b043017ad7ae59d9dc5e437939a",
@@ -64,5 +64,532 @@
     "path": "build/ecc/evidence/8c47d3f35262f20780ee849311e1f4cead345ec12dd3ed0119073e6c1fc7cc02/record.json",
     "sha256": "8c47d3f35262f20780ee849311e1f4cead345ec12dd3ed0119073e6c1fc7cc02",
     "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-no-g-original-check-command/record.json"
+  },
+  "native_family_export_review": {
+    "scope": "Native metadata evidence only; no direct forced sizing mutation, no claim all selection paths behave identically.",
+    "snapshot": {
+      "path": "build/ecc/evidence/b3d6e8bd84f2b9af9b4ca9d7ea98e9c7734a3cb0c57d8cf1d41aae33e4601c21/record.json",
+      "sha256": "b3d6e8bd84f2b9af9b4ca9d7ea98e9c7734a3cb0c57d8cf1d41aae33e4601c21",
+      "observed_path": "build/ecc/diagnostics/g-family-native-snapshot-v2/record.json"
+    },
+    "library_table": {
+      "path": "build/ecc/evidence/9347ed5f8e80d7dfbcb42fd1d0f62f475ed05c205dd9f5a644a29cc7cdb49e11/native_library_names.json",
+      "sha256": "9347ed5f8e80d7dfbcb42fd1d0f62f475ed05c205dd9f5a644a29cc7cdb49e11",
+      "observed_path": "build/ecc/diagnostics/g-family-native-snapshot-v2/native_library_names.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/be00638cc1123065972b1c089a4256f6ab15f60553bc896b33ccf86322d61c87/probe_g_family_snapshot_v2.py",
+      "sha256": "be00638cc1123065972b1c089a4256f6ab15f60553bc896b33ccf86322d61c87",
+      "observed_path": "build/ecc/diagnostics/probe_g_family_snapshot_v2.py"
+    },
+    "matched_actual_i2c_masters": [
+      {
+        "restricted_master": "GAOI21X1_9THVT",
+        "ordinary_master": "AOI21X1_9THVT",
+        "restricted_family": 198,
+        "ordinary_family": 198,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI21X1_9TSVT",
+        "ordinary_master": "AOI21X1_9TSVT",
+        "restricted_family": 198,
+        "ordinary_family": 198,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI21X2_9TLVT",
+        "ordinary_master": "AOI21X2_9TLVT",
+        "restricted_family": 198,
+        "ordinary_family": 198,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI21X2_9TSVT",
+        "ordinary_master": "AOI21X2_9TSVT",
+        "restricted_family": 198,
+        "ordinary_family": 198,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI22X1_9TLVT",
+        "ordinary_master": "AOI22X1_9TLVT",
+        "restricted_family": 196,
+        "ordinary_family": 196,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI22X1_9TSVT",
+        "ordinary_master": "AOI22X1_9TSVT",
+        "restricted_family": 196,
+        "ordinary_family": 196,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI22X2_9TSVT",
+        "ordinary_master": "AOI22X2_9TSVT",
+        "restricted_family": 196,
+        "ordinary_family": 196,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI31X1_9TLVT",
+        "ordinary_master": "AOI31X1_9TLVT",
+        "restricted_family": 197,
+        "ordinary_family": 197,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI31X1_9TSVT",
+        "ordinary_master": "AOI31X1_9TSVT",
+        "restricted_family": 197,
+        "ordinary_family": 197,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GAOI31X2_9TLVT",
+        "ordinary_master": "AOI31X2_9TLVT",
+        "restricted_family": 197,
+        "ordinary_family": 197,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GBUFX1_9TLVT",
+        "ordinary_master": "BUFX1_9TLVT",
+        "restricted_family": 243,
+        "ordinary_family": 243,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GBUFX2_9TLVT",
+        "ordinary_master": "BUFX2_9TLVT",
+        "restricted_family": 243,
+        "ordinary_family": 243,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GBUFX4_9TLVT",
+        "ordinary_master": "BUFX4_9TLVT",
+        "restricted_family": 243,
+        "ordinary_family": 243,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GBUFX8_9TLVT",
+        "ordinary_master": "BUFX8_9TLVT",
+        "restricted_family": 243,
+        "ordinary_family": 243,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GBUFX8_9TSVT",
+        "ordinary_master": "BUFX8_9TSVT",
+        "restricted_family": 243,
+        "ordinary_family": 243,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GDFFQX1_9THVT",
+        "ordinary_master": "DFFQX1_9THVT",
+        "restricted_family": 158,
+        "ordinary_family": 158,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GDFFQX1_9TLVT",
+        "ordinary_master": "DFFQX1_9TLVT",
+        "restricted_family": 158,
+        "ordinary_family": 158,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GDFFQX1_9TSVT",
+        "ordinary_master": "DFFQX1_9TSVT",
+        "restricted_family": 158,
+        "ordinary_family": 158,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GINVX1_9TSVT",
+        "ordinary_master": "INVX1_9TSVT",
+        "restricted_family": 228,
+        "ordinary_family": 228,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GINVX4_9TLVT",
+        "ordinary_master": "INVX4_9TLVT",
+        "restricted_family": 228,
+        "ordinary_family": 228,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GINVX4_9TSVT",
+        "ordinary_master": "INVX4_9TSVT",
+        "restricted_family": 228,
+        "ordinary_family": 228,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GMX2X1_9TLVT",
+        "ordinary_master": "MX2X1_9TLVT",
+        "restricted_family": 217,
+        "ordinary_family": 217,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GMX2X1_9TSVT",
+        "ordinary_master": "MX2X1_9TSVT",
+        "restricted_family": 217,
+        "ordinary_family": 217,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GMXI2X1_9TSVT",
+        "ordinary_master": "MXI2X1_9TSVT",
+        "restricted_family": 227,
+        "ordinary_family": 227,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND2X1_9TLVT",
+        "ordinary_master": "NAND2X1_9TLVT",
+        "restricted_family": 220,
+        "ordinary_family": 220,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND2X1_9TSVT",
+        "ordinary_master": "NAND2X1_9TSVT",
+        "restricted_family": 220,
+        "ordinary_family": 220,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND2X2_9TLVT",
+        "ordinary_master": "NAND2X2_9TLVT",
+        "restricted_family": 220,
+        "ordinary_family": 220,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND2X2_9TSVT",
+        "ordinary_master": "NAND2X2_9TSVT",
+        "restricted_family": 220,
+        "ordinary_family": 220,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND3X1_9TLVT",
+        "ordinary_master": "NAND3X1_9TLVT",
+        "restricted_family": 219,
+        "ordinary_family": 219,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND3X2_9TLVT",
+        "ordinary_master": "NAND3X2_9TLVT",
+        "restricted_family": 219,
+        "ordinary_family": 219,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND3X2_9TSVT",
+        "ordinary_master": "NAND3X2_9TSVT",
+        "restricted_family": 219,
+        "ordinary_family": 219,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNAND3X4_9TSVT",
+        "ordinary_master": "NAND3X4_9TSVT",
+        "restricted_family": 219,
+        "ordinary_family": 219,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR2X1_9THVT",
+        "ordinary_master": "NOR2X1_9THVT",
+        "restricted_family": 224,
+        "ordinary_family": 224,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR2X2_9THVT",
+        "ordinary_master": "NOR2X2_9THVT",
+        "restricted_family": 224,
+        "ordinary_family": 224,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR2X2_9TLVT",
+        "ordinary_master": "NOR2X2_9TLVT",
+        "restricted_family": 224,
+        "ordinary_family": 224,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR3X1_9THVT",
+        "ordinary_master": "NOR3X1_9THVT",
+        "restricted_family": 223,
+        "ordinary_family": 223,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR3X1_9TLVT",
+        "ordinary_master": "NOR3X1_9TLVT",
+        "restricted_family": 223,
+        "ordinary_family": 223,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR3X2_9THVT",
+        "ordinary_master": "NOR3X2_9THVT",
+        "restricted_family": 223,
+        "ordinary_family": 223,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR3X2_9TLVT",
+        "ordinary_master": "NOR3X2_9TLVT",
+        "restricted_family": 223,
+        "ordinary_family": 223,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GNOR3X4_9TLVT",
+        "ordinary_master": "NOR3X4_9TLVT",
+        "restricted_family": 223,
+        "ordinary_family": 223,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI21X1_9THVT",
+        "ordinary_master": "OAI21X1_9THVT",
+        "restricted_family": 192,
+        "ordinary_family": 192,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI21X1_9TLVT",
+        "ordinary_master": "OAI21X1_9TLVT",
+        "restricted_family": 192,
+        "ordinary_family": 192,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI21X1_9TSVT",
+        "ordinary_master": "OAI21X1_9TSVT",
+        "restricted_family": 192,
+        "ordinary_family": 192,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI21X2_9TLVT",
+        "ordinary_master": "OAI21X2_9TLVT",
+        "restricted_family": 192,
+        "ordinary_family": 192,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI21X2_9TSVT",
+        "ordinary_master": "OAI21X2_9TSVT",
+        "restricted_family": 192,
+        "ordinary_family": 192,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI22X1_9THVT",
+        "ordinary_master": "OAI22X1_9THVT",
+        "restricted_family": 190,
+        "ordinary_family": 190,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI22X1_9TSVT",
+        "ordinary_master": "OAI22X1_9TSVT",
+        "restricted_family": 190,
+        "ordinary_family": 190,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI22X2_9THVT",
+        "ordinary_master": "OAI22X2_9THVT",
+        "restricted_family": 190,
+        "ordinary_family": 190,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI22X2_9TLVT",
+        "ordinary_master": "OAI22X2_9TLVT",
+        "restricted_family": 190,
+        "ordinary_family": 190,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI31X1_9THVT",
+        "ordinary_master": "OAI31X1_9THVT",
+        "restricted_family": 187,
+        "ordinary_family": 187,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI31X1_9TLVT",
+        "ordinary_master": "OAI31X1_9TLVT",
+        "restricted_family": 187,
+        "ordinary_family": 187,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI31X1_9TSVT",
+        "ordinary_master": "OAI31X1_9TSVT",
+        "restricted_family": 187,
+        "ordinary_family": 187,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOAI31X2_9TSVT",
+        "ordinary_master": "OAI31X2_9TSVT",
+        "restricted_family": 187,
+        "ordinary_family": 187,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GOR2X2_9TLVT",
+        "ordinary_master": "OR2X2_9TLVT",
+        "restricted_family": 206,
+        "ordinary_family": 206,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GXNOR2X1_9TSVT",
+        "ordinary_master": "XNOR2X1_9TSVT",
+        "restricted_family": 207,
+        "ordinary_family": 207,
+        "same_family": true
+      },
+      {
+        "restricted_master": "GXOR2X1_9TSVT",
+        "ordinary_master": "XOR2X1_9TSVT",
+        "restricted_family": 203,
+        "ordinary_family": 203,
+        "same_family": true
+      }
+    ],
+    "master_count": 56,
+    "instance_count": 195,
+    "inventory": {
+      "path": "build/ecc/evidence/a88c2d1593737517f981ea5faa2f23aafcc9f2a4076ddd5e7548fd2c14b6d816/record.json",
+      "sha256": "a88c2d1593737517f981ea5faa2f23aafcc9f2a4076ddd5e7548fd2c14b6d816",
+      "observed_path": "build/ecc/diagnostics/i2c-g-master-audit/record.json"
+    },
+    "exporter_source": {
+      "path": "build/ecc/evidence/1490878ec0e76e62a97e813c386376a33df45b560f923ff9b562091bcd372b73/LibertyDataExporter-pinned.cpp",
+      "sha256": "1490878ec0e76e62a97e813c386376a33df45b560f923ff9b562091bcd372b73",
+      "observed_path": "build/ecc/diagnostics/LibertyDataExporter-pinned.cpp"
+    },
+    "ecc_tools_source_sha": "b45271fbea77976aff2313aab86bc10badae15d2",
+    "finding": "All 56 restricted G masters actually introduced in I2C are exported in the same native family ranges as their ordinary counterparts. The pinned exporter groups by logic signatures and contains no dont_use/dont_touch eligibility filter. Actual replacement selection remains supported by stage inventory, not inferred from source alone.",
+    "initial_probe_failure": {
+      "record": {
+        "path": "build/ecc/evidence/7bd5121f8b608673c35568de7164d833645dcc704b11f3b2aa24de32c82d472a/record.json",
+        "sha256": "7bd5121f8b608673c35568de7164d833645dcc704b11f3b2aa24de32c82d472a",
+        "observed_path": "build/ecc/diagnostics/g-family-native-snapshot/record.json"
+      },
+      "classification": "Diagnostic Python bootstrap omitted bundled NumPy importer; native export succeeded until Python conversion. Corrected using unchanged frozen module adapter. Not ECC flow failure."
+    }
+  },
+  "routed_review": {
+    "scope": "195 G-instance replacements after native legalization and rerouting; not accepted, timing pending and physical failures remain.",
+    "captured_utc": "2026-12-08T08:30:32.863988+00:00",
+    "recorder": {
+      "path": "build/ecc/evidence/de24b996dd7a21da1d01524eb61bff2b566186ca4c1b4d538e35a552a4fd6748/record_i2c_no_g_routed.py",
+      "sha256": "de24b996dd7a21da1d01524eb61bff2b566186ca4c1b4d538e35a552a4fd6748",
+      "observed_path": "build/ecc/diagnostics/record_i2c_no_g_routed.py"
+    },
+    "inputs": {
+      "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+      "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "original_macro_result": {
+      "path": "build/ecc/evidence/102166f34b59817e59ad8b22161734f747caa763a6527d18ea29b00a16874f62/result.json",
+      "sha256": "102166f34b59817e59ad8b22161734f747caa763a6527d18ea29b00a16874f62",
+      "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-no-g-original-drc/result.json"
+    },
+    "original_violations": {
+      "path": "build/ecc/evidence/711af95bfb5a075544e6ebb6a88d7a9818e4938c5a91319ccfcb63f1ce558316/violation_map.json",
+      "sha256": "711af95bfb5a075544e6ebb6a88d7a9818e4938c5a91319ccfcb63f1ce558316",
+      "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-no-g-original-drc/drc/violation_map.json"
+    },
+    "native_violations": {
+      "path": "build/ecc/evidence/711af95bfb5a075544e6ebb6a88d7a9818e4938c5a91319ccfcb63f1ce558316/violation_map.json",
+      "sha256": "711af95bfb5a075544e6ebb6a88d7a9818e4938c5a91319ccfcb63f1ce558316",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "same_derived_and_original_violations": true,
+    "drc_count": 215,
+    "distribution": {
+      "metal_short": 1,
+      "parallel_run_length_spacing": 214
+    },
+    "power_related_count": 213,
+    "same_violation_records_as_g_baseline": 208,
+    "baseline_violations": {
+      "path": "build/ecc/evidence/8e30a2af1ba1c69c06211abdfcb3623d72436be061faf9c325245db783d01227/violation_map.json",
+      "sha256": "8e30a2af1ba1c69c06211abdfcb3623d72436be061faf9c325245db783d01227",
+      "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-one-site-original-drc/drc/violation_map.json"
+    },
+    "lvs_gate": {
+      "path": "build/ecc/evidence/57124ee78d41dc7e084c801c7f3116b6bb3b9d67792fa9418dd605cf847dcb2d/qor_summary.json",
+      "sha256": "57124ee78d41dc7e084c801c7f3116b6bb3b9d67792fa9418dd605cf847dcb2d",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/14_lvs_ecc/analysis/qor_summary.json"
+    },
+    "drc_gate": {
+      "path": "build/ecc/evidence/a2788f436030c2c53deaeb48968e691c04cd658f1eee99eef90dcb84f03d429b/qor_summary.json",
+      "sha256": "a2788f436030c2c53deaeb48968e691c04cd658f1eee99eef90dcb84f03d429b",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/15_drc_ecc/analysis/qor_summary.json"
+    },
+    "antenna_gate": {
+      "path": "build/ecc/evidence/ac27666f5bbe0b899d86bbd42d300bc904ac59ff057ebae2111027ca04dd217e/qor_summary.json",
+      "sha256": "ac27666f5bbe0b899d86bbd42d300bc904ac59ff057ebae2111027ca04dd217e",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/16_antenna_check_ecc/analysis/qor_summary.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/168714bd870fad829f57b86ce583bdbf661c46fd65cdeef72275680fec8df369/flow.json",
+      "sha256": "168714bd870fad829f57b86ce583bdbf661c46fd65cdeef72275680fec8df369",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/home/flow.json"
+    },
+    "finding": "216 to 215 DRC, routing LVS shorts 2 to 1; all 214 spacing violations remain by count, though records are not all identical. 213 of 215 violations touch power. Thus removing G masters alone does not solve the dominant routed spacing failures.",
+    "remaining_short": [
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.m_result_0__BUFX2_9TLVT_A_Y",
+          "u_soc.cpu.regfile.write_data_1__reg_p_D_BUFX6_9TLVT_Y_A_AOI21X1_9TLVT_Y_A0_OAI211X0P5_9TSVT_Y_A1_MAOI22X0P5_9TSVT_Y_A1"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          800250,
+          936555,
+          800350,
+          936645,
+          "MET2"
+        ],
+        "type": "metal_short"
+      }
+    ],
+    "logical_equivalence": {
+      "status": "proven",
+      "golden_kind": "netlist",
+      "golden_verilog": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/01_synthesis_yosys/output/minidemo_i2c_synthesis.v.gz",
+      "gate_verilog": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/13_filler_ecc/output/minidemo_i2c_filler.v.gz",
+      "golden_sha256": "b33c995efad73ae548156614c8003d92f734605e050baa0d42f1ea217066c7f4",
+      "gate_sha256": "620cc032fb362a2e6807eecb391a14dfc956542810df9497a7d63d379c80c4c0",
+      "golden_size_bytes": 884353,
+      "gate_size_bytes": 1419682,
+      "equiv_status": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/equiv_status.rpt",
+      "status_report": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/run_lec_status.rpt"
+    }
   }
 }

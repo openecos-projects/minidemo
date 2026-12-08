@@ -467,5 +467,35 @@
       }
     },
     "interpretation": "Same full routed PLIC design, TT/TYPICAL, all effective target pins equal; exported non-slew commands unchanged and native STA reports byte identical. This is adapter validation, not passing design timing."
+  },
+  "i2c_corrected_bonded_controls": {
+    "scope": "Component power with exact routed target parity and separately audited zero-pin bonding pad models; formal tails wait for completed STA and 1800s original power budget before any source interruption. No quality gate waived.",
+    "hard_component": {
+      "path": "build/ecc/evidence/572acf61e4cd66443803aa0376869f70c413383bbd52ae22bb24ff6b51ad8b46/record.json",
+      "sha256": "572acf61e4cd66443803aa0376869f70c413383bbd52ae22bb24ff6b51ad8b46",
+      "observed_path": "build/ecc/diagnostics/i2c-hard-native-power-pattern/record.json"
+    },
+    "component_driver": {
+      "path": "build/ecc/evidence/4d6d6036eba04ac30055180e0a7e2a373627ea17f09cbea5ee9537efa55363ba/check_bonded_native_slew_patterns.py",
+      "sha256": "4d6d6036eba04ac30055180e0a7e2a373627ea17f09cbea5ee9537efa55363ba",
+      "observed_path": "build/ecc/diagnostics/check_bonded_native_slew_patterns.py"
+    },
+    "hard_target_count": 117013,
+    "tail_watcher_driver": {
+      "path": "build/ecc/evidence/b957b9c01783089f100bfbb4308b547e5c7d3cc38059a8a5ba8182fecb43da71/watch_i2c_power_tail.py",
+      "sha256": "b957b9c01783089f100bfbb4308b547e5c7d3cc38059a8a5ba8182fecb43da71",
+      "observed_path": "build/ecc/diagnostics/watch_i2c_power_tail.py"
+    },
+    "hard_tail_watcher": {
+      "path": "build/ecc/evidence/2678e09224997d8bb6a22991c1eaee233932d229054bfebce86ef9398f7075ca/record.json",
+      "sha256": "2678e09224997d8bb6a22991c1eaee233932d229054bfebce86ef9398f7075ca",
+      "observed_path": "build/ecc/experiments/i2c-bonded-pg-hard-one-site-power-pattern-watcher/record.json"
+    },
+    "no_g_tail_watcher": {
+      "path": "build/ecc/evidence/a4e86955f733c234c9138b6e76f3251d38c8478c6321b63e23681e9f5a529450/record.json",
+      "sha256": "a4e86955f733c234c9138b6e76f3251d38c8478c6321b63e23681e9f5a529450",
+      "observed_path": "build/ecc/experiments/i2c-bonded-pg-hard-no-g-power-pattern-watcher/record.json"
+    },
+    "status": "COMPONENT_VALIDATED_FORMAL_TAILS_WAITING"
   }
 }
