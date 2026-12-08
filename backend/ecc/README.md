@@ -4,6 +4,7 @@
 [campaign.json](campaign.json)；原始日志、工作区和生成物放在 `build/ecc/`。
 原 Yosys/OpenSTA/OpenROAD 流程和报告保留在原目录，不能作为 ECC 的通过证据。
 ECC 自身调用的综合、实现和检查组件也必须记录版本；使用 ECC 不意味着其内部不再使用 Yosys 等工具。
+当前结论、旧流程对比和仍缺少的签核证据见 [评估说明](reports/ASSESSMENT.md)。
 
 ## 范围
 
