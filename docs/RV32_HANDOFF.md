@@ -1,6 +1,7 @@
 # RV32 开发交接
 
-交接对象为可综合 RTL、固定配置的验证环境、CX55 预布局评估流程和约束。
+交接对象为可综合 RTL、固定配置的验证环境、ECC 实现评估流程和约束。
+当前 CDG/9T 的状态与交付限制见 [ECC 评估](../backend/ecc/README.md)；旧预布局数据另列供对照。
 v0.1.0-rv32imc-dev 对应 M 扩展、CSR 退休及机器控制证明闭合的开发验收。
 当前 SoC 已接入 I²C、PLIC、GPIO/PINMUX、Timer、PWM、WDG/复位管理，以下 SoC 数据对应 WDG 接入版本；核级数字沿用未变 CPU 的既有验收。复测范围见
 [验证说明](VERIFICATION.md)。开发验收不表示实际流片签核完成。
@@ -26,6 +27,7 @@ LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 | 独立核 | `rtl/rv32_core.f`，顶层 `rv32_core` | `build/rv32_core/` |
 | 内部 SoC | `rtl/rv32_soc.f`，顶层 `rv32_soc` | `build/rv32_soc/` |
 | 芯片信号顶层 | `rtl/rv32_chip.f`，顶层 `rv32_asic_top` | `build/rv32_chip/` |
+| 当前 ECC 实现与检查 | `backend/ecc/prepare.py`、`run_bonded_case.py` | `build/ecc/` |
 | 综合/STA | `backend/rv32/synthesis.sdc`、`sta.sdc`、`chip_sta.sdc` | 对应 `eval/` |
 | 核差分、ACT4、单元回归 | 核 README 中的 Make/脚本命令 | `build/rv32_core/` |
 | M 数学与退休证明 | `ip/rv32_core/formal/m_extension_close.py` | `m_extension_acceptance.json` |
@@ -50,17 +52,19 @@ LEF、GDS 和生成摘要在 `lib/sram/`；IO 仿真源在 `lib/vendor/`。
 这不是全部 ISA、软件、外部存储与物理时序的单一无界证明，也没有对任意总线等待
 宣称无条件活性。官方选集通过不等于取得官方认证；条件编译为空的测试单列。
 
-## 推荐配置与性能界限
+## 评估配置与性能界限
+
+当前 CDG/9T ECC 矩阵采用 SYS 100 MHz / SPI 50 MHz，尚未闭合全部原生检查和工艺签核。
 
 本节历史物理数据对应 N55 IO/H7CR 标准单元；当前 CDG/9T 尚需独立 ECC 验收，
 不能继承该版本的频率和时序通过结论。
 
-开发推荐 SYS 125 MHz、SPI 62.5 MHz；115200 baud 的 UART 除数为 68。
+旧 N55/H7CR 开发推荐为 SYS 125 MHz、SPI 62.5 MHz；115200 baud 的 UART 除数为 68。
 默认约束/基础固件仍使用 SYS 100 MHz、除数 54；改变主频必须重编匹配固件。
 150 MHz/SPI 75 MHz 作为探索配置，UART 除数 81。
 I²C、PLIC、GPIO/PINMUX、Timer、PWM 和 WDG 的地址和本轮验证入口分别见对应接入说明。
 GPIO 方向和数据输出统一使用 0.5 ns 最大输出延迟、0.5 pF 外部负载，动态 OE 保持检查。
-当前带 IO 评估只考虑 TT，GPIO 电气规则无违例；接口条件见 [GPIO pad 时序](GPIO_PAD_TIMING.md)。
+该旧版带 IO 评估只考虑 TT，GPIO 电气规则无违例；接口条件见 [历史 GPIO pad 时序](GPIO_PAD_TIMING.md)。
 
 Flash/板级输入预算固定 8.1 ns，常规 IO 负载 5 pF。带 IO 的 TT 预布局 STA 在
 125 MHz 的 setup 为 +2.6363 ns，150 MHz 为 +1.3367 ns，hold 为 +0.0523 ns。

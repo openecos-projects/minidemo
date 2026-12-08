@@ -2,10 +2,11 @@
 
 一个从简单总线 SoC 演进而来的可复用 RISC-V 处理器与 SoC 工程。当前主线实现
 **RV32IMC + Zicsr + Zifencei、M 模式、64 KiB CX55 SRAM、UART、I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理、SPI Flash 启动与机器中断**，
-提供 Verilator/Icarus 仿真、Spike/Sail 对照、分层形式验证和 Yosys/OpenSTA 评估流程。
+提供 Verilator/Icarus 仿真、Spike/Sail 对照、分层形式验证和 ECC 实现评估流程。
 
-主线面向可复现的 RTL 开发与后端交接及 OpenROAD 物理试跑。已有功能、证明和预布局时序结果不等于
-完成物理流片签核；验证方法及边界见 [验证说明](docs/VERIFICATION.md)。
+当前后端采用固定版本的 ECC、ICS55 PDK main 的 9T 标准单元和 CDG IO。
+七个增量分支的实现、参数探索与检查证据见 [ECC 评估](backend/ecc/README.md)，尚未完成流片签核。
+原 Yosys/OpenSTA/OpenROAD 结果单独保留用于历史对照；验证边界见 [验证说明](docs/VERIFICATION.md)。
 
 ## 快速开始
 
@@ -24,9 +25,9 @@ make rv32-lint
 make rv32-vendor-test rv32-chip-test
 ```
 
-`make rv32-test` 使用默认 SYS 100 MHz 固件配置。开发推荐 SYS 125 MHz / SPI
-62.5 MHz；切换频率必须同步修改 UART 固件除数，并运行对应频率回归。
-见 [SoC 仿真](sim/rv32/README.md) 和 [后端约束](backend/rv32/README.md)。
+`make rv32-test` 使用默认 SYS 100 MHz / SPI 50 MHz 固件配置，ECC 当前也按此频率评估。
+仿真通过不代表该频率已完成物理签核。切换频率必须同步修改 UART 固件除数，并运行对应回归。
+见 [SoC 仿真](sim/rv32/README.md) 和 [ECC 约束接入](backend/ecc/README.md)。
 
 仓库也保留轻量演示目标：`make run` 启动简单核 UART 控制台，`make hello`
 输出 `hello ecos`。这些目标使用简单核和优化外设，不是 RV32 主线验收入口；
@@ -61,7 +62,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 | `rtl/` | 总线、外设集成、SoC/IO 顶层及 filelist |
 | `sw/rv32/`、`sim/rv32/` | 主线固件与集成验证 |
 | `lib/`、`sim/vendor/`、`rtl/vendor/` | 原厂宏、仿真模型和来源/哈希说明 |
-| `backend/physical/` | OpenROAD 布局、CTS、布线试跑 |
+| `backend/physical/` | 保留的 H7CR OpenROAD 物理试跑与历史对照 |
 | `backend/ecc/` | ECC 独立实现、签核评估计划、锁定输入与报告 |
 | `backend/rv32/` | RV32 综合和 STA 约束 |
 | `tools/` | 固定参考工具构建、环境配置及仓库检查 |
@@ -86,7 +87,7 @@ RV32 主线使用 `ip/spi_fast`；通用 Flash IP 是独立集成选项，未接
 - [环境配置](docs/SETUP.md)：工具、PDK、离线依赖与机器设置。
 - [IP 开发流程](docs/IP_WORKFLOW.md)：先独立优化验收，再接入整机。
 - [WDG 接入](docs/WDG_INTEGRATION.md)：看门狗、复位管理及重启验证。
-- [物理实现](backend/physical/README.md)：CX55 OpenROAD 试跑与交付边界。
+- [旧物理实现](backend/physical/README.md)：H7CR OpenROAD 对照结果与交付边界。
 - [ECC 评估](backend/ecc/README.md)：ICS55 main 的七开发分支实现、参数探索与签核证据。
 - [PWM 接入](docs/PWM_INTEGRATION.md)：独立优化、引脚回环与整机验收。
 - [Timer 接入](docs/TIMER_INTEGRATION.md)：独立优化及整机验证。

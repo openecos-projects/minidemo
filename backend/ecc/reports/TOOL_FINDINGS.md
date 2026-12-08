@@ -445,7 +445,9 @@ I²C 带键合 PAD 的整芯片候选在详细布线第 7 轮仍有 11,744 条�
 183 条 MET2 spacing、9 条 short，其中 185 条涉及 VDD/VSS。布线前零 DRC
 没有保持到布线后，仍未 clean；固定布局的布线层参数对照继续进行。
 脚本从原 ECC 可执行文件的 PYZ 读取原版 Python 模块；没有修改已安装工具。
-阶段输入、原厂/派生视图的正反控制见 [pg_legalization.json](pg_legalization.json)。
+实际调用发布版 `force_mode_config(..., LEGALIZATION)` 确认会把输入的 skip=0
+覆盖为 1；不能声称仅通过持久化参数便强制重跑。隔离组件实验和原生自动流程
+分别计入结果。阶段输入、原厂/派生视图的正反控制见 [pg_legalization.json](pg_legalization.json)。
 
 ## F16：Sizer 读取逐引脚 slew 约束后中断，但阶段仍显示成功
 
@@ -462,8 +464,8 @@ ECC 原生最终 STA 仍执行原来的逐引脚命令，所有 IO 预算、fano
 没有修改工具、PDK 或放宽签核门限。小模型正反控制验证原版 OpenROAD 在中途
 报错，而适配后能读到末尾；原生 STA 修改前后时序 JSON 逐字节相同。
 实际完整 PLIC preplace 组件检查无错误，并确认读入 fanout 16。整芯片 I2C、
-WDG 新案例的 preplace 也已通过同样检查，七个分支均已启动完整重跑；这些
-前置检查不代表最终通过。
+WDG 后，七个新案例的 preplace 均通过同样检查，全部确认 fanout 16，
+七组综合统计与各自旧基线完全一致。完整实现仍在运行，这些前置检查不代表最终通过。
 
 PLIC 未加 PAD 的一个角有 654 个 fanout 违例，独立诊断也得到相同数量；这些网
 在 DEF 中均为 USE SIGNAL，包含 reset/data buffer。CTS 默认 fanout 32 与
@@ -503,7 +505,11 @@ hold −0.500 ns；transition 仍有 62 项，cap/fanout 为零，尚未闭合�
 已从逐阶段 DEF 核对其在 placement 阶段被替换。原厂 Liberty 对该 GOAI master
 设有 dont_use/dont_touch，不能按实例名推测实际驱动能力，也不能把其用途限制
 解释为已经获得工艺使用批准。第三轮仅用函数/引脚一致的正常 OAI master 替换。
-证据见 [drv_size_experiment.json](drv_size_experiment.json)，各轮均未取得完整签核通过。
+补查 WCL/−40°C/Cworst，独立 STA 仍有 26 条 slew 违例，集中于五个 HVT 驱动；
+ML/125°C/RCworst 独立检查无违例，而原生有两条 transition。第四轮据此提出
+五个同驱动规格的 HVT→LVT 替换，继续检查全部原生角及快角 hold。不能以先前
+两个角通过宣称闭合。证据见 [drv_size_experiment.json](drv_size_experiment.json)，
+各轮均未取得完整签核通过。
 
 保留低层 PG 金属阻挡后的内部 base、PLIC 案例在全局布线拥塞检查提前停止：
 最大边 overflow 分别为 10、9，门限要求小于 4；总 overflow 为 536、490。
@@ -522,6 +528,13 @@ SRAM WEB 总线过孔到 Q[0] 引出线只有 65 nm，tech LEF 要求 100 nm。
 布线后等价检查；RCX/17 角 STA 已完成。ECO 与原案例汇总相同：最差 setup
 0.885 ns、hold −0.383 ns，hold 16 项，跨角 transition/capacitance 违例 903/70 项；修正一条走线不能
 替代这些时序检查。这是外部几何 ECO，不计为 ECC 自动布线达到 clean。
+
+旧的 WDG 未加 PAD 案例完成 17 角 STA，setup −3.665 ns、hold −1.201 ns，
+transition/cap/fanout 分别 2664/17/12699 项，LVS 有 2 项错误。原生 DRC 为零，
+但用原厂 SRAM LEF 重载发现 1 条 MET3 信号到 VSS 的间距违例；此案例使用的旧
+M4 接入视图没有保留全部低层 PG 阻挡。PLIC 同类案例原生和原厂复查均为 30 条。
+这两例都还有 F16 的约束载入问题，不计为完成签核。新七分支矩阵使用保留阻挡的
+宏视图和已验证的 SDC 兼容处理。证据见 [physical_validation.json](physical_validation.json)。
 
 ## LVS 独立输入负向控制
 

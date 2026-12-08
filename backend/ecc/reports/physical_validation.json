@@ -2271,5 +2271,73 @@
       "sta_max_fanout_violation_count": 11118
     },
     "verdict": "FAIL physical and electrical gates; generated-clock and conditional-arc tool diagnostics do not waive these violations"
-  }
+  },
+  "wdg_unbonded_completed_sta": {
+    "summary": {
+      "path": "build/ecc/evidence/3c60fbc280483e36716d6bed130a49df61ba5b61e514a0f894ecd5a3883d38d6/wdg-unbonded-native-summary.json",
+      "sha256": "3c60fbc280483e36716d6bed130a49df61ba5b61e514a0f894ecd5a3883d38d6",
+      "observed_path": "build/ecc/diagnostics/wdg-unbonded-native-summary.json"
+    },
+    "metrics": {
+      "lvs_count": 2,
+      "drc_count": 0,
+      "antenna_violation_count": 0,
+      "antenna_signal_net_count": 45007,
+      "antenna_gate_pin_count": 103550,
+      "rcx_expected_corner_count": 9,
+      "rcx_spef_file_count": 9,
+      "rcx_missing_corner_count": 0,
+      "rcx_spef_parse_failure_count": 0,
+      "sta_setup_wns": -3.665,
+      "sta_setup_tns": -4.1,
+      "sta_setup_violation_count": 13,
+      "sta_hold_wns": -1.201,
+      "sta_hold_tns": -1.2,
+      "sta_hold_violation_count": 25,
+      "sta_max_transition_violation_count": 2664,
+      "sta_max_capacitance_violation_count": 17,
+      "sta_max_fanout_violation_count": 12699
+    },
+    "lec": "proven",
+    "scope": "Older unbonded full-chip trial, no blocked lower-PG view; incomplete Sizer SDC load. Not a bonded or signoff pass."
+  },
+  "older_unbonded_original_macro_review": [
+    {
+      "branch": "wdg",
+      "result": {
+        "path": "build/ecc/evidence/01517ec4b744f02914c15650b4db3b21a1ba9d512ed2240e7dca8f044787f1ff/result.json",
+        "sha256": "01517ec4b744f02914c15650b4db3b21a1ba9d512ed2240e7dca8f044787f1ff",
+        "observed_path": "build/ecc/diagnostics/wdg-unbonded-routed-original-lef/result.json"
+      },
+      "violation_map": {
+        "path": "build/ecc/evidence/34e5ddcc711f07ced0a55d271f8b204a732fe084424fc4a04cdc857c52c23750/violation_map.json",
+        "sha256": "34e5ddcc711f07ced0a55d271f8b204a732fe084424fc4a04cdc857c52c23750",
+        "observed_path": "build/ecc/diagnostics/wdg-unbonded-routed-original-lef/drc/violation_map.json"
+      },
+      "original_lef_violations": 1,
+      "distribution": {
+        "parallel_run_length_spacing": 1
+      },
+      "baseline_native_drc": 0
+    },
+    {
+      "branch": "plic",
+      "result": {
+        "path": "build/ecc/evidence/155f9cbb84d4a2b2b858e0d566f5681da7b0825b65595f60affcafac1893da90/result.json",
+        "sha256": "155f9cbb84d4a2b2b858e0d566f5681da7b0825b65595f60affcafac1893da90",
+        "observed_path": "build/ecc/diagnostics/plic-unbonded-routed-original-lef/result.json"
+      },
+      "violation_map": {
+        "path": "build/ecc/evidence/0e38bdd7beb2318f8230e95e52cd8563072df7da42fa5dda8cdfe0e780b89803/violation_map.json",
+        "sha256": "0e38bdd7beb2318f8230e95e52cd8563072df7da42fa5dda8cdfe0e780b89803",
+        "observed_path": "build/ecc/diagnostics/plic-unbonded-routed-original-lef/drc/violation_map.json"
+      },
+      "original_lef_violations": 30,
+      "distribution": {
+        "metal_short": 15,
+        "parallel_run_length_spacing": 15
+      },
+      "baseline_native_drc": 30
+    }
+  ]
 }

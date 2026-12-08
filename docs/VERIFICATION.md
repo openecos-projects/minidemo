@@ -4,14 +4,23 @@
 `python3 sim/rv32/acceptance.py`，仅在所有关联证据与输入摘要匹配时接受。
 开发部分结果选项不能作为发布验收。
 
-## 当前外设接入验收
+## 当前 CDG/ECC 评估
+
+芯片 IO 已迁移至 PDK main 的 CDG。七个分支的数字 IO 对照、实际程序回归和
+固定输出 pad 修正见 [迁移记录](../backend/ecc/reports/io_migration.json)及
+[修正验收](../backend/ecc/reports/fixed_output_validation.json)。当前主后端为
+[ECC](../backend/ecc/README.md)，按源、工具、PDK、约束和产物摘要独立验收；
+原生阶段完成、零 DRC 或导出签核包均不能单独证明满足流片要求。
+旧 N55/H7CR 物理通过结论不能沿用到 CDG/9T，旧统一验收入口也不替代 ECC 验收。
+
+## 外设接入版本验收
 
 当前 SoC 包含 I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG 和复位管理。新增 IP 均先独立完成模型、负控、
 原版缺陷复现、RTL/映射等价及七角 PPA，再接入整机；入口为
 `python3 sim/rv32/ip_acceptance.py --ip wdg`，范围见 [WDG 接入](WDG_INTEGRATION.md)。
 该入口要求各 IP 及实际 MMIO、外设控制证明、整机频率矩阵、网表和多角 STA 证据均与
 当前源一致。CPU RTL 未变，不重新声称完成历史 CPU 全证明链。
-带 IO 仅验收 TT，GPIO 原始电气检查无违例，见 [pad 时序](GPIO_PAD_TIMING.md)。
+该版本带 N55 IO 仅验收 TT，GPIO 原始电气检查无违例，见 [历史 pad 时序](GPIO_PAD_TIMING.md)。
 后面的硬件基线和仓库整理记录对应各自版本。
 
 ## 已验收硬件基线

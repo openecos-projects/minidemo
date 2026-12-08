@@ -274,5 +274,18 @@
       },
       "status": "RUNNING_NOT_ACCEPTED"
     }
+  },
+  "native_mode_override": {
+    "record": {
+      "path": "build/ecc/evidence/3baafbe3a4b05307c5cc4161a23ff0700aed006d90747f3dc01fa6f2229137fd/forced-legalization-mode.json",
+      "sha256": "3baafbe3a4b05307c5cc4161a23ff0700aed006d90747f3dc01fa6f2229137fd",
+      "observed_path": "build/ecc/diagnostics/forced-legalization-mode.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/73464b395f2bce1313c39348ff1fc35580514c3fd29f87253b7bf8c9c6976bf0/check_forced_legalization_mode.py",
+      "sha256": "73464b395f2bce1313c39348ff1fc35580514c3fd29f87253b7bf8c9c6976bf0",
+      "observed_path": "build/ecc/diagnostics/check_forced_legalization_mode.py"
+    },
+    "finding": "Released force_mode_config LEGALIZATION forces skip_legalize_if_legal_flag back to 1. A persisted skip=0 option alone is insufficient; isolated component repair is explicitly external to native automatic flow."
   }
 }

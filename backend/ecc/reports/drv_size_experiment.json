@@ -688,5 +688,72 @@
     "lec": "proven",
     "sizer_constraint_log_audit": "NO_OBSERVED_LOG_ERROR",
     "scope": "Internal SoC only; all native STA failures retained, not full signoff"
+  },
+  "round3_targeted_remaining_corners": {
+    "results": [
+      {
+        "corner": "WCL-Cworst",
+        "record": {
+          "path": "build/ecc/evidence/fedaeb422802047e0aa8d5d1fabd223c25d6a603653473c6b7ac1b9347470d97/record.json",
+          "sha256": "fedaeb422802047e0aa8d5d1fabd223c25d6a603653473c6b7ac1b9347470d97",
+          "observed_path": "build/ecc/diagnostics/timer-round3-targeted-corners/WCL-Cworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/a9cbfac89d1d151e7b935d847f36fb80d09de0032b96e04a1e2f0ac93238c2a2/run.log",
+          "sha256": "a9cbfac89d1d151e7b935d847f36fb80d09de0032b96e04a1e2f0ac93238c2a2",
+          "observed_path": "build/ecc/diagnostics/timer-round3-targeted-corners/WCL-Cworst/run.log"
+        },
+        "hold_ns": 0.368695527,
+        "setup_ns": 0.964257121,
+        "violation_lines": 26
+      },
+      {
+        "corner": "ML-RCworst",
+        "record": {
+          "path": "build/ecc/evidence/4fb45d380743cefc4aaa9789559c293e81d3ec0bb8e2994baefe4607ffb6f6d5/record.json",
+          "sha256": "4fb45d380743cefc4aaa9789559c293e81d3ec0bb8e2994baefe4607ffb6f6d5",
+          "observed_path": "build/ecc/diagnostics/timer-round3-targeted-corners/ML-RCworst/record.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/486755204a5781d4d9d307cb79af31a138812f1f11ad11dd90a040a5b2d753ee/run.log",
+          "sha256": "486755204a5781d4d9d307cb79af31a138812f1f11ad11dd90a040a5b2d753ee",
+          "observed_path": "build/ecc/diagnostics/timer-round3-targeted-corners/ML-RCworst/run.log"
+        },
+        "hold_ns": 0.118036471,
+        "setup_ns": 3.85191679,
+        "violation_lines": 0
+      }
+    ],
+    "finding": "WCL/Cworst has 26 independently confirmed slew violations from five HVT drivers; no two-corner-only acceptance. ML/RCworst has no independent violation lines but native reports two transition violations."
+  },
+  "round4_proposal": {
+    "record": {
+      "path": "build/ecc/evidence/bd38916b86f9d8b3dac98be91f9baa1dac83bcf6423d894ca28cda989112d60b/record.json",
+      "sha256": "bd38916b86f9d8b3dac98be91f9baa1dac83bcf6423d894ca28cda989112d60b",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round4-proposal-library-checked/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/441a8b894b9d6eb6db6a14f2eeff96a4da4bb1547cf1b4f95c657749f4e18d31/prepare_timer_drv_round4.py",
+      "sha256": "441a8b894b9d6eb6db6a14f2eeff96a4da4bb1547cf1b4f95c657749f4e18d31",
+      "observed_path": "build/ecc/diagnostics/prepare_timer_drv_round4.py"
+    },
+    "scope": "Five same-strength HVT-to-LVT replacements based on measured WCL slew. Function/pin parity checked. Native legalization and complete reimplementation pending.",
+    "legalization": {
+      "path": "build/ecc/evidence/3d25b573103fd65ed3f8e1bf8b0f0eaa6db889386b06b0b2b3059aaa4a142d48/record.json",
+      "sha256": "3d25b573103fd65ed3f8e1bf8b0f0eaa6db889386b06b0b2b3059aaa4a142d48",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round4-legalization/record.json"
+    },
+    "application": {
+      "path": "build/ecc/evidence/50e3ca5b575f95252a81db7edac28e6106acec24544d2bd5c471433a04483a02/adapter.json",
+      "sha256": "50e3ca5b575f95252a81db7edac28e6106acec24544d2bd5c471433a04483a02",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round4-legalization/adapter.json"
+    },
+    "application_driver": {
+      "path": "build/ecc/evidence/b63b2f5f33e2a095865fe514cc24fef62bdc8dc862de2cfd83527c7ac8f5258d/apply_and_run.py",
+      "sha256": "b63b2f5f33e2a095865fe514cc24fef62bdc8dc862de2cfd83527c7ac8f5258d",
+      "observed_path": "build/ecc/diagnostics/timer-drv-round4-legalization/apply_and_run.py"
+    },
+    "cumulative_changed_instances": 25,
+    "status": "Native legalization error-free; complete routed fork running, all quality gates retained"
   }
 }

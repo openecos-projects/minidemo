@@ -1,10 +1,11 @@
 # RV32 SoC 后端输入
 
-> SoC/IO 数据对应当前 WDG/复位管理接入，源与证据绑定入口见
-> [集成验收](../../docs/WDG_INTEGRATION.md)。核级历史结果的边界见验证说明。
+> 本页 SoC/IO 数据对应 WDG 接入时的 H7CR/N55 版本，源与证据绑定入口见
+> [集成验收](../../docs/WDG_INTEGRATION.md)。当前 CDG/9T 使用 [ECC 流程](../ecc/README.md)，
+> 不能继承旧版时序通过结论。ECC 保留并审计本目录 SDC 中的设计接口预算和时序例外。
 
 
-命令从仓库根目录执行。目标为 CX55 标准单元、N55 3.3 V IO，
+旧流程命令从仓库根目录执行，目标为 CX55 H7CR 标准单元、N55 3.3 V IO，
 32 个 `ics55_ecos_sram_512x32_m4_vt2_ports` 宏构成 64 KiB SRAM。
 
 ## 输入及复现

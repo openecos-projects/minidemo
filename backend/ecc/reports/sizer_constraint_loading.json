@@ -692,5 +692,294 @@
     "path": "build/ecc/evidence/275904b4dcd895c80186d2b25dfb5df71ffd397ced269c958eab76a102dd0d90/entry_controls.json",
     "sha256": "275904b4dcd895c80186d2b25dfb5df71ffd397ced269c958eab76a102dd0d90",
     "observed_path": "build/ecc/experiments/sdc-compatible-five-branches/entry_controls.json"
-  }
+  },
+  "seven_full_chip_preplace_controls": [
+    {
+      "branch": "base",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/0aa94406dd7b983bf6c901ebc1ff17db90fd632733037522aaba5f9c3f179486/preplace.log",
+              "sha256": "0aa94406dd7b983bf6c901ebc1ff17db90fd632733037522aaba5f9c3f179486",
+              "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 70290,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 210,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/329671482f9786331f89c729fed0dca400452ad8f41f818fa8856c475500df4f/synthesis_stat.json",
+        "sha256": "329671482f9786331f89c729fed0dca400452ad8f41f818fa8856c475500df4f",
+        "observed_path": "build/ecc/projects/base/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/329671482f9786331f89c729fed0dca400452ad8f41f818fa8856c475500df4f/synthesis_stat.json",
+        "sha256": "329671482f9786331f89c729fed0dca400452ad8f41f818fa8856c475500df4f",
+        "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    },
+    {
+      "branch": "i2c",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/4b6ebe7126a284f41f0d818e7ff5af1517a714a4b04058bf3247b1fe9d9abd85/preplace.log",
+              "sha256": "4b6ebe7126a284f41f0d818e7ff5af1517a714a4b04058bf3247b1fe9d9abd85",
+              "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 71079,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 210,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/4532d0dce92844fc8ada01d2650f218a8743100a4dc7532b2f293d60a6b06838/synthesis_stat.json",
+        "sha256": "4532d0dce92844fc8ada01d2650f218a8743100a4dc7532b2f293d60a6b06838",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/4532d0dce92844fc8ada01d2650f218a8743100a4dc7532b2f293d60a6b06838/synthesis_stat.json",
+        "sha256": "4532d0dce92844fc8ada01d2650f218a8743100a4dc7532b2f293d60a6b06838",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    },
+    {
+      "branch": "plic",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/3c6fe86c744d94f9074ef3b13bac9ea550bc8f0574796ee355b51f7e5bee1127/preplace.log",
+              "sha256": "3c6fe86c744d94f9074ef3b13bac9ea550bc8f0574796ee355b51f7e5bee1127",
+              "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 75113,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 210,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/184fb5262f09120261b644830f69300018c594811913a0397b8d88332bc297a5/synthesis_stat.json",
+        "sha256": "184fb5262f09120261b644830f69300018c594811913a0397b8d88332bc297a5",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/184fb5262f09120261b644830f69300018c594811913a0397b8d88332bc297a5/synthesis_stat.json",
+        "sha256": "184fb5262f09120261b644830f69300018c594811913a0397b8d88332bc297a5",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    },
+    {
+      "branch": "gpio",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/9cab7d7636dc9ba84b1514826da2e6c71339668fd84ec54c6f9de36a32729b43/preplace.log",
+              "sha256": "9cab7d7636dc9ba84b1514826da2e6c71339668fd84ec54c6f9de36a32729b43",
+              "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 76902,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 211,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/7bd6d4a5639cbfc4c2095f1610d16a430af5b52b74cde40da5b1b604eade239b/synthesis_stat.json",
+        "sha256": "7bd6d4a5639cbfc4c2095f1610d16a430af5b52b74cde40da5b1b604eade239b",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/7bd6d4a5639cbfc4c2095f1610d16a430af5b52b74cde40da5b1b604eade239b/synthesis_stat.json",
+        "sha256": "7bd6d4a5639cbfc4c2095f1610d16a430af5b52b74cde40da5b1b604eade239b",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    },
+    {
+      "branch": "timer",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/01ad8275326a45a320ee3b2498856bb4228824a0fbe43eb00f7354f049012d50/preplace.log",
+              "sha256": "01ad8275326a45a320ee3b2498856bb4228824a0fbe43eb00f7354f049012d50",
+              "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 80938,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 212,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211/synthesis_stat.json",
+        "sha256": "7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-both-edge24-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211/synthesis_stat.json",
+        "sha256": "7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    },
+    {
+      "branch": "pwm",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/e5b2e444b31193364b8db1591836333eeec1ed32a52008777e77d0b600d669fa/preplace.log",
+              "sha256": "e5b2e444b31193364b8db1591836333eeec1ed32a52008777e77d0b600d669fa",
+              "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 82513,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 212,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/8d41a55b51effabdf3d510c3c5f9e196419710c08b5e77e06b65af89a52c9c0c/synthesis_stat.json",
+        "sha256": "8d41a55b51effabdf3d510c3c5f9e196419710c08b5e77e06b65af89a52c9c0c",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/8d41a55b51effabdf3d510c3c5f9e196419710c08b5e77e06b65af89a52c9c0c/synthesis_stat.json",
+        "sha256": "8d41a55b51effabdf3d510c3c5f9e196419710c08b5e77e06b65af89a52c9c0c",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    },
+    {
+      "branch": "wdg",
+      "preplace": {
+        "stage": "preplace",
+        "native_state": "Success",
+        "logs": [
+          {
+            "evidence": {
+              "path": "build/ecc/evidence/ec766908d45ed8c620e32acd02ff30bb26635706fe2f58d6a610b1e3944bc794/preplace.log",
+              "sha256": "ec766908d45ed8c620e32acd02ff30bb26635706fe2f58d6a610b1e3944bc794",
+              "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/05_preplace_sizer/log/preplace.log"
+            },
+            "errors": [],
+            "fanout_loading": [
+              {
+                "line": 84828,
+                "text": "preplace: SDC max_fanout 16, effective max_fanout 16"
+              }
+            ],
+            "slew_scope": [
+              {
+                "line": 213,
+                "text": "ECC_SLEW_SCOPE conservative_global_implementation"
+              }
+            ]
+          }
+        ],
+        "status": "NO_OBSERVED_LOG_ERROR"
+      },
+      "synthesis_statistics_unchanged": true,
+      "source_stats": {
+        "path": "build/ecc/evidence/211fe68eaee2032f0bfd696854326958c6900c2950c31f5c952ae40bf1bb5e10/synthesis_stat.json",
+        "sha256": "211fe68eaee2032f0bfd696854326958c6900c2950c31f5c952ae40bf1bb5e10",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-rail-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      },
+      "new_stats": {
+        "path": "build/ecc/evidence/211fe68eaee2032f0bfd696854326958c6900c2950c31f5c952ae40bf1bb5e10/synthesis_stat.json",
+        "sha256": "211fe68eaee2032f0bfd696854326958c6900c2950c31f5c952ae40bf1bb5e10",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+      }
+    }
+  ]
 }

@@ -1,6 +1,8 @@
 # WDG 与复位管理接入
 
-`feat/wdg-integration` 基于 PWM 分支，包含此前全部 IP 和修正后的 N55 TT IO 配置。
+`feat/wdg-integration` 基于 PWM 分支，包含此前全部 IP。当前 IO 已迁移至 CDG，
+实现与签核状态见 [ECC 评估](../backend/ecc/README.md)。本页接入验收中的预布局、
+门级和 N55 TT 数据绑定原 WDG 接入版本，不作为 CDG/9T 的物理通过结论。
 独立契约、原版差异、计分板和性能见 [WDG IP](../ip/wdg/README.md)。
 
 | 项目 | 当前配置 |
@@ -57,8 +59,9 @@ python3 sim/rv32/ip_acceptance.py --ip wdg
 MMIO 专项另测锁保护、非法访问、GPIO5 边沿计数和响应背压期间请求只发生一次。
 复位控制器的保持时长和原因位使用独立参考模型与归纳证明检查。
 
-物理实现入口见 [OpenROAD 后端](../backend/physical/README.md)。源绑定报告区分
-功能验收、预布局 STA 与物理试跑；后者尚不构成工艺签核。
+当前物理实现入口见 [ECC 后端](../backend/ecc/README.md)，
+[OpenROAD 对照](../backend/physical/README.md)单独保留。各自的功能、时序、
+物理检查和工艺覆盖分别报告，不能相互替代。
 
 Flash 在途复位压力用例使用独立编译的固件，在等待超时期间持续读 Flash。引脚模型
 只在已宣告的 WDG 窗口允许一次提前撤销 CS，仍检查所有时钟/数据/片选时序；
