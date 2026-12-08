@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "Replay inputs for seven corrected-SDC bonded 100MHz trials; not a known-clean or signoff-approved configuration",
+  "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+  "macro": "ics55_ecos_sram_512x32_m4_vt2_ports",
+  "derived_macro_lef_sha256": "cf113ab45d1e9076a941ebd36b8a3ab827b5c5188739ff6a10b0e695950b349c",
+  "common": {
+    "pdn": {
+      "path": "pdn.json",
+      "sha256": "ab5a62153d9af04c0ae99edb21cbd744fa26fe5581e23cf45f4a8d7f179bfadf"
+    },
+    "dont_use": {
+      "path": "dont_use.json",
+      "sha256": "04c643b04908b68ad40dfc7bbd10389423a64f22af3840fb43d0ede15035ee8c"
+    }
+  },
+  "branches": {
+    "base": {
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "placements": {
+        "path": "base_macros.json",
+        "sha256": "f030875c3d1572149e1381faa5ca4b9e5d56d9486c9ec3caeed9b81f440d42b3"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    },
+    "i2c": {
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "placements": {
+        "path": "i2c_macros.json",
+        "sha256": "7f60e11d20de53d2c3958a2e433b0bf8c6815fc1bb2fcb7c9413a3c99a24f246"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    },
+    "plic": {
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "placements": {
+        "path": "plic_macros.json",
+        "sha256": "6c2f6e07d57b41161193a2f526cd79f7dfb64724e53df4adf4db7bed3fb125e3"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    },
+    "gpio": {
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "placements": {
+        "path": "gpio_macros.json",
+        "sha256": "0bceab4d843c26e9296576a2f98c937ef4a2d716fa7ac056765bdd580cf05de6"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    },
+    "timer": {
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "placements": {
+        "path": "timer_macros.json",
+        "sha256": "3d7fd82c2160a7cf64362af2f94c7d53e5f1f350522491cb9394d70a71f1cf7e"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    },
+    "pwm": {
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "placements": {
+        "path": "pwm_macros.json",
+        "sha256": "91eff10eb89c9d74336d6bb22f3d7ed8bbcba752b4192581f31f1a7e93819904"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    },
+    "wdg": {
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "placements": {
+        "path": "wdg_macros.json",
+        "sha256": "377a034c61be7a2f5a5c15a2e49396fa211ed40713d3e73451484244340d53d7"
+      },
+      "reference_case": "chip-bonded-sdc-compatible-100",
+      "fixed_macros": 32
+    }
+  },
+  "implementation_parameters": {
+    "frequency_mhz": 100.0,
+    "utilization": 0.4,
+    "density": 0.4,
+    "padding": 1
+  }
+}

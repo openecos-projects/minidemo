@@ -61,6 +61,21 @@ CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.
 
 ## 运行入口
 
+七分支修正 SDC 后的带 PAD 试验参数已保存在
+[recipe.json](recipes/bonded_100/recipe.json)，包含各自固定源 SHA、全部 32 个宏位置、
+PDN 和禁用单元表。它是已运行试验的复现输入，尚不是可签核推荐配置。
+
+```sh
+# SOURCE_CHECKOUT 必须是 recipe 对应分支 source_sha 的干净检出目录。
+python3 backend/ecc/replay_bonded.py wdg --case replay-bonded-100 \
+    --source "$SOURCE_CHECKOUT" --pdk "$PDK_ROOT" --ecc "$ECC_BIN" \
+    --tool-python "$ECC_PYTHON" --tool-internal "$ECC_INTERNAL" --cpus 0-15
+```
+
+该入口校验源、PDK、ECC 二进制和参数资产，重新生成并校验宏阻挡视图，再执行
+带 PAD 的完整流程；不会覆盖已有 case。`--prepare-only` 只生成输入，不能计为实现通过。
+低层 `prepare.py` 仍用于独立的新参数试验：
+
 ```sh
 # ECC 由官方 ecos-installer 安装；PDK_ROOT 指向固定 main 提交且已校验资产的检出目录。
 python3 backend/ecc/prepare.py wdg --case core-contract-100 \

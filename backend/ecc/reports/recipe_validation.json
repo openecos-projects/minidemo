@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "scope": "Portable recipe regeneration and rejection controls only; no new implementation or signoff acceptance",
+  "recipe": {
+    "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+    "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+    "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/617006cc1e35c2fe86a1acaf8ceff06f1cfed067a657f77e1718d46f4bc6a63b/replay_bonded.py",
+    "sha256": "617006cc1e35c2fe86a1acaf8ceff06f1cfed067a657f77e1718d46f4bc6a63b",
+    "observed_path": "backend/ecc/replay_bonded.py"
+  },
+  "validation_driver": {
+    "path": "build/ecc/evidence/27250a3e4762de55e1a22496deef8c151f31d62b1bde852e591555878666df99/validate_bonded_recipe.py",
+    "sha256": "27250a3e4762de55e1a22496deef8c151f31d62b1bde852e591555878666df99",
+    "observed_path": "build/ecc/diagnostics/validate_bonded_recipe.py"
+  },
+  "cases": [
+    {
+      "branch": "wdg",
+      "reference": {
+        "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+        "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "replay": {
+        "path": "build/ecc/evidence/b950d47b1b90dceb2fb2c491d1a2efb9b6f389554422b720a62726115eccbadc/inputs.json",
+        "sha256": "b950d47b1b90dceb2fb2c491d1a2efb9b6f389554422b720a62726115eccbadc",
+        "observed_path": "build/ecc/projects/wdg/recipe-preparation-control-100/inputs.json"
+      },
+      "checks": {
+        "source_identity": true,
+        "mapped_sdc_bytes": true,
+        "timing_input_bytes": true,
+        "physical_view_hash_multiset": true,
+        "configuration_after_path_to_content_resolution": true
+      },
+      "execution": "PREPARED_NOT_EXECUTED"
+    },
+    {
+      "branch": "i2c",
+      "reference": {
+        "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+        "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "replay": {
+        "path": "build/ecc/evidence/40908ac8be3c1e6662f6462acabce4a479f4eb0b840fbf5b1d09e55cb4ed2f2b/inputs.json",
+        "sha256": "40908ac8be3c1e6662f6462acabce4a479f4eb0b840fbf5b1d09e55cb4ed2f2b",
+        "observed_path": "build/ecc/projects/i2c/recipe-preparation-explicit-100/inputs.json"
+      },
+      "checks": {
+        "source_identity": true,
+        "mapped_sdc_bytes": true,
+        "timing_input_bytes": true,
+        "physical_view_hash_multiset": true,
+        "configuration_after_path_to_content_resolution": true
+      },
+      "execution": "PREPARED_NOT_EXECUTED"
+    }
+  ],
+  "negative_controls": [
+    {
+      "case": "wrong_source",
+      "exit_code": 1,
+      "output_not_created": true
+    },
+    {
+      "case": "path_traversal",
+      "exit_code": 2
+    },
+    {
+      "case": "existing_case",
+      "exit_code": 1,
+      "record_unchanged": true
+    }
+  ],
+  "historical_wdg_driver": {
+    "path": "build/ecc/evidence/e811a2324af9069027198097b407acf396b8635e8d3d9b5c8192635acde70728/historical_driver.json",
+    "sha256": "e811a2324af9069027198097b407acf396b8635e8d3d9b5c8192635acde70728",
+    "observed_path": "build/ecc/replay/wdg/recipe-preparation-control-100/historical_driver.json"
+  },
+  "historical_wdg_recipe": {
+    "path": "build/ecc/evidence/158f2021fa5abb87a4a244ba6bb0d34ab06d7818dd0af7c2f46b6e0c42023ace/historical_recipe.json",
+    "sha256": "158f2021fa5abb87a4a244ba6bb0d34ab06d7818dd0af7c2f46b6e0c42023ace",
+    "observed_path": "build/ecc/replay/wdg/recipe-preparation-control-100/historical_recipe.json"
+  }
+}
