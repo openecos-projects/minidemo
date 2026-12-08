@@ -1,0 +1,63 @@
+{
+  "scope": "Released Liberty G-family eligibility versus actual native mapping; no claim of Boolean failure or foundry approval. Physical/timing outcome requires completed candidate checks.",
+  "inventory": {
+    "path": "build/ecc/evidence/a88c2d1593737517f981ea5faa2f23aafcc9f2a4076ddd5e7548fd2c14b6d816/record.json",
+    "sha256": "a88c2d1593737517f981ea5faa2f23aafcc9f2a4076ddd5e7548fd2c14b6d816",
+    "observed_path": "build/ecc/diagnostics/i2c-g-master-audit/record.json"
+  },
+  "auditor": {
+    "path": "build/ecc/evidence/91ca42135ac93c1c405ecf990b269560a9429ec6c545915e0421f03978b0b06d/audit_i2c_g_masters_v2.py",
+    "sha256": "91ca42135ac93c1c405ecf990b269560a9429ec6c545915e0421f03978b0b06d",
+    "observed_path": "build/ecc/diagnostics/audit_i2c_g_masters_v2.py"
+  },
+  "finding": "195 G-family instances across 56 masters appear by post-placement sizing. All marked dont_use and dont_touch in their released Liberty; synthesis/preplace contain zero. Each has a normal counterpart with identical signal pin directions/functions and sequential signatures, with dont_use absent.",
+  "proposal": {
+    "path": "build/ecc/evidence/265488665c21c4b3327b218fc91d196123a5cc1d4c6b4bf41a75fcd9de6876da/record.json",
+    "sha256": "265488665c21c4b3327b218fc91d196123a5cc1d4c6b4bf41a75fcd9de6876da",
+    "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-no-g-proposal/record.json"
+  },
+  "generator": {
+    "path": "build/ecc/evidence/be9aaf9ea633bd27536dc71e87ad8eda6367bbd1a5fd72c1f1c71d05ed95f6a2/prepare_i2c_no_g.py",
+    "sha256": "be9aaf9ea633bd27536dc71e87ad8eda6367bbd1a5fd72c1f1c71d05ed95f6a2",
+    "observed_path": "build/ecc/diagnostics/prepare_i2c_no_g.py"
+  },
+  "status": "PREROUTE_DRC_ZERO_FULL_NATIVE_REROUTE_RUNNING",
+  "legalization": {
+    "path": "build/ecc/evidence/2db47cc3f970922dd0951d1e9381d0f4db0b7b043017ad7ae59d9dc5e437939a/record.json",
+    "sha256": "2db47cc3f970922dd0951d1e9381d0f4db0b7b043017ad7ae59d9dc5e437939a",
+    "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-no-g-legalization-v2/record.json"
+  },
+  "geometry_review": {
+    "path": "build/ecc/evidence/969efdd5c450e129f676b3f66addc97abaa626454751323a3d443de8119c8ec4/geometry_review.json",
+    "sha256": "969efdd5c450e129f676b3f66addc97abaa626454751323a3d443de8119c8ec4",
+    "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-no-g-legalization-v2/geometry_review.json"
+  },
+  "original_macro_preroute_drc": {
+    "path": "build/ecc/evidence/c2817b51ff6a1c432bcedc0c515db4d5e0481bd7ff835eedcb68fb1731c90334/result.json",
+    "sha256": "c2817b51ff6a1c432bcedc0c515db4d5e0481bd7ff835eedcb68fb1731c90334",
+    "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-no-g-original-drc/result.json"
+  },
+  "implementation": {
+    "path": "build/ecc/evidence/f185abb144c36fe69e7b0ce6ee6f10aacb36bd0d21b910f604f6b9738b82bed1/implementation_adapter.json",
+    "sha256": "f185abb144c36fe69e7b0ce6ee6f10aacb36bd0d21b910f604f6b9738b82bed1",
+    "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-no-g-legalization-v2/implementation_adapter.json"
+  },
+  "implementation_driver": {
+    "path": "build/ecc/evidence/a308484b55f493cb0ed0046d6c969f330761e03566e623d91247a73e4c21b556/apply_i2c_no_g.py",
+    "sha256": "a308484b55f493cb0ed0046d6c969f330761e03566e623d91247a73e4c21b556",
+    "observed_path": "build/ecc/diagnostics/apply_i2c_no_g.py"
+  },
+  "specialnet_normalization": {
+    "helper": {
+      "path": "build/ecc/evidence/bd9fabe406fe736e4650875f381fc2cb04551fc6f5e791f581a93e75368a1291/def_specialnets.py",
+      "sha256": "bd9fabe406fe736e4650875f381fc2cb04551fc6f5e791f581a93e75368a1291",
+      "observed_path": "backend/ecc/diagnostics/def_specialnets.py"
+    },
+    "controls": {
+      "path": "build/ecc/evidence/8783d866518e1da3b81130a5467fd73bc7aaeff3859cba51a30690e19122c038/specialnet-signature-controls.json",
+      "sha256": "8783d866518e1da3b81130a5467fd73bc7aaeff3859cba51a30690e19122c038",
+      "observed_path": "build/ecc/diagnostics/specialnet-signature-controls.json"
+    },
+    "scope": "Ignore only endpoint ordering and route-coordinate shorthand. Actual PG equality and nine negative controls passed."
+  }
+}

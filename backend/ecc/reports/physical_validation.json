@@ -2437,11 +2437,132 @@
         "observed_path": "backend/ecc/diagnostics/probe_routing_layers.py"
       },
       "record": {
-        "path": "build/ecc/evidence/d6eea9b814cdb5437cbeb389137ea9114cbb78daa4b85085503c14c9f144bebf/record.json",
-        "sha256": "d6eea9b814cdb5437cbeb389137ea9114cbb78daa4b85085503c14c9f144bebf",
+        "path": "build/ecc/evidence/955b6bd47de60141d8b64c55c1258858858c8d1098126774f25341866dcea0af/record.json",
+        "sha256": "955b6bd47de60141d8b64c55c1258858858c8d1098126774f25341866dcea0af",
         "observed_path": "build/ecc/diagnostics/i2c-compatible-route-intermediate/record.json"
       },
-      "scope": "Same pre-route checkpoint and routing layer range; only native intermediate export enabled. Complete check thresholds and original workspaces unchanged. Running, no acceptance claim."
+      "scope": "Same pre-route checkpoint and routing layer range; only native intermediate export enabled. Complete check thresholds and original workspaces unchanged. Running, no acceptance claim.",
+      "native_log": {
+        "path": "build/ecc/evidence/d892888a295157ca017ecc0cac1ef858d5b1d064b0aedf258f1bf93da05835f0/rt.log",
+        "sha256": "d892888a295157ca017ecc0cac1ef858d5b1d064b0aedf258f1bf93da05835f0",
+        "observed_path": "build/ecc/diagnostics/i2c-compatible-route-intermediate/rt/rt.log"
+      },
+      "exact_same_stop_iteration_and_count": true,
+      "status": "NATIVE_ROUTING_FAILURE_REPRODUCED"
+    },
+    "spatial_diagnostic": {
+      "record": {
+        "path": "build/ecc/evidence/e1dd754f57e5ac74cdbc5f0853d4f4e24cdb762dd8cbecb2f78ae6422be05858/record.json",
+        "sha256": "e1dd754f57e5ac74cdbc5f0853d4f4e24cdb762dd8cbecb2f78ae6422be05858",
+        "observed_path": "build/ecc/diagnostics/i2c-routing-map-iteration4/record.json"
+      },
+      "plot": {
+        "path": "build/ecc/evidence/4d8970f06482cfbe44305d45c577a4c5de7c6bbd29d5c74055f19842725e1d11/routing_violation_map.png",
+        "sha256": "4d8970f06482cfbe44305d45c577a4c5de7c6bbd29d5c74055f19842725e1d11",
+        "observed_path": "build/ecc/diagnostics/i2c-routing-map-iteration4/routing_violation_map.png"
+      },
+      "source_log": {
+        "path": "build/ecc/evidence/1df088caa651f959efddad12f812eef2604ca7657afa41d9689ac69b1a8669a8/source_rt.log",
+        "sha256": "1df088caa651f959efddad12f812eef2604ca7657afa41d9689ac69b1a8669a8",
+        "observed_path": "build/ecc/diagnostics/i2c-routing-map-iteration4/source_rt.log"
+      },
+      "finding": "Iteration-4 bin-center hits all lie in core outside SRAM interiors. MET1/MET2/MET3 are dominant. Counts are bin hits, not distinct DRC violations; no net/type root cause inferred from the map alone."
+    },
+    "final_iteration_spatial_diagnostic": {
+      "record": {
+        "path": "build/ecc/evidence/72a6ff64a7899dfe7dd4dfcbaa4b2277d2910378e7fde83a2f38aad5e9045036/record.json",
+        "sha256": "72a6ff64a7899dfe7dd4dfcbaa4b2277d2910378e7fde83a2f38aad5e9045036",
+        "observed_path": "build/ecc/diagnostics/i2c-routing-map-iteration7/record.json"
+      },
+      "plot": {
+        "path": "build/ecc/evidence/c87c81b7b12e041b405527082212044fc2690cde40f4aa1dcc1fcb170f69eccd/routing_violation_map.png",
+        "sha256": "c87c81b7b12e041b405527082212044fc2690cde40f4aa1dcc1fcb170f69eccd",
+        "observed_path": "build/ecc/diagnostics/i2c-routing-map-iteration7/routing_violation_map.png"
+      },
+      "log": {
+        "path": "build/ecc/evidence/d892888a295157ca017ecc0cac1ef858d5b1d064b0aedf258f1bf93da05835f0/source_rt.log",
+        "sha256": "d892888a295157ca017ecc0cac1ef858d5b1d064b0aedf258f1bf93da05835f0",
+        "observed_path": "build/ecc/diagnostics/i2c-routing-map-iteration7/source_rt.log"
+      },
+      "scope": "Last completed normal iteration before native abort. Bin-hit counts and bin-center categorization; no root-cause or final DRC claim."
     }
+  },
+  "corrected_sdc_base_terminal_routing": {
+    "scope": "Completed attempt under corrected Sizer constraints, not final DRC",
+    "inputs": {
+      "path": "build/ecc/evidence/6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8/inputs.json",
+      "sha256": "6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8",
+      "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/2576fa86dcfc9b504b74b8b6f96e1c59f352df9e8ece2aa657ebc0dd2c35ecd2/flow.json",
+      "sha256": "2576fa86dcfc9b504b74b8b6f96e1c59f352df9e8ece2aa657ebc0dd2c35ecd2",
+      "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/4296b0b6e63ee2eef2e6e09c79798eb1112b8b4ee8b4aeaf02e926d461b51383/rt.log",
+      "sha256": "4296b0b6e63ee2eef2e6e09c79798eb1112b8b4ee8b4aeaf02e926d461b51383",
+      "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/data/rt/rt.log"
+    },
+    "failure": [
+      "[RT 20261208 15:39:00 mhFDaYHD GlobalRouter.cpp:812 Warn reportAndCheckRoutingOverflow] Routing stopped after global routing due to congestion. Max edge overflow: 40 (must be < 4), total overflow: 2911 (must be <= 89900.2, 1% of total usable supply 8.99002e+06)."
+    ],
+    "same_gates": true
+  },
+  "corrected_sdc_gpio_terminal_routing": {
+    "scope": "Completed attempt under corrected Sizer constraints, not final DRC",
+    "inputs": {
+      "path": "build/ecc/evidence/dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366/inputs.json",
+      "sha256": "dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/e9918aaf23fbe68657f7782820e0962bf6cc7395e9ec659d3781e6fd5ad37017/flow.json",
+      "sha256": "e9918aaf23fbe68657f7782820e0962bf6cc7395e9ec659d3781e6fd5ad37017",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/289e0215b84037bde724c5e26bf91cfc28d92d1ff6b93811fae33bcb6b88057f/rt.log",
+      "sha256": "289e0215b84037bde724c5e26bf91cfc28d92d1ff6b93811fae33bcb6b88057f",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/data/rt/rt.log"
+    },
+    "failure": [
+      "[RT 20261208 15:59:18 UQCNGoID GlobalRouter.cpp:812 Warn reportAndCheckRoutingOverflow] Routing stopped after global routing due to congestion. Max edge overflow: 5 (must be < 4), total overflow: 361 (must be <= 86793.1, 1% of total usable supply 8.67931e+06)."
+    ],
+    "same_gates": true
+  },
+  "base_density25_parameter_experiment": {
+    "record": {
+      "path": "build/ecc/evidence/d84ffe11f1d1147660b3b6ed740bf8e9b62cdd110e7a51f54b52c2e5887ae762/resume_record.json",
+      "sha256": "d84ffe11f1d1147660b3b6ed740bf8e9b62cdd110e7a51f54b52c2e5887ae762",
+      "observed_path": "build/ecc/experiments/base-density25/resume_record.json"
+    },
+    "launcher": {
+      "path": "build/ecc/evidence/7e7fe9564eeaec314e24f7dc46ce7c246796525c06c44d1a880956db2a0b6a63/resume_base_density25.py",
+      "sha256": "7e7fe9564eeaec314e24f7dc46ce7c246796525c06c44d1a880956db2a0b6a63",
+      "observed_path": "build/ecc/experiments/resume_base_density25.py"
+    },
+    "scope": "Fixed source, die, 32 SRAM placements/capacity and PDN; target placement density 0.40 to 0.25. Native SDC pattern adaptation separately checked. No acceptance claim."
+  },
+  "corrected_sdc_plic_terminal_routing": {
+    "scope": "Completed attempt under corrected Sizer constraints, not final DRC",
+    "inputs": {
+      "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+      "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/b0b52adacc856d79637c1ab31d36c576fccc65eba20929c03f1a31ff27345c2f/flow.json",
+      "sha256": "b0b52adacc856d79637c1ab31d36c576fccc65eba20929c03f1a31ff27345c2f",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/b3c8bc4480ba984338050910a71251f8f9ea83a025d22e2dc508b5b1ec549e7c/rt.log",
+      "sha256": "b3c8bc4480ba984338050910a71251f8f9ea83a025d22e2dc508b5b1ec549e7c",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/data/rt/rt.log"
+    },
+    "failure": [
+      "[RT 20261208 16:01:55 qpSOVmRD GlobalRouter.cpp:812 Warn reportAndCheckRoutingOverflow] Routing stopped after global routing due to congestion. Max edge overflow: 5 (must be < 4), total overflow: 107 (must be <= 89255, 1% of total usable supply 8.9255e+06)."
+    ]
   }
 }

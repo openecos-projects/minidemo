@@ -202,3 +202,9 @@ power 及后续阶段，保留原实现和 STA 结论。PLIC/WDG 的该正式功
 该开关写入输入清单，保存适配脚本哈希；不会重写既有案例。
 完整约束下的 M2 pitch 24 µm 实验与旧约束实验分开记录在
 [电源条诊断](reports/pg_legalization.json)。
+
+布局优化阶段的 G 系列单元选择及普通单元替换对照见
+[单元资格审计](reports/g_master_eligibility.json)。替换候选须通过完整等价、
+布线和多角检查。`diagnostics/def_specialnets.py` 在比较不同 DEF writer 的产物时，
+只归一化电源端点顺序和坐标 `*` 简写，仍逐项比较几何、层、宽度、过孔及属性；
+实际设计对照和故意改动电源连线的负向检查已记录，不能用它代替 LVS。

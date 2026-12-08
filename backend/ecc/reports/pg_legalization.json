@@ -320,7 +320,7 @@
     "drc_count": 75,
     "short_count": 63,
     "spacing_count": 12,
-    "interpretation": "Full constraint loading alone does not resolve pre-route PG geometry conflicts; independent full routing remains in progress"
+    "interpretation": "Full constraint loading alone does not resolve pre-route PG conflicts; corresponding routing attempt ended with 12256 process violations at iteration 7."
   },
   "pitch24_complete_constraint_experiment": {
     "record": {
@@ -345,5 +345,56 @@
     },
     "status": "RUNNING_NOT_ACCEPTED",
     "scope": "Full original-capacity chip and PAD ring; preserved macro positions. Corrected Sizer constraint loading and validated native pattern expression. M2 width0.4/pitch24 is a geometric experiment, not validated supply equivalence."
+  },
+  "corrected_sdc_forced_hard": {
+    "native_legalization": {
+      "path": "build/ecc/evidence/6048f55476f90525d57372ae84fd54d9b1ee9bf99c209e985bd181f8065510ff/record.json",
+      "sha256": "6048f55476f90525d57372ae84fd54d9b1ee9bf99c209e985bd181f8065510ff",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-forced-hard/record.json"
+    },
+    "geometry_review": {
+      "path": "build/ecc/evidence/5fe36d12e1d901161e71646ad9ab8514355a1e29a3f73cc3a99d739abfa8ee73/geometry_review.json",
+      "sha256": "5fe36d12e1d901161e71646ad9ab8514355a1e29a3f73cc3a99d739abfa8ee73",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-forced-hard/geometry_review.json"
+    },
+    "native_log": {
+      "path": "build/ecc/evidence/e4a2ab21e4de2f9e5db0c8da22b6ed1bf5462a3830bad6ba4c88fe6b4b037322/i2c-compatible-forced-hard.log",
+      "sha256": "e4a2ab21e4de2f9e5db0c8da22b6ed1bf5462a3830bad6ba4c88fe6b4b037322",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-forced-hard.log"
+    },
+    "original_macro_drc": {
+      "path": "build/ecc/evidence/d23e766b8f0a963fd75a591e928690cf555810ffd464c2afdddcf674ddf65d16/result.json",
+      "sha256": "d23e766b8f0a963fd75a591e928690cf555810ffd464c2afdddcf674ddf65d16",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-forced-hard-original-drc/result.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/c1c1cc8cc53a975beb9fae59fea48de2f69e6b4b1668bbd64c8bda0402799e00/violation_map.json",
+      "sha256": "c1c1cc8cc53a975beb9fae59fea48de2f69e6b4b1668bbd64c8bda0402799e00",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-forced-hard-original-drc/drc/violation_map.json"
+    },
+    "moved_instances": 19133,
+    "maximum_manhattan_displacement_um": 1263.2,
+    "finding": "75 pre-route violations reduced to 1 MET2 OBS/VSS spacing violation. Large placement changes are not a local ECO; full route and timing required.",
+    "one_site_eco": {
+      "path": "build/ecc/evidence/104d6ea69eafa827f37adfaae983f94ea5a88264e02951477d5c6ba59edace8c/record.json",
+      "sha256": "104d6ea69eafa827f37adfaae983f94ea5a88264e02951477d5c6ba59edace8c",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-spacing-eco/record.json"
+    },
+    "one_site_original_macro_drc": {
+      "path": "build/ecc/evidence/a82a17316e8bb42a65a6b7c4405d7df8c1af05a453251b811b903cdd7973fab0/result.json",
+      "sha256": "a82a17316e8bb42a65a6b7c4405d7df8c1af05a453251b811b903cdd7973fab0",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-spacing-eco-original-drc/result.json"
+    },
+    "implementation_adapter": {
+      "path": "build/ecc/evidence/0325b197bc57bef7ec40e4a0d1e1fec957efcd906060a4b0304307e17c5a3e5f/implementation_adapter.json",
+      "sha256": "0325b197bc57bef7ec40e4a0d1e1fec957efcd906060a4b0304307e17c5a3e5f",
+      "observed_path": "build/ecc/diagnostics/i2c-compatible-hard-spacing-eco/implementation_adapter.json"
+    },
+    "implementation_driver": {
+      "path": "build/ecc/evidence/f129a7c09b8ce962a8ada9f7ef4b3198aa89694d8c7590c0e4d433ef5d6bd7da/apply_i2c_compatible_hard.py",
+      "sha256": "f129a7c09b8ce962a8ada9f7ef4b3198aa89694d8c7590c0e4d433ef5d6bd7da",
+      "observed_path": "build/ecc/diagnostics/apply_i2c_compatible_hard.py"
+    },
+    "status": "ONE_SITE_ECO_PREROUTE_DRC_ZERO_FULL_ROUTE_RUNNING"
   }
 }
