@@ -2542,7 +2542,17 @@
       "sha256": "7e7fe9564eeaec314e24f7dc46ce7c246796525c06c44d1a880956db2a0b6a63",
       "observed_path": "build/ecc/experiments/resume_base_density25.py"
     },
-    "scope": "Fixed source, die, 32 SRAM placements/capacity and PDN; target placement density 0.40 to 0.25. Native SDC pattern adaptation separately checked. No acceptance claim."
+    "scope": "Fixed source, die, 32 SRAM placements/capacity and PDN; target placement density 0.40 to 0.25. Native SDC pattern adaptation separately checked. No acceptance claim.",
+    "parameter_audit": {
+      "path": "build/ecc/evidence/37421118003f8157d5e44fd373da53d45a94bd4b68bcff352c24c57695d57093/parameter_difference_check.json",
+      "sha256": "37421118003f8157d5e44fd373da53d45a94bd4b68bcff352c24c57695d57093",
+      "observed_path": "build/ecc/experiments/base-density25/parameter_difference_check.json"
+    },
+    "candidate_manifest": {
+      "path": "build/ecc/evidence/78789bc2a6f3f3e8072994e35484c2f0e6788d068c61dfb86fc4a7f8050223a6/inputs.json",
+      "sha256": "78789bc2a6f3f3e8072994e35484c2f0e6788d068c61dfb86fc4a7f8050223a6",
+      "observed_path": "build/ecc/projects/base/chip-bonded-density25-sdc-pattern-100/inputs.json"
+    }
   },
   "corrected_sdc_plic_terminal_routing": {
     "scope": "Completed attempt under corrected Sizer constraints, not final DRC",
@@ -2563,6 +2573,50 @@
     },
     "failure": [
       "[RT 20261208 16:01:55 qpSOVmRD GlobalRouter.cpp:812 Warn reportAndCheckRoutingOverflow] Routing stopped after global routing due to congestion. Max edge overflow: 5 (must be < 4), total overflow: 107 (must be <= 89255, 1% of total usable supply 8.9255e+06)."
+    ]
+  },
+  "plic_density32_parameter_experiment": {
+    "parameter_audit": {
+      "path": "build/ecc/evidence/4d27569919397747fd9e19e4d5f3c0cdeed29b5b16702e72752fc53a466b1ea0/parameter_difference_check.json",
+      "sha256": "4d27569919397747fd9e19e4d5f3c0cdeed29b5b16702e72752fc53a466b1ea0",
+      "observed_path": "build/ecc/experiments/plic-density32/parameter_difference_check.json"
+    },
+    "candidate_manifest": {
+      "path": "build/ecc/evidence/31ea70dd9340c4ae06dfe0fdcd5e569939a56fea4582318712aac90bd1d5c2f7/inputs.json",
+      "sha256": "31ea70dd9340c4ae06dfe0fdcd5e569939a56fea4582318712aac90bd1d5c2f7",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-density32-sdc-pattern-100/inputs.json"
+    },
+    "record": {
+      "path": "build/ecc/evidence/b01318d074b8bbd24fd0cef65cd05b3ea7dc9f5157c9f34846dc35c4f871f782/record.json",
+      "sha256": "b01318d074b8bbd24fd0cef65cd05b3ea7dc9f5157c9f34846dc35c4f871f782",
+      "observed_path": "build/ecc/experiments/plic-density32/record.json"
+    },
+    "launcher": {
+      "path": "build/ecc/evidence/e75e0237d3f9375fab29ee6039c1d14da927400ab12a45f516d234c01eda6dff/launch_plic_density32.py",
+      "sha256": "e75e0237d3f9375fab29ee6039c1d14da927400ab12a45f516d234c01eda6dff",
+      "observed_path": "build/ecc/experiments/launch_plic_density32.py"
+    },
+    "scope": "Fixed source/die/32 macros/PDN; target placement density from .40 to .32. Native pattern SDC equivalence checked; running not accepted."
+  },
+  "corrected_sdc_timer_terminal_routing": {
+    "scope": "Completed whole-chip attempt under corrected Sizer constraints; separate from internal Timer DRV experiments",
+    "inputs": {
+      "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+      "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/d84848da7460e58ca14570950b14a49753c8100e21ff22c56b1650d1754bc5a4/flow.json",
+      "sha256": "d84848da7460e58ca14570950b14a49753c8100e21ff22c56b1650d1754bc5a4",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+    },
+    "router_log": {
+      "path": "build/ecc/evidence/1d715df19166bed79eac1d50bb1559134f7a5049dfb57ec1756dd403b272a68d/rt.log",
+      "sha256": "1d715df19166bed79eac1d50bb1559134f7a5049dfb57ec1756dd403b272a68d",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/12_routing_ecc/data/rt/rt.log"
+    },
+    "failure": [
+      "[RT 20261208 16:09:59 waHLClMD GlobalRouter.cpp:812 Warn reportAndCheckRoutingOverflow] Routing stopped after global routing due to congestion. Max edge overflow: 13 (must be < 4), total overflow: 1889.5 (must be <= 86810.2, 1% of total usable supply 8.68102e+06)."
     ]
   }
 }

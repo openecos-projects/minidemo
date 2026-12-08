@@ -59,5 +59,10 @@
       "observed_path": "build/ecc/diagnostics/specialnet-signature-controls.json"
     },
     "scope": "Ignore only endpoint ordering and route-coordinate shorthand. Actual PG equality and nine negative controls passed."
+  },
+  "routed_original_macro_check_watcher": {
+    "path": "build/ecc/evidence/8c47d3f35262f20780ee849311e1f4cead345ec12dd3ed0119073e6c1fc7cc02/record.json",
+    "sha256": "8c47d3f35262f20780ee849311e1f4cead345ec12dd3ed0119073e6c1fc7cc02",
+    "observed_path": "build/ecc/diagnostics/i2c-bonded-pg-hard-no-g-original-check-command/record.json"
   }
 }

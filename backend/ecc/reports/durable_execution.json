@@ -9,9 +9,9 @@
   "initial_failures": "Default user-manager PATH selected Python 3.10, missing tomllib. Explicit Python and inherited PATH applied in replacement services. Original failed commands retained.",
   "tool_or_design_failure": false,
   "latest_snapshot": {
-    "path": "build/ecc/evidence/1009693aea7f9cbf7e70f8ab87b7dcf84dc16819b2d454f8ea0fac40a8498702/durable-service-snapshot-20261208-0733.json",
-    "sha256": "1009693aea7f9cbf7e70f8ab87b7dcf84dc16819b2d454f8ea0fac40a8498702",
-    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-0733.json"
+    "path": "build/ecc/evidence/6bc37dfe23dcb0dd65070ed312713d50cae3db48d25d8e30351af03e6b59f3d6/durable-service-snapshot-20261208-0812.json",
+    "sha256": "6bc37dfe23dcb0dd65070ed312713d50cae3db48d25d8e30351af03e6b59f3d6",
+    "observed_path": "build/ecc/experiments/durable-service-snapshot-20261208-0812.json"
   },
   "timer_round6_wrapper_recovery": {
     "guard_audit": {
@@ -20,5 +20,18 @@
       "observed_path": "build/ecc/diagnostics/timer-drv-round6-legalization/position_guard_review.json"
     },
     "note": "Original guard and watcher failures retained; native legalization succeeded. New application checks actual previously legalized buffer coordinates before any checkpoint mutation; watcher now waits for metadata. Not an ECC failure."
+  },
+  "density_experiment_launchers": {
+    "base": {
+      "path": "build/ecc/evidence/d84ffe11f1d1147660b3b6ed740bf8e9b62cdd110e7a51f54b52c2e5887ae762/resume_record.json",
+      "sha256": "d84ffe11f1d1147660b3b6ed740bf8e9b62cdd110e7a51f54b52c2e5887ae762",
+      "observed_path": "build/ecc/experiments/base-density25/resume_record.json"
+    },
+    "plic": {
+      "path": "build/ecc/evidence/b01318d074b8bbd24fd0cef65cd05b3ea7dc9f5157c9f34846dc35c4f871f782/record.json",
+      "sha256": "b01318d074b8bbd24fd0cef65cd05b3ea7dc9f5157c9f34846dc35c4f871f782",
+      "observed_path": "build/ecc/experiments/plic-density32/record.json"
+    },
+    "scope": "Original launcher guard failures retained. Verified prepared inputs reused; no failed tool stage silently retried. Both follow-up services are running from explicit Python 3.12 environments."
   }
 }
