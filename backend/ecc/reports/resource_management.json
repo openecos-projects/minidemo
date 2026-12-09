@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T06:33:39.372770+00:00",
+  "captured_utc": "2026-12-09T06:52:04.505191+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
-  "status": "BOUNDED_V6_FOLLOWUPS_IN_PROGRESS",
+  "status": "BOUNDED_V8_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
     "i2c": {
       "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
@@ -222,7 +222,7 @@
     }
   },
   "deferred": [
-    "v6 tasks wait for admission under unchanged two-heavy-job and 48/96 GiB limits."
+    "v8 tasks wait for bounded admission; no task is retried automatically."
   ],
   "route_import_validation": {
     "adapter": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T06:33:39.372770+00:00",
+  "latest_capture_utc": "2026-12-09T06:52:04.505191+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -303,37 +303,38 @@
   "serial_followup_queue": {
     "status_at_capture": "WAITING_RESOURCE_SLOT",
     "manifest": {
-      "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
-      "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
+      "path": "build/ecc/evidence/6e1213f42ae514d4aabd44fc9b210d837fe43f9dbc2a80df7e8ca6dda30ee355/manifest.json",
+      "sha256": "6e1213f42ae514d4aabd44fc9b210d837fe43f9dbc2a80df7e8ca6dda30ee355",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/manifest.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/6732d1fb26963315f9a7c0502d0f9f006f0df06154db6d6205ac9d2a1400ef37/record.json",
-      "sha256": "6732d1fb26963315f9a7c0502d0f9f006f0df06154db6d6205ac9d2a1400ef37",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/record.json"
+      "path": "build/ecc/evidence/cd4b4c512dd606b48b5aed0ed8a632c6fee5b91a8ad9c9f410a64961839ed734/record.json",
+      "sha256": "cd4b4c512dd606b48b5aed0ed8a632c6fee5b91a8ad9c9f410a64961839ed734",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/record.json"
     },
     "handover": {
-      "path": "build/ecc/evidence/d305c3ccf58e3a579a71ad95561425dc43fe2b72c385ae52a9aead2a3a2f646a/handover.json",
-      "sha256": "d305c3ccf58e3a579a71ad95561425dc43fe2b72c385ae52a9aead2a3a2f646a",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/handover.json"
+      "path": "build/ecc/evidence/8d12868cef6e03f6bd09e490a0613bbe827f6c86286c4e569f06fadfba0f86c3/handover.json",
+      "sha256": "8d12868cef6e03f6bd09e490a0613bbe827f6c86286c4e569f06fadfba0f86c3",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/handover.json"
     },
     "limited_launch": {
-      "path": "build/ecc/evidence/e0836eb5471bbe9067e04162a979ecebe9698fc39b27d3d951a325364ee4bfde/launch.json",
-      "sha256": "e0836eb5471bbe9067e04162a979ecebe9698fc39b27d3d951a325364ee4bfde",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/launch.json"
+      "path": "build/ecc/evidence/398814dd75bad28d73adea1ba02945ada0a028ef0d5954ac3fc126e795795af1/launch.json",
+      "sha256": "398814dd75bad28d73adea1ba02945ada0a028ef0d5954ac3fc126e795795af1",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/launch.json"
     },
     "driver": {
-      "path": "build/ecc/evidence/5ce0992105e7009f6ebf674a530354a92026bd5b236ddfdd920d341f4344d803/run_bounded_followup_queue_v6_20261209.py",
-      "sha256": "5ce0992105e7009f6ebf674a530354a92026bd5b236ddfdd920d341f4344d803",
-      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v6_20261209.py"
+      "path": "build/ecc/evidence/05f0f5b355570e4106882586ed7f0b4443a7e9c4c855771637c85d7261fde1aa/run_bounded_followup_queue_v8_20261209.py",
+      "sha256": "05f0f5b355570e4106882586ed7f0b4443a7e9c4c855771637c85d7261fde1aa",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v8_20261209.py"
     },
     "handover_driver": {
-      "path": "build/ecc/evidence/3c27cae12e0ee8ee662101e3bc0327aceed2dfe19c6ddb66d40f3b8a6a884593/handover_queue_v6_20261209.py",
-      "sha256": "3c27cae12e0ee8ee662101e3bc0327aceed2dfe19c6ddb66d40f3b8a6a884593",
-      "observed_path": "build/ecc/diagnostics/handover_queue_v6_20261209.py"
+      "path": "build/ecc/evidence/d41d1b35ce6516d26587e9dc1902282bb2e98fd1bafa7f2bb2594fd081d4c41a/handover_queue_v8_20261209.py",
+      "sha256": "d41d1b35ce6516d26587e9dc1902282bb2e98fd1bafa7f2bb2594fd081d4c41a",
+      "observed_path": "build/ecc/diagnostics/handover_queue_v8_20261209.py"
     },
     "order": [
       "base-channel-m1-new20261208-20261209",
+      "plic-m1-via-control-20261209",
       "gpio-hard-m1-flow-20261209",
       "timer-hard-m1-flow-20261209",
       "pwm-hard-m1-flow-20261209"
@@ -342,21 +343,21 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "PLIC native routing completed; DRC89 and LVS6 fail. Other branch followups remain subject to bounded admission; no signoff acceptance."
+    "claim_limit": "WDG/PLIC full-flow jobs continue; added PLIC41via physical diagnostic has not run. Baseline PLIC original-macro DRC89 and native LVS6 remain failures."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc/physical-progress-resource-observation.json",
-    "sha256": "5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc",
-    "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/physical-progress-resource-observation.json"
+    "path": "build/ecc/evidence/06889f8f1221b965e93c92712062e5cef6308473648ed4be591c46004e4366b9/resource-observation.json",
+    "sha256": "06889f8f1221b965e93c92712062e5cef6308473648ed4be591c46004e4366b9",
+    "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/resource-observation.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 64949579776,
+    "aggregate_current_bytes": 84242419712,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 911235\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 913943\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc/physical-progress-resource-observation.json",
-      "sha256": "5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc",
-      "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/physical-progress-resource-observation.json"
+      "path": "build/ecc/evidence/06889f8f1221b965e93c92712062e5cef6308473648ed4be591c46004e4366b9/resource-observation.json",
+      "sha256": "06889f8f1221b965e93c92712062e5cef6308473648ed4be591c46004e4366b9",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/resource-observation.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -574,5 +575,94 @@
     "test_count": 6,
     "peak_rss_kib": 28728,
     "scope": "Snapshot helper only; structured parsing by other collectors may need separate bounds."
+  },
+  "previous_serial_followup_queue_v6": {
+    "status_at_capture": "WAITING_RESOURCE_SLOT",
+    "manifest": {
+      "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
+      "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/6732d1fb26963315f9a7c0502d0f9f006f0df06154db6d6205ac9d2a1400ef37/record.json",
+      "sha256": "6732d1fb26963315f9a7c0502d0f9f006f0df06154db6d6205ac9d2a1400ef37",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/record.json"
+    },
+    "handover": {
+      "path": "build/ecc/evidence/d305c3ccf58e3a579a71ad95561425dc43fe2b72c385ae52a9aead2a3a2f646a/handover.json",
+      "sha256": "d305c3ccf58e3a579a71ad95561425dc43fe2b72c385ae52a9aead2a3a2f646a",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/handover.json"
+    },
+    "limited_launch": {
+      "path": "build/ecc/evidence/e0836eb5471bbe9067e04162a979ecebe9698fc39b27d3d951a325364ee4bfde/launch.json",
+      "sha256": "e0836eb5471bbe9067e04162a979ecebe9698fc39b27d3d951a325364ee4bfde",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/launch.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/5ce0992105e7009f6ebf674a530354a92026bd5b236ddfdd920d341f4344d803/run_bounded_followup_queue_v6_20261209.py",
+      "sha256": "5ce0992105e7009f6ebf674a530354a92026bd5b236ddfdd920d341f4344d803",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v6_20261209.py"
+    },
+    "handover_driver": {
+      "path": "build/ecc/evidence/3c27cae12e0ee8ee662101e3bc0327aceed2dfe19c6ddb66d40f3b8a6a884593/handover_queue_v6_20261209.py",
+      "sha256": "3c27cae12e0ee8ee662101e3bc0327aceed2dfe19c6ddb66d40f3b8a6a884593",
+      "observed_path": "build/ecc/diagnostics/handover_queue_v6_20261209.py"
+    },
+    "order": [
+      "base-channel-m1-new20261208-20261209",
+      "gpio-hard-m1-flow-20261209",
+      "timer-hard-m1-flow-20261209",
+      "pwm-hard-m1-flow-20261209"
+    ],
+    "admitted_services_continue_independently": true,
+    "one_queued_heavy_job_at_a_time": true,
+    "no_automatic_task_retry": true,
+    "scheduler_max_memory_mib": 128,
+    "claim_limit": "PLIC native routing completed; DRC89 and LVS6 fail. Other branch followups remain subject to bounded admission; no signoff acceptance."
+  },
+  "previous_serial_followup_queue_v7": {
+    "status_at_capture": "WAITING_RESOURCE_SLOT",
+    "manifest": {
+      "path": "build/ecc/evidence/64fd3eb47f1eff3e10ba03dbfbace606a568a43a5df6ef89e3620c82f5436c32/manifest.json",
+      "sha256": "64fd3eb47f1eff3e10ba03dbfbace606a568a43a5df6ef89e3620c82f5436c32",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v7-20261209/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/fc17e341bb34c593084b96bc219ee548170a2e1fdf868199ccf325cdff730b6b/record.json",
+      "sha256": "fc17e341bb34c593084b96bc219ee548170a2e1fdf868199ccf325cdff730b6b",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v7-20261209/record.json"
+    },
+    "handover": {
+      "path": "build/ecc/evidence/16d177bfb4f78960de2ffc8b855832d8f554188c20b3263c7cffc39698eadbdc/handover.json",
+      "sha256": "16d177bfb4f78960de2ffc8b855832d8f554188c20b3263c7cffc39698eadbdc",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v7-20261209/handover.json"
+    },
+    "limited_launch": {
+      "path": "build/ecc/evidence/7051b262dc422f0769f0cf666ff3f6f9426ae59d74de81aa27189a3e0e356fe2/launch.json",
+      "sha256": "7051b262dc422f0769f0cf666ff3f6f9426ae59d74de81aa27189a3e0e356fe2",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v7-20261209/launch.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/3966214a886c1c4c48b75ea88455d42ec2671bb268244be96b78e4196f9f9797/run_bounded_followup_queue_v7_20261209.py",
+      "sha256": "3966214a886c1c4c48b75ea88455d42ec2671bb268244be96b78e4196f9f9797",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v7_20261209.py"
+    },
+    "handover_driver": {
+      "path": "build/ecc/evidence/2e0617bb4ef1cde2ddb95681fad3bdf4634a56cb266be4faa9bde800c1ae5b6c/handover_queue_v7_20261209.py",
+      "sha256": "2e0617bb4ef1cde2ddb95681fad3bdf4634a56cb266be4faa9bde800c1ae5b6c",
+      "observed_path": "build/ecc/diagnostics/handover_queue_v7_20261209.py"
+    },
+    "order": [
+      "base-channel-m1-new20261208-20261209",
+      "plic-m1-via-control-20261209",
+      "gpio-hard-m1-flow-20261209",
+      "timer-hard-m1-flow-20261209",
+      "pwm-hard-m1-flow-20261209"
+    ],
+    "admitted_services_continue_independently": true,
+    "one_queued_heavy_job_at_a_time": true,
+    "no_automatic_task_retry": true,
+    "scheduler_max_memory_mib": 128,
+    "claim_limit": "WDG/PLIC full-flow jobs continue; added PLIC41via physical diagnostic has not run. Baseline PLIC original-macro DRC89 and native LVS6 remain failures."
   }
 }
