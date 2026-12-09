@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T03:19:34.301308+00:00",
+  "scope": "Exact native WDG filled-layout connectivity coverage in all9RCXcornerSPEFs. Does not establish RC numerical accuracy, GDS geometry, pad/package parasitics or timing signoff. No files changed.",
+  "status": "NINE_CORNER_CONNECTIONS_MATCH_279_UNLOADED_AND_19_IDEAL_PAD_BOUNDARY_NETS_OMITTED",
+  "raw": {
+    "path": "build/ecc/evidence/3e416946ebc8388928e7ee38b14c11413b58e189f00ad87ce9636f62aba46e15/record.json",
+    "sha256": "3e416946ebc8388928e7ee38b14c11413b58e189f00ad87ce9636f62aba46e15",
+    "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v4-20261209/record.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/08dc7aa3295d5f65b6f4877282e93844da5044b488befaf791569d7100186973/audit_wdg_spef_coverage_v4_20261209.py",
+    "sha256": "08dc7aa3295d5f65b6f4877282e93844da5044b488befaf791569d7100186973",
+    "observed_path": "build/ecc/diagnostics/audit_wdg_spef_coverage_v4_20261209.py"
+  },
+  "source_manifest": {
+    "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+    "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "native_physical_evidence": {
+    "path": "build/ecc/evidence/39a670177d76bdb34b5934b879b9f2390a1098bb8e145ab5699c7bb68f1e2ee8/wdg_physical_repair.json",
+    "sha256": "39a670177d76bdb34b5934b879b9f2390a1098bb8e145ab5699c7bb68f1e2ee8",
+    "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
+  },
+  "def_signal_nets": 45781,
+  "rcx_nets_per_corner": 45483,
+  "omitted_single_output_no_load_no_route": 279,
+  "omitted_ideal_package_port_aliases": 19,
+  "corner_connection_inventory_equal": true,
+  "negative_controls": {
+    "omitted_routed_net_rejected": true,
+    "extra_unknown_net_rejected": true,
+    "changed_endpoint_rejected": true,
+    "actual_loaded_net": "core_clk"
+  },
+  "boundary_scope": "The19 omitted package ports are logical aliases to one bidirectional IO PAD pin, without DEF port metal or routed wire. No extracted package/bondwire parasitics are present; external budgets are defined separately in SDC. This audit does not validate pad GDS geometry or RC numerical accuracy.",
+  "name_normalization": "Unescape dollar, dot and square brackets only, rejecting duplicate normalized definitions. No underscore/hierarchy renaming.",
+  "resource_limits": {
+    "requested_memory_high_mib": 384,
+    "requested_memory_max_mib": 512,
+    "requested_swap_max_bytes": 0,
+    "kernel_snapshot_limit": "Short lived transient service was garbage collected before collector queried limits; only command requested limits and actual process ru_maxrss are recorded, not post-exit kernel enforcement verification.",
+    "peak_rss_kib": 289224,
+    "terminal": {
+      "path": "build/ecc/evidence/365ab168e6d87f37efd1ad9e52778c9248761358dd7f02f802e2f0d32a94395d/terminal_service.txt",
+      "sha256": "365ab168e6d87f37efd1ad9e52778c9248761358dd7f02f802e2f0d32a94395d",
+      "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v4-20261209/terminal_service.txt"
+    },
+    "journal": {
+      "path": "build/ecc/evidence/90f909dbc0cc2a8df70d463e15b99254629687df67c5c63d68bc9302af470311/journal.txt",
+      "sha256": "90f909dbc0cc2a8df70d463e15b99254629687df67c5c63d68bc9302af470311",
+      "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v4-20261209/journal.txt"
+    }
+  },
+  "prior_parser_attempts": [
+    {
+      "record": {
+        "path": "build/ecc/evidence/749ccef251b4e7aaa2d164d70dd0aaa5d22eba40f3732bca8b7275a394a316cb/record.json",
+        "sha256": "749ccef251b4e7aaa2d164d70dd0aaa5d22eba40f3732bca8b7275a394a316cb",
+        "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-20261209/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/c91363db54b773115391522c70a2b457de45c2bd956be8dce4a43a0b0563ecc4/audit_wdg_spef_coverage_20261209.py",
+        "sha256": "c91363db54b773115391522c70a2b457de45c2bd956be8dce4a43a0b0563ecc4",
+        "observed_path": "build/ecc/diagnostics/audit_wdg_spef_coverage_20261209.py"
+      },
+      "log": {
+        "path": "build/ecc/evidence/59df7506ff72e623a77825031fcbe41f7ce275a9e17fc5d9ca5670c061cf2995/wdg-spef-coverage-20261209.log",
+        "sha256": "59df7506ff72e623a77825031fcbe41f7ce275a9e17fc5d9ca5670c061cf2995",
+        "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-20261209.log"
+      },
+      "accepted": false,
+      "reason": "Escaped-dot decoding missing; false names and endpoint mismatch, design unchanged."
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/4be810fd4ae0e05248a1f825343be03822e59ae67cf94b24adb18c475ad21f14/record.json",
+        "sha256": "4be810fd4ae0e05248a1f825343be03822e59ae67cf94b24adb18c475ad21f14",
+        "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v2-20261209/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/e4dee8f6102fe68cd0621c936d33448d56a860e78eb497595a59767da619ad5a/audit_wdg_spef_coverage_v2_20261209.py",
+        "sha256": "e4dee8f6102fe68cd0621c936d33448d56a860e78eb497595a59767da619ad5a",
+        "observed_path": "build/ecc/diagnostics/audit_wdg_spef_coverage_v2_20261209.py"
+      },
+      "log": {
+        "path": "build/ecc/evidence/65cb96d36b1fa00106b047ce2024f43df805d8a33b6b74739e76e24b26ca278e/wdg-spef-coverage-v2-20261209.log",
+        "sha256": "65cb96d36b1fa00106b047ce2024f43df805d8a33b6b74739e76e24b26ca278e",
+        "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v2-20261209.log"
+      },
+      "accepted": false,
+      "reason": "DEF port dictionary shadowed by LEF PIN list; execution rejected."
+    },
+    {
+      "record": {
+        "path": "build/ecc/evidence/8fc900cc8dce9bd957a9bd61f9f721b112a81bae9e7cc42df5eed60ac289bbae/record.json",
+        "sha256": "8fc900cc8dce9bd957a9bd61f9f721b112a81bae9e7cc42df5eed60ac289bbae",
+        "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v3-20261209/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/d6c24c37b47ebc36510e01f8a3032ef855983e7010fa161f3c47c5fbdd660215/audit_wdg_spef_coverage_v3_20261209.py",
+        "sha256": "d6c24c37b47ebc36510e01f8a3032ef855983e7010fa161f3c47c5fbdd660215",
+        "observed_path": "build/ecc/diagnostics/audit_wdg_spef_coverage_v3_20261209.py"
+      },
+      "log": {
+        "path": "build/ecc/evidence/dbaf42d7c0f0fc1ed34996d11130ab9d0ac7102565b08874f3b320639a063ceb/wdg-spef-coverage-v3-20261209.log",
+        "sha256": "dbaf42d7c0f0fc1ed34996d11130ab9d0ac7102565b08874f3b320639a063ceb",
+        "observed_path": "build/ecc/diagnostics/wdg-spef-coverage-v3-20261209.log"
+      },
+      "accepted": false,
+      "reason": "Escaped-dollar decoding missing; false names and endpoint mismatch, design unchanged."
+    }
+  ]
+}

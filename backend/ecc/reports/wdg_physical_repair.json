@@ -1019,5 +1019,10 @@
     "sha256": "0428594e2748346028c8a194caa21176727ce938916dc0395061e59bdc6ae1fd",
     "observed_path": "build/ecc/diagnostics/recover_wdg_serial_signoff_20261209.py"
   },
-  "latest_capture_utc": "2026-12-09T03:07:31.964972+00:00"
+  "latest_capture_utc": "2026-12-09T03:07:31.964972+00:00",
+  "rcx_connection_coverage": {
+    "path": "build/ecc/evidence/c2a0fcab5c50dc61eb875cf50fc4de5f9e0b1ed0b902336f08e2e9cfd0769e61/wdg_rcx_coverage.json",
+    "sha256": "c2a0fcab5c50dc61eb875cf50fc4de5f9e0b1ed0b902336f08e2e9cfd0769e61",
+    "observed_path": "backend/ecc/reports/wdg_rcx_coverage.json"
+  }
 }

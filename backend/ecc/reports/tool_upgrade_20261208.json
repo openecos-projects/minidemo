@@ -889,8 +889,8 @@
   },
   "latest_capture_utc": "2026-12-09T03:07:31.964972+00:00",
   "wdg_m1_external_via_control": {
-    "path": "build/ecc/evidence/39a670177d76bdb34b5934b879b9f2390a1098bb8e145ab5699c7bb68f1e2ee8/wdg_physical_repair.json",
-    "sha256": "39a670177d76bdb34b5934b879b9f2390a1098bb8e145ab5699c7bb68f1e2ee8",
+    "path": "build/ecc/evidence/e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73/wdg_physical_repair.json",
+    "sha256": "e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73",
     "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
   },
   "remaining_incremental_hard_pg_controls": {
