@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T03:26:58.428771+00:00",
+  "captured_utc": "2026-12-09T03:32:25.302012+00:00",
   "status": "PARTIAL_STA_DIAGNOSTIC_ONLY_RECOVERY_STILL_RUNNING",
   "scope": "Fresh full17 native ECC routed STA attempt on exact I2C clean filled ECO. Only emitted corners are reported; no partial data promoted to complete acceptance. Known nonbounding RC fallback marks invalidate any claim of timing signoff.",
   "design": {
@@ -125,8 +125,21 @@
         "sha256": "694a3b03a6e11dacb7abfac3fa6302c007902651dc90a83d5871415c41a0b663",
         "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/WCL_m40/RCbest/timing_paths.json"
       }
+    },
+    {
+      "corner": "WCL_m40/RCworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.185526593804943,
+      "minimum_hold_ns": -0.864156188109893,
+      "paths_with_nonbounding_rc_fallback": 1,
+      "raw_paths": {
+        "path": "build/ecc/evidence/bb7ac9d9b15aa22a11db9021701a11c97b50515781b9c7ca058b18462d370579/timing_paths.json",
+        "sha256": "bb7ac9d9b15aa22a11db9021701a11c97b50515781b9c7ca058b18462d370579",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/WCL_m40/RCworst/timing_paths.json"
+      }
     }
   ],
-  "corner_count": 7,
+  "corner_count": 8,
   "acceptance": "NO_COMPLETE_STA_RESULT_OR_SIGNOFF; await all17 then audit RC fallback and timing gates"
 }
