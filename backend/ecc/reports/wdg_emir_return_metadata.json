@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "captured_utc": "2026-12-09T07:36:43.733899+00:00",
-  "status": "RETURN_MAPPING_INPUT_AUDIT_PASSED_NATIVE_EMIR_PENDING",
+  "status": "RETURN_CONFIG_APPLIED_NATIVE_EMIR_FAILED",
   "scope": "Audit a proposed CDG return-pin config against native TSV, Liberty and DEF.\n\nNo source workspace, raw power file, vendor view or signoff gate is modified.\nOnly validates metadata/connectivity prerequisites, not physical IR/EM results.\n",
   "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
   "pdk": {
@@ -3276,31 +3276,397 @@
     "sha256": "33279c3a72395b4994dd6790da1190ff20eefc34b1f8a2adba5e3780da7dc783",
     "observed_path": "build/ecc/diagnostics/wdg-emir-return-metadata-20261209/emir_ecc.proposed.json"
   },
-  "acceptance": "METADATA_ONLY_NOT_EMIR_SIGNOFF. Native rerun pending; synthetic technology and missing qualified source/package/activity inputs remain.",
+  "acceptance": "NOT_SIGNOFF. Metadata control only; native stage/worker determines execution outcome. Process/package/source/activity inputs remain unqualified, inherited timing and manufacturing failures remain. No I2C component/contact identifier is assigned to WDG without actual WDG evidence.",
   "native_control": {
-    "status": "INPUT_AUDIT_PASSED_NATIVE_CONTROL_NOT_ADMITTED",
-    "preparation": {
-      "path": "build/ecc/evidence/82eef4d0c34c5cd40b8dc79e8edd9b143796df5ef76668ba7393a47cd01efc2a/record.json",
-      "sha256": "82eef4d0c34c5cd40b8dc79e8edd9b143796df5ef76668ba7393a47cd01efc2a",
-      "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/record.json"
+    "schema": 1,
+    "captured_utc": "2026-12-09T10:15:12.712277+00:00",
+    "scope": "Review the actual WDG return-mapping EMIR control without borrowing I2C results.\n\nSeparate native execution and input matching from physical coverage and qualified\nEMIR. Verify unchanged layout/netlist/golden/SDC/SPEF/power and strict PG policy.\n",
+    "status": "RETURN_CONFIG_APPLIED_NATIVE_EMIR_FAILED",
+    "collector": {
+      "path": "build/ecc/evidence/2e7f2cd1385bc64426816fd7a70dc69196d2d10bccf2b85bfae4d08d2444d24e/capture_wdg_emir_env_terminal_20261209.py",
+      "sha256": "2e7f2cd1385bc64426816fd7a70dc69196d2d10bccf2b85bfae4d08d2444d24e",
+      "observed_path": "build/ecc/diagnostics/capture_wdg_emir_env_terminal_20261209.py"
+    },
+    "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+    "pdk": {
+      "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+      "branch": "main",
+      "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "data_version": "ics55-v2",
+      "asset_release": "v2-2026.10.28"
+    },
+    "manifest": {
+      "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+      "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
     },
     "preflight": {
-      "path": "build/ecc/evidence/7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c/preflight.json",
-      "sha256": "7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c",
-      "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
+      "path": "build/ecc/evidence/1dd6271db078aa6b4e43772d08963a70e1a35e93d094c47990450e28d050d804/wdg-emir-env-control-preflight-20261209.json",
+      "sha256": "1dd6271db078aa6b4e43772d08963a70e1a35e93d094c47990450e28d050d804",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-env-control-preflight-20261209.json"
     },
-    "driver": {
-      "path": "build/ecc/evidence/90940172a23b140857006e84f7c66bec55ac9de86f4ba4cd97ad6f7b1d62507c/run_wdg_emir_return_control_20261209.py",
-      "sha256": "90940172a23b140857006e84f7c66bec55ac9de86f4ba4cd97ad6f7b1d62507c",
-      "observed_path": "build/ecc/diagnostics/run_wdg_emir_return_control_20261209.py"
+    "execution": {
+      "path": "build/ecc/evidence/009467fa3af07180c866f38832349706b8a63c982e36ea490724bbf215dc61fd/record.json",
+      "sha256": "009467fa3af07180c866f38832349706b8a63c982e36ea490724bbf215dc61fd",
+      "observed_path": "build/ecc/experiments/wdg-emir-return-env-control-20261209/record.json"
+    },
+    "terminal_service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive"
     },
     "tool_lock": {
       "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
       "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
       "observed_path": "backend/ecc/toolchain.20261208.lock.json"
     },
-    "scope_limit": "Inspect native stage quality and resulting graph coverage. Metadata success is not EMIR acceptance; synthetic technology and missing qualified package/activity inputs still disqualify signoff.",
-    "frozen_input_count": 80
+    "environment_policy": "Remove only inherited PYTHONEXECUTABLE and PYTHONHOME from native ECC subprocesses; no executable, tool or design mutation.",
+    "driver": {
+      "path": "build/ecc/evidence/68bb01534b39488998f781f47d91db370c6f62dd337f6b288f81eaa1485e08d0/run_wdg_emir_return_env_control_20261209.py",
+      "sha256": "68bb01534b39488998f781f47d91db370c6f62dd337f6b288f81eaa1485e08d0",
+      "observed_path": "build/ecc/diagnostics/run_wdg_emir_return_env_control_20261209.py"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/184c21b693d1c3db15741f13f920c6aa88154705fa8edaa605760e0525e8d083/launch.json",
+      "sha256": "184c21b693d1c3db15741f13f920c6aa88154705fa8edaa605760e0525e8d083",
+      "observed_path": "build/ecc/experiments/limited-wdg-emir-return-env-control-20261209/launch.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/6adc401f32f52c0dbb964aa2093d5b43157013ca66972db18bfa60d1e63c6e7a/flow.json",
+      "sha256": "6adc401f32f52c0dbb964aa2093d5b43157013ca66972db18bfa60d1e63c6e7a",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/home/flow.json"
+    },
+    "native_stage_state": "Incomplete",
+    "worker": {
+      "path": "build/ecc/evidence/aa2c8a9029e5a6a13bc2df7f4df68d2f7efc64f8678e224bfee95f63aa58d53c/step-worker.v1.json",
+      "sha256": "aa2c8a9029e5a6a13bc2df7f4df68d2f7efc64f8678e224bfee95f63aa58d53c",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/21_emir_ecc/log/step-worker.v1.json"
+    },
+    "worker_ok": false,
+    "native_error": "RuntimeError: PG pin has no graph contact: instance 7682/VSS",
+    "request": {
+      "path": "build/ecc/evidence/bd31dfe43d540ea9934773a2c59f7612c82997f43e04ff500620634873e24c84/req.json",
+      "sha256": "bd31dfe43d540ea9934773a2c59f7612c82997f43e04ff500620634873e24c84",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/21_emir_ecc/req.json"
+    },
+    "response": {
+      "path": "build/ecc/evidence/67b288c4cda8e01d3b74be4b01987be03bd01b15c511c0d91392e001534b8bd4/rsp.json",
+      "sha256": "67b288c4cda8e01d3b74be4b01987be03bd01b15c511c0d91392e001534b8bd4",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/21_emir_ecc/rsp.json"
+    },
+    "source_request": {
+      "path": "build/ecc/evidence/4bf597a0515f42db9c151a37c01d74c86e7d5dc377af6d0cd5816fd9d01d063e/req.json",
+      "sha256": "4bf597a0515f42db9c151a37c01d74c86e7d5dc377af6d0cd5816fd9d01d063e",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/21_emir_ecc/req.json"
+    },
+    "new_attempt_id": "step-attempt-69dd0ebe018b414aa41513285a1795cd",
+    "subflow": {
+      "path": "build/ecc/evidence/632f7bd7dba775d75ce06ced15d0419bc2087ab515e6e64783a8aca27e30b23b/subflow.json",
+      "sha256": "632f7bd7dba775d75ce06ced15d0419bc2087ab515e6e64783a8aca27e30b23b",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/21_emir_ecc/subflow.json"
+    },
+    "native_log": {
+      "path": "build/ecc/evidence/37f7fa71607cf55b6e12cda131f09ab8f9709257d7c58164e76ea6c66a6c6fb9/emir.log",
+      "sha256": "37f7fa71607cf55b6e12cda131f09ab8f9709257d7c58164e76ea6c66a6c6fb9",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/21_emir_ecc/data/emir/emir.log"
+    },
+    "config": {
+      "path": "build/ecc/evidence/913e91549fda73be79a531d0629b9ed5664b2d9913b0fc75f89ae39856eb2bac/emir_ecc.json",
+      "sha256": "913e91549fda73be79a531d0629b9ed5664b2d9913b0fc75f89ae39856eb2bac",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/config/emir_ecc.json"
+    },
+    "source_config": {
+      "path": "build/ecc/evidence/92c7113cf1b881542a24db6ac71bdc0c749d0dd449bc96210587233816b84d40/emir_ecc.json",
+      "sha256": "92c7113cf1b881542a24db6ac71bdc0c749d0dd449bc96210587233816b84d40",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/emir_ecc.json"
+    },
+    "config_change_only_audited_return_mapping": true,
+    "strict_pg_config": true,
+    "strict_pg_policy_logged": true,
+    "missing_return_error_observed": false,
+    "native_errors": [],
+    "unchanged_artifacts": [
+      {
+        "relative_path": "13_filler_ecc/output/minidemo_wdg_filler.def.gz",
+        "source": {
+          "path": "build/ecc/evidence/19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46/minidemo_wdg_filler.def.gz",
+          "sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/13_filler_ecc/output/minidemo_wdg_filler.def.gz"
+        },
+        "target": {
+          "path": "build/ecc/evidence/19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46/minidemo_wdg_filler.def.gz",
+          "sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/13_filler_ecc/output/minidemo_wdg_filler.def.gz"
+        }
+      },
+      {
+        "relative_path": "13_filler_ecc/output/minidemo_wdg_filler.v.gz",
+        "source": {
+          "path": "build/ecc/evidence/1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa/minidemo_wdg_filler.v.gz",
+          "sha256": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/13_filler_ecc/output/minidemo_wdg_filler.v.gz"
+        },
+        "target": {
+          "path": "build/ecc/evidence/1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa/minidemo_wdg_filler.v.gz",
+          "sha256": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/13_filler_ecc/output/minidemo_wdg_filler.v.gz"
+        }
+      },
+      {
+        "relative_path": "01_synthesis_yosys/output/minidemo_wdg_synthesis.v.gz",
+        "source": {
+          "path": "build/ecc/evidence/2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc/minidemo_wdg_synthesis.v.gz",
+          "sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/01_synthesis_yosys/output/minidemo_wdg_synthesis.v.gz"
+        },
+        "target": {
+          "path": "build/ecc/evidence/2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc/minidemo_wdg_synthesis.v.gz",
+          "sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/01_synthesis_yosys/output/minidemo_wdg_synthesis.v.gz"
+        }
+      },
+      {
+        "relative_path": "20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv",
+        "source": {
+          "path": "build/ecc/evidence/adf589850c179349f2e00567e9eb9f94fc6181a21cb3f9659ab860f636291a9e/instance_power.tsv",
+          "sha256": "adf589850c179349f2e00567e9eb9f94fc6181a21cb3f9659ab860f636291a9e",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv"
+        },
+        "target": {
+          "path": "build/ecc/evidence/adf589850c179349f2e00567e9eb9f94fc6181a21cb3f9659ab860f636291a9e/instance_power.tsv",
+          "sha256": "adf589850c179349f2e00567e9eb9f94fc6181a21cb3f9659ab860f636291a9e",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv"
+        }
+      },
+      {
+        "relative_path": "04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc",
+        "source": {
+          "path": "build/ecc/evidence/bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d/power.ploc",
+          "sha256": "bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc"
+        },
+        "target": {
+          "path": "build/ecc/evidence/bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d/power.ploc",
+          "sha256": "bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc"
+        }
+      },
+      {
+        "relative_path": "origin/minidemo_contract.sdc",
+        "source": {
+          "path": "build/ecc/evidence/587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c/minidemo_contract.sdc",
+          "sha256": "587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/origin/minidemo_contract.sdc"
+        },
+        "target": {
+          "path": "build/ecc/evidence/587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c/minidemo_contract.sdc",
+          "sha256": "587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/origin/minidemo_contract.sdc"
+        }
+      },
+      {
+        "relative_path": "config/ics55_synthetic.tech",
+        "source": {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/ics55_synthetic.tech"
+        },
+        "target": {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/config/ics55_synthetic.tech"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef",
+        "source": {
+          "path": "build/ecc/evidence/4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207/rv32_asic_top_Cbest_125C.spef",
+          "sha256": "4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207/rv32_asic_top_Cbest_125C.spef",
+          "sha256": "4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef",
+        "source": {
+          "path": "build/ecc/evidence/0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296/rv32_asic_top_Cbest_m40C.spef",
+          "sha256": "0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296/rv32_asic_top_Cbest_m40C.spef",
+          "sha256": "0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef",
+        "source": {
+          "path": "build/ecc/evidence/71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c/rv32_asic_top_Cworst_125C.spef",
+          "sha256": "71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c/rv32_asic_top_Cworst_125C.spef",
+          "sha256": "71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef",
+        "source": {
+          "path": "build/ecc/evidence/2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26/rv32_asic_top_Cworst_m40C.spef",
+          "sha256": "2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26/rv32_asic_top_Cworst_m40C.spef",
+          "sha256": "2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef",
+        "source": {
+          "path": "build/ecc/evidence/e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76/rv32_asic_top_RCbest_125C.spef",
+          "sha256": "e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76/rv32_asic_top_RCbest_125C.spef",
+          "sha256": "e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef",
+        "source": {
+          "path": "build/ecc/evidence/21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1/rv32_asic_top_RCbest_m40C.spef",
+          "sha256": "21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1/rv32_asic_top_RCbest_m40C.spef",
+          "sha256": "21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef",
+        "source": {
+          "path": "build/ecc/evidence/b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1/rv32_asic_top_RCworst_125C.spef",
+          "sha256": "b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1/rv32_asic_top_RCworst_125C.spef",
+          "sha256": "b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef",
+        "source": {
+          "path": "build/ecc/evidence/d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac/rv32_asic_top_RCworst_m40C.spef",
+          "sha256": "d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac/rv32_asic_top_RCworst_m40C.spef",
+          "sha256": "d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef"
+        }
+      },
+      {
+        "relative_path": "18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef",
+        "source": {
+          "path": "build/ecc/evidence/c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7/rv32_asic_top_TYPICAL_25C.spef",
+          "sha256": "c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef"
+        },
+        "target": {
+          "path": "build/ecc/evidence/c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7/rv32_asic_top_TYPICAL_25C.spef",
+          "sha256": "c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef"
+        }
+      }
+    ],
+    "native_input_power_matching": [
+      {
+        "matched_instances": 221138,
+        "unknown_records": 0,
+        "percent": 100.0
+      }
+    ],
+    "input_matching_limit": "Power TSV instance matching is not supply graph, source coverage, IR/EM convergence or reliability signoff.",
+    "native_stage_runtime": "0:4:19",
+    "native_stage_reported_peak_memory_mb": 3104.652,
+    "resource_observation": {
+      "schema_version": 1,
+      "kind": "ecc-step-resource-observation",
+      "attempt_id": "step-attempt-69dd0ebe018b414aa41513285a1795cd",
+      "step": "emir",
+      "tool": "ecc",
+      "started_at": "2026-12-09T10:08:23.990355+00:00",
+      "finished_at": "2026-12-09T10:13:06.534383+00:00",
+      "elapsed_seconds": 282.5440570837818,
+      "root_pid": 2372512,
+      "process_start_id": "374526824",
+      "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+      "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+      "logical_cpu_count": 384,
+      "peak_rss_bytes": 4818374656,
+      "sample_count": 1401,
+      "sample_interval_seconds": 0.2,
+      "missed_processes": 0,
+      "method": "linux_proc_stat_rss_sum",
+      "scope": "isolated_worker_process_tree",
+      "frozen": true,
+      "status": "available",
+      "reason": null,
+      "limitations": [
+        "Sampled RSS may miss short peaks and double-count shared pages",
+        "Elapsed time covers the tool and observation, excluding the rest of the flow",
+        "Shared process measurements cannot be attributed to one step"
+      ]
+    },
+    "supply_coverage_tsv": {
+      "path": "build/ecc/evidence/1ddeeae701909827b1aeb2e01a79c1d5b0eca3e82e5411cb48ddc20ad5736687/supply_coverage.tsv",
+      "sha256": "1ddeeae701909827b1aeb2e01a79c1d5b0eca3e82e5411cb48ddc20ad5736687",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/21_emir_ecc/data/emir/ir_analyzer/supply_coverage.tsv"
+    },
+    "supply_coverage_report": null,
+    "coverage_scope": "These files are incomplete if native stage/worker failed. No coverage pass is inferred from existence.",
+    "synthetic_technology": {
+      "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+      "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/config/ics55_synthetic.tech"
+    },
+    "signoff": {
+      "status": "BLOCKED_EXPORT_REJECTED",
+      "inspect": {
+        "path": "build/ecc/evidence/331a370ed35d8c3dfdfa2594178e84456c0fbc72144dc3c67d82938d13db218b/inspect.log",
+        "sha256": "331a370ed35d8c3dfdfa2594178e84456c0fbc72144dc3c67d82938d13db218b",
+        "observed_path": "build/ecc/experiments/wdg-emir-return-env-control-20261209/inspect.log"
+      },
+      "export": {
+        "path": "build/ecc/evidence/772df383b3cbc7608180de723995b43c353b89c37ecdb1bd8695993c234d66c5/export.log",
+        "sha256": "772df383b3cbc7608180de723995b43c353b89c37ecdb1bd8695993c234d66c5",
+        "observed_path": "build/ecc/experiments/wdg-emir-return-env-control-20261209/export.log"
+      },
+      "emir_cli_exit_code": 0
+    },
+    "acceptance": "NOT_SIGNOFF. Metadata control only; native stage/worker determines execution outcome. Process/package/source/activity inputs remain unqualified, inherited timing and manufacturing failures remain. No I2C component/contact identifier is assigned to WDG without actual WDG evidence.",
+    "terminal_review": {
+      "path": "build/ecc/evidence/44c28e7819eec54e9d061cb8c46454c3a17162e3e7891b115c96d0343ca3028b/terminal_review.json",
+      "sha256": "44c28e7819eec54e9d061cb8c46454c3a17162e3e7891b115c96d0343ca3028b",
+      "observed_path": "build/ecc/experiments/wdg-emir-return-env-control-20261209/terminal_review.json"
+    }
   },
   "audit_execution": {
     "log": {
@@ -3310,5 +3676,43 @@
     },
     "exit_code": 0,
     "maximum_rss_kib": 36912
+  },
+  "source_coverage_audit": {
+    "path": "build/ecc/evidence/e7b28288543103d791b56038b11883764a9b4e29daf31863b0832eaa5dbf7129/wdg_emir_source_coverage.json",
+    "sha256": "e7b28288543103d791b56038b11883764a9b4e29daf31863b0832eaa5dbf7129",
+    "observed_path": "backend/ecc/reports/wdg_emir_source_coverage.json"
+  },
+  "latest_capture_utc": "2026-12-09T10:15:12.712277+00:00",
+  "previous_metadata_audit": {
+    "path": "build/ecc/evidence/7f541806a443240839b04d8ab83388c08a82aec994f14fb6a2292ba668da6b91/wdg_emir_return_metadata.json",
+    "sha256": "7f541806a443240839b04d8ab83388c08a82aec994f14fb6a2292ba668da6b91",
+    "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
+  },
+  "previous_startup_failure": {
+    "path": "build/ecc/evidence/267dfd6c0827cf8cd46f88d026703555a4b6e62d300018d51186fa0eebdafa3d/terminal_review.json",
+    "sha256": "267dfd6c0827cf8cd46f88d026703555a4b6e62d300018d51186fa0eebdafa3d",
+    "observed_path": "build/ecc/experiments/wdg-emir-return-control-20261209/terminal_review.json"
+  },
+  "terminal_collection_resource": {
+    "log": {
+      "path": "build/ecc/evidence/5119cbcde16f9296c90717a4cc303bdf9ecd752807a63c7843158d231a3f2dba/wdg-emir-env-terminal-collection-20261209.log",
+      "sha256": "5119cbcde16f9296c90717a4cc303bdf9ecd752807a63c7843158d231a3f2dba",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-env-terminal-collection-20261209.log"
+    },
+    "exit_code": 0,
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 24636,
+    "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+  },
+  "startup_collection_resource": {
+    "log": {
+      "path": "build/ecc/evidence/0c8f242843d73d143dffc0257d4c36975482c8853e682f5b0e2e42f5723a0555/wdg-emir-startup-collection-20261209.log",
+      "sha256": "0c8f242843d73d143dffc0257d4c36975482c8853e682f5b0e2e42f5723a0555",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-startup-collection-20261209.log"
+    },
+    "exit_code": 0,
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 24788,
+    "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
   }
 }

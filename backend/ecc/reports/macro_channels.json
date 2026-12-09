@@ -688,7 +688,22 @@
       "observed_path": "backend/ecc/reports/resource_management.json"
     },
     "scope": "Local physical parameter experiment, not an RTL change or automatic native convergence. Native floorplan/PG/PAD checks first, followed by full sequential implementation and signoff. All existing branch tasks retain priority.",
-    "acceptance": "No routed, timing, connectivity or signoff acceptance. Existing failed PLIC layout remains separately preserved; other narrow macro pairs are unchanged."
+    "acceptance": "No routed, timing, connectivity or signoff acceptance. Existing failed PLIC layout remains separately preserved; other narrow macro pairs are unchanged.",
+    "runtime_environment_correction": {
+      "preflight": {
+        "path": "build/ecc/evidence/b994a882e7ccb37b56a6ae980b9c77ac5f0a859af9d426296141841148eb7f21/plic-local-channel-floorplan-env-safe-preflight-20261209.json",
+        "sha256": "b994a882e7ccb37b56a6ae980b9c77ac5f0a859af9d426296141841148eb7f21",
+        "observed_path": "build/ecc/diagnostics/plic-local-channel-floorplan-env-safe-preflight-20261209.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/1694fb8033f1eeed9e8d05856690205c900dac19763ffdc4111f0753aa61e260/run_plic_local_channel_floorplan_env_safe_20261209.py",
+        "sha256": "1694fb8033f1eeed9e8d05856690205c900dac19763ffdc4111f0753aa61e260",
+        "observed_path": "build/ecc/diagnostics/run_plic_local_channel_floorplan_env_safe_20261209.py"
+      },
+      "input_count": 122,
+      "status": "FROZEN_QUEUED_NOT_ADMITTED",
+      "scope": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes."
+    }
   },
   "base_channel_pg_localization": {
     "status": "EXACT_GEOMETRY_LOCALIZATION_REQUIRES_NATIVE_RECHECK_AFTER_ANY_CHANGE",
@@ -732,7 +747,7 @@
     ]
   },
   "base_channel_hard_pg_control": {
-    "status": "FROZEN_NATIVE_CONTROL_NOT_ADMITTED",
+    "status": "HOST_SYSTEMD_OOMD_TERMINATED_NO_CANDIDATE_NO_DRC_VERDICT",
     "preflight": {
       "path": "build/ecc/evidence/5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0/base-channel-hard-pg-preflight-20261209.json",
       "sha256": "5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0",
@@ -749,6 +764,12 @@
       "rail_margin_dbu": 0,
       "placement_threads": 16
     },
-    "claim_limit": "Native original-macro pre-route DRC review then routing/filler/LVS/original-golden LEC/RCX/all17STA/power/EMIR/harden/export; component success is not final acceptance."
+    "claim_limit": "No sampled process peak was captured. systemd-oomd is independently evidenced by the journal; it is not a design or DRC verdict. Eight wide-cell precheck warnings are not established as the cause of memory pressure.",
+    "terminal_review": {
+      "path": "build/ecc/evidence/53a45634523970f842f996b68188d7813f3cfb6c75343a5a391fd4ce198bb798/terminal_review.json",
+      "sha256": "53a45634523970f842f996b68188d7813f3cfb6c75343a5a391fd4ce198bb798",
+      "observed_path": "build/ecc/experiments/base-channel-hard-pg-20261209/terminal_review.json"
+    },
+    "next_action": "Review memory and placement approach before any retry. No cap increase or automatic retry."
   }
 }

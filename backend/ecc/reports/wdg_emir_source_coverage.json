@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T09:49:58.823521+00:00",
+  "status": "INPUT_SOURCE_COVERAGE_INCOMPLETE_NOT_SIGNOFF",
+  "scope": "Audit source-net coverage of existing native PLOC versus actual power rows.\n\nReports the provided inputs; invents no package sources or IR/EM parameters.\nPLOC presence is not proof of a physically qualified supply terminal model.\n",
+  "script": {
+    "path": "build/ecc/evidence/ed5331fbeaba6058bbd43752aa62a312beb84d3dcc4fc651820ae6f93566fe58/audit_wdg_emir_sources_20261209.py",
+    "sha256": "ed5331fbeaba6058bbd43752aa62a312beb84d3dcc4fc651820ae6f93566fe58",
+    "observed_path": "build/ecc/diagnostics/audit_wdg_emir_sources_20261209.py"
+  },
+  "ploc": {
+    "path": "build/ecc/evidence/bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d/power.ploc",
+    "sha256": "bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc"
+  },
+  "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+    "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "input_sha256": {
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc": "bf909c04c6e6e5cbeed5e5b7310a597ce0985a01da8a0fdc0ba3f22e58087c5d",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv": "adf589850c179349f2e00567e9eb9f94fc6181a21cb3f9659ab860f636291a9e",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/13_filler_ecc/output/minidemo_wdg_filler.def.gz": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46"
+  },
+  "native_power_rows": 441885,
+  "zero_generic_rows": 359,
+  "ploc_domains": {
+    "VDD": {
+      "source_count": 1139,
+      "min_x_um": 119.0,
+      "max_x_um": 1481.0,
+      "min_y_um": 119.0,
+      "max_y_um": 1481.0,
+      "layers": [
+        "MET2",
+        "MET3",
+        "MET4",
+        "RDL"
+      ]
+    },
+    "VSS": {
+      "source_count": 1059,
+      "min_x_um": 119.0,
+      "max_x_um": 1481.0,
+      "min_y_um": 119.0,
+      "max_y_um": 1481.0,
+      "layers": [
+        "MET2",
+        "MET3",
+        "MET4",
+        "RDL"
+      ]
+    }
+  },
+  "power_by_actual_def_net": {
+    "VDD": {
+      "rows": 441430,
+      "power_w": 0.000710977456471667,
+      "current_a": 0.0005924812137263373,
+      "nonzero_rows": 94555
+    },
+    "VDDD": {
+      "rows": 96,
+      "power_w": 5.7704673178438145e-05,
+      "current_a": 1.7486264599526712e-05,
+      "nonzero_rows": 77
+    }
+  },
+  "nonzero_power_domains_without_ploc_sources": {
+    "VDDD": {
+      "rows": 96,
+      "power_w": 5.7704673178438145e-05,
+      "current_a": 1.7486264599526712e-05,
+      "nonzero_rows": 77
+    }
+  },
+  "missing_ground_source_domains": [
+    "VSSD"
+  ],
+  "qualification": "Native generated source locations are not validated package/bond-wire inputs. Any missing domains are reported from this WDG input, independently of I2C. No coverage waiver, fictitious source or technology parameter is inserted.",
+  "resource_evidence": {
+    "log": {
+      "path": "build/ecc/evidence/7b7b60c214baad2cd284a0367d1bac02a7a7b8e4aa00d609b5967857fbf7da91/wdg-emir-source-coverage-20261209.log",
+      "sha256": "7b7b60c214baad2cd284a0367d1bac02a7a7b8e4aa00d609b5967857fbf7da91",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-source-coverage-20261209.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/456f0f3c38180e231e8e0465cff0b614a82745cf1a164e5a0c16a99e522dddb9/wdg-emir-source-coverage-launch-20261209.json",
+      "sha256": "456f0f3c38180e231e8e0465cff0b614a82745cf1a164e5a0c16a99e522dddb9",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-source-coverage-launch-20261209.json"
+    },
+    "maximum_rss_kib": 36072,
+    "memory_hard_limit_mib": 512,
+    "exit_code": 0
+  }
+}

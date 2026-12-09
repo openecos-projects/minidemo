@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T09:39:30.046117+00:00",
+  "captured_utc": "2026-12-09T10:25:28.369069+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -100,6 +100,25 @@
         "path": "build/ecc/evidence/60a066c5d2f90e1fa0cde4d6137b07d8c8b12bcb4aa5705cedbf298201ad7b4d/pwm.state.txt",
         "sha256": "60a066c5d2f90e1fa0cde4d6137b07d8c8b12bcb4aa5705cedbf298201ad7b4d",
         "observed_path": "build/ecc/experiments/host-oomd-review-20261209/pwm.state.txt"
+      }
+    },
+    "base_channel_hard_pg_20261209": {
+      "classification": "HOST_SYSTEMD_OOMD_TERMINATED_NO_CANDIDATE_NO_DRC_VERDICT",
+      "unit": "minidemo-ecc-limited-base-channel-hard-pg-20261209.service",
+      "terminal_review": {
+        "path": "build/ecc/evidence/53a45634523970f842f996b68188d7813f3cfb6c75343a5a391fd4ce198bb798/terminal_review.json",
+        "sha256": "53a45634523970f842f996b68188d7813f3cfb6c75343a5a391fd4ce198bb798",
+        "observed_path": "build/ecc/experiments/base-channel-hard-pg-20261209/terminal_review.json"
+      },
+      "journal": {
+        "path": "build/ecc/evidence/1eed5aded68ef1572ac8ca4201f65ef79632a79c59e9e2f2734ec72d0642d21d/terminal.journal.txt",
+        "sha256": "1eed5aded68ef1572ac8ca4201f65ef79632a79c59e9e2f2734ec72d0642d21d",
+        "observed_path": "build/ecc/experiments/base-channel-hard-pg-20261209/terminal.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/6188ddce448473424af525360ab95e7c33a1c7f32c177c2c84e3eb57fb3e46c9/terminal.service.txt",
+        "sha256": "6188ddce448473424af525360ab95e7c33a1c7f32c177c2c84e3eb57fb3e46c9",
+        "observed_path": "build/ecc/experiments/base-channel-hard-pg-20261209/terminal.service.txt"
       }
     }
   },
@@ -253,7 +272,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T09:39:30.046117+00:00",
+  "latest_capture_utc": "2026-12-09T10:25:28.369069+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -301,64 +320,63 @@
     "terminal_scope": "Scheduler explicitly stopped after launching base, preserving that job. Pending jobs transferred once to v2; prior queue record retains historical ACTIVE state."
   },
   "serial_followup_queue": {
-    "status_at_capture": "SERIAL_TASK_ACTIVE",
-    "manifest": {
-      "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
-      "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
-    },
+    "status_at_capture": "WAITING_INHERITED_SERIAL_TASK",
     "execution": {
-      "path": "build/ecc/evidence/fca14871ee7c68acd661ca2c2fa03ce3935bbfc481d2dfe0868c0478a8f138ee/record.json",
-      "sha256": "fca14871ee7c68acd661ca2c2fa03ce3935bbfc481d2dfe0868c0478a8f138ee",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/record.json"
+      "path": "build/ecc/evidence/e2f0a0ac683b3a1031bc34b7d419750c66c47a81ad5270ab841b5c909e637f2a/record.json",
+      "sha256": "e2f0a0ac683b3a1031bc34b7d419750c66c47a81ad5270ab841b5c909e637f2a",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v10-20261209/record.json"
+    },
+    "manifest": {
+      "path": "build/ecc/evidence/57de9990e852f53905bf618607d689228d31f96eb6c17ae32a021a4ef486197d/manifest.json",
+      "sha256": "57de9990e852f53905bf618607d689228d31f96eb6c17ae32a021a4ef486197d",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v10-20261209/manifest.json"
     },
     "handover": {
-      "path": "build/ecc/evidence/8e31bfab8bdecff8401b93606b376e01e35a11862e5ceb558a1ff5a13d4ad60d/handover.json",
-      "sha256": "8e31bfab8bdecff8401b93606b376e01e35a11862e5ceb558a1ff5a13d4ad60d",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/handover.json"
+      "path": "build/ecc/evidence/46f03aa78a60c1ced62251dbe145752b91fe43bd804ad38506e2d44991c26943/handover.json",
+      "sha256": "46f03aa78a60c1ced62251dbe145752b91fe43bd804ad38506e2d44991c26943",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v10-20261209/handover.json"
     },
     "limited_launch": {
-      "path": "build/ecc/evidence/90b36a6557059b5c62ce7e762bd84b962fb710551e2536ead0a6909c9cbb9203/launch.json",
-      "sha256": "90b36a6557059b5c62ce7e762bd84b962fb710551e2536ead0a6909c9cbb9203",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/launch.json"
+      "path": "build/ecc/evidence/d00769eaa4f1ab58e613f84a4ee9af17fe536d4d8490beb99f29cad3deafa26e/launch.json",
+      "sha256": "d00769eaa4f1ab58e613f84a4ee9af17fe536d4d8490beb99f29cad3deafa26e",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v10-20261209/launch.json"
     },
     "driver": {
-      "path": "build/ecc/evidence/0ccd589115c98a6fb71045122e1cb1dffb9d0192ca469ed7852e6fde6a3b25e4/run_bounded_followup_queue_v9_20261209.py",
-      "sha256": "0ccd589115c98a6fb71045122e1cb1dffb9d0192ca469ed7852e6fde6a3b25e4",
-      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v9_20261209.py"
+      "path": "build/ecc/evidence/c48cb405351f9c21a36714cfbe1e4f3eb7d2f4d28908a62027f0135e0c022678/run_bounded_followup_queue_v10_20261209.py",
+      "sha256": "c48cb405351f9c21a36714cfbe1e4f3eb7d2f4d28908a62027f0135e0c022678",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v10_20261209.py"
     },
     "handover_driver": {
-      "path": "build/ecc/evidence/1e9bafd481b7c83939235210ddab8f2623d707723ff5344b6a93387819775fa4/handover_queue_v9_20261209.py",
-      "sha256": "1e9bafd481b7c83939235210ddab8f2623d707723ff5344b6a93387819775fa4",
-      "observed_path": "build/ecc/diagnostics/handover_queue_v9_20261209.py"
+      "path": "build/ecc/evidence/2de19da0d25d2ce133986d05af03a285795089d7b1f8eef8db1e5f9edd2b5907/handover_queue_v10_20261209.py",
+      "sha256": "2de19da0d25d2ce133986d05af03a285795089d7b1f8eef8db1e5f9edd2b5907",
+      "observed_path": "build/ecc/diagnostics/handover_queue_v10_20261209.py"
     },
     "order": [
-      "base-channel-m1-new20261208-20261209",
-      "plic-m1-via-control-20261209",
-      "gpio-hard-m1-flow-20261209",
       "timer-hard-m1-flow-20261209",
       "pwm-hard-m1-flow-20261209",
       "plic-local-channel-floorplan-20261209"
     ],
-    "admitted_services_continue_independently": true,
+    "wait_for_existing": [
+      "minidemo-ecc-limited-gpio-hard-m1-flow-20261209.service"
+    ],
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "PLIC and GPIO serial STA live. GPIO original-macro DRC94 exactly agrees; original-golden LEC and9RCX complete but physical gates fail. No third native job. Existing Timer/PWM/PLIC-floorplan queue unchanged; WDG EMIR,base hard-PG and GPIO95PAD floorplan controls still unadmitted."
+    "claim_limit": "PLIC and WDG attempts terminal and rejected. GPIO serial STA continues; one macro-channel floorplan runs independently. Future PLIC floorplan uses corrected standalone orchestration. Base hard-PG interrupted by host oomd, no retry or cap increase."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a/gpio-signal-controls-resource-observation-20261209.json",
-    "sha256": "132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a",
-    "observed_path": "build/ecc/diagnostics/gpio-signal-controls-resource-observation-20261209.json"
+    "path": "build/ecc/evidence/95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2/plic-wdg-terminal-resource-observation-20261209.json",
+    "sha256": "95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2",
+    "observed_path": "build/ecc/diagnostics/plic-wdg-terminal-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 58731401216,
+    "aggregate_current_bytes": 85898452992,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 998653\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1022252\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a/gpio-signal-controls-resource-observation-20261209.json",
-      "sha256": "132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a",
-      "observed_path": "build/ecc/diagnostics/gpio-signal-controls-resource-observation-20261209.json"
+      "path": "build/ecc/evidence/95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2/plic-wdg-terminal-resource-observation-20261209.json",
+      "sha256": "95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2",
+      "observed_path": "build/ecc/diagnostics/plic-wdg-terminal-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -723,79 +741,48 @@
     "scope": "The serial attempt completed without a new resource kill. It did not pass timing or signoff."
   },
   "prepared_not_admitted_controls": {
-    "wdg_emir_return": {
-      "status": "INPUT_AUDIT_PASSED_NATIVE_CONTROL_NOT_ADMITTED",
-      "metadata": {
-        "path": "build/ecc/evidence/0d5e7bd139767adeda7e841288d296f4605adb634af161ef2b6f2a6a52df0f9c/wdg_emir_return_metadata.json",
-        "sha256": "0d5e7bd139767adeda7e841288d296f4605adb634af161ef2b6f2a6a52df0f9c",
-        "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
-      },
+    "gpio_local_macro_channel_b": {
       "preflight": {
-        "path": "build/ecc/evidence/7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c/preflight.json",
-        "sha256": "7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c",
-        "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
+        "path": "build/ecc/evidence/249d5ec9b34560807dde315bead4eea97ddd5d513989c7d587ee19f901750c5b/gpio-local-channel-b_bank14_bank12-env-safe-preflight-20261209.json",
+        "sha256": "249d5ec9b34560807dde315bead4eea97ddd5d513989c7d587ee19f901750c5b",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-env-safe-preflight-20261209.json"
       },
-      "claim_limit": "Bounded admission watcher waits for actual PLIC terminal service and a free heavy slot; native state is recorded separately. Existing v9 queue is unchanged."
+      "input_count": 131,
+      "driver": {
+        "path": "build/ecc/evidence/1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445/run_gpio_local_channel_floorplan_env_safe_20261209.py",
+        "sha256": "1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445",
+        "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_env_safe_20261209.py"
+      },
+      "expected_bonding_pads": 95,
+      "launch_argument": "b_bank14_bank12",
+      "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN",
+      "previous_preflight": {
+        "path": "build/ecc/evidence/501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485/gpio-local-channel-b_bank14_bank12-preflight-20261209.json",
+        "sha256": "501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-preflight-20261209.json"
+      },
+      "runtime_environment_correction": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes."
+    }
+  },
+  "completed_component_controls": {
+    "base_new_router": {
+      "status": "ROUTED_COMPONENT_DRC2457_FULL_FLOW_NOT_RUN",
+      "result": {
+        "path": "build/ecc/evidence/025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63/terminal_review.json",
+        "sha256": "025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/terminal_review.json"
+      }
     },
-    "base_channel_hard_pg": {
-      "status": "FROZEN_NATIVE_CONTROL_NOT_ADMITTED",
-      "preflight": {
-        "path": "build/ecc/evidence/5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0/base-channel-hard-pg-preflight-20261209.json",
-        "sha256": "5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0",
-        "observed_path": "build/ecc/diagnostics/base-channel-hard-pg-preflight-20261209.json"
-      },
-      "control": {
-        "path": "build/ecc/evidence/7782fe399f0908c4a11f8b9a2c673a3ed1973d0d6e107ada21a0e6aa8cfb3af7/macro_channels.json",
-        "sha256": "7782fe399f0908c4a11f8b9a2c673a3ed1973d0d6e107ada21a0e6aa8cfb3af7",
-        "observed_path": "backend/ecc/reports/macro_channels.json"
-      },
-      "claim_limit": "Not in frozen v9 queue; native placement/DRC not launched. Preserve existing admitted jobs and queue order."
-    },
-    "gpio_local_macro_channels": {
-      "status": "TWO_FLOORPLAN_CONTROLS_FROZEN_NOT_ADMITTED",
-      "prepared_projects": {
-        "path": "build/ecc/evidence/8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66/prepared-projects.json",
-        "sha256": "8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66",
-        "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/prepared-projects.json"
-      },
-      "scope": "Two fresh projects with one then two macro moves, exact unchanged source/PDK/constraints; geometry feasibility only. No native floorplan or implementation yet. Existing queue untouched.",
-      "native_floorplan_controls": {
-        "a_bank14": {
-          "preflight": {
-            "path": "build/ecc/evidence/18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86/gpio-local-channel-a_bank14-preflight-20261209.json",
-            "sha256": "18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86",
-            "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-preflight-20261209.json"
-          },
-          "input_count": 128,
-          "driver": {
-            "path": "build/ecc/evidence/f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2/run_gpio_local_channel_floorplan_20261209.py",
-            "sha256": "f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2",
-            "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_20261209.py"
-          },
-          "expected_bonding_pads": 95,
-          "launch_argument": "a_bank14",
-          "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
-        },
-        "b_bank14_bank12": {
-          "preflight": {
-            "path": "build/ecc/evidence/501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485/gpio-local-channel-b_bank14_bank12-preflight-20261209.json",
-            "sha256": "501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485",
-            "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-preflight-20261209.json"
-          },
-          "input_count": 128,
-          "driver": {
-            "path": "build/ecc/evidence/f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2/run_gpio_local_channel_floorplan_20261209.py",
-            "sha256": "f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2",
-            "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_20261209.py"
-          },
-          "expected_bonding_pads": 95,
-          "launch_argument": "b_bank14_bank12",
-          "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
-        }
+    "plic_via_enclosure": {
+      "status": "VIA_CONTROL_DRC49_LVS6_SHORTS_NOT_ACCEPTED",
+      "result": {
+        "path": "build/ecc/evidence/a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f/terminal_review.json",
+        "sha256": "a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f",
+        "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/terminal_review.json"
       }
     },
     "gpio_supply_signal_routes": {
-      "status": "THREE_ISOLATED_SIGNAL_ROUTE_CANDIDATES_NATIVE_CHECKS_NOT_ADMITTED",
+      "status": "THREE_COMPONENT_CONTROLS_COMPLETED_FULL_FLOW_REVIEW_REQUIRED",
       "controls": {
         "status": "THREE_ISOLATED_SIGNAL_ROUTE_CANDIDATES_NATIVE_CHECKS_NOT_ADMITTED",
         "proposal": {
@@ -870,24 +857,21 @@
         "native_admitted": false,
         "limits": "No native component has been admitted. No ECO has been applied to any full-flow workspace."
       },
-      "claim_limit": "Separate candidate DEFs, original-view DRC/LVS pending; no full-flow import. Existing v9 scheduler unchanged."
-    }
-  },
-  "completed_component_controls": {
-    "base_new_router": {
-      "status": "ROUTED_COMPONENT_DRC2457_FULL_FLOW_NOT_RUN",
-      "result": {
-        "path": "build/ecc/evidence/025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63/terminal_review.json",
-        "sha256": "025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63",
-        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/terminal_review.json"
-      }
-    },
-    "plic_via_enclosure": {
-      "status": "VIA_CONTROL_DRC49_LVS6_SHORTS_NOT_ACCEPTED",
-      "result": {
-        "path": "build/ecc/evidence/a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f/terminal_review.json",
-        "sha256": "a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f",
-        "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/terminal_review.json"
+      "claim_limit": "NOT_ACCEPTED. Local short-component reductions do not imply DRC clean. New markers are retained and candidates remain isolated; native physical, timing and full signoff checks are still required. This is external geometry experimentation, not native automatic closure.",
+      "execution": {
+        "path": "build/ecc/evidence/cbcbd6c68da15e43505283c57c9de00d629a7596e9d59a5601a564cdace3b246/record.json",
+        "sha256": "cbcbd6c68da15e43505283c57c9de00d629a7596e9d59a5601a564cdace3b246",
+        "observed_path": "build/ecc/experiments/gpio-supply-signal-native-controls-20261209/record.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/4e16591d9bcb545c421dc55cf4871992001e73579b095308b6c7090267f25008/launch.json",
+        "sha256": "4e16591d9bcb545c421dc55cf4871992001e73579b095308b6c7090267f25008",
+        "observed_path": "build/ecc/experiments/limited-gpio-supply-signal-controls-20261209/launch.json"
+      },
+      "native_terminal_review": {
+        "path": "build/ecc/evidence/e831459a2e64aff97dce03d12666677a221834d65a76e29c0466fb115fa54600/terminal_review.json",
+        "sha256": "e831459a2e64aff97dce03d12666677a221834d65a76e29c0466fb115fa54600",
+        "observed_path": "build/ecc/experiments/gpio-supply-signal-native-controls-20261209/terminal_review.json"
       }
     }
   },
@@ -1056,10 +1040,10 @@
     "scope": "Bounded read-only supply overlap proof and targeted evidence verification; no native job admitted and no layout changed."
   },
   "wdg_emir_admission_watcher": {
-    "status_at_capture": "WAITING_ACTUAL_PLIC_SERVICE_TERMINATION",
+    "status_at_capture": "WDG_EMIR_CONTROL_ADMITTED_NO_SIGNOFF_VERDICT",
     "execution": {
-      "path": "build/ecc/evidence/563f3ee2b4543db67735130a34b381e669fe9f80e3970357415e548e98b0bf8b/record.json",
-      "sha256": "563f3ee2b4543db67735130a34b381e669fe9f80e3970357415e548e98b0bf8b",
+      "path": "build/ecc/evidence/b435e72baf60c4ce3f6c2b357fb553e054c9bbec17a91d8dd4eab91aa588fd39/record.json",
+      "sha256": "b435e72baf60c4ce3f6c2b357fb553e054c9bbec17a91d8dd4eab91aa588fd39",
       "observed_path": "build/ecc/experiments/wdg-emir-admission-wait-20261209/record.json"
     },
     "driver": {
@@ -1073,7 +1057,8 @@
       "observed_path": "build/ecc/diagnostics/wdg-emir-admission-wait-launch-20261209.json"
     },
     "light_task_hard_limit_mib": 64,
-    "native_admission": "One frozen WDG control after successful actual PLIC service termination, through unchanged run_limited cap. No retry on admission failure. Not a new heavy task until admitted."
+    "native_admission": "One frozen WDG control after successful actual PLIC service termination, through unchanged run_limited cap. No retry on admission failure. Not a new heavy task until admitted.",
+    "outcome": "Watcher exited after admission. First native worker failed to start due to inherited Python launcher variables; separately reviewed environment-corrected attempt follows."
   },
   "gpio_signal_controls_validation": {
     "status": "PASS",
@@ -1102,5 +1087,196 @@
     "maximum_rss_kib": 43852,
     "hard_limit_mib": 64,
     "scope": "Candidate and watcher input/evidence validation. Candidate native DRC/LVS still pending; heavy concurrency remains at two."
+  },
+  "attempted_component_controls": {
+    "base_channel_hard_pg": {
+      "status": "HOST_SYSTEMD_OOMD_TERMINATED_NO_CANDIDATE_NO_DRC_VERDICT",
+      "preflight": {
+        "path": "build/ecc/evidence/5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0/base-channel-hard-pg-preflight-20261209.json",
+        "sha256": "5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0",
+        "observed_path": "build/ecc/diagnostics/base-channel-hard-pg-preflight-20261209.json"
+      },
+      "control": {
+        "path": "build/ecc/evidence/7782fe399f0908c4a11f8b9a2c673a3ed1973d0d6e107ada21a0e6aa8cfb3af7/macro_channels.json",
+        "sha256": "7782fe399f0908c4a11f8b9a2c673a3ed1973d0d6e107ada21a0e6aa8cfb3af7",
+        "observed_path": "backend/ecc/reports/macro_channels.json"
+      },
+      "claim_limit": "No sampled process peak was captured. systemd-oomd is independently evidenced by the journal; it is not a design or DRC verdict. Eight wide-cell precheck warnings are not established as the cause of memory pressure.",
+      "terminal_review": {
+        "path": "build/ecc/evidence/53a45634523970f842f996b68188d7813f3cfb6c75343a5a391fd4ce198bb798/terminal_review.json",
+        "sha256": "53a45634523970f842f996b68188d7813f3cfb6c75343a5a391fd4ce198bb798",
+        "observed_path": "build/ecc/experiments/base-channel-hard-pg-20261209/terminal_review.json"
+      }
+    },
+    "wdg_emir_return": {
+      "status": "RETURN_CONFIG_APPLIED_NATIVE_EMIR_FAILED",
+      "metadata": {
+        "path": "build/ecc/evidence/60e3028808300307e875595d69ce3f0cf5b84efa47cc630043aa2df5033c0c15/wdg_emir_return_metadata.json",
+        "sha256": "60e3028808300307e875595d69ce3f0cf5b84efa47cc630043aa2df5033c0c15",
+        "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c/preflight.json",
+        "sha256": "7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c",
+        "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
+      },
+      "claim_limit": "NOT_SIGNOFF. Metadata control only; native stage/worker determines execution outcome. Process/package/source/activity inputs remain unqualified, inherited timing and manufacturing failures remain. No I2C component/contact identifier is assigned to WDG without actual WDG evidence.",
+      "source_coverage": {
+        "path": "build/ecc/evidence/e7b28288543103d791b56038b11883764a9b4e29daf31863b0832eaa5dbf7129/wdg_emir_source_coverage.json",
+        "sha256": "e7b28288543103d791b56038b11883764a9b4e29daf31863b0832eaa5dbf7129",
+        "observed_path": "backend/ecc/reports/wdg_emir_source_coverage.json"
+      }
+    }
+  },
+  "previous_serial_followup_queue_v9": {
+    "status_at_capture": "SERIAL_TASK_ACTIVE",
+    "manifest": {
+      "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
+      "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/fca14871ee7c68acd661ca2c2fa03ce3935bbfc481d2dfe0868c0478a8f138ee/record.json",
+      "sha256": "fca14871ee7c68acd661ca2c2fa03ce3935bbfc481d2dfe0868c0478a8f138ee",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/record.json"
+    },
+    "handover": {
+      "path": "build/ecc/evidence/8e31bfab8bdecff8401b93606b376e01e35a11862e5ceb558a1ff5a13d4ad60d/handover.json",
+      "sha256": "8e31bfab8bdecff8401b93606b376e01e35a11862e5ceb558a1ff5a13d4ad60d",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/handover.json"
+    },
+    "limited_launch": {
+      "path": "build/ecc/evidence/90b36a6557059b5c62ce7e762bd84b962fb710551e2536ead0a6909c9cbb9203/launch.json",
+      "sha256": "90b36a6557059b5c62ce7e762bd84b962fb710551e2536ead0a6909c9cbb9203",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/launch.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/0ccd589115c98a6fb71045122e1cb1dffb9d0192ca469ed7852e6fde6a3b25e4/run_bounded_followup_queue_v9_20261209.py",
+      "sha256": "0ccd589115c98a6fb71045122e1cb1dffb9d0192ca469ed7852e6fde6a3b25e4",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v9_20261209.py"
+    },
+    "handover_driver": {
+      "path": "build/ecc/evidence/1e9bafd481b7c83939235210ddab8f2623d707723ff5344b6a93387819775fa4/handover_queue_v9_20261209.py",
+      "sha256": "1e9bafd481b7c83939235210ddab8f2623d707723ff5344b6a93387819775fa4",
+      "observed_path": "build/ecc/diagnostics/handover_queue_v9_20261209.py"
+    },
+    "order": [
+      "base-channel-m1-new20261208-20261209",
+      "plic-m1-via-control-20261209",
+      "gpio-hard-m1-flow-20261209",
+      "timer-hard-m1-flow-20261209",
+      "pwm-hard-m1-flow-20261209",
+      "plic-local-channel-floorplan-20261209"
+    ],
+    "admitted_services_continue_independently": true,
+    "one_queued_heavy_job_at_a_time": true,
+    "no_automatic_task_retry": true,
+    "scheduler_max_memory_mib": 128,
+    "claim_limit": "PLIC and GPIO serial STA live. GPIO original-macro DRC94 exactly agrees; original-golden LEC and9RCX complete but physical gates fail. No third native job. Existing Timer/PWM/PLIC-floorplan queue unchanged; WDG EMIR,base hard-PG and GPIO95PAD floorplan controls still unadmitted.",
+    "terminal_scope": "Only the scheduler stopped. Active GPIO task retained with the same PID; v10 waits for its actual exit before Timer/PWM."
+  },
+  "queue_v10_handover_resource": {
+    "log": {
+      "path": "build/ecc/evidence/1dffcd154dccdbb4e4aca25143cd232d4a6fba2f4ef2d953ce7603e93fdd8b44/queue-v10-handover-20261209.log",
+      "sha256": "1dffcd154dccdbb4e4aca25143cd232d4a6fba2f4ef2d953ce7603e93fdd8b44",
+      "observed_path": "build/ecc/diagnostics/queue-v10-handover-20261209.log"
+    },
+    "exit_code": 0,
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 21352,
+    "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+  },
+  "active_component_controls": {
+    "gpio_local_macro_channel_a": {
+      "preflight": {
+        "path": "build/ecc/evidence/3965bd0d3bc793e1b9fbb2deb81aa1b2786bf67f396936a76a61848a46afe5bd/gpio-local-channel-a_bank14-env-safe-preflight-20261209.json",
+        "sha256": "3965bd0d3bc793e1b9fbb2deb81aa1b2786bf67f396936a76a61848a46afe5bd",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-env-safe-preflight-20261209.json"
+      },
+      "input_count": 131,
+      "driver": {
+        "path": "build/ecc/evidence/1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445/run_gpio_local_channel_floorplan_env_safe_20261209.py",
+        "sha256": "1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445",
+        "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_env_safe_20261209.py"
+      },
+      "expected_bonding_pads": 95,
+      "launch_argument": "a_bank14",
+      "status": "RUNNING_FLOORPLAN",
+      "previous_preflight": {
+        "path": "build/ecc/evidence/18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86/gpio-local-channel-a_bank14-preflight-20261209.json",
+        "sha256": "18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-preflight-20261209.json"
+      },
+      "runtime_environment_correction": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes.",
+      "execution": {
+        "path": "build/ecc/evidence/ee5a6b919e63609b6d983a8d904a820382d42ea0726574c89c07b3ed6710a0d9/record.json",
+        "sha256": "ee5a6b919e63609b6d983a8d904a820382d42ea0726574c89c07b3ed6710a0d9",
+        "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-floorplan-20261209/record.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/e159d0af500853f3a449927cdab5fbf01cd61498e99b25773edd56af79ec9742/launch.json",
+        "sha256": "e159d0af500853f3a449927cdab5fbf01cd61498e99b25773edd56af79ec9742",
+        "observed_path": "build/ecc/experiments/limited-gpio-local-channel-a-bank14-floorplan-20261209/launch.json"
+      }
+    }
+  },
+  "completed_plic_signoff_attempt": {
+    "status": "ALL17_NATIVE_STA_COMPLETED_PHYSICAL_GATES_FAIL_EXPORT_REJECTED",
+    "result": {
+      "path": "build/ecc/evidence/4fcef1f1ef01d247b7201b29da97c613147a558d5a07f797ba5bf78999aee265/plic_routed_progress_20261209.json",
+      "sha256": "4fcef1f1ef01d247b7201b29da97c613147a558d5a07f797ba5bf78999aee265",
+      "observed_path": "backend/ecc/reports/plic_routed_progress_20261209.json"
+    },
+    "resource": {
+      "log": {
+        "path": "build/ecc/evidence/ae187b99453506d23b8bbba9242ad55797b43e0d5141464f855d63ed30d8665c/plic-signoff-terminal-collection-20261209.log",
+        "sha256": "ae187b99453506d23b8bbba9242ad55797b43e0d5141464f855d63ed30d8665c",
+        "observed_path": "build/ecc/diagnostics/plic-signoff-terminal-collection-20261209.log"
+      },
+      "exit_code": 0,
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 29824,
+      "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+    }
+  },
+  "base_hard_interruption_collection_resource": {
+    "log": {
+      "path": "build/ecc/evidence/d98f0ea995646d7db1bfc4e0b6883c745dc304fd16eee5b00dde3fdb4a192d40/base-hard-interruption-collection-20261209.log",
+      "sha256": "d98f0ea995646d7db1bfc4e0b6883c745dc304fd16eee5b00dde3fdb4a192d40",
+      "observed_path": "build/ecc/diagnostics/base-hard-interruption-collection-20261209.log"
+    },
+    "exit_code": 0,
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 24116,
+    "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+  },
+  "plic_wdg_terminal_validation": {
+    "status": "PASS",
+    "log": {
+      "path": "build/ecc/evidence/af6f1bf1215d353646153224bbb71230f59b9ed4965b193af2f5dc1110118e8b/plic-wdg-finalize-20261209.log",
+      "sha256": "af6f1bf1215d353646153224bbb71230f59b9ed4965b193af2f5dc1110118e8b",
+      "observed_path": "build/ecc/diagnostics/plic-wdg-finalize-20261209.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/91df56b98937da762ec2974beb9a19738c8fd91646148b9b2c888a5d7c493fb7/plic-wdg-finalize-launch-20261209.json",
+      "sha256": "91df56b98937da762ec2974beb9a19738c8fd91646148b9b2c888a5d7c493fb7",
+      "observed_path": "build/ecc/diagnostics/plic-wdg-finalize-launch-20261209.json"
+    },
+    "evidence_audit_before_receipt_attachment": {
+      "path": "build/ecc/evidence/caa717544c26c6312b92ea74d2f003d8da0473e1f84f826407c9d6fa81eb523c/evidence-reference-audit-20261208-manufacturing.json",
+      "sha256": "caa717544c26c6312b92ea74d2f003d8da0473e1f84f826407c9d6fa81eb523c",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-20261208-manufacturing.json"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 44448,
+    "frozen_input_counts": {
+      "queue_v10": 243,
+      "wdg_env": 82,
+      "gpio_signal": 122,
+      "gpio_a": 131,
+      "gpio_b": 131,
+      "plic_channel": 122
+    },
+    "scope": "Terminal/result provenance and resource bookkeeping. Not signoff or proof that the ongoing macro-channel experiment completed."
   }
 }
