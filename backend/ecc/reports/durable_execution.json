@@ -166,8 +166,8 @@
     }
   },
   "bounded_recovery_20261209": {
-    "path": "build/ecc/evidence/c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135/resource_management.json",
-    "sha256": "c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135",
+    "path": "build/ecc/evidence/426e832272417c14a216f2f5ec496bd39ab47b323f86c8eb6e2ebb92e56625ad/resource_management.json",
+    "sha256": "426e832272417c14a216f2f5ec496bd39ab47b323f86c8eb6e2ebb92e56625ad",
     "observed_path": "backend/ecc/reports/resource_management.json"
   }
 }

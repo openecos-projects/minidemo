@@ -2,7 +2,7 @@
   "schema": 1,
   "captured_utc": "2026-12-09T02:34:41.342282+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
-  "status": "TWO_CAPPED_RECOVERIES_ACTIVE_OTHER_HEAVY_WORK_WAITING",
+  "status": "I2C_AND_BASE_BOUNDED_ACTIVE_WDG_SEQUENTIAL_REVIEW_QUEUED",
   "interruptions": {
     "i2c": {
       "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
@@ -175,11 +175,44 @@
         "sha256": "b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119",
         "observed_path": "build/ecc/experiments/limited-wdg-clean-flow-20261209/launcher_snapshot.py"
       },
-      "scope": "Fresh workspace; original interrupted layout, logs and partial results preserved. Actual descendant resource caps verified."
+      "scope": "Fresh workspace; original interrupted layout, logs and partial results preserved. Actual descendant resource caps verified.",
+      "terminal_execution": {
+        "classification": "HOST_SYSTEMD_OOMD_SIGKILL_DESPITE_BOUNDED_CGROUP_NOT_A_DESIGN_VERDICT",
+        "journal": {
+          "path": "build/ecc/evidence/2bcf5126a3df880babd9dfc341b1a874b5d1eb469309b8b48ea6205462075c01/wdg_interruption.journal.txt",
+          "sha256": "2bcf5126a3df880babd9dfc341b1a874b5d1eb469309b8b48ea6205462075c01",
+          "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/wdg_interruption.journal.txt"
+        },
+        "terminal_state": {
+          "path": "build/ecc/evidence/95712c2023fc184bf747f4b67a1ec4d11d03bf2116817037219308ccd87ecb05/wdg_interruption.state.txt",
+          "sha256": "95712c2023fc184bf747f4b67a1ec4d11d03bf2116817037219308ccd87ecb05",
+          "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/wdg_interruption.state.txt"
+        },
+        "scope": "WDG native STA and power_analysis ran concurrently in the same capped job. Previously observed aggregate kernel max/oom/oom_kill counters were zero; host oomd journal is authoritative. Completed physical/LEC/RCX artifacts retained; no completed WDG STA corner before interruption."
+      },
+      "status_at_latest_capture": "HOST_OOMD_INTERRUPTED_AFTER_RCX_DURING_CONCURRENT_STA_POWER",
+      "completed_gate_evidence": {
+        "path": "build/ecc/evidence/88a00e2665f23197ec7f4d447bce7ef6dfeb308ba36d0220a400e13a9a69da9b/wdg_physical_repair.json",
+        "sha256": "88a00e2665f23197ec7f4d447bce7ef6dfeb308ba36d0220a400e13a9a69da9b",
+        "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
+      }
+    },
+    "base": {
+      "execution": {
+        "path": "build/ecc/evidence/2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9/record.json",
+        "sha256": "2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9",
+        "observed_path": "build/ecc/experiments/base-channel-timing-recovery-20261209/record.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/5e3e382bc83f15b1bf39a1793f6b5fdf4b2b8a2aaad50b2710a4a76e8a2dee69/launch.json",
+        "sha256": "5e3e382bc83f15b1bf39a1793f6b5fdf4b2b8a2aaad50b2710a4a76e8a2dee69",
+        "observed_path": "build/ecc/experiments/limited-base-channel-recovery-20261209/launch.json"
+      },
+      "status_at_capture": "RUNNING_NATIVE_TIMING_OPT_THROUGH_SIGNOFF"
     }
   },
   "deferred": [
-    "base and PLIC/GPIO/Timer/PWM are in a live serial bounded queue; new result must be reviewed before any acceptance"
+    "WDG single-step recovery and four pending branch controls in v2 queue; base already active"
   ],
   "route_import_validation": {
     "adapter": {
@@ -209,7 +242,9 @@
     "sha256": "82571d62093f7af85bb6b50f06373cb061bca1f54885cbaf0b9ae26f6da1038f",
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
-  "serial_followup_queue": {
+  "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
+  "latest_capture_utc": "2026-12-09T03:07:31.964972+00:00",
+  "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
       "path": "build/ecc/evidence/479d8063bdb9086e0f4a0273696897bfaabf2513c34020a9859ad85548bafb0b/manifest.json",
@@ -252,7 +287,51 @@
     "scheduler_is_not_a_heavy_job": true,
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
-    "claim_limit": "Admission and input checks verified while waiting. Future engine/gate results are not yet available."
+    "claim_limit": "Admission and input checks verified while waiting. Future engine/gate results are not yet available.",
+    "terminal_scope": "Scheduler explicitly stopped after launching base, preserving that job. Pending jobs transferred once to v2; prior queue record retains historical ACTIVE state."
   },
-  "queue_update_utc": "2026-12-09T02:42:25.454330+00:00"
+  "serial_followup_queue": {
+    "status_at_capture": "WAITING_RESOURCE_SLOT",
+    "manifest": {
+      "path": "build/ecc/evidence/6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d/manifest.json",
+      "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/fc19cb4ddcf89a4b4f503ff6cc532d576198cac81e7a5717ac9615f97fd51c4b/record.json",
+      "sha256": "fc19cb4ddcf89a4b4f503ff6cc532d576198cac81e7a5717ac9615f97fd51c4b",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/record.json"
+    },
+    "handover": {
+      "path": "build/ecc/evidence/8503b33e911da7880e8ffaff4045fa06607793335f4da0b02e2a1b0c421c386c/handover.json",
+      "sha256": "8503b33e911da7880e8ffaff4045fa06607793335f4da0b02e2a1b0c421c386c",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/handover.json"
+    },
+    "kernel_review": {
+      "path": "build/ecc/evidence/b5308a60bcef9f50b4b803f3dcce36fa1f8fd7f5679573e77275b43de3f0f76d/resource_review.json",
+      "sha256": "b5308a60bcef9f50b4b803f3dcce36fa1f8fd7f5679573e77275b43de3f0f76d",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/resource_review.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/049705cf50e683d8b7c85df1c31d81cd13903e3d4019332afe44f2bee9716c76/run_bounded_followup_queue_v2_20261209.py",
+      "sha256": "049705cf50e683d8b7c85df1c31d81cd13903e3d4019332afe44f2bee9716c76",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v2_20261209.py"
+    },
+    "wdg_single_step_driver": {
+      "path": "build/ecc/evidence/0428594e2748346028c8a194caa21176727ce938916dc0395061e59bdc6ae1fd/recover_wdg_serial_signoff_20261209.py",
+      "sha256": "0428594e2748346028c8a194caa21176727ce938916dc0395061e59bdc6ae1fd",
+      "observed_path": "build/ecc/diagnostics/recover_wdg_serial_signoff_20261209.py"
+    },
+    "order": [
+      "wdg_original_macro_and_gds_then_serial_sta_power_emir_harden",
+      "plic",
+      "gpio",
+      "timer",
+      "pwm"
+    ],
+    "one_queued_heavy_job_at_a_time": true,
+    "no_automatic_task_retry": true,
+    "scheduler_max_memory_mib": 128,
+    "claim_limit": "Prepared and waiting; no WDG original-macro filled/GDS/serial-tail result yet. Queue admits work only through the unchanged capped launcher."
+  }
 }

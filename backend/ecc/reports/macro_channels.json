@@ -223,7 +223,12 @@
         "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.state.txt"
       }
     },
-    "next_action": "Live bounded queue will fork from timing_optimization after an active heavy job ends; no new result yet."
+    "next_action": "Bounded recovery is active from the completed CTS/legalization checkpoint, currently timing_optimization; no new routed result yet.",
+    "recovery_execution": {
+      "path": "build/ecc/evidence/2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9/record.json",
+      "sha256": "2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9",
+      "observed_path": "build/ecc/experiments/base-channel-timing-recovery-20261209/record.json"
+    }
   },
   "latest_collector": {
     "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
@@ -231,8 +236,8 @@
     "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
   },
   "bounded_serial_queue": {
-    "path": "build/ecc/evidence/c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135/resource_management.json",
-    "sha256": "c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135",
-    "observed_path": "backend/ecc/reports/resource_management.json"
+    "path": "build/ecc/evidence/6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d/manifest.json",
+    "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
+    "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
   }
 }

@@ -887,10 +887,10 @@
       "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-terminal-collection/record.json"
     }
   },
-  "latest_capture_utc": "2026-12-09T02:34:41.342282+00:00",
+  "latest_capture_utc": "2026-12-09T03:07:31.964972+00:00",
   "wdg_m1_external_via_control": {
-    "path": "build/ecc/evidence/88a00e2665f23197ec7f4d447bce7ef6dfeb308ba36d0220a400e13a9a69da9b/wdg_physical_repair.json",
-    "sha256": "88a00e2665f23197ec7f4d447bce7ef6dfeb308ba36d0220a400e13a9a69da9b",
+    "path": "build/ecc/evidence/39a670177d76bdb34b5934b879b9f2390a1098bb8e145ab5699c7bb68f1e2ee8/wdg_physical_repair.json",
+    "sha256": "39a670177d76bdb34b5934b879b9f2390a1098bb8e145ab5699c7bb68f1e2ee8",
     "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
   },
   "remaining_incremental_hard_pg_controls": {
@@ -939,7 +939,7 @@
             "observed_path": "build/ecc/experiments/host-oomd-review-20261209/plic.state.txt"
           }
         },
-        "next_action": "Serial retry under shared resource caps after an active job completes"
+        "next_action": "Pending in v2 bounded serial queue after WDG single-step recovery; original interrupted experiment preserved."
       },
       "gpio": {
         "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
@@ -979,7 +979,7 @@
             "observed_path": "build/ecc/experiments/host-oomd-review-20261209/gpio.state.txt"
           }
         },
-        "next_action": "Serial retry under shared resource caps after an active job completes"
+        "next_action": "Pending in v2 bounded serial queue after WDG single-step recovery; original interrupted experiment preserved."
       },
       "timer": {
         "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
@@ -1019,7 +1019,7 @@
             "observed_path": "build/ecc/experiments/host-oomd-review-20261209/timer.state.txt"
           }
         },
-        "next_action": "Serial retry under shared resource caps after an active job completes"
+        "next_action": "Pending in v2 bounded serial queue after WDG single-step recovery; original interrupted experiment preserved."
       },
       "pwm": {
         "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
@@ -1059,7 +1059,7 @@
             "observed_path": "build/ecc/experiments/host-oomd-review-20261209/pwm.state.txt"
           }
         },
-        "next_action": "Serial retry under shared resource caps after an active job completes"
+        "next_action": "Pending in v2 bounded serial queue after WDG single-step recovery; original interrupted experiment preserved."
       }
     },
     "watcher_terminal": {
@@ -1074,8 +1074,8 @@
     }
   },
   "resource_management": {
-    "path": "build/ecc/evidence/c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135/resource_management.json",
-    "sha256": "c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135",
+    "path": "build/ecc/evidence/426e832272417c14a216f2f5ec496bd39ab47b323f86c8eb6e2ebb92e56625ad/resource_management.json",
+    "sha256": "426e832272417c14a216f2f5ec496bd39ab47b323f86c8eb6e2ebb92e56625ad",
     "observed_path": "backend/ecc/reports/resource_management.json"
   }
 }
