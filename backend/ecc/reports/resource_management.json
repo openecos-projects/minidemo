@@ -736,6 +736,20 @@
         "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
       },
       "claim_limit": "Not in frozen v9 queue. No native EMIR process launched; await an available bounded slot."
+    },
+    "base_channel_hard_pg": {
+      "status": "FROZEN_NATIVE_CONTROL_NOT_ADMITTED",
+      "preflight": {
+        "path": "build/ecc/evidence/5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0/base-channel-hard-pg-preflight-20261209.json",
+        "sha256": "5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0",
+        "observed_path": "build/ecc/diagnostics/base-channel-hard-pg-preflight-20261209.json"
+      },
+      "control": {
+        "path": "build/ecc/evidence/7782fe399f0908c4a11f8b9a2c673a3ed1973d0d6e107ada21a0e6aa8cfb3af7/macro_channels.json",
+        "sha256": "7782fe399f0908c4a11f8b9a2c673a3ed1973d0d6e107ada21a0e6aa8cfb3af7",
+        "observed_path": "backend/ecc/reports/macro_channels.json"
+      },
+      "claim_limit": "Not in frozen v9 queue; native placement/DRC not launched. Preserve existing admitted jobs and queue order."
     }
   }
 }

@@ -466,7 +466,7 @@
     "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
   },
-  "latest_capture_utc": "2026-12-09T07:38:55.521215+00:00",
+  "latest_capture_utc": "2026-12-09T07:53:16.599831+00:00",
   "plic_local_channel_control": {
     "captured_utc": "2026-12-09T07:02:41.835090+00:00",
     "status": "GEOMETRY_AND_INPUT_PARITY_PASSED_FLOORPLAN_QUEUED",
@@ -573,5 +573,66 @@
     },
     "scope": "Local physical parameter experiment, not an RTL change or automatic native convergence. Native floorplan/PG/PAD checks first, followed by full sequential implementation and signoff. All existing branch tasks retain priority.",
     "acceptance": "No routed, timing, connectivity or signoff acceptance. Existing failed PLIC layout remains separately preserved; other narrow macro pairs are unchanged."
+  },
+  "base_channel_pg_localization": {
+    "status": "EXACT_GEOMETRY_LOCALIZATION_REQUIRES_NATIVE_RECHECK_AFTER_ANY_CHANGE",
+    "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+    "input_def_sha256": "056ece5e7a669b0bfb923b98e1cb965656861fc564db5f2b466a242d00c5a553",
+    "native_drc_markers": 72,
+    "exact_geometry_matches": 72,
+    "unique_placed_instances": 31,
+    "unique_masters": 14,
+    "all_matched_masters_are_g_series": true,
+    "unsupported_geometry_near_markers": 0,
+    "negative_controls_rejected": 72,
+    "result": {
+      "path": "build/ecc/evidence/71b67db3381a3c2e1f3702c687e691ea0df87ea620d7babf2da0494595312510/record.json",
+      "sha256": "71b67db3381a3c2e1f3702c687e691ea0df87ea620d7babf2da0494595312510",
+      "observed_path": "build/ecc/experiments/base-channel-pg-marker-localization-20261209/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/3dbd72a65df8130f72d4f8552d21fe851401f83373ec83db516fdbcf799e63be/localize_base_channel_pg_markers_20261209.py",
+      "sha256": "3dbd72a65df8130f72d4f8552d21fe851401f83373ec83db516fdbcf799e63be",
+      "observed_path": "build/ecc/diagnostics/localize_base_channel_pg_markers_20261209.py"
+    },
+    "run_log": {
+      "path": "build/ecc/evidence/f04ca995ff77faa88ec4fc9ab5e451cec3f9e3686ec1f35f69d648fa7c5442be/base-channel-pg-localization-v3-20261209.log",
+      "sha256": "f04ca995ff77faa88ec4fc9ab5e451cec3f9e3686ec1f35f69d648fa7c5442be",
+      "observed_path": "build/ecc/diagnostics/base-channel-pg-localization-v3-20261209.log"
+    },
+    "maximum_rss_kib": 23312,
+    "scope_limit": "Match existing base pre-route markers to original MET2 OBS and PG rectangles.\n\nThis is a bounded, read-only geometry explanation, not a DRC engine. Match\nonly exact marker rectangles; retain unmatched markers explicitly. Unsupported\npolygon/path/via obstructions are disclosed and not replaced by bounding boxes.\nNo layout, rule, view or active experiment is edited. Stripe endcaps excluded.\n",
+    "initial_scope_failures": [
+      {
+        "path": "build/ecc/evidence/18632dedb39e3de705af8ace84c4f7e407048c6e6eed38d14e23804b7c169f97/record.json",
+        "sha256": "18632dedb39e3de705af8ace84c4f7e407048c6e6eed38d14e23804b7c169f97",
+        "observed_path": "build/ecc/diagnostics/base-channel-pg-localization-unsupported-shape-20261209/record.json"
+      },
+      {
+        "path": "build/ecc/evidence/6227fdc03220c014cf83df9d35d8fe9249a76d4d462006d79af4a01338e7765e/record.json",
+        "sha256": "6227fdc03220c014cf83df9d35d8fe9249a76d4d462006d79af4a01338e7765e",
+        "observed_path": "build/ecc/diagnostics/base-channel-pg-localization-via-scope-20261209/record.json"
+      }
+    ]
+  },
+  "base_channel_hard_pg_control": {
+    "status": "FROZEN_NATIVE_CONTROL_NOT_ADMITTED",
+    "preflight": {
+      "path": "build/ecc/evidence/5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0/base-channel-hard-pg-preflight-20261209.json",
+      "sha256": "5acee60f8a77e122dec6feee63e9d9cda9d148cea880271a339062218967b6b0",
+      "observed_path": "build/ecc/diagnostics/base-channel-hard-pg-preflight-20261209.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/15c7e730279bef6c32c51aa95e9a6b8e4ef9bbc8c9b69e77b65864c19327f98b/run_base_channel_hard_pg_20261209.py",
+      "sha256": "15c7e730279bef6c32c51aa95e9a6b8e4ef9bbc8c9b69e77b65864c19327f98b",
+      "observed_path": "build/ecc/diagnostics/run_base_channel_hard_pg_20261209.py"
+    },
+    "parameters": {
+      "mode": "hybrid_hard",
+      "skip_if_legal": 0,
+      "rail_margin_dbu": 0,
+      "placement_threads": 16
+    },
+    "claim_limit": "Native original-macro pre-route DRC review then routing/filler/LVS/original-golden LEC/RCX/all17STA/power/EMIR/harden/export; component success is not final acceptance."
   }
 }
