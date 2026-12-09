@@ -1,0 +1,12 @@
+{
+  "scope": "Explicit current implementation selections. Each preferred recovery workspace is used only after its flow exists; otherwise show the recorded baseline and disclose the pending recovery. Component experiments remain separate evidence.",
+  "cases": [
+    {"id": "base", "project": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100", "workspace": "bonded-timing-recovery-limited", "details": "macro_channels.json"},
+    {"id": "i2c", "project": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100", "workspace": "bonded-pg-hard-no-g-m1-clean-sta-recovery", "original_macro_drc": "build/ecc/diagnostics/i2c-m2-balanced-via-area/area20/original-drc-20261208/result.json", "details": "i2c_clean_timing_progress_20261209.json"},
+    {"id": "plic", "project": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100", "workspace": "bonded-hard-m1-serial-20261209", "original_macro_drc": "build/ecc/experiments/plic-hard-m1-serial-20261209/filled-original-drc/result.json", "details": "plic_routed_progress_20261209.json"},
+    {"id": "gpio", "project": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100", "workspace": "bonded-hard-m1-serial-20261209", "fallback_workspace": "bonded", "original_macro_drc": "build/ecc/experiments/gpio-hard-m1-serial-20261209/filled-original-drc/result.json", "details": "tool_upgrade_20261208.json"},
+    {"id": "timer", "project": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100", "workspace": "bonded-hard-m1-serial-20261209", "fallback_workspace": "bonded", "original_macro_drc": "build/ecc/experiments/timer-hard-m1-serial-20261209/filled-original-drc/result.json", "details": "tool_upgrade_20261208.json"},
+    {"id": "pwm", "project": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100", "workspace": "bonded-hard-m1-serial-20261209", "fallback_workspace": "bonded", "original_macro_drc": "build/ecc/experiments/pwm-hard-m1-serial-20261209/filled-original-drc/result.json", "details": "tool_upgrade_20261208.json"},
+    {"id": "wdg", "project": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100", "workspace": "bonded-new20261208-hard-m1-serial-tail", "original_macro_drc": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261208/result.json", "details": "wdg_physical_repair.json"}
+  ]
+}

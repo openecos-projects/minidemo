@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T07:21:32.803453+00:00",
+  "scope": "Read-only reporting integrity and bounded-memory verification; no new physical or timing acceptance. Fixed initial baseline remains historical; selected current candidates are separate.",
+  "status": "PASS_REPORTING_CHECKS_ONLY",
+  "test_count": 12,
+  "test_command": "python3 -m unittest discover -s backend/ecc -p test_c*.py",
+  "exit_code": 0,
+  "maximum_rss_kib": 28956,
+  "log": {
+    "path": "build/ecc/evidence/8b281bccb12a26bab169191beb08a49c80cb012f3fdaf0fae9bb4a48a4095d8b/current-progress-validation-final-20261209.log",
+    "sha256": "8b281bccb12a26bab169191beb08a49c80cb012f3fdaf0fae9bb4a48a4095d8b",
+    "observed_path": "build/ecc/diagnostics/current-progress-validation-final-20261209.log"
+  },
+  "tests": [
+    {
+      "path": "build/ecc/evidence/f8d6ba5434fe1cd7ded1a292f9096bef5149d494fb523a2f338da6f77172a9c5/test_campaign_process_matching.py",
+      "sha256": "f8d6ba5434fe1cd7ded1a292f9096bef5149d494fb523a2f338da6f77172a9c5",
+      "observed_path": "backend/ecc/test_campaign_process_matching.py"
+    },
+    {
+      "path": "build/ecc/evidence/e562c088a4c0b3d53e2bfa9b91bb1b7fb935f4ed577555dacdd53493a9ba12ee/test_current_progress.py",
+      "sha256": "e562c088a4c0b3d53e2bfa9b91bb1b7fb935f4ed577555dacdd53493a9ba12ee",
+      "observed_path": "backend/ecc/test_current_progress.py"
+    }
+  ],
+  "scripts": [
+    {
+      "path": "build/ecc/evidence/19a410978ca0ca074d9def397dc57e5ff4ca04dc86deaf629326a3e3f4b5a030/campaign_status.py",
+      "sha256": "19a410978ca0ca074d9def397dc57e5ff4ca04dc86deaf629326a3e3f4b5a030",
+      "observed_path": "backend/ecc/campaign_status.py"
+    },
+    {
+      "path": "build/ecc/evidence/f55d8edc30631ce4bd4ba837c65e68ecfdd37d316118fd5e3e907a4719720949/summarize_current_progress.py",
+      "sha256": "f55d8edc30631ce4bd4ba837c65e68ecfdd37d316118fd5e3e907a4719720949",
+      "observed_path": "backend/ecc/summarize_current_progress.py"
+    },
+    {
+      "path": "build/ecc/evidence/9dce04d5b3a721573dcb7040c4ea9278a0daf66ecac0fa1a0b0a22a7236857cc/summarize_results.py",
+      "sha256": "9dce04d5b3a721573dcb7040c4ea9278a0daf66ecac0fa1a0b0a22a7236857cc",
+      "observed_path": "backend/ecc/summarize_results.py"
+    }
+  ],
+  "current_snapshot": {
+    "path": "build/ecc/evidence/afaeb859b1c7b68db09a9b0f052f035f29f563dd24f8da4d82bceb62d19c058f/current_progress.json",
+    "sha256": "afaeb859b1c7b68db09a9b0f052f035f29f563dd24f8da4d82bceb62d19c058f",
+    "observed_path": "backend/ecc/reports/current_progress.json"
+  },
+  "resource_observation": {
+    "path": "build/ecc/evidence/58e487c1608f61bfb932f3966d9b35fde425ba7e55609069bf25189c873d5bdc/current-report-resource-observation-20261209.json",
+    "sha256": "58e487c1608f61bfb932f3966d9b35fde425ba7e55609069bf25189c873d5bdc",
+    "observed_path": "build/ecc/diagnostics/current-report-resource-observation-20261209.json"
+  },
+  "checks": [
+    "Native ecc run --only processes recognized; other workspace/project and read-only commands rejected.",
+    "Original-macro DRC must match the exact selected filled DEF, original macro view and successful native DRC execution.",
+    "Missing or mismatched evidence does not become zero violations.",
+    "JSON parsing bounded to 2 MiB; evidence/hash operations stream.",
+    "Native current process identities observed for WDG and PLIC; stage metrics emitted only after completed stages."
+  ],
+  "limitation": "Progress snapshots are timestamped observations, not continuously updated live monitors. Individual corner report presence is not full signoff coverage."
+}

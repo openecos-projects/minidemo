@@ -189,7 +189,8 @@ def main():
     def show(v):
         return '—' if v is None else str(v)
     lines = ['# ECC 分支结果', '', f"采集时间：{report['captured_utc']}。缺失数据用 — 表示，不代表零违例。",
-             '本表汇总选定整芯片案例，其他参数实验保留在 campaign_status.json 和原始目录。', '',
+             ('本表汇总显式选定案例，其他参数实验保留在 campaign_status.json 和原始目录。'
+              if args.case else '这是修正 SDC 后的固定初始策略基线，保留作历史对照。后续恢复及参数优化的工作区见[当前进度](current_progress.md)。'), '',
              '| 分支 | 执行状态 | 综合实例数 | DRC / 原厂 LEF 复查 | LVS | LEC | setup / hold (ns) | slew / cap / fanout |',
              '|---|---|---:|---|---|---|---|---|']
     for row in rows:

@@ -582,14 +582,14 @@
     "logical_equivalence": {
       "status": "proven",
       "golden_kind": "netlist",
-      "golden_verilog": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/01_synthesis_yosys/output/minidemo_i2c_synthesis.v.gz",
-      "gate_verilog": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/13_filler_ecc/output/minidemo_i2c_filler.v.gz",
+      "golden_verilog": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/01_synthesis_yosys/output/minidemo_i2c_synthesis.v.gz",
+      "gate_verilog": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/13_filler_ecc/output/minidemo_i2c_filler.v.gz",
       "golden_sha256": "b33c995efad73ae548156614c8003d92f734605e050baa0d42f1ea217066c7f4",
       "gate_sha256": "620cc032fb362a2e6807eecb391a14dfc956542810df9497a7d63d379c80c4c0",
       "golden_size_bytes": 884353,
       "gate_size_bytes": 1419682,
-      "equiv_status": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/equiv_status.rpt",
-      "status_report": "/nfs/share/home/liuhanzhang/minidemo_dev/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/run_lec_status.rpt"
+      "equiv_status": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/equiv_status.rpt",
+      "status_report": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g/17_post_route_lec_kepler_formal/report/run_lec_status.rpt"
     },
     "lec_completed": {
       "status": "proven",

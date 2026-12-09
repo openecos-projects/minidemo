@@ -1,11 +1,15 @@
 # ECC 运行快照
 
-采集时间：2026-12-08T10:07:33.379668+00:00。此表是阶段状态，不是签核通过报告。
+采集时间：2026-12-09T07:11:04.029669+00:00。此表是阶段状态，不是签核通过报告。
 
 | 案例 | 工作区 | 源版本 | 状态 | 当前/失败阶段 |
 |---|---|---|---|---|
 | base/chip-bonded-density25-sdc-pattern-100 | bonded | 9c57bc79 | INCOMPLETE | routing |
 | base/chip-bonded-density25-sdc-pattern-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
+| base/chip-bonded-macro-channel12-100 | full | 9c57bc79 | INCOMPLETE | post_floorplan |
+| base/chip-bonded-macro-channel12-top24-100 | bonded | 9c57bc79 | INTERRUPTED_NO_LIVE_PROCESS | timing_optimization |
+| base/chip-bonded-macro-channel12-top24-100 | bonded-timing-recovery-limited | 9c57bc79 | INCOMPLETE | routing |
+| base/chip-bonded-macro-channel12-top24-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | base/chip-bonded-rail-100 | bonded | 9c57bc79 | INCOMPLETE | routing |
 | base/chip-bonded-rail-100 | bonded-route-t4m2 | 9c57bc79 | INCOMPLETE | routing |
 | base/chip-bonded-rail-100 | full | 9c57bc79 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
@@ -38,12 +42,16 @@
 | i2c/chip-bonded-rail-100 | bonded-pg-hard-7site | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
 | i2c/chip-bonded-rail-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-bonded-sdc-compatible-100 | bonded | 5bfc1f6e | INCOMPLETE | routing |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-clean-emir-return-control-20261209 | 5bfc1f6e | INCOMPLETE | emir |
 | i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | power_analysis |
-| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-bottom-m1 | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | routing |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-bottom-m1 | 5bfc1f6e | NOT_FINISHED | — |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-bottom-m1-plain-fill | 5bfc1f6e | NOT_FINISHED | — |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-m1-clean-sta-recovery | 5bfc1f6e | INCOMPLETE | emir |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-m1-physical-clean | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | sta |
 | i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-pa-refine | 5bfc1f6e | NOT_FINISHED | — |
 | i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-no-g-power-pattern | 5bfc1f6e | INCOMPLETE | emir |
 | i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-one-site | 5bfc1f6e | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
-| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-one-site-sta-pattern-serial | 5bfc1f6e | RUNNING_PROCESS_OBSERVED | sta |
+| i2c/chip-bonded-sdc-compatible-100 | bonded-pg-hard-one-site-sta-pattern-serial | 5bfc1f6e | INCOMPLETE | emir |
 | i2c/chip-bonded-sdc-compatible-100 | full | 5bfc1f6e | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | i2c/chip-contract-100 | full | 1f0e51f9 | INCOMPLETE | cts |
 | i2c/chip-fixed-output-pg-m4-100 | full | 5bfc1f6e | INCOMPLETE | cts |
@@ -53,10 +61,12 @@
 | i2c/recipe-preparation-explicit-100 | — | 5bfc1f6e | NOT_STARTED_OR_CREATION_FAILED | — |
 | plic/chip-bonded-density32-sdc-pattern-100 | bonded | 0adfb7c5 | INCOMPLETE | routing |
 | plic/chip-bonded-density32-sdc-pattern-100 | full | 0adfb7c5 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
+| plic/chip-bonded-local-channel-100 | — | 0adfb7c5 | NOT_STARTED_OR_CREATION_FAILED | — |
 | plic/chip-bonded-rail-100 | bonded | 0adfb7c5 | INCOMPLETE | routing |
 | plic/chip-bonded-rail-100 | bonded-route-t4m2 | 0adfb7c5 | INCOMPLETE | routing |
 | plic/chip-bonded-rail-100 | full | 0adfb7c5 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | plic/chip-bonded-sdc-compatible-100 | bonded | 0adfb7c5 | INCOMPLETE | routing |
+| plic/chip-bonded-sdc-compatible-100 | bonded-hard-m1-serial-20261209 | 0adfb7c5 | RUNNING_PROCESS_OBSERVED | sta |
 | plic/chip-bonded-sdc-compatible-100 | full | 0adfb7c5 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | plic/chip-contract-100 | full | 07f1627a | INCOMPLETE | cts |
 | plic/chip-fixed-output-pg-m4-100 | full | 0adfb7c5 | INTERRUPTED_NO_LIVE_PROCESS | power_analysis |
@@ -99,6 +109,9 @@
 | wdg/chip-bonded-rail-100 | bonded-cts-fanout16 | b950e090 | INTERRUPTED_NO_LIVE_PROCESS | routing |
 | wdg/chip-bonded-rail-100 | full | b950e090 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | wdg/chip-bonded-sdc-compatible-100 | bonded | b950e090 | INCOMPLETE | routing |
+| wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-clean-recovery | b950e090 | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
+| wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-plain-fill | b950e090 | INTERRUPTED_NO_LIVE_PROCESS | routing |
+| wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-serial-tail | b950e090 | RUNNING_PROCESS_OBSERVED | sta |
 | wdg/chip-bonded-sdc-compatible-100 | full | b950e090 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | wdg/chip-cdg-100 | full | 2999559b | INCOMPLETE | cts |
 | wdg/chip-contract-100 | full | 09220c01 | INCOMPLETE | cts |

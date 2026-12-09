@@ -56,11 +56,15 @@ CDG 迁移后的七分支数字回归见 [IO 迁移证据](reports/io_migration.
 已采集阶段状态见 [运行快照](reports/CAMPAIGN_STATUS.md)，由
 `python3 backend/ecc/campaign_status.py` 刷新；快照会标注采集时间，并核对 Ongoing
 工作区是否有对应的存活进程。遗留阶段状态不再直接标为正在运行。
-选定整芯片案例的实际质量指标见 [分支结果](reports/branch_results.md)，由
-`python3 backend/ecc/summarize_results.py` 采集，默认指向修正 SDC 后的七分支矩阵。
-存在 Sizer 载入问题的原基线保留在 [基线结果](reports/baseline_partial_sdc_results.md)，
-不与新矩阵混算。该表只读取已完成阶段的证据，
-缺失数据不计为零；原生门限、原厂宏复查及 GDS 交付检查分别记录。
+七分支当前选定工作区的实际质量指标见 [当前进度](reports/current_progress.md)，由
+`python3 backend/ecc/summarize_current_progress.py` 按
+[明确选择](current_report_cases.json)采集。部分角报告只计为进度，原厂宏 DRC 必须
+匹配选定填充版图的哈希；缺失数据不计为零。各参数试验的原生门限、原厂宏复查及
+GDS 交付检查分别记录，不把不同物理候选拼成一份通过结果。
+修正 SDC 后、采用相同初始策略的 [固定基线矩阵](reports/branch_results.md)
+由 `python3 backend/ecc/summarize_results.py` 的默认选择生成，保留为历史对照，
+不代表后续恢复和优化的当前状态。存在 Sizer 载入问题的更早基线保留在
+[不完整约束基线](reports/baseline_partial_sdc_results.md)，不与上述结果混算。
 
 ## 运行入口
 

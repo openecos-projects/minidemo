@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Snapshot actual ECC stage states; never infer tapeout approval from execution."""
 from datetime import datetime, timezone
+from collections import deque
 import hashlib
 import json
 import os
@@ -11,7 +12,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def digest(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    result = hashlib.sha256()
+    with p.open('rb') as stream:
+        while chunk := stream.read(1024 * 1024):
+            result.update(chunk)
+    return result.hexdigest()
 
 
 def process_snapshot():
@@ -35,17 +40,30 @@ def process_snapshot():
 
 
 def workspace_processes(project, workspace, processes):
+    def option(args, name, default=None):
+        for index, arg in enumerate(args):
+            if arg == name:
+                return args[index+1] if index+1 < len(args) else default
+            if arg.startswith(name+'='):
+                return arg[len(name)+1:]
+        return default
+
     matches = []
     for proc in processes:
         args = proc['argv']
         direct = any(a.startswith(str(workspace)+'/') for a in args)
-        runner = str(project) in args
+        runner = str(project) in args or option(args, '--project') == str(project)
         if runner:
             if any(a.endswith('/run_bonded_case.py') for a in args):
                 runner = workspace.name == 'bonded'
             elif any(a.endswith('/run_case.py') for a in args):
-                index = args.index('--workspace') if '--workspace' in args else -1
-                runner = (args[index+1] if index >= 0 and index+1 < len(args) else 'full') == workspace.name
+                runner = option(args, '--workspace', 'full') == workspace.name
+            elif (args and Path(args[0]).name == 'ecc' and len(args) > 1
+                  and args[1] == 'run'):
+                # Serial recovery calls native `ecc run --only` directly.
+                # A live native run is evidence even without a Python runner;
+                # status/report commands for the same project are not runs.
+                runner = option(args, '--project') == str(project) and option(args, '--workspace') == workspace.name
             else:
                 runner = False
         if direct or runner:
@@ -76,11 +94,15 @@ def collect(base, manifest_pattern, processes, process_access_denied):
             reasons = []
             for name in failed:
                 for log in workspace.glob(f"*_{name}_*/log/*.log"):
-                    lines = log.read_text(errors="replace").splitlines()
-                    selected = [re.sub(r"\x1b\[[0-9;]*m", "", line).replace(str(ROOT), "${REPO_ROOT}") for line in lines
-                                if any(v in line for v in ["checkpoint timing unavailable", "CTS failed:",
-                                                          "RuntimeError:", "invalid command name", "dreamplace failed"])]
-                    reasons.append({"log":str(log.relative_to(ROOT)),"sha256":digest(log),"diagnostics":selected[-4:]})
+                    # Native logs can be large; retain only the four diagnostic
+                    # lines the report actually uses rather than loading them.
+                    selected = deque(maxlen=4)
+                    with log.open(errors="replace") as stream:
+                        for line in stream:
+                            if any(v in line for v in ["checkpoint timing unavailable", "CTS failed:",
+                                                      "RuntimeError:", "invalid command name", "dreamplace failed"]):
+                                selected.append(re.sub(r"\x1b\[[0-9;]*m", "", line.rstrip('\r\n')).replace(str(ROOT), "${REPO_ROOT}"))
+                    reasons.append({"log":str(log.relative_to(ROOT)),"sha256":digest(log),"diagnostics":list(selected)})
             live = workspace_processes(project, workspace, processes)
             execution = (('RUNNING_PROCESS_OBSERVED' if live else
                           'ONGOING_LIVENESS_UNVERIFIED' if process_access_denied else
