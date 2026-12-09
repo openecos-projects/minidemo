@@ -223,5 +223,10 @@
     "sha256": "45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c",
     "observed_path": "backend/ecc/reports/manufacturing_screens.json"
   },
-  "emir_contact_review_utc": "2026-12-09T05:54:34.112069+00:00"
+  "emir_contact_review_utc": "2026-12-09T05:54:34.112069+00:00",
+  "actual_i2c_io_contact_screen": {
+    "path": "build/ecc/evidence/845f8eaabaf191edcbe24a7f6b0116b4fd245df3f0095fc005bc99bff8085d70/emir_io_contacts.json",
+    "sha256": "845f8eaabaf191edcbe24a7f6b0116b4fd245df3f0095fc005bc99bff8085d70",
+    "observed_path": "backend/ecc/reports/emir_io_contacts.json"
+  }
 }

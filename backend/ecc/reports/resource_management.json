@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T06:07:17.091403+00:00",
+  "captured_utc": "2026-12-09T06:33:39.372770+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V6_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T06:07:17.091403+00:00",
+  "latest_capture_utc": "2026-12-09T06:33:39.372770+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -342,21 +342,21 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "Base router-version control and GPIO/Timer/PWM checks pending. PLIC passed only proposal pre-route DRC and is routing separately. No routed or signoff acceptance."
+    "claim_limit": "PLIC native routing completed; DRC89 and LVS6 fail. Other branch followups remain subject to bounded admission; no signoff acceptance."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/1727f8ec4dd0c49d58aac4eef9ad9673e76b08b9c864d5b8b8ce73cc3755f6c4/resource-observation.json",
-    "sha256": "1727f8ec4dd0c49d58aac4eef9ad9673e76b08b9c864d5b8b8ce73cc3755f6c4",
-    "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/resource-observation.json"
+    "path": "build/ecc/evidence/5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc/physical-progress-resource-observation.json",
+    "sha256": "5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc",
+    "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/physical-progress-resource-observation.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 84542783488,
+    "aggregate_current_bytes": 64949579776,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 903540\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 911235\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/1727f8ec4dd0c49d58aac4eef9ad9673e76b08b9c864d5b8b8ce73cc3755f6c4/resource-observation.json",
-      "sha256": "1727f8ec4dd0c49d58aac4eef9ad9673e76b08b9c864d5b8b8ce73cc3755f6c4",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/resource-observation.json"
+      "path": "build/ecc/evidence/5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc/physical-progress-resource-observation.json",
+      "sha256": "5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc",
+      "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/physical-progress-resource-observation.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -548,5 +548,31 @@
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
     "claim_limit": "Native checks pending. GPIO/PWM placement corrections are proposals; Timer passed only pre-route DRC. No routed or signoff acceptance."
+  },
+  "evidence_snapshot_memory": {
+    "method": "One MiB streaming copy/hash/byte comparison; completed snapshot published atomically.",
+    "implementation": {
+      "path": "build/ecc/evidence/0391d963dad101ccb94c3768a9c75db7da81de89a33474baee4aaedffd034a7d/summarize_results.py",
+      "sha256": "0391d963dad101ccb94c3768a9c75db7da81de89a33474baee4aaedffd034a7d",
+      "observed_path": "backend/ecc/summarize_results.py"
+    },
+    "tests": {
+      "path": "build/ecc/evidence/b80fd836a690e43d8fcf47a8cae02084fc0be88b892cd8a8eab99163b8e6f4e4/test_evidence_snapshot.py",
+      "sha256": "b80fd836a690e43d8fcf47a8cae02084fc0be88b892cd8a8eab99163b8e6f4e4",
+      "observed_path": "backend/ecc/test_evidence_snapshot.py"
+    },
+    "test_execution": {
+      "path": "build/ecc/evidence/30a76e4388d292c80f79eeda16e419a42b135fa5ca774bc0ec0edf760775027c/record.json",
+      "sha256": "30a76e4388d292c80f79eeda16e419a42b135fa5ca774bc0ec0edf760775027c",
+      "observed_path": "build/ecc/experiments/evidence-snapshot-streaming-20261209/record.json"
+    },
+    "test_log": {
+      "path": "build/ecc/evidence/d580c9654adf1532a456937fdb47cbf3b296fa08264531ba05e3dd0a9cbe47c3/tests.log",
+      "sha256": "d580c9654adf1532a456937fdb47cbf3b296fa08264531ba05e3dd0a9cbe47c3",
+      "observed_path": "build/ecc/experiments/evidence-snapshot-streaming-20261209/tests.log"
+    },
+    "test_count": 6,
+    "peak_rss_kib": 28728,
+    "scope": "Snapshot helper only; structured parsing by other collectors may need separate bounds."
   }
 }

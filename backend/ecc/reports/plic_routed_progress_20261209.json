@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T06:33:39.372770+00:00",
+  "status": "ROUTED_PHYSICAL_GATES_FAIL_DOWNSTREAM_EVALUATION_IN_PROGRESS",
+  "scope": "Freeze completed PLIC physical checks while downstream evaluation continues.\n\nLarge reports are streamed. Execution success is distinct from quality gates.\nThis collector never edits a workspace, queue input, or native driver.\n",
+  "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "source_manifest": {
+    "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+    "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/559d1a82c37c80d2f154cf247451aa0a25a8c127f9daeb7f349f4529dc1e14a8/capture_plic_routed_progress_20261209.py",
+    "sha256": "559d1a82c37c80d2f154cf247451aa0a25a8c127f9daeb7f349f4529dc1e14a8",
+    "observed_path": "build/ecc/diagnostics/capture_plic_routed_progress_20261209.py"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/7a6693164822ed960b06659261f28724746b3e142db3a176fbe21b5bd394c05e/run_plic_hard_m1_flow_20261209.py",
+    "sha256": "7a6693164822ed960b06659261f28724746b3e142db3a176fbe21b5bd394c05e",
+    "observed_path": "build/ecc/diagnostics/run_plic_hard_m1_flow_20261209.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/73f6e285e9065cd546c7f2c29cbf065c142bb264000a6df5daf5f7f8370c931c/record.json",
+    "sha256": "73f6e285e9065cd546c7f2c29cbf065c142bb264000a6df5daf5f7f8370c931c",
+    "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/record.json"
+  },
+  "status_at_capture": "RUNNING_NATIVE_RCX",
+  "flow": {
+    "path": "build/ecc/evidence/c009045348ca61236abddec54cfb3466686ccf0bd9b2079b9c8c4bf9d0ab2be3/flow.json",
+    "sha256": "c009045348ca61236abddec54cfb3466686ccf0bd9b2079b9c8c4bf9d0ab2be3",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "parameters": {
+    "bottom": "MET1",
+    "top": "MET5",
+    "router_threads": 16,
+    "sta_parallel_corners": 1,
+    "fillers": [
+      "FILL32_9TSVT",
+      "FILL16_9TSVT",
+      "FILL8_9TSVT",
+      "FILL4_9TSVT",
+      "FILL2_9TSVT",
+      "FILL1_9TSVT"
+    ],
+    "thresholds_unchanged": true
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Success",
+    "rcx": "Ongoing",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "filled_def": {
+    "path": "build/ecc/evidence/67d0f2bd771dbe56781aa401ca45fe3fc81e9c36104410a41b2fc6b4e083427b/minidemo_plic_filler.def.gz",
+    "sha256": "67d0f2bd771dbe56781aa401ca45fe3fc81e9c36104410a41b2fc6b4e083427b",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_plic_filler.def.gz"
+  },
+  "filled_netlist": {
+    "path": "build/ecc/evidence/9d47370b9a0dfee09d3799b5f8a4c16aa19bc4b6008afca38bf8c9109849a8ba/minidemo_plic_filler.v.gz",
+    "sha256": "9d47370b9a0dfee09d3799b5f8a4c16aa19bc4b6008afca38bf8c9109849a8ba",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_plic_filler.v.gz"
+  },
+  "drc": {
+    "count": 89,
+    "feature": {
+      "path": "build/ecc/evidence/f44b7e50422b133b072304702335dcbe2ee7c45b0fdef4c5358601524950ac63/drc.step.json",
+      "sha256": "f44b7e50422b133b072304702335dcbe2ee7c45b0fdef4c5358601524950ac63",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/feature/drc.step.json"
+    },
+    "violations": {
+      "path": "build/ecc/evidence/6045d66a476751b92dfd1865f84a11cc7f8022ec326e5d9b6c783ebcc4efd34a/violation_map.json",
+      "sha256": "6045d66a476751b92dfd1865f84a11cc7f8022ec326e5d9b6c783ebcc4efd34a",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "distribution": [
+      {
+        "type": "metal_short",
+        "layer": "MET1",
+        "count": 11
+      },
+      {
+        "type": "metal_short",
+        "layer": "MET2",
+        "count": 5
+      },
+      {
+        "type": "metal_short",
+        "layer": "MET3",
+        "count": 15
+      },
+      {
+        "type": "metal_short",
+        "layer": "MET5",
+        "count": 1
+      },
+      {
+        "type": "parallel_run_length_spacing",
+        "layer": "MET1",
+        "count": 54
+      },
+      {
+        "type": "parallel_run_length_spacing",
+        "layer": "MET2",
+        "count": 2
+      },
+      {
+        "type": "parallel_run_length_spacing",
+        "layer": "MET4",
+        "count": 1
+      }
+    ],
+    "supply_involved": 5,
+    "limits": "Native implementation views; original-macro filled check remains a separate gate. Net labels do not prove geometric root cause."
+  },
+  "lvs": {
+    "entities": [
+      {
+        "def": 11,
+        "difference": 0,
+        "entity": "IO(without pg)",
+        "netlist": 11
+      },
+      {
+        "def": 210780,
+        "difference": 0,
+        "entity": "Instance",
+        "netlist": 210780
+      },
+      {
+        "def": 40313,
+        "difference": 0,
+        "entity": "Net",
+        "netlist": 40313
+      }
+    ],
+    "connectivity": [
+      {
+        "connected": {
+          "count": 40307,
+          "percentage": 99.99
+        },
+        "connectivity": "Routing",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 6,
+          "percentage": 0.01
+        },
+        "total": 40313
+      },
+      {
+        "connected": {
+          "count": 211165,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VDD",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 211165
+      },
+      {
+        "connected": {
+          "count": 211605,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VSS",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 211605
+      }
+    ],
+    "short_groups": [
+      [
+        "VDD",
+        "net1086",
+        "net1092",
+        "u_soc.cpu.aligner.words[0]_14_",
+        "u_soc.targets[0].ram.memory.response_bank_3__CLKBUFX1_9TLVT_A_Y__buffer"
+      ],
+      [
+        "net337__buffer",
+        "u_soc.targets[0].arbiter.req_wdata_0___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_3___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_4___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_5___buffer2",
+        "u_soc.targets[0].ram.memory.bank_q_0_",
+        "u_soc.targets[0].ram.memory.bank_q_1_",
+        "u_soc.targets[0].ram.memory.bank_q_2_",
+        "u_soc.targets[0].ram.memory.bank_q_3_",
+        "u_soc.targets[0].ram.memory.bank_q_4_"
+      ],
+      [
+        "u_soc.targets[0].arbiter.req_wdata_1___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_2___buffer2"
+      ],
+      [
+        "u_soc.targets[0].arbiter.req_wdata_28___buffer0",
+        "u_soc.targets[0].ram.memory.bank_q_253_"
+      ],
+      [
+        "net326__buffer",
+        "u_soc.targets[0].arbiter.req_wdata_10___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_7___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_8___buffer2",
+        "u_soc.targets[0].arbiter.req_wdata_9___buffer2",
+        "u_soc.targets[0].ram.memory.bank_q_10_",
+        "u_soc.targets[0].ram.memory.bank_q_11_",
+        "u_soc.targets[0].ram.memory.bank_q_9_"
+      ],
+      [
+        "u_soc.targets[0].ram.memory.bank_q_5_",
+        "u_soc.targets[0].ram.memory.bank_q_7_"
+      ]
+    ],
+    "raw_json": {
+      "path": "build/ecc/evidence/16c3177a6c69ce69ffa0236afff7a20ddbc17c318e30d3310d92a56fb8067c77/ilvs.json",
+      "sha256": "16c3177a6c69ce69ffa0236afff7a20ddbc17c318e30d3310d92a56fb8067c77",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/data/lvs/lvs_reporter/ilvs.json"
+    },
+    "report": {
+      "path": "build/ecc/evidence/10ef86b7d7827e594a7249045f3dec093f71cd9f81deae657a30056e8544ef54/lvs.rpt",
+      "sha256": "10ef86b7d7827e594a7249045f3dec093f71cd9f81deae657a30056e8544ef54",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/report/lvs.rpt"
+    },
+    "limits": "Native LEF/DEF connectivity, not device-level GDS LVS."
+  },
+  "native_quality_gates": {
+    "14_lvs_ecc": {
+      "quality_gate": "lvs_count=6 (required == 0)",
+      "evidence": {
+        "path": "build/ecc/evidence/58353778dfe5c4e245f5c93ca11c44c0fea21e574b5025048f7713bd1894f403/checklist.json",
+        "sha256": "58353778dfe5c4e245f5c93ca11c44c0fea21e574b5025048f7713bd1894f403",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/checklist.json"
+      }
+    },
+    "15_drc_ecc": {
+      "quality_gate": "drc_count=89 (required == 0)",
+      "evidence": {
+        "path": "build/ecc/evidence/721427b8c34b6f12d6f76b48b1ac9249226ae1f9a3a1f2f559e9a751aa114676/checklist.json",
+        "sha256": "721427b8c34b6f12d6f76b48b1ac9249226ae1f9a3a1f2f559e9a751aa114676",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/checklist.json"
+      }
+    }
+  },
+  "antenna": {
+    "count": 0,
+    "feature": {
+      "path": "build/ecc/evidence/9805fe0c3bf9c6e769adb5466e7911fd057ee93209eae6ecd34dc1a52fe7a975/antenna_check.step.json",
+      "sha256": "9805fe0c3bf9c6e769adb5466e7911fd057ee93209eae6ecd34dc1a52fe7a975",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/16_antenna_check_ecc/feature/antenna_check.step.json"
+    },
+    "limits": "Native LEF antenna scope only."
+  },
+  "resource_observation": {
+    "path": "build/ecc/evidence/5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc/physical-progress-resource-observation.json",
+    "sha256": "5d1dae3ec5e32a4bd065894731a84625041373920e8d7c413091ba08125060cc",
+    "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/physical-progress-resource-observation.json"
+  },
+  "acceptance": "DRC and LVS fail. Pre-route DRC zero did not establish post-route closure. Downstream timing/signoff results are not yet accepted."
+}
