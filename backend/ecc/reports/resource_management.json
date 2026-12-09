@@ -953,5 +953,28 @@
     "maximum_rss_kib": 43380,
     "hard_limit_mib": 64,
     "scope": "Streaming evidence validation and current actual-process observation; unchanged heavy limits, no new native admission."
+  },
+  "gpio_supply_geometry_validation": {
+    "status": "PASS",
+    "captured_utc": "2026-12-09T09:24:32.259302+00:00",
+    "references_checked": 67,
+    "maximum_rss_kib": 22276,
+    "hard_limit_mib": 32,
+    "log": {
+      "path": "build/ecc/evidence/5ccdb627e31459038e73271af2fc1f174854e898e34479d1e90183feb97f508a/gpio-supply-geometry-finalize-20261209.log",
+      "sha256": "5ccdb627e31459038e73271af2fc1f174854e898e34479d1e90183feb97f508a",
+      "observed_path": "build/ecc/diagnostics/gpio-supply-geometry-finalize-20261209.log"
+    },
+    "reference_review": {
+      "path": "build/ecc/evidence/c30f9338062ac2af750074c8b422414646995c47870b59c9cd10f2403588ce46/gpio-supply-geometry-reference-review-20261209.json",
+      "sha256": "c30f9338062ac2af750074c8b422414646995c47870b59c9cd10f2403588ce46",
+      "observed_path": "build/ecc/diagnostics/gpio-supply-geometry-reference-review-20261209.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/8854f22d3a41fcc0a82e64c22ae942e18e52928eaf9a162a9f7a9361e26f6511/gpio-supply-geometry-finalize-launch-20261209.json",
+      "sha256": "8854f22d3a41fcc0a82e64c22ae942e18e52928eaf9a162a9f7a9361e26f6511",
+      "observed_path": "build/ecc/diagnostics/gpio-supply-geometry-finalize-launch-20261209.json"
+    },
+    "scope": "Bounded read-only supply overlap proof and targeted evidence verification; no native job admitted and no layout changed."
   }
 }

@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending.",
-  "latest_capture_utc": "2026-12-09T09:05:12.116413+00:00",
+  "latest_capture_utc": "2026-12-09T09:22:24.987176+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -604,6 +604,26 @@
       "maximum_rss_kib": 20644,
       "exit_code": 0,
       "hard_limit_mib": 64
+    },
+    "gpio-supply-short-windows": {
+      "log": {
+        "path": "build/ecc/evidence/146db94ca9c99726af19959821836c4817bb61b7b21a613a4c6aa82931deb918/gpio-supply-short-windows-20261209.log",
+        "sha256": "146db94ca9c99726af19959821836c4817bb61b7b21a613a4c6aa82931deb918",
+        "observed_path": "build/ecc/diagnostics/gpio-supply-short-windows-20261209.log"
+      },
+      "exit_code": 0,
+      "maximum_rss_kib": 20768,
+      "hard_limit_mib": 64
+    },
+    "gpio-supply-overlap-proof-v2": {
+      "log": {
+        "path": "build/ecc/evidence/7d84d71b347ec19b1b7e6d721764f194fa613ea8ac387615c064f69bc7ebf36b/gpio-supply-overlap-proof-v2-20261209.log",
+        "sha256": "7d84d71b347ec19b1b7e6d721764f194fa613ea8ac387615c064f69bc7ebf36b",
+        "observed_path": "build/ecc/diagnostics/gpio-supply-overlap-proof-v2-20261209.log"
+      },
+      "exit_code": 0,
+      "maximum_rss_kib": 19712,
+      "hard_limit_mib": 32
     }
   },
   "sta_prerequisites_review": {
@@ -867,5 +887,17 @@
     "conductor_short_markers": 21,
     "separate_obstruction_short_markers": 3,
     "interpretation": "LVS reports physical short components; DRC counts geometric markers. The VDD-connected component is a real supply-to-signal failure despite zero Power VDD/VSS summary counts. Macro proximity is a diagnostic association, not proof of cause or repair. Native LVS uses the recorded implementation views; original-view DRC parity does not establish original-view LVS or foundry/device coverage."
+  },
+  "supply_short_geometry": {
+    "status": "TWO_SUPPLY_SHORTS_RECONSTRUCTED_FROM_PG_PATCH_AND_VIA_GEOMETRY",
+    "result": {
+      "path": "build/ecc/evidence/b75a396ef94ef00cc57f5579ccdcf69a383412b87570fb6cd0e6969815779883/record.json",
+      "sha256": "b75a396ef94ef00cc57f5579ccdcf69a383412b87570fb6cd0e6969815779883",
+      "observed_path": "build/ecc/experiments/gpio-supply-short-overlap-proof-20261209/record.json"
+    },
+    "short_components": 2,
+    "overlapping_signal_via_occurrences": 4,
+    "removing_only_patch_is_insufficient": true,
+    "repair_status": "NOT_PREPARED_OR_ADMITTED"
   }
 }
