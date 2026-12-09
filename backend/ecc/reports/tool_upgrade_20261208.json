@@ -887,7 +887,7 @@
       "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-terminal-collection/record.json"
     }
   },
-  "latest_capture_utc": "2026-12-09T07:02:41.835090+00:00",
+  "latest_capture_utc": "2026-12-09T08:33:41.900433+00:00",
   "wdg_m1_external_via_control": {
     "path": "build/ecc/evidence/e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73/wdg_physical_repair.json",
     "sha256": "e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73",
@@ -1370,7 +1370,7 @@
       "preserved": "Instance identities, masters, non-position attributes, logical endpoints, pins, actual PG geometry and fixed placements.",
       "acceptance": "NOT_ACCEPTED: five pre-route spacing violations remain; final routing, filling, equivalence, timing and signoff remain pending.",
       "one_site_followup": {
-        "status": "GEOMETRY_PROPOSAL_PREPARED_NATIVE_DRC_AND_FLOW_PENDING",
+        "status": "FILLED_PHYSICAL_GATES_FAIL_DOWNSTREAM_EVALUATION_IN_PROGRESS",
         "proposal": {
           "path": "build/ecc/evidence/6ea151ab8eccae1a878f5185dc0bbe9f3523b199421b820e09ec99732daacdbf/record.json",
           "sha256": "6ea151ab8eccae1a878f5185dc0bbe9f3523b199421b820e09ec99732daacdbf",
@@ -1435,7 +1435,20 @@
             "dx_dbu": 200
           }
         ],
-        "scope": "Three offending cells and one adjacent neighbor move200nm; no new overlap, same masters/pins/endpoints/fixedplacements/PG. No native DRC or downstream acceptance yet."
+        "scope": "Four200nm placement corrections after native hard-PG; original-macro pre-route DRC0, routing/filler complete. Final physical and timing checks remain separate.",
+        "captured_utc": "2026-12-09T08:33:41.900433+00:00",
+        "routed_progress": {
+          "path": "build/ecc/evidence/667ab893a32dfab2547dfdab0bb96145a5b5eced640a068662ef9b02dad73d36/gpio_routed_progress_20261209.json",
+          "sha256": "667ab893a32dfab2547dfdab0bb96145a5b5eced640a068662ef9b02dad73d36",
+          "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
+        },
+        "preroute_original_drc": {
+          "path": "build/ecc/evidence/7d6a7f2b9296e98dfef0d32887aa668d2d66d7a1916b87a1b94de15873ca4c6a/result.json",
+          "sha256": "7d6a7f2b9296e98dfef0d32887aa668d2d66d7a1916b87a1b94de15873ca4c6a",
+          "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/preroute-drc/result.json"
+        },
+        "preroute_original_drc_count": 0,
+        "acceptance": "NOT_SIGNOFF: native filled DRC/LVS fail. Continue original-macro, logical equivalence, RCX and timing evaluation on this exact candidate. Proximity does not prove a macro move will close routing."
       },
       "full_flow_followup": {
         "captured_utc": "2026-12-09T06:07:17.091403+00:00",

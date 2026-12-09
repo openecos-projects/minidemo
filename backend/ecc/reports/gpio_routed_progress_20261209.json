@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T08:33:41.900433+00:00",
+  "status": "FILLED_PHYSICAL_GATES_FAIL_DOWNSTREAM_EVALUATION_IN_PROGRESS",
+  "scope": "Bind completed GPIO implementation stages to their own filled layout.\n\nThis is a progress snapshot. Read only completed stages for quality metrics;\ndo not borrow component DRC or another layout's timing as final acceptance.\n",
+  "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "source_manifest": {
+    "path": "build/ecc/evidence/dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366/inputs.json",
+    "sha256": "dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "source_files_verified": 48,
+  "pdk_views_verified": 52,
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/97d5028067b89220d8e5c4c2c9d554973527bfa9ab668f9fa669d6710612820e/capture_gpio_physical_progress_20261209.py",
+    "sha256": "97d5028067b89220d8e5c4c2c9d554973527bfa9ab668f9fa669d6710612820e",
+    "observed_path": "build/ecc/diagnostics/capture_gpio_physical_progress_20261209.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/0f467e1ae8aaa0143f14a96f7377cfdc114009b574a11e78b439e2be1d0aa350/record.json",
+    "sha256": "0f467e1ae8aaa0143f14a96f7377cfdc114009b574a11e78b439e2be1d0aa350",
+    "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/record.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/572ff822fd90647087bfcd92dd9313535526191eca1886980f695cbb62e200b9/run_gpio_hard_m1_flow_20261209.py",
+    "sha256": "572ff822fd90647087bfcd92dd9313535526191eca1886980f695cbb62e200b9",
+    "observed_path": "build/ecc/diagnostics/run_gpio_hard_m1_flow_20261209.py"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/722ecc608dd512a04a978c69892573ba4b7b889f4318a3ced21a172e7547b7d2/flow.json",
+    "sha256": "722ecc608dd512a04a978c69892573ba4b7b889f4318a3ced21a172e7547b7d2",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Unstart",
+    "antenna_check": "Unstart",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "parameters": {
+    "bottom": "MET1",
+    "top": "MET5",
+    "router_threads": 16,
+    "sta_parallel_corners": 1,
+    "fillers": [
+      "FILL32_9TSVT",
+      "FILL16_9TSVT",
+      "FILL8_9TSVT",
+      "FILL4_9TSVT",
+      "FILL2_9TSVT",
+      "FILL1_9TSVT"
+    ],
+    "emir_return_mapping": {
+      "VDD": "VSS",
+      "VDDD": "VSSD"
+    },
+    "thresholds_unchanged": true
+  },
+  "original_macro_preroute_drc": {
+    "count": 0,
+    "result": {
+      "path": "build/ecc/evidence/7d6a7f2b9296e98dfef0d32887aa668d2d66d7a1916b87a1b94de15873ca4c6a/result.json",
+      "sha256": "7d6a7f2b9296e98dfef0d32887aa668d2d66d7a1916b87a1b94de15873ca4c6a",
+      "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/preroute-drc/result.json"
+    },
+    "candidate": {
+      "path": "build/ecc/evidence/84db000e4ae466d45374bcfc7d6818985b4ab27a0e57be9ff32a4f535b2b51f9/candidate.def",
+      "sha256": "84db000e4ae466d45374bcfc7d6818985b4ab27a0e57be9ff32a4f535b2b51f9",
+      "observed_path": "build/ecc/diagnostics/ecc20261208-gpio-hard-one-site-eco-20261209/candidate.def"
+    }
+  },
+  "filled_layout": {
+    "path": "build/ecc/evidence/6ccc2b299ffee279e6f414bf1d9379391a9fe1da104d9e9426e72e20fcd972a8/minidemo_gpio_filler.def.gz",
+    "sha256": "6ccc2b299ffee279e6f414bf1d9379391a9fe1da104d9e9426e72e20fcd972a8",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_gpio_filler.def.gz"
+  },
+  "filled_netlist": {
+    "path": "build/ecc/evidence/4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070/minidemo_gpio_filler.v.gz",
+    "sha256": "4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_gpio_filler.v.gz"
+  },
+  "original_golden": {
+    "path": "build/ecc/evidence/c64b344a6369504c194fb3078fd3a32c5cf2e6ac9981953003a408a06c738521/minidemo_gpio_synthesis.v.gz",
+    "sha256": "c64b344a6369504c194fb3078fd3a32c5cf2e6ac9981953003a408a06c738521",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/01_synthesis_yosys/output/minidemo_gpio_synthesis.v.gz"
+  },
+  "filled_database": {
+    "path": "build/ecc/evidence/52ead895d67d11ec2f2e459546c28793c8ca71b489a05cf2d5ea42e65db3a86f/filler.db.json",
+    "sha256": "52ead895d67d11ec2f2e459546c28793c8ca71b489a05cf2d5ea42e65db3a86f",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/feature/filler.db.json"
+  },
+  "instance_count": 213355,
+  "net_count": 41267,
+  "completed_stage_checks": {
+    "lvs": {
+      "state": "Success",
+      "quality": "blocked",
+      "evidence": {
+        "path": "build/ecc/evidence/4106cecf41db90ce70101540023c56bd12b94ce2f99b7c2fd0a56cc4ba2a11f4/qor_summary.json",
+        "sha256": "4106cecf41db90ce70101540023c56bd12b94ce2f99b7c2fd0a56cc4ba2a11f4",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "lvs_count": 6
+      }
+    },
+    "drc": {
+      "state": "Success",
+      "quality": "blocked",
+      "count": 94,
+      "evidence": {
+        "path": "build/ecc/evidence/374a70b7c03535e9bf83064cdc0e731cda0aa2a6c37c325eb4e748db88120918/qor_summary.json",
+        "sha256": "374a70b7c03535e9bf83064cdc0e731cda0aa2a6c37c325eb4e748db88120918",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/analysis/qor_summary.json"
+      },
+      "feature": {
+        "path": "build/ecc/evidence/fc93f72eeb4da661ad425431e0f6a76211ac34a7321c6f46c8c40957cbdda420/drc.step.json",
+        "sha256": "fc93f72eeb4da661ad425431e0f6a76211ac34a7321c6f46c8c40957cbdda420",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/feature/drc.step.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/5399aabb2a0621d66028724535ad631069e73c494c62b842cf82a51679440fd3/violation_map.json",
+        "sha256": "5399aabb2a0621d66028724535ad631069e73c494c62b842cf82a51679440fd3",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+      },
+      "distribution": {
+        "metal_short": 24,
+        "parallel_run_length_spacing": 69,
+        "same_layer_cut_spacing": 1
+      },
+      "supply_involved": 2
+    },
+    "antenna_check": {
+      "state": "Unstart",
+      "quality": null
+    },
+    "original_macro_filled_drc": {
+      "status": "MISSING",
+      "count": null
+    }
+  },
+  "live_service": {
+    "MainPID": "3487445",
+    "ControlGroup": "/user.slice/user-417800021.slice/user@417800021.service/minidemo_ecc.slice/minidemo-ecc-limited-gpio-hard-m1-flow-20261209.service",
+    "ActiveState": "active",
+    "kernel": {
+      "memory.current": "19685462016",
+      "memory.high": "42949672960",
+      "memory.max": "51539607552",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+    }
+  },
+  "observed_workspace_pids": [
+    806552
+  ],
+  "acceptance": "NOT_SIGNOFF: native filled DRC/LVS fail. Continue original-macro, logical equivalence, RCX and timing evaluation on this exact candidate. Proximity does not prove a macro move will close routing.",
+  "latest_capture_utc": "2026-12-09T08:39:03.239464+00:00",
+  "previous_progress": {
+    "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
+    "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
+    "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
+  },
+  "macro_marker_localization": {
+    "result": {
+      "path": "build/ecc/evidence/10f7fb4887aceae86d889c4e3d78c876797baf3d24d7d67de9d9d178f1e26694/record.json",
+      "sha256": "10f7fb4887aceae86d889c4e3d78c876797baf3d24d7d67de9d9d178f1e26694",
+      "observed_path": "build/ecc/experiments/gpio-filled-macro-marker-localization-20261209/record.json"
+    },
+    "count": 94,
+    "within500nm_of_macro": 33,
+    "distribution": {
+      "metal_short": 24,
+      "parallel_run_length_spacing": 69,
+      "same_layer_cut_spacing": 1
+    },
+    "near_macro_distribution": {
+      "metal_short": 19,
+      "parallel_run_length_spacing": 14
+    },
+    "macro_counts_nonexclusive": {
+      "u_soc.targets[1].ram.memory.banks[10].macro512.memory": 27,
+      "u_soc.targets[1].ram.memory.banks[14].macro512.memory": 26,
+      "u_soc.targets[1].ram.memory.banks[12].macro512.memory": 6,
+      "u_soc.targets[1].ram.memory.banks[4].macro512.memory": 6
+    },
+    "facing_pairs": [
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[10].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[11].macro512.memory",
+        "dx_dbu": 570,
+        "dy_dbu": 0
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[2].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[5].macro512.memory",
+        "dx_dbu": 4970,
+        "dy_dbu": 0
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[10].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[14].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[12].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[4].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[12].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[9].macro512.memory",
+        "dx_dbu": 570,
+        "dy_dbu": 0
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[13].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[3].macro512.memory",
+        "dx_dbu": 2970,
+        "dy_dbu": 0
+      }
+    ],
+    "scope": "Actual filled placement and native marker proximity identify candidate channels for a future controlled experiment. This is not root-cause proof, original-macro DRC rerun, connectivity calculation or acceptance."
+  },
+  "local_macro_channel_followup": {
+    "status": "BOTH_PROJECTS_PREPARED_NATIVE_FLOORPLAN_AND_FULL_FLOW_PENDING",
+    "result": {
+      "path": "build/ecc/evidence/4b7ec12198d317b46b653c4bdb34652564f078af2331f334c73c487fca6b2f2e/record.json",
+      "sha256": "4b7ec12198d317b46b653c4bdb34652564f078af2331f334c73c487fca6b2f2e",
+      "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/record.json"
+    },
+    "variants": {
+      "a_bank14": {
+        "status": "GEOMETRY_PROPOSAL_READY_NOT_ADMITTED",
+        "moves": [
+          {
+            "instance": "u_soc.targets[1].ram.memory.banks[14].macro512.memory",
+            "before_dbu": [
+              169520,
+              624400
+            ],
+            "after_dbu": [
+              169520,
+              637000
+            ],
+            "delta_dbu": [
+              0,
+              12600
+            ]
+          }
+        ],
+        "unchanged_macros": 31,
+        "bank10_bank14_gap_dbu": 13345,
+        "bank12_bank4_gap_dbu": 745,
+        "nearest_separations_dbu": {
+          "u_soc.targets[1].ram.memory.banks[14].macro512.memory": [
+            [
+              13345,
+              "u_soc.targets[1].ram.memory.banks[10].macro512.memory"
+            ],
+            [
+              27570,
+              "u_soc.targets[1].ram.memory.banks[2].macro512.memory"
+            ],
+            [
+              60145,
+              "u_soc.targets[1].ram.memory.banks[7].macro512.memory"
+            ],
+            [
+              121345,
+              "u_soc.targets[1].ram.memory.banks[15].macro512.memory"
+            ]
+          ]
+        },
+        "negative_controls_rejected": [
+          "restore_narrow_bank14_channel",
+          "overlap_bank14_bank10",
+          "off_grid_bank14"
+        ],
+        "placements": {
+          "path": "build/ecc/evidence/a2bd48443c49fee6cfb5f3d1237ea3d5dd4f0f903af5c28b59c93bfca3ef9419/a_bank14.json",
+          "sha256": "a2bd48443c49fee6cfb5f3d1237ea3d5dd4f0f903af5c28b59c93bfca3ef9419",
+          "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/a_bank14.json"
+        }
+      },
+      "b_bank14_bank12": {
+        "status": "GEOMETRY_PROPOSAL_READY_NOT_ADMITTED",
+        "moves": [
+          {
+            "instance": "u_soc.targets[1].ram.memory.banks[14].macro512.memory",
+            "before_dbu": [
+              169520,
+              624400
+            ],
+            "after_dbu": [
+              169520,
+              637000
+            ],
+            "delta_dbu": [
+              0,
+              12600
+            ]
+          },
+          {
+            "instance": "u_soc.targets[1].ram.memory.banks[12].macro512.memory",
+            "before_dbu": [
+              374320,
+              1126600
+            ],
+            "after_dbu": [
+              368320,
+              1114000
+            ],
+            "delta_dbu": [
+              -6000,
+              -12600
+            ]
+          }
+        ],
+        "unchanged_macros": 30,
+        "bank10_bank14_gap_dbu": 13345,
+        "bank12_bank4_gap_dbu": 13345,
+        "nearest_separations_dbu": {
+          "u_soc.targets[1].ram.memory.banks[14].macro512.memory": [
+            [
+              13345,
+              "u_soc.targets[1].ram.memory.banks[10].macro512.memory"
+            ],
+            [
+              27570,
+              "u_soc.targets[1].ram.memory.banks[2].macro512.memory"
+            ],
+            [
+              60145,
+              "u_soc.targets[1].ram.memory.banks[7].macro512.memory"
+            ],
+            [
+              121345,
+              "u_soc.targets[1].ram.memory.banks[15].macro512.memory"
+            ]
+          ],
+          "u_soc.targets[1].ram.memory.banks[12].macro512.memory": [
+            [
+              6570,
+              "u_soc.targets[1].ram.memory.banks[9].macro512.memory"
+            ],
+            [
+              13345,
+              "u_soc.targets[1].ram.memory.banks[4].macro512.memory"
+            ],
+            [
+              14370,
+              "u_soc.targets[1].ram.memory.banks[8].macro512.memory"
+            ],
+            [
+              37770,
+              "u_soc.targets[1].ram.memory.banks[6].macro512.memory"
+            ]
+          ]
+        },
+        "negative_controls_rejected": [
+          "restore_narrow_bank14_channel",
+          "overlap_bank14_bank10",
+          "off_grid_bank14"
+        ],
+        "placements": {
+          "path": "build/ecc/evidence/a9409f9df0970b190e9e28aca29de9c59e611bfb96f13e9e17466e233cc92940/b_bank14_bank12.json",
+          "sha256": "a9409f9df0970b190e9e28aca29de9c59e611bfb96f13e9e17466e233cc92940",
+          "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/b_bank14_bank12.json"
+        }
+      }
+    },
+    "limits": "No native project stages have run. Existing serial queue is unchanged. These projects require bounded admission for fresh floorplan/PG, placement, routing/filler, full checks and signoff; no convergence claim.",
+    "prepared_projects": {
+      "path": "build/ecc/evidence/8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66/prepared-projects.json",
+      "sha256": "8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66",
+      "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/prepared-projects.json"
+    },
+    "projects": {
+      "a_bank14": {
+        "prepare_exit_code": 0,
+        "prepare_log": {
+          "path": "build/ecc/evidence/6c6892e1eb2ba76272ba9109258c465bc20d82c6ededc7e09d191feaeae2648a/a_bank14.prepare.log",
+          "sha256": "6c6892e1eb2ba76272ba9109258c465bc20d82c6ededc7e09d191feaeae2648a",
+          "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/a_bank14.prepare.log"
+        },
+        "project": "build/ecc/projects/gpio/chip-bonded-local-channel-a-bank14-100",
+        "status": "INPUT_PARITY_PASSED_NATIVE_STAGES_NOT_RUN",
+        "manifest": {
+          "path": "build/ecc/evidence/57f8012b9ba15dbf043249eada4cba92d9f759576dd5901bb34e1e0cf4bca5c5/inputs.json",
+          "sha256": "57f8012b9ba15dbf043249eada4cba92d9f759576dd5901bb34e1e0cf4bca5c5",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-a-bank14-100/inputs.json"
+        },
+        "unchanged_input_fields": [
+          "source_sha",
+          "source_files",
+          "pdk",
+          "view_sha256",
+          "dont_use_list_sha256",
+          "io_core_pdn_sha256",
+          "pg_access_adapter",
+          "constraint_sha256",
+          "mapped_constraint_sha256",
+          "io_definition_sha256"
+        ],
+        "changed_parameters": [
+          "case",
+          "macro_placements"
+        ],
+        "explicit_default": {
+          "native_pattern_slew": false
+        }
+      },
+      "b_bank14_bank12": {
+        "prepare_exit_code": 0,
+        "prepare_log": {
+          "path": "build/ecc/evidence/0301b236c7b622987fa8106f7d116ff7c4bddbb41fb33ecebef7436cbc932aba/b_bank14_bank12.prepare.log",
+          "sha256": "0301b236c7b622987fa8106f7d116ff7c4bddbb41fb33ecebef7436cbc932aba",
+          "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/b_bank14_bank12.prepare.log"
+        },
+        "project": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100",
+        "status": "INPUT_PARITY_PASSED_NATIVE_STAGES_NOT_RUN",
+        "manifest": {
+          "path": "build/ecc/evidence/e846ad77aa412f9dcd4f773428407f1aaf71c074c16fcefb5584f3aeafcde1f9/inputs.json",
+          "sha256": "e846ad77aa412f9dcd4f773428407f1aaf71c074c16fcefb5584f3aeafcde1f9",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/inputs.json"
+        },
+        "unchanged_input_fields": [
+          "source_sha",
+          "source_files",
+          "pdk",
+          "view_sha256",
+          "dont_use_list_sha256",
+          "io_core_pdn_sha256",
+          "pg_access_adapter",
+          "constraint_sha256",
+          "mapped_constraint_sha256",
+          "io_definition_sha256"
+        ],
+        "changed_parameters": [
+          "case",
+          "macro_placements"
+        ],
+        "explicit_default": {
+          "native_pattern_slew": false
+        }
+      }
+    }
+  },
+  "collector_resource_evidence": {
+    "gpio-physical-progress-capture": {
+      "log": {
+        "path": "build/ecc/evidence/4e06d622eabebaf7afd0b9ab75bfbe9c8bfb5b9d14c49c9a98c38c105ea41d37/gpio-physical-progress-capture-20261209.log",
+        "sha256": "4e06d622eabebaf7afd0b9ab75bfbe9c8bfb5b9d14c49c9a98c38c105ea41d37",
+        "observed_path": "build/ecc/diagnostics/gpio-physical-progress-capture-20261209.log"
+      },
+      "maximum_rss_kib": 24352,
+      "exit_code": 0
+    },
+    "gpio-filled-macro-localization": {
+      "log": {
+        "path": "build/ecc/evidence/99ce465abfe2ebfbd89120bdb35f5308146f84d62f7bf19ac142dc9fac5f382c/gpio-filled-macro-localization-20261209.log",
+        "sha256": "99ce465abfe2ebfbd89120bdb35f5308146f84d62f7bf19ac142dc9fac5f382c",
+        "observed_path": "build/ecc/diagnostics/gpio-filled-macro-localization-20261209.log"
+      },
+      "maximum_rss_kib": 22428,
+      "exit_code": 0
+    },
+    "gpio-local-channel-proposals": {
+      "log": {
+        "path": "build/ecc/evidence/2d7aaa9811f2add4c7f814a1f5e3554e494535741639f3285dd05bf4e3c4bbf4/gpio-local-channel-proposals-20261209.log",
+        "sha256": "2d7aaa9811f2add4c7f814a1f5e3554e494535741639f3285dd05bf4e3c4bbf4",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-proposals-20261209.log"
+      },
+      "maximum_rss_kib": 21532,
+      "exit_code": 0
+    },
+    "gpio-local-channel-projects": {
+      "log": {
+        "path": "build/ecc/evidence/7f6bbe29a2d4683c8fd7ef5961cdd0a912b95c395d897fc5f53dfd40b90ec89e/gpio-local-channel-projects-20261209.log",
+        "sha256": "7f6bbe29a2d4683c8fd7ef5961cdd0a912b95c395d897fc5f53dfd40b90ec89e",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-projects-20261209.log"
+      },
+      "maximum_rss_kib": 23528,
+      "exit_code": 0
+    }
+  }
+}

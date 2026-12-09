@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T08:21:11.568785+00:00",
+  "captured_utc": "2026-12-09T08:41:26.402149+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T08:21:11.568785+00:00",
+  "latest_capture_utc": "2026-12-09T08:41:26.402149+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -344,21 +344,21 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "Base new-router and PLIC via controls terminal with failed physical gates. PLIC full-flow STA and GPIO implementation active. Timer/PWM/full-flow and PLIC local-channel floorplan remain queued. Prepared WDG EMIR and base hard-PG controls remain unadmitted. No third heavy task, cap increase or automatic retry."
+    "claim_limit": "PLIC STA continues. GPIO filled native DRC94/LVS6 failed; downstream checks continue. Timer/PWM and PLIC local floorplan remain queued. WDG EMIR/base hard-PG and two new GPIO channel projects are not admitted; no third heavy job or automatic retries."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3/base-plic-component-terminal-resource-observation-20261209.json",
-    "sha256": "fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3",
-    "observed_path": "build/ecc/diagnostics/base-plic-component-terminal-resource-observation-20261209.json"
+    "path": "build/ecc/evidence/437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045/gpio-plic-progress-resource-observation-20261209.json",
+    "sha256": "437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045",
+    "observed_path": "build/ecc/diagnostics/gpio-plic-progress-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 81682616320,
+    "aggregate_current_bytes": 82779529216,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 920145\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 921519\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3/base-plic-component-terminal-resource-observation-20261209.json",
-      "sha256": "fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3",
-      "observed_path": "build/ecc/diagnostics/base-plic-component-terminal-resource-observation-20261209.json"
+      "path": "build/ecc/evidence/437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045/gpio-plic-progress-resource-observation-20261209.json",
+      "sha256": "437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045",
+      "observed_path": "build/ecc/diagnostics/gpio-plic-progress-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -750,6 +750,15 @@
         "observed_path": "backend/ecc/reports/macro_channels.json"
       },
       "claim_limit": "Not in frozen v9 queue; native placement/DRC not launched. Preserve existing admitted jobs and queue order."
+    },
+    "gpio_local_macro_channels": {
+      "status": "BOTH_PROJECTS_PREPARED_NATIVE_FLOORPLAN_AND_FULL_FLOW_PENDING",
+      "prepared_projects": {
+        "path": "build/ecc/evidence/8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66/prepared-projects.json",
+        "sha256": "8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66",
+        "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/prepared-projects.json"
+      },
+      "scope": "Two fresh projects with one then two macro moves, exact unchanged source/PDK/constraints; geometry feasibility only. No native floorplan or implementation yet. Existing queue untouched."
     }
   },
   "completed_component_controls": {
@@ -819,5 +828,22 @@
         "observed_path": "build/ecc/diagnostics/component-terminal-report-validation-20261209.log"
       }
     }
+  },
+  "gpio_plic_progress_validation": {
+    "status": "PASS",
+    "captured_utc": "2026-12-09T08:41:34.308875+00:00",
+    "evidence_references_checked_before_this_link": 2146,
+    "log": {
+      "path": "build/ecc/evidence/caf1897a84db122a2238796d5a695b416f381f3aafbfc5870f3e0aa36c0d5251/gpio-plic-progress-validation-20261209.log",
+      "sha256": "caf1897a84db122a2238796d5a695b416f381f3aafbfc5870f3e0aa36c0d5251",
+      "observed_path": "build/ecc/diagnostics/gpio-plic-progress-validation-20261209.log"
+    },
+    "evidence_audit": {
+      "path": "build/ecc/evidence/7df8062ea226f3406fb493a16af8c8c6466a64dca9c5e3acdb0be038bd405dea/evidence-reference-audit-20261208-manufacturing.json",
+      "sha256": "7df8062ea226f3406fb493a16af8c8c6466a64dca9c5e3acdb0be038bd405dea",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-20261208-manufacturing.json"
+    },
+    "maximum_rss_kib": 43656,
+    "scope": "Frozen queue/proposals, tracked evidence hashes and portable report validation; native implementation remains live."
   }
 }

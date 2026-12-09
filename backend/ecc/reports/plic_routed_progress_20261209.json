@@ -302,7 +302,7 @@
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/resource-observation.json"
   },
   "acceptance": "Original-macro DRC89 and native LVS6 fail. LEC and nine RCX corners completed. Full STA/signoff and proposed41via control have not been accepted.",
-  "latest_capture_utc": "2026-12-09T08:18:54.252467+00:00",
+  "latest_capture_utc": "2026-12-09T08:31:08.358920+00:00",
   "original_macro_filled_drc": {
     "count": 89,
     "result": {
@@ -752,6 +752,32 @@
       "path": "build/ecc/evidence/a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f/terminal_review.json",
       "sha256": "a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f",
       "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/terminal_review.json"
+    },
+    "short_component_audit": {
+      "status": "SIX_SHORT_COMPONENT_MEMBERSHIPS_UNCHANGED_ALL27_CONDUCTOR_MARKERS_ASSOCIATED",
+      "result": {
+        "path": "build/ecc/evidence/f3f03d3b414738286b6630440f28578c16736e3718b38d09d937b0635383b6f9/record.json",
+        "sha256": "f3f03d3b414738286b6630440f28578c16736e3718b38d09d937b0635383b6f9",
+        "observed_path": "build/ecc/experiments/plic-short-component-audit-20261209/record.json"
+      },
+      "unchanged_component_count": 6,
+      "matched_conductor_markers": 27,
+      "separate_obstruction_markers": 5,
+      "supply_component": {
+        "supply": "VDD",
+        "signal_nets": 4,
+        "matching_drc_markers": 4
+      },
+      "interpretation": "Signal-to-VDD shorts ARE included in RoutingShort: one component contains VDD and four signal nets. Power VDD/VSS summary zeros cannot be read as absence of all supply-to-signal shorts. Six physical components are not32 DRC markers or six unique nets. Obstruction DRC is a separate gate. No missing-short detection claim follows from the differing totals.",
+      "resource_evidence": {
+        "log": {
+          "path": "build/ecc/evidence/07b5dd709c54373c1771ff9c9f3dfcf5211006e962ce3983ff5b64e449b832dc/plic-short-component-audit-20261209.log",
+          "sha256": "07b5dd709c54373c1771ff9c9f3dfcf5211006e962ce3983ff5b64e449b832dc",
+          "observed_path": "build/ecc/diagnostics/plic-short-component-audit-20261209.log"
+        },
+        "maximum_rss_kib": 21048,
+        "exit_code": 0
+      }
     }
   },
   "local_macro_channel_followup": {
