@@ -814,7 +814,7 @@ MET2/MET3/MET5/T4M2 分别有 35/1/226/163 个窗口低于所选下限，MET1/ME
 首次时序优化被主机 `systemd-oomd` 终止；受限恢复完成时序优化，核对了源、
 PDK 视图、原综合网表和 100 MHz SDC 哈希，Sizer 未见错误日志。router 处理
 31,684 个 pin-access box 后进入详细布线，第 7 轮以 12,732 条内部过程违例
-超过 5,000 阈值而提前停止；ECC routing 状态为 `Incomplete`，缺少 routed DEF
+超过 5,000 阈值而提前停止；其中 MET1/2/3 过程计数为 4,001/4,306/4,275，MET4 为 150，MET5 为 0；该表不是规则分类或最终 DRC。ECC routing 状态为 `Incomplete`，缺少 routed DEF
 和 netlist。20,462 个 access 违例及后续迭代数均不是最终 DRC。两组都保留
 master 和容量，从头重建供电和实现，不在已有布线上移动宏。通道假设还没有
 解决布线问题。输入、参数及终态日志见[宏通道评估](macro_channels.json)。

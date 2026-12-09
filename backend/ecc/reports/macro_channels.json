@@ -230,8 +230,8 @@
       "observed_path": "build/ecc/experiments/base-channel-timing-recovery-20261209/record.json"
     },
     "recovery_latest_progress": {
-      "path": "build/ecc/evidence/c3ba8e8518fd5ee91472d5c087ecb01fe349ad237744df08b253c755ed1667c7/base-channel-routing-terminal-20261209.json",
-      "sha256": "c3ba8e8518fd5ee91472d5c087ecb01fe349ad237744df08b253c755ed1667c7",
+      "path": "build/ecc/evidence/d63d8dccd90b3e616a9eda449b1ceb29e73fb035d64c085f5bb50d5c8ee8cf94/base-channel-routing-terminal-20261209.json",
+      "sha256": "d63d8dccd90b3e616a9eda449b1ceb29e73fb035d64c085f5bb50d5c8ee8cf94",
       "observed_path": "build/ecc/diagnostics/base-channel-routing-terminal-20261209.json"
     },
     "captured_utc": "2026-12-09T04:06:55.411434+00:00",
@@ -241,8 +241,8 @@
       "observed_path": "build/ecc/diagnostics/base-recovery-input-audit-v2-20261209/record.json"
     },
     "terminal_route": {
-      "path": "build/ecc/evidence/c3ba8e8518fd5ee91472d5c087ecb01fe349ad237744df08b253c755ed1667c7/base-channel-routing-terminal-20261209.json",
-      "sha256": "c3ba8e8518fd5ee91472d5c087ecb01fe349ad237744df08b253c755ed1667c7",
+      "path": "build/ecc/evidence/d63d8dccd90b3e616a9eda449b1ceb29e73fb035d64c085f5bb50d5c8ee8cf94/base-channel-routing-terminal-20261209.json",
+      "sha256": "d63d8dccd90b3e616a9eda449b1ceb29e73fb035d64c085f5bb50d5c8ee8cf94",
       "observed_path": "build/ecc/diagnostics/base-channel-routing-terminal-20261209.json"
     },
     "routing_log": {
@@ -273,7 +273,15 @@
       "routed_def_present": false,
       "routed_netlist_present": false,
       "final_drc_count": null,
-      "classification": "ECC ROUTER INTERNAL EARLY STOP; NOT OOM; NO FINAL ROUTE, DRC OR SIGNOFF RESULT"
+      "classification": "ECC ROUTER INTERNAL EARLY STOP; NOT OOM; NO FINAL ROUTE, DRC OR SIGNOFF RESULT",
+      "iteration7_process_violation_counts_by_layer": {
+        "MET1": 4001,
+        "MET2": 4306,
+        "MET3": 4275,
+        "MET4": 150,
+        "MET5": 0
+      },
+      "layer_table_scope": "Detailed-router internal process violation accounting at early stop; per-layer counts are not foundry rule classes and not final DRC."
     }
   },
   "latest_collector": {

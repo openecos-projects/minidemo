@@ -274,7 +274,7 @@ base 的 524 条标记中，439 条距某个 SRAM 边界不超过 500 nm；两�
 从头重建供电，通过 floorplan：18 个 IO 供电端口全部接通，没有未解决
 端口；放置、CTS 和合法化已完成。首次时序优化被主机 `systemd-oomd` 终止，
 受限恢复完成时序优化。router 处理完 31,684 个 pin-access box 后进入详细布线；
-第 7 轮时原生日志因内部过程违例数 12,732 超过 5,000 提前停止。ECC 将 routing
+第 7 轮时原生日志因内部过程违例数 12,732 超过 5,000 提前停止；其中 MET1/2/3 分别记为 4,001/4,306/4,275 条，MET4 为 150 条、MET5 为 0 条。这是路由器按层的内部计数，不是 foundry 规则类别或最终 DRC。ECC 将 routing
 标为 `Incomplete`，所需 routed DEF 和 netlist 均未生成，后续 filler、LVS、DRC、
 LEC、RCX、STA、power、EMIR 和 harden 均未运行。这是路由器阈值停止，不是 OOM，
 也不是最终 DRC 计数。恢复输入已核对，源文件、PDK 视图、原综合网表及
