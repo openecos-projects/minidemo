@@ -2,7 +2,7 @@
   "schema": 2,
   "captured_utc": "2026-12-09T02:34:41.342282+00:00",
   "scope": "Full WDG unfilled routed component, external signal and local M2 supply geometry ECO after native20261208 hard-PG legalization. Original masters, placements, logical endpoints, pins and supply vias preserved. Not a filled-flow, native automatic convergence or timing/manufacturing signoff result.",
-  "status": "UNFILLED_ORIGINAL_MACRO_DRC0_AND_INDEPENDENT_REFERENCE_LVS_CLEAN_REQUIRES_FULL_FLOW",
+  "status": "UNFILLED_ORIGINAL_VIEW_AND_FILLED_NATIVE_PHYSICAL_GATES_PASSED_FULL_SIGNOFF_PENDING",
   "source_inputs": {
     "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
     "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
@@ -601,10 +601,10 @@
     }
   },
   "full_flow_replay": {
-    "status_at_capture": "RUNNING_NATIVE_ROUTING_FILLER",
+    "status_at_capture": "RUNNING_ALL17_STA_AND_SIGNOFF_TAIL",
     "execution": {
-      "path": "build/ecc/evidence/af9904284e01406e480aed0284394438825dbc455d8dd286650739c3b24f097c/record.json",
-      "sha256": "af9904284e01406e480aed0284394438825dbc455d8dd286650739c3b24f097c",
+      "path": "build/ecc/evidence/093cac3af1d5b2a920cfb8ddb1dddb42c237593313218bf19e6d23e8c589fe48/record.json",
+      "sha256": "093cac3af1d5b2a920cfb8ddb1dddb42c237593313218bf19e6d23e8c589fe48",
       "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/record.json"
     },
     "driver": {
@@ -665,8 +665,333 @@
     }
   },
   "resource_controls": {
-    "path": "build/ecc/evidence/ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea/resource_management.json",
-    "sha256": "ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea",
+    "path": "build/ecc/evidence/c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135/resource_management.json",
+    "sha256": "c54d2f15bb89b86f9c6ee6638aeeeeaff9df8512cea2b4cab951503c145a5135",
     "observed_path": "backend/ecc/reports/resource_management.json"
+  },
+  "filled_route_import": {
+    "captured_utc": "2026-12-09T02:46:42.926535+00:00",
+    "status": "FILLED_GEOMETRY_IMPORTED_NATIVE_GATES_RUNNING_NO_ACCEPTANCE",
+    "import_record": {
+      "path": "build/ecc/evidence/7b910a0e73d3e3742191b397fa46ed6e2c6bf97ff293cd14f85ba156b0ab5fc7/record.json",
+      "sha256": "7b910a0e73d3e3742191b397fa46ed6e2c6bf97ff293cd14f85ba156b0ab5fc7",
+      "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/route_import/record.json"
+    },
+    "layout": {
+      "path": "build/ecc/evidence/19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46/minidemo_wdg_filler.def.gz",
+      "sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/13_filler_ecc/output/minidemo_wdg_filler.def.gz"
+    },
+    "native_before_import_layout": {
+      "path": "build/ecc/evidence/a51083cf14503c142852f5cb11fe5be24c3b4a060963ea0227d8609a58fb80e6/native_filled.def.gz",
+      "sha256": "a51083cf14503c142852f5cb11fe5be24c3b4a060963ea0227d8609a58fb80e6",
+      "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/native_filled.def.gz"
+    },
+    "independent_filled_reference": {
+      "path": "build/ecc/evidence/1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa/minidemo_wdg_filler.v.gz",
+      "sha256": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/13_filler_ecc/output/minidemo_wdg_filler.v.gz"
+    },
+    "original_synthesis_golden": {
+      "path": "build/ecc/evidence/2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc/minidemo_wdg_synthesis.v.gz",
+      "sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/01_synthesis_yosys/output/minidemo_wdg_synthesis.v.gz"
+    },
+    "invariants": {
+      "original_instances": 63022,
+      "filled_instances": 221138,
+      "additional_filler_instances": 158116,
+      "additional_filler_masters": [
+        "FILL16_9TSVT",
+        "FILL1_9TSVT",
+        "FILL2_9TSVT",
+        "FILL32_9TSVT",
+        "FILL4_9TSVT",
+        "FILL8_9TSVT"
+      ],
+      "all_filled_instances_endpoints_pins_preserved": true,
+      "all_filled_supply_endpoints_preserved": true,
+      "signal_routes_exactly_match_proposal": true,
+      "pg_geometry_exactly_matches_proposal": true
+    },
+    "execution": {
+      "path": "build/ecc/evidence/b0eacf1fbd57d724068cc430a8ebcd532c061f92cb94740377272d4a0b773880/record.json",
+      "sha256": "b0eacf1fbd57d724068cc430a8ebcd532c061f92cb94740377272d4a0b773880",
+      "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/record.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/3fbd5194c4ab8536890d380fa21d843fc494eaf7b234e94777545295a8601058/flow.json",
+      "sha256": "3fbd5194c4ab8536890d380fa21d843fc494eaf7b234e94777545295a8601058",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/home/flow.json"
+    },
+    "scope": "New native routing and filler completed, verified external signal and PG geometry imported with unchanged filled reference and original synthesis golden. Fresh physical/LEC/RCX and all17STA required; no previous unfilled acceptance transferred."
+  },
+  "filled_native_gate_progress": {
+    "captured_utc": "2026-12-09T02:51:11.685832+00:00",
+    "status": "FILLED_NATIVE_PHYSICAL_GATES_AND_RCX9_PASSED_ALL17_STA_RUNNING",
+    "scope": "Actual imported221138-instance WDG filled layout. Nativephysical checks, originalgolden LEC and9corner RCX passed. Nativeflow macro view; fresh originalmacro DRC and all17timing/GDS/EMIR acceptance still required.",
+    "flow": {
+      "path": "build/ecc/evidence/9b07392ac4b676e875dad4512accc2449ea3d3783ddbada88d182b8046827a6c/flow.json",
+      "sha256": "9b07392ac4b676e875dad4512accc2449ea3d3783ddbada88d182b8046827a6c",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/home/flow.json"
+    },
+    "layout": {
+      "path": "build/ecc/evidence/19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46/minidemo_wdg_filler.def.gz",
+      "sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/13_filler_ecc/output/minidemo_wdg_filler.def.gz"
+    },
+    "independent_reference": {
+      "path": "build/ecc/evidence/1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa/minidemo_wdg_filler.v.gz",
+      "sha256": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/13_filler_ecc/output/minidemo_wdg_filler.v.gz"
+    },
+    "original_synthesis_golden": {
+      "path": "build/ecc/evidence/2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc/minidemo_wdg_synthesis.v.gz",
+      "sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/01_synthesis_yosys/output/minidemo_wdg_synthesis.v.gz"
+    },
+    "unchanged_original_golden_sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+    "gates": {
+      "lvs": {
+        "state": "Success",
+        "quality_status": "pass",
+        "quality": {
+          "path": "build/ecc/evidence/19d52b8599ab7babce489612fb68991278785c6a6a346f0a8f7599bc422ebc27/qor_summary.json",
+          "sha256": "19d52b8599ab7babce489612fb68991278785c6a6a346f0a8f7599bc422ebc27",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/14_lvs_ecc/analysis/qor_summary.json"
+        },
+        "checklist": {
+          "path": "build/ecc/evidence/9da72d4d5baaf3b8d3447d12b5f05fd015b88c04ce8bdbdbbc4c99ae20f706e1/checklist.json",
+          "sha256": "9da72d4d5baaf3b8d3447d12b5f05fd015b88c04ce8bdbdbbc4c99ae20f706e1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/14_lvs_ecc/checklist.json"
+        }
+      },
+      "drc": {
+        "state": "Success",
+        "quality_status": "pass",
+        "quality": {
+          "path": "build/ecc/evidence/c579bca02174913ce33f6b257abe2df84767fc240e937fc00db2499d26edd48c/qor_summary.json",
+          "sha256": "c579bca02174913ce33f6b257abe2df84767fc240e937fc00db2499d26edd48c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/15_drc_ecc/analysis/qor_summary.json"
+        },
+        "checklist": {
+          "path": "build/ecc/evidence/faa1c07b14603dddd32917a2d7095dfa035fc40ef8fe7e98e4a222fbdf114a2f/checklist.json",
+          "sha256": "faa1c07b14603dddd32917a2d7095dfa035fc40ef8fe7e98e4a222fbdf114a2f",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/15_drc_ecc/checklist.json"
+        }
+      },
+      "antenna_check": {
+        "state": "Success",
+        "quality_status": "pass",
+        "quality": {
+          "path": "build/ecc/evidence/3379fc2d60e95f691e2611ffabb2a00d00cec8ebe80d4aa8ba89e29800fc5843/qor_summary.json",
+          "sha256": "3379fc2d60e95f691e2611ffabb2a00d00cec8ebe80d4aa8ba89e29800fc5843",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/16_antenna_check_ecc/analysis/qor_summary.json"
+        },
+        "checklist": {
+          "path": "build/ecc/evidence/64547a5c4586da912473c8191ef6c9a07097be3c78cd8253d90b1a3e10998698/checklist.json",
+          "sha256": "64547a5c4586da912473c8191ef6c9a07097be3c78cd8253d90b1a3e10998698",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/16_antenna_check_ecc/checklist.json"
+        }
+      },
+      "post_route_lec": {
+        "state": "Success",
+        "checklist": {
+          "path": "build/ecc/evidence/88161050c2c118b1116238e1e359e6f8d4e5ba4e9eedb2248542f5577df34e0a/checklist.json",
+          "sha256": "88161050c2c118b1116238e1e359e6f8d4e5ba4e9eedb2248542f5577df34e0a",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/17_post_route_lec_kepler_formal/checklist.json"
+        },
+        "scope": "Formal result status and original golden hash checked below; this runner has no QoR JSON."
+      }
+    },
+    "native_lvs": {
+      "path": "build/ecc/evidence/e4ad40f6a6d66d7f3a82500862ad37a227c5f6e3370dc4f7096fc1e26422e393/ilvs.json",
+      "sha256": "e4ad40f6a6d66d7f3a82500862ad37a227c5f6e3370dc4f7096fc1e26422e393",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/14_lvs_ecc/data/lvs/lvs_reporter/ilvs.json"
+    },
+    "lvs_entities": [
+      {
+        "def": 19,
+        "difference": 0,
+        "entity": "IO(without pg)",
+        "netlist": 19
+      },
+      {
+        "def": 221138,
+        "difference": 0,
+        "entity": "Instance",
+        "netlist": 221138
+      },
+      {
+        "def": 45781,
+        "difference": 0,
+        "entity": "Net",
+        "netlist": 45781
+      }
+    ],
+    "lvs_connectivity": [
+      {
+        "connected": {
+          "count": 45781,
+          "percentage": 100.0
+        },
+        "connectivity": "Routing",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 45781
+      },
+      {
+        "connected": {
+          "count": 221403,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VDD",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 221403
+      },
+      {
+        "connected": {
+          "count": 221763,
+          "percentage": 100.0
+        },
+        "connectivity": "Power VSS",
+        "open": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "short": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "total": 221763
+      }
+    ],
+    "native_drc": {
+      "path": "build/ecc/evidence/7b63c4f160cb32e4b774bdfcca390b09e7aa111fd875e4bccae73a43cbbede75/drc.step.json",
+      "sha256": "7b63c4f160cb32e4b774bdfcca390b09e7aa111fd875e4bccae73a43cbbede75",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/15_drc_ecc/feature/drc.step.json"
+    },
+    "drc_count": 0,
+    "antenna": {
+      "path": "build/ecc/evidence/a105e3e2e9d94721d54d4cb44ebfdfb3129a0aa8512d32d67a253b2df1813684/antenna_check.step.json",
+      "sha256": "a105e3e2e9d94721d54d4cb44ebfdfb3129a0aa8512d32d67a253b2df1813684",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/16_antenna_check_ecc/feature/antenna_check.step.json"
+    },
+    "antenna_coverage": {
+      "components_without_gate": 170081,
+      "conductors_out_of_range": 0,
+      "partial_areas_dropped": 0,
+      "pins_missing_antenna_info": 0,
+      "pins_with_gate_area": 108369,
+      "signal_net_count": 45781,
+      "skipped_segments": 0,
+      "violation_count": 0
+    },
+    "lec_result": {
+      "path": "build/ecc/evidence/d75dc438534b2eeeb76320291946109d439c0365f4e87087c9c470e8da93be6b/minidemo_wdg_post_route_lec_result.json",
+      "sha256": "d75dc438534b2eeeb76320291946109d439c0365f4e87087c9c470e8da93be6b",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/17_post_route_lec_kepler_formal/output/minidemo_wdg_post_route_lec_result.json"
+    },
+    "lec_status_report": {
+      "path": "build/ecc/evidence/020bf9dfe745bb5d30fdbb8ba2b28d77b0eeb106ee914eeee87103778e1c0af1/equiv_status.rpt",
+      "sha256": "020bf9dfe745bb5d30fdbb8ba2b28d77b0eeb106ee914eeee87103778e1c0af1",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/17_post_route_lec_kepler_formal/report/equiv_status.rpt"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/093cac3af1d5b2a920cfb8ddb1dddb42c237593313218bf19e6d23e8c589fe48/record.json",
+      "sha256": "093cac3af1d5b2a920cfb8ddb1dddb42c237593313218bf19e6d23e8c589fe48",
+      "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/8011a01492b4bb8c3e167c7bf075cd71f549cdba8b629a92ca134d17684cd44d/record_wdg_filled_gate_progress_20261209.py",
+      "sha256": "8011a01492b4bb8c3e167c7bf075cd71f549cdba8b629a92ca134d17684cd44d",
+      "observed_path": "build/ecc/diagnostics/record_wdg_filled_gate_progress_20261209.py"
+    },
+    "latest_capture_utc": "2026-12-09T02:53:13.551138+00:00",
+    "rcx": {
+      "feature": {
+        "path": "build/ecc/evidence/937c2d25d92a614f9e2a8a04871a509689d268e5a4e85d1bfe09b3fbc609cd1d/rcx.step.json",
+        "sha256": "937c2d25d92a614f9e2a8a04871a509689d268e5a4e85d1bfe09b3fbc609cd1d",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "quality": {
+        "path": "build/ecc/evidence/78438f2ebaa053383bf201029c5dc789d3884693e8cb70f78db7c48ab3018060/qor_summary.json",
+        "sha256": "78438f2ebaa053383bf201029c5dc789d3884693e8cb70f78db7c48ab3018060",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/analysis/qor_summary.json"
+      },
+      "checklist": {
+        "path": "build/ecc/evidence/326b36124dd9b44331e6e190c608bf0d0cadf7a4bad685aaa109de5dc047fcf9/checklist.json",
+        "sha256": "326b36124dd9b44331e6e190c608bf0d0cadf7a4bad685aaa109de5dc047fcf9",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/checklist.json"
+      },
+      "spefs": [
+        {
+          "path": "build/ecc/evidence/4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207/rv32_asic_top_Cbest_125C.spef",
+          "sha256": "4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296/rv32_asic_top_Cbest_m40C.spef",
+          "sha256": "0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c/rv32_asic_top_Cworst_125C.spef",
+          "sha256": "71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26/rv32_asic_top_Cworst_m40C.spef",
+          "sha256": "2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76/rv32_asic_top_RCbest_125C.spef",
+          "sha256": "e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1/rv32_asic_top_RCbest_m40C.spef",
+          "sha256": "21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1/rv32_asic_top_RCworst_125C.spef",
+          "sha256": "b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac/rv32_asic_top_RCworst_m40C.spef",
+          "sha256": "d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef"
+        },
+        {
+          "path": "build/ecc/evidence/c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7/rv32_asic_top_TYPICAL_25C.spef",
+          "sha256": "c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-clean-recovery/18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef"
+        }
+      ],
+      "corner_count": 9,
+      "parse_failures": 0
+    },
+    "native_slew_target_proof": {
+      "path": "build/ecc/evidence/bbf5037c418f260fc181e8f11550932e5701add1e76102535d1cf76521f60770/record.json",
+      "sha256": "bbf5037c418f260fc181e8f11550932e5701add1e76102535d1cf76521f60770",
+      "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/slew_pattern_proof/record.json"
+    },
+    "exact_slew_target_count": 141068
   }
 }

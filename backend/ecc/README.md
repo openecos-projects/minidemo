@@ -240,6 +240,9 @@ python3 backend/ecc/run_limited.py --name case-01 --cpus 0-15 \
 
 `--name` 和输出目录应为每次运行使用新名字；第三个并发任务会被拒绝。
 中断原因、正反向检查和恢复输入见 [资源管理](reports/resource_management.json)。
+其中的后续队列先等待现有重任务释放空位，再逐项启动 base、PLIC、GPIO、Timer、
+PWM 的独立恢复工作区。轻量调度进程另限 128 MiB，并计入同一总内存上限。
+队列中各项只执行一次；完成执行不等于设计验收通过，仍需审核各项实际产物。
 `diagnostics/import_route_geometry.py` 可将已审核的外部布线 ECO 导入独立填充版图，
 要求原实例、逻辑端点、原供电几何及过孔定义一致，保留全部 filler 和供电端点。
 导入成功仅表示几何转换通过，随后必须重跑物理、等价、RCX、时序及签核。
