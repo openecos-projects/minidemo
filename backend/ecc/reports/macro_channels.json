@@ -223,7 +223,7 @@
         "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.state.txt"
       }
     },
-    "next_action": "Do not treat this as final DRC or a resource interruption. Continue parameter exploration after a bounded slot becomes available; vary placement/routing controls against frozen source, PDK and constraints, then run downstream gates only when routing produces required outputs.",
+    "next_action": "Keep original threshold and pin geometry. Evaluate a separately frozen 20261208 routing control on the same checkpoint; do not label a reduced internal count as closure.",
     "recovery_execution": {
       "path": "build/ecc/evidence/2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9/record.json",
       "sha256": "2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9",
@@ -282,12 +282,139 @@
         "MET5": 0
       },
       "layer_table_scope": "Detailed-router internal process violation accounting at early stop; per-layer counts are not foundry rule classes and not final DRC."
+    },
+    "met1_terminal_control": {
+      "schema": 1,
+      "captured_utc": "2026-12-09T06:00:44.383691+00:00",
+      "status": "MET1_CONTROL_STOPPED_AT_ITERATION7_8578_NO_ROUTED_ARTIFACT",
+      "scope": "Freeze the terminal MET1 control against the earlier MET2 early stop.",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "pdk_main_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "tool": "ECC 20261207",
+      "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+      "collector": {
+        "path": "build/ecc/evidence/6019e5c3784a75d61e0f984692e3677b1d0e5d4e2198841264eed287e37ed538/capture_base_channel_m1_terminal_20261209.py",
+        "sha256": "6019e5c3784a75d61e0f984692e3677b1d0e5d4e2198841264eed287e37ed538",
+        "observed_path": "build/ecc/diagnostics/capture_base_channel_m1_terminal_20261209.py"
+      },
+      "input_manifest": {
+        "path": "build/ecc/evidence/7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932/inputs.json",
+        "sha256": "7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932",
+        "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/inputs.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/0f89924a434b206a4122510956a5a73ede779ddf6921194aeb8ce49c46545987/run_base_channel_m1_20261209.py",
+        "sha256": "0f89924a434b206a4122510956a5a73ede779ddf6921194aeb8ce49c46545987",
+        "observed_path": "build/ecc/diagnostics/run_base_channel_m1_20261209.py"
+      },
+      "execution": {
+        "path": "build/ecc/evidence/acba25cafe121749e4f7c50c35ca0d13d0e70e43fd54d54fd2d04dee04c09516/record.json",
+        "sha256": "acba25cafe121749e4f7c50c35ca0d13d0e70e43fd54d54fd2d04dee04c09516",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-20261209/record.json"
+      },
+      "native_component": {
+        "path": "build/ecc/evidence/e24bafaff4c501ed1e1bd51ac70b76506f8cc7a06092e0037f4b78ab780d87cd/record.json",
+        "sha256": "e24bafaff4c501ed1e1bd51ac70b76506f8cc7a06092e0037f4b78ab780d87cd",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-20261209/route/record.json"
+      },
+      "routing_log": {
+        "path": "build/ecc/evidence/38e5137a6a7ac0b7312e4c30c1384af055d30a743fc222761b7a76c92d2e0b63/routing.log",
+        "sha256": "38e5137a6a7ac0b7312e4c30c1384af055d30a743fc222761b7a76c92d2e0b63",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-20261209/routing.log"
+      },
+      "router_log": {
+        "path": "build/ecc/evidence/4cb160a4260985faa6e6647712936d93be7b06a42099db255031439c96bd7fa7/rt.log",
+        "sha256": "4cb160a4260985faa6e6647712936d93be7b06a42099db255031439c96bd7fa7",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-20261209/route/rt/rt.log"
+      },
+      "baseline_terminal": {
+        "path": "build/ecc/evidence/d63d8dccd90b3e616a9eda449b1ceb29e73fb035d64c085f5bb50d5c8ee8cf94/base-channel-routing-terminal-20261209.json",
+        "sha256": "d63d8dccd90b3e616a9eda449b1ceb29e73fb035d64c085f5bb50d5c8ee8cf94",
+        "observed_path": "build/ecc/diagnostics/base-channel-routing-terminal-20261209.json"
+      },
+      "limited_launch": {
+        "path": "build/ecc/evidence/99f621c0cae19954ca9d16252cc3934af6befeb3949e5398c40ce3fe78c016ce/launch.json",
+        "sha256": "99f621c0cae19954ca9d16252cc3934af6befeb3949e5398c40ce3fe78c016ce",
+        "observed_path": "build/ecc/experiments/limited-base-channel-m1-20261209/launch.json"
+      },
+      "parameters": {
+        "old_bottom": "MET2",
+        "bottom": "MET1",
+        "top": "MET5",
+        "macro_clearance_um": 12,
+        "top_right_power_corridor_um": 24,
+        "tool": "ECC 20261207",
+        "thresholds_unchanged": true,
+        "router_thread_number": 50,
+        "cpu_affinity_limit": 16
+      },
+      "controlled_config_differences": {
+        "-bottom_routing_layer": [
+          "MET2",
+          "MET1"
+        ]
+      },
+      "iteration7_internal_violations": {
+        "MET2": 12732,
+        "MET1": 8578,
+        "absolute_reduction": 4154,
+        "relative_reduction": 0.32626453031731073
+      },
+      "met1_internal_violations_by_layer": {
+        "MET1": 2910,
+        "MET2": 3032,
+        "MET3": 2578,
+        "MET4": 58,
+        "MET5": 0,
+        "T4M2": 0,
+        "RDL": 0
+      },
+      "internal_stop_threshold": 5000,
+      "route_execution_seconds": 1487.536679,
+      "routed_def_present": false,
+      "routed_netlist_present": false,
+      "final_drc_count": null,
+      "downstream_run": false,
+      "terminal_service_properties": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "LoadState": "not-found",
+        "ActiveState": "inactive"
+      },
+      "classification": "ROUTER INTERNAL EARLY STOP, NOT OOM; SAME SOURCE/CHECKPOINT/PG/PDK/TOOL/CONSTRAINTS; NOT FINAL DRC OR SIGNOFF",
+      "next_action": "Keep original threshold and pin geometry. Evaluate a separately frozen 20261208 routing control on the same checkpoint; do not label a reduced internal count as closure."
+    },
+    "new_router_met1_followup": {
+      "captured_utc": "2026-12-09T06:07:17.091403+00:00",
+      "status_at_capture": "WAITING_RESOURCE_SLOT",
+      "driver": {
+        "path": "build/ecc/evidence/01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a/run_base_channel_m1_new20261208_20261209.py",
+        "sha256": "01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a",
+        "observed_path": "build/ecc/diagnostics/run_base_channel_m1_new20261208_20261209.py"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/ecf7302f40b46bc83eac4bad680a8b6bbe9156bc1b66fd082565f98e2f1034fa/base-channel-m1-new20261208-preflight-20261209.json",
+        "sha256": "ecf7302f40b46bc83eac4bad680a8b6bbe9156bc1b66fd082565f98e2f1034fa",
+        "observed_path": "build/ecc/diagnostics/base-channel-m1-new20261208-preflight-20261209.json"
+      },
+      "queue": {
+        "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
+        "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
+        "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
+      },
+      "resource_controls": {
+        "path": "build/ecc/evidence/f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23/resource_management.json",
+        "sha256": "f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23",
+        "observed_path": "backend/ecc/reports/resource_management.json"
+      },
+      "scope": "Same completed checkpoint/PDK/source/PG/SDC/MET1-to-MET5/50 router threads; change native router from20261207 to20261208. Record original-macro pre-route DRC first. Kernel affinity16/job48GiB/aggregate96GiB unchanged. Not a new signoff or DRC result."
     }
   },
   "latest_collector": {
-    "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
-    "sha256": "80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd",
-    "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
+    "path": "build/ecc/evidence/6019e5c3784a75d61e0f984692e3677b1d0e5d4e2198841264eed287e37ed538/capture_base_channel_m1_terminal_20261209.py",
+    "sha256": "6019e5c3784a75d61e0f984692e3677b1d0e5d4e2198841264eed287e37ed538",
+    "observed_path": "build/ecc/diagnostics/capture_base_channel_m1_terminal_20261209.py"
   },
   "bounded_serial_queue": {
     "path": "build/ecc/evidence/6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d/manifest.json",

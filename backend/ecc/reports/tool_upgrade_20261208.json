@@ -887,7 +887,7 @@
       "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-terminal-collection/record.json"
     }
   },
-  "latest_capture_utc": "2026-12-09T05:44:04.445026+00:00",
+  "latest_capture_utc": "2026-12-09T06:07:17.091403+00:00",
   "wdg_m1_external_via_control": {
     "path": "build/ecc/evidence/e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73/wdg_physical_repair.json",
     "sha256": "e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73",
@@ -1074,8 +1074,8 @@
     }
   },
   "resource_management": {
-    "path": "build/ecc/evidence/d4d383d699dbee2e051b1bc9807756ea7d1bad7c212d6cf7b65c1e9e9fab5ac0/resource_management.json",
-    "sha256": "d4d383d699dbee2e051b1bc9807756ea7d1bad7c212d6cf7b65c1e9e9fab5ac0",
+    "path": "build/ecc/evidence/f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23/resource_management.json",
+    "sha256": "f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "bounded_incremental_hard_pg_controls_20261209": {
@@ -1171,8 +1171,8 @@
       "preserved": "Instance identities, masters, non-position attributes, logical endpoints, pins, actual PG geometry and fixed placements.",
       "acceptance": "NOT_ACCEPTED: two pre-route spacing violations remain; final routing, filling, equivalence, timing and signoff remain pending.",
       "one_site_followup": {
-        "captured_utc": "2026-12-09T05:20:10.259277+00:00",
-        "status": "ONE_SITE_PROPOSAL_NATIVE_DRC_AND_FLOW_QUEUED",
+        "captured_utc": "2026-12-09T06:07:17.091403+00:00",
+        "status": "PREROUTE_ORIGINAL_MACRO_DRC_ZERO_NATIVE_ROUTING_IN_PROGRESS",
         "scope": "Shift one PLACED GMXI2X2_9TLVT cell by200nm, same master/orientation; no new cell overlap. Candidate is unaccepted until native checks.",
         "proposal": {
           "path": "build/ecc/evidence/5177bdcee1d682cbe845a4394fea015ff5182227bc9a65ff1ab6fc929a83e18e/record.json",
@@ -1210,7 +1210,19 @@
             "dx_dbu": 200
           }
         ],
-        "full_flow_scope": "Original 20261207 golden and pre-route netlist retained. 20261208 implementation/signoff; explicit MET1 routing,16router threads,ordinary filler and serial17corners. Native gate failures remain failures."
+        "full_flow_scope": "Original 20261207 golden and pre-route netlist retained. 20261208 implementation/signoff; explicit MET1 routing,16router threads,ordinary filler and serial17corners. Native gate failures remain failures.",
+        "execution": {
+          "path": "build/ecc/evidence/b7ded6bdbdfaee2e72c313b2c8126d070c2df771b7f669ce91a1c0c9132666a9/record.json",
+          "sha256": "b7ded6bdbdfaee2e72c313b2c8126d070c2df771b7f669ce91a1c0c9132666a9",
+          "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/record.json"
+        },
+        "preroute_original_macro_drc": {
+          "path": "build/ecc/evidence/db02cd48db2584b09987e076caa5c2462fcd1ea3d1d68621d21fdae6d0523763/result.json",
+          "sha256": "db02cd48db2584b09987e076caa5c2462fcd1ea3d1d68621d21fdae6d0523763",
+          "observed_path": "build/ecc/experiments/plic-hard-m1-serial-20261209/preroute-drc/result.json"
+        },
+        "preroute_drc_count": 0,
+        "acceptance": "Only proposal pre-route DRC passed. Native routing and full downstream gates remain pending."
       }
     },
     "gpio": {
@@ -1421,12 +1433,12 @@
         "scope": "Three offending cells and one adjacent neighbor move200nm; no new overlap, same masters/pins/endpoints/fixedplacements/PG. No native DRC or downstream acceptance yet."
       },
       "full_flow_followup": {
-        "captured_utc": "2026-12-09T05:44:04.445026+00:00",
+        "captured_utc": "2026-12-09T06:07:17.091403+00:00",
         "status_at_capture": "PENDING_ADMISSION",
         "queue": {
-          "path": "build/ecc/evidence/b9f8bdd37c259eb2c8491c88ab27425ac63d72a8c6cc216b8087ded4ac1525cc/manifest.json",
-          "sha256": "b9f8bdd37c259eb2c8491c88ab27425ac63d72a8c6cc216b8087ded4ac1525cc",
-          "observed_path": "build/ecc/experiments/bounded-followup-queue-v5-20261209/manifest.json"
+          "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
+          "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
+          "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
         },
         "driver": {
           "path": "build/ecc/evidence/572ff822fd90647087bfcd92dd9313535526191eca1886980f695cbb62e200b9/run_gpio_hard_m1_flow_20261209.py",
@@ -1566,12 +1578,12 @@
       "preserved": "Instance identities, masters, non-position attributes, logical endpoints, pins, actual PG geometry and fixed placements.",
       "acceptance": "PREROUTE_ONLY: original-macro pre-route DRC passed; final routing, filling, equivalence, timing and signoff remain pending.",
       "full_flow_followup": {
-        "captured_utc": "2026-12-09T05:44:04.445026+00:00",
+        "captured_utc": "2026-12-09T06:07:17.091403+00:00",
         "status_at_capture": "PENDING_ADMISSION",
         "queue": {
-          "path": "build/ecc/evidence/b9f8bdd37c259eb2c8491c88ab27425ac63d72a8c6cc216b8087ded4ac1525cc/manifest.json",
-          "sha256": "b9f8bdd37c259eb2c8491c88ab27425ac63d72a8c6cc216b8087ded4ac1525cc",
-          "observed_path": "build/ecc/experiments/bounded-followup-queue-v5-20261209/manifest.json"
+          "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
+          "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
+          "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
         },
         "driver": {
           "path": "build/ecc/evidence/6f2c4a8a5892bf35d201bdcdb39bc6a148f8913cc4e7e5a8185490ac0a4c184f/run_timer_hard_m1_flow_20261209.py",
@@ -1732,12 +1744,12 @@
       "preserved": "Instance identities, masters, non-position attributes, logical endpoints, pins, actual PG geometry and fixed placements.",
       "acceptance": "NOT_ACCEPTED: five original-macro pre-route spacing violations remain. Separate local placement candidate still requires native DRC and full downstream checks.",
       "full_flow_followup": {
-        "captured_utc": "2026-12-09T05:44:04.445026+00:00",
+        "captured_utc": "2026-12-09T06:07:17.091403+00:00",
         "status_at_capture": "PENDING_ADMISSION",
         "queue": {
-          "path": "build/ecc/evidence/b9f8bdd37c259eb2c8491c88ab27425ac63d72a8c6cc216b8087ded4ac1525cc/manifest.json",
-          "sha256": "b9f8bdd37c259eb2c8491c88ab27425ac63d72a8c6cc216b8087ded4ac1525cc",
-          "observed_path": "build/ecc/experiments/bounded-followup-queue-v5-20261209/manifest.json"
+          "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
+          "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
+          "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
         },
         "driver": {
           "path": "build/ecc/evidence/40ae015176e3ebf53913797fc210a5dc42f3ddfa85fd2a04363605b87a31caa0/run_pwm_hard_m1_flow_20261209.py",
