@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending.",
-  "latest_capture_utc": "2026-12-09T09:32:25.215155+00:00",
+  "latest_capture_utc": "2026-12-09T11:19:30.913687+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -614,11 +614,11 @@
           "sha256": "623edf2f0b857f51be43099bbc9a6126fd8828fe81835f98ba02cc96d7eaac19",
           "observed_path": "build/ecc/diagnostics/run_gpio_channel_implementation_20261209.py"
         },
-        "status": "RUNNING_PLACEMENT",
+        "status": "RUNNING_CTS",
         "scope": "Placement through timing optimization, then original-macro preroute DRC. Routing and full signoff remain.",
         "execution": {
-          "path": "build/ecc/evidence/fb1b7907db74cc24ecc3d621a35c761cc25000c24bfc27028422df71807043a0/record.json",
-          "sha256": "fb1b7907db74cc24ecc3d621a35c761cc25000c24bfc27028422df71807043a0",
+          "path": "build/ecc/evidence/68a72fc3e98d28e1ad479cc0600990c9ae757175bba6f4775f47488446f6dfed/record.json",
+          "sha256": "68a72fc3e98d28e1ad479cc0600990c9ae757175bba6f4775f47488446f6dfed",
           "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-implementation-20261209/record.json"
         },
         "launch": {
@@ -764,6 +764,17 @@
       "hard_limit_mib": 64,
       "maximum_rss_kib": 22512,
       "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+    },
+    "gpio_channel_wdg_io_finalizer": {
+      "log": {
+        "path": "build/ecc/evidence/4dae7faf4dfddfbd42132d88f832d6db55d46efbd314d4ae739b54dc71f63a84/gpio-channel-wdg-io-finalize-20261209.log",
+        "sha256": "4dae7faf4dfddfbd42132d88f832d6db55d46efbd314d4ae739b54dc71f63a84",
+        "observed_path": "build/ecc/diagnostics/gpio-channel-wdg-io-finalize-20261209.log"
+      },
+      "hard_limit_mib": 64,
+      "exit_code": 0,
+      "maximum_rss_kib": 44024,
+      "scope": "This diagnostic only; not native implementation peak."
     }
   },
   "sta_prerequisites_review": {
@@ -1559,6 +1570,112 @@
         "scope": "Diagnostic/collection RSS, not native implementation peak."
       },
       "scope": "Five new markers associated with two original LEF masters; eleven nearby instances retained. Association is not complete neighboring signal/PG/via geometry."
+    },
+    "complete_local_route_neighborhood": {
+      "status": "ORIGINAL_LOCAL_ROUTE_GEOMETRY_EXTRACTED_NO_NEW_CANDIDATE",
+      "result": {
+        "path": "build/ecc/evidence/703e962b39185fc560bb26bcd3dff65c3243708c10b974d2454354a4b52096b3/record.json",
+        "sha256": "703e962b39185fc560bb26bcd3dff65c3243708c10b974d2454354a4b52096b3",
+        "observed_path": "build/ecc/experiments/gpio-route-neighborhood-20261209/record.json"
+      },
+      "resource": {
+        "log": {
+          "path": "build/ecc/evidence/1b7774e47c262a198819271411a88f7aaab78b67725c70c95d617fec7acdad53/gpio-route-neighborhood-v3-20261209.log",
+          "sha256": "1b7774e47c262a198819271411a88f7aaab78b67725c70c95d617fec7acdad53",
+          "observed_path": "build/ecc/diagnostics/gpio-route-neighborhood-v3-20261209.log"
+        },
+        "hard_limit_mib": 128,
+        "exit_code": 0,
+        "maximum_rss_kib": 69944,
+        "scope": "This diagnostic only; not native implementation peak."
+      },
+      "source_route_statement_counts": {
+        "SPECIALNETS": 80145,
+        "NETS": 1037667
+      },
+      "retained_shapes": 602,
+      "retained_components": 101,
+      "limits": "Local geometry only. Explicit wires, via metal/cuts, LEF cell OBS/pins are included; logical pin ownership requires endpoint matching. No foundry DRC, area/spacing/cut-rule, PG integrity, connectivity or timing verdict. Windows bound subsequent candidate search; native checks mandatory."
+    },
+    "bounded_local_path_search": {
+      "result": {
+        "path": "build/ecc/evidence/bc82e13a78e2e3d1327118eb2f4ee10dc33296b149e96d2b990effa43676b881/record.json",
+        "sha256": "bc82e13a78e2e3d1327118eb2f4ee10dc33296b149e96d2b990effa43676b881",
+        "observed_path": "build/ecc/experiments/gpio-local-path-search-20261209/record.json"
+      },
+      "resource": {
+        "log": {
+          "path": "build/ecc/evidence/ce89f7240e8e9eb15a2786f3c829bc309e95f53e225e0274e5be4853d7c01756/gpio-local-path-search-20261209.log",
+          "sha256": "ce89f7240e8e9eb15a2786f3c829bc309e95f53e225e0274e5be4853d7c01756",
+          "observed_path": "build/ecc/diagnostics/gpio-local-path-search-20261209.log"
+        },
+        "hard_limit_mib": 128,
+        "exit_code": 0,
+        "maximum_rss_kib": 21932,
+        "scope": "This diagnostic only; not native implementation peak."
+      },
+      "results": {
+        "vss": {
+          "status": "NO_PATH_ON_BOUNDED_GRID",
+          "expanded_nodes": 64,
+          "visited_nodes": 64,
+          "cost": null
+        },
+        "vdd": {
+          "status": "NO_PATH_ON_BOUNDED_GRID",
+          "expanded_nodes": 9,
+          "visited_nodes": 9,
+          "cost": null
+        }
+      },
+      "scope": "Search proposals only; no DEF written. Source supply stripes unchanged. Native original-view DRC/LVS, geometry identity, full timing and signoff still mandatory. Area/cut enclosure and other advanced rules are not certified by this screen."
+    },
+    "isolated_pg_gap_followup": {
+      "status": "INPUT_GUARDS_PASSED_NATIVE_CONTROLS_NOT_ADMITTED",
+      "proposal": {
+        "path": "build/ecc/evidence/500f8cb85f54e03fe72d67d8798e757a37d03eb89ff7a012a50d3eee11a7435f/record.json",
+        "sha256": "500f8cb85f54e03fe72d67d8798e757a37d03eb89ff7a012a50d3eee11a7435f",
+        "observed_path": "build/ecc/experiments/gpio-pg-gap-controls-20261209/record.json"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/55e3a32c82d18bfdeb42b827ad093cc2d10e53286ae9552f4a36d42e0c4ef6e0/gpio-pg-gap-controls-preflight-20261209.json",
+        "sha256": "55e3a32c82d18bfdeb42b827ad093cc2d10e53286ae9552f4a36d42e0c4ef6e0",
+        "observed_path": "build/ecc/diagnostics/gpio-pg-gap-controls-preflight-20261209.json"
+      },
+      "input_count": 142,
+      "driver": {
+        "path": "build/ecc/evidence/4e0d076336342958648f176e7d2198f14814cec1dbc7088609600be2bc13adcb/run_gpio_pg_gap_controls_20261209.py",
+        "sha256": "4e0d076336342958648f176e7d2198f14814cec1dbc7088609600be2bc13adcb",
+        "observed_path": "build/ecc/diagnostics/run_gpio_pg_gap_controls_20261209.py"
+      },
+      "preparation_resource": {
+        "log": {
+          "path": "build/ecc/evidence/a9d566ceb8f46a87ee971073715bbb53697745a4543e1e9d27384ea205e5b748/gpio-pg-gap-prepare-20261209.log",
+          "sha256": "a9d566ceb8f46a87ee971073715bbb53697745a4543e1e9d27384ea205e5b748",
+          "observed_path": "build/ecc/diagnostics/gpio-pg-gap-prepare-20261209.log"
+        },
+        "hard_limit_mib": 64,
+        "exit_code": 0,
+        "maximum_rss_kib": 24204,
+        "scope": "This diagnostic only; not native implementation peak."
+      },
+      "preflight_resource": {
+        "log": {
+          "path": "build/ecc/evidence/64be870d469b9aad4114e8bf1dc682ebee704f81db8b7f8f5605769d97a95b85/gpio-pg-gap-freeze-20261209.log",
+          "sha256": "64be870d469b9aad4114e8bf1dc682ebee704f81db8b7f8f5605769d97a95b85",
+          "observed_path": "build/ecc/diagnostics/gpio-pg-gap-freeze-20261209.log"
+        },
+        "hard_limit_mib": 64,
+        "exit_code": 0,
+        "maximum_rss_kib": 22692,
+        "scope": "This diagnostic only; not native implementation peak."
+      },
+      "variants": [
+        "vss_pg_gap",
+        "vdd_pg_gap",
+        "both_pg_gaps"
+      ],
+      "acceptance": "NOT_ACCEPTED. Removing PG metal changes supply topology. Local unchanged-via/pin checks do not prove whole-chip connectivity or power integrity. Native LVS must check all rail components/opens as well as logical entities; independent original-view DRC and complete downstream checks are mandatory. Qualified EMIR inputs are still unavailable. No candidate imported."
     }
   }
 }
