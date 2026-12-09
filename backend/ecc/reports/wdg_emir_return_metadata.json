@@ -1,0 +1,3314 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T07:36:43.733899+00:00",
+  "status": "RETURN_MAPPING_INPUT_AUDIT_PASSED_NATIVE_EMIR_PENDING",
+  "scope": "Audit a proposed CDG return-pin config against native TSV, Liberty and DEF.\n\nNo source workspace, raw power file, vendor view or signoff gate is modified.\nOnly validates metadata/connectivity prerequisites, not physical IR/EM results.\n",
+  "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "source_artifacts_sha256": {
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv": "adf589850c179349f2e00567e9eb9f94fc6181a21cb3f9659ab860f636291a9e",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/13_filler_ecc/output/minidemo_wdg_filler.def.gz": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+    ".local/ecc_campaign/pdk/ics55-main-runtime/IP/IO/liberty/ic055l_gpio3p3v_cdg_tt_v1p20_v3p30_25c_nldm.lib": "ccfe43643564346e3a0d3a37d62112db077ed36e947e29c562823d265f22aae1",
+    ".local/ecc_campaign/pdk/ics55-main-runtime/IP/IO/lef/IC055L_GPIO3P3V_CDG_6M.lef": "c7f86be69b313e4ee32fb6d38dd1530166dcd5d0fb75522f511a34ed167e34e8",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/emir_ecc.json": "92c7113cf1b881542a24db6ac71bdc0c749d0dd449bc96210587233816b84d40"
+  },
+  "script": {
+    "path": "build/ecc/evidence/f2cdcdf4dbd79ef14f749006018913ac3f5ac5085fa7f0e97a71cf7b00a822a7/audit_wdg_emir_returns_20261209.py",
+    "sha256": "f2cdcdf4dbd79ef14f749006018913ac3f5ac5085fa7f0e97a71cf7b00a822a7",
+    "observed_path": "build/ecc/diagnostics/audit_wdg_emir_returns_20261209.py"
+  },
+  "native_failure": {
+    "path": "build/ecc/evidence/81c6df4206cde61fa0b8e7b564335d425e99e81e757d07d3b4efb8f64d5db569/emir.log",
+    "sha256": "81c6df4206cde61fa0b8e7b564335d425e99e81e757d07d3b4efb8f64d5db569",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/21_emir_ecc/log/emir.log"
+  },
+  "native_rows_checked": 441885,
+  "native_power_by_pin_w": {
+    "VDD": 0.0007100743068946948,
+    "VNW": 9.031495769668621e-07,
+    "": 0.0,
+    "VDDD": 5.7704673178438145e-05
+  },
+  "known_return_pairs": {
+    "VDD/VSS": 220702,
+    "VNW/VSS": 220651,
+    "VDDD/VSSD": 19
+  },
+  "missing_return_rows": 154,
+  "nonzero_missing_by_pin": {
+    "VDD": 76,
+    "VDDD": 58
+  },
+  "mapping": {
+    "VDD": "VSS",
+    "VDDD": "VSSD"
+  },
+  "mapping_evidence": [
+    {
+      "instance": "IO_POWER_vdd_bottom_0",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_0",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_1",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_1",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_2",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_2",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_3",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_3",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_4",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_bottom_4",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_0",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_0",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_1",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_1",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_2",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_2",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_3",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_left_3",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_0",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_0",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_1",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_1",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_2",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_2",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_3",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_3",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_4",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_right_4",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_0",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_0",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_1",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_1",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_2",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_2",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_3",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_3",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_4",
+      "master": "PVDD1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 9.63124e-08,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vdd_top_4",
+      "master": "PVDD1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 0.0,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_0",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_0",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_1",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_1",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_2",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_2",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_3",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_3",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_4",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_bottom_4",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_0",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_0",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_1",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_1",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_2",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_2",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_3",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_left_3",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_0",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_0",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_1",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_1",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_2",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_2",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_3",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_3",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_4",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_right_4",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_0",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_0",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_1",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_1",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_2",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_2",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_3",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_3",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_4",
+      "master": "PVDD2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.5542299999999998e-21,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vddd_top_4",
+      "master": "PVDD2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 8.07547e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_0",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_0",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_1",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_1",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_2",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_2",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_3",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_3",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_4",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_bottom_4",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_0",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_0",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_1",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_1",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_2",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_2",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_3",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_left_3",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_0",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_0",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_1",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_1",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_2",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_2",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_3",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_3",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_4",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_right_4",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_0",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_0",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_1",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_1",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_2",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_2",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_3",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_3",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_4",
+      "master": "PVSS1",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vss_top_4",
+      "master": "PVSS1",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_0",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_0",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_1",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_1",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_2",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_2",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_3",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_3",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_4",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_bottom_4",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_0",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_0",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_1",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_1",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_2",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_2",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_3",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_left_3",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_0",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_0",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_1",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_1",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_2",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_2",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_3",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_3",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_4",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_right_4",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_0",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_0",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_1",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_1",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_2",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_2",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_3",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_3",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_4",
+      "master": "PVSS2",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 1.85754e-12,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_POWER_vssd_top_4",
+      "master": "PVSS2",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 1.40662e-10,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    },
+    {
+      "instance": "IO_RING_PVDDPOC_0",
+      "master": "PVDDPOC",
+      "power_pin": "VDD",
+      "ground_pin": "VSS",
+      "voltage_v": 1.2,
+      "power_w": 0.0,
+      "domains": [
+        "COREVDD",
+        "COREGND"
+      ],
+      "def_nets": {
+        "VDD": [
+          "VDD"
+        ],
+        "VSS": [
+          "VSS"
+        ]
+      }
+    },
+    {
+      "instance": "IO_RING_PVDDPOC_0",
+      "master": "PVDDPOC",
+      "power_pin": "VDDD",
+      "ground_pin": "VSSD",
+      "voltage_v": 3.3,
+      "power_w": 4.50624e-06,
+      "domains": [
+        "IOVDD",
+        "IOGND"
+      ],
+      "def_nets": {
+        "VDDD": [
+          "VDDD"
+        ],
+        "VSSD": [
+          "VSSD"
+        ]
+      }
+    }
+  ],
+  "liberty_pg_metadata": {
+    "PVDD1": {
+      "POC": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      },
+      "VDD": {
+        "type": "primary_power",
+        "domain": "COREVDD"
+      },
+      "VDDD": {
+        "type": "primary_power",
+        "domain": "IOVDD"
+      },
+      "VSS": {
+        "type": "primary_ground",
+        "domain": "COREGND"
+      },
+      "VSSD": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      }
+    },
+    "PVDD2": {
+      "POC": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      },
+      "VDD": {
+        "type": "primary_power",
+        "domain": "COREVDD"
+      },
+      "VDDD": {
+        "type": "primary_power",
+        "domain": "IOVDD"
+      },
+      "VSS": {
+        "type": "primary_ground",
+        "domain": "COREGND"
+      },
+      "VSSD": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      }
+    },
+    "PVDDPOC": {
+      "POC": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      },
+      "VDD": {
+        "type": "primary_power",
+        "domain": "COREVDD"
+      },
+      "VDDD": {
+        "type": "primary_power",
+        "domain": "IOVDD"
+      },
+      "VSS": {
+        "type": "primary_ground",
+        "domain": "COREGND"
+      },
+      "VSSD": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      }
+    },
+    "PVSS1": {
+      "POC": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      },
+      "VDD": {
+        "type": "primary_power",
+        "domain": "COREVDD"
+      },
+      "VDDD": {
+        "type": "primary_power",
+        "domain": "IOVDD"
+      },
+      "VSS": {
+        "type": "primary_ground",
+        "domain": "COREGND"
+      },
+      "VSSD": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      }
+    },
+    "PVSS2": {
+      "POC": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      },
+      "VDD": {
+        "type": "primary_power",
+        "domain": "COREVDD"
+      },
+      "VDDD": {
+        "type": "primary_power",
+        "domain": "IOVDD"
+      },
+      "VSS": {
+        "type": "primary_ground",
+        "domain": "COREGND"
+      },
+      "VSSD": {
+        "type": "primary_ground",
+        "domain": "IOGND"
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "case": "missing_core_return",
+      "status": "REJECTED",
+      "reason": "missing proposed mapping"
+    },
+    {
+      "case": "crossed_core_return",
+      "status": "REJECTED",
+      "reason": "cross-domain return"
+    },
+    {
+      "case": "invented_return_pin",
+      "status": "REJECTED",
+      "reason": "unknown Liberty PG pin"
+    },
+    {
+      "case": "missing_global_ground",
+      "status": "REJECTED",
+      "reason": "missing or crossed DEF binding"
+    },
+    {
+      "case": "crossed_def_ground",
+      "status": "REJECTED",
+      "reason": "missing or crossed DEF binding"
+    }
+  ],
+  "proposed_config": {
+    "path": "build/ecc/evidence/33279c3a72395b4994dd6790da1190ff20eefc34b1f8a2adba5e3780da7dc783/emir_ecc.proposed.json",
+    "sha256": "33279c3a72395b4994dd6790da1190ff20eefc34b1f8a2adba5e3780da7dc783",
+    "observed_path": "build/ecc/diagnostics/wdg-emir-return-metadata-20261209/emir_ecc.proposed.json"
+  },
+  "acceptance": "METADATA_ONLY_NOT_EMIR_SIGNOFF. Native rerun pending; synthetic technology and missing qualified source/package/activity inputs remain.",
+  "native_control": {
+    "status": "INPUT_AUDIT_PASSED_NATIVE_CONTROL_NOT_ADMITTED",
+    "preparation": {
+      "path": "build/ecc/evidence/82eef4d0c34c5cd40b8dc79e8edd9b143796df5ef76668ba7393a47cd01efc2a/record.json",
+      "sha256": "82eef4d0c34c5cd40b8dc79e8edd9b143796df5ef76668ba7393a47cd01efc2a",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/record.json"
+    },
+    "preflight": {
+      "path": "build/ecc/evidence/7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c/preflight.json",
+      "sha256": "7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/90940172a23b140857006e84f7c66bec55ac9de86f4ba4cd97ad6f7b1d62507c/run_wdg_emir_return_control_20261209.py",
+      "sha256": "90940172a23b140857006e84f7c66bec55ac9de86f4ba4cd97ad6f7b1d62507c",
+      "observed_path": "build/ecc/diagnostics/run_wdg_emir_return_control_20261209.py"
+    },
+    "tool_lock": {
+      "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+      "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+      "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+    },
+    "scope_limit": "Inspect native stage quality and resulting graph coverage. Metadata success is not EMIR acceptance; synthetic technology and missing qualified package/activity inputs still disqualify signoff.",
+    "frozen_input_count": 80
+  },
+  "audit_execution": {
+    "log": {
+      "path": "build/ecc/evidence/192549c3014b0126f963c776a6989512c80a15b0527c49915c13b1e20536fd57/wdg-emir-return-audit-20261209.log",
+      "sha256": "192549c3014b0126f963c776a6989512c80a15b0527c49915c13b1e20536fd57",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-return-audit-20261209.log"
+    },
+    "exit_code": 0,
+    "maximum_rss_kib": 36912
+  }
+}

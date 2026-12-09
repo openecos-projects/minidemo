@@ -95,7 +95,8 @@ def collect(selection, processes, denied):
     active = [n for n,s in steps.items() if s['state'] == 'Ongoing']
     failed = [n for n,s in steps.items() if s['state'] in ['Incomplete', 'Failed', 'Error']]
     live = workspace_processes(project, workspace, processes)
-    execution = ('RUNNING_PROCESS_OBSERVED' if live else
+    execution = ('RUNNING_PROCESS_OBSERVED' if live and active else
+                 'RELATED_PROCESS_OBSERVED_NO_ACTIVE_NATIVE_STAGE' if live else
                  'ONGOING_LIVENESS_UNVERIFIED' if active and denied else
                  'INTERRUPTED_NO_LIVE_PROCESS' if active else
                  'INCOMPLETE' if failed else 'NO_ACTIVE_STAGE')

@@ -1,6 +1,6 @@
 # ECC 运行快照
 
-采集时间：2026-12-09T07:11:04.029669+00:00。此表是阶段状态，不是签核通过报告。
+采集时间：2026-12-09T07:34:54.026725+00:00。此表是阶段状态，不是签核通过报告。
 
 | 案例 | 工作区 | 源版本 | 状态 | 当前/失败阶段 |
 |---|---|---|---|---|
@@ -111,7 +111,7 @@
 | wdg/chip-bonded-sdc-compatible-100 | bonded | b950e090 | INCOMPLETE | routing |
 | wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-clean-recovery | b950e090 | INTERRUPTED_NO_LIVE_PROCESS | sta, power_analysis |
 | wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-plain-fill | b950e090 | INTERRUPTED_NO_LIVE_PROCESS | routing |
-| wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-serial-tail | b950e090 | RUNNING_PROCESS_OBSERVED | sta |
+| wdg/chip-bonded-sdc-compatible-100 | bonded-new20261208-hard-m1-serial-tail | b950e090 | INCOMPLETE | emir |
 | wdg/chip-bonded-sdc-compatible-100 | full | b950e090 | FLOORPLAN_CHECKPOINT_COMPLETE | — |
 | wdg/chip-cdg-100 | full | 2999559b | INCOMPLETE | cts |
 | wdg/chip-contract-100 | full | 09220c01 | INCOMPLETE | cts |

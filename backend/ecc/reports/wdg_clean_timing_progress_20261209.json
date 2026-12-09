@@ -1,32 +1,2584 @@
 {
-  "schema": 1,
-  "captured_utc": "2026-12-09T04:31:34.770387+00:00",
-  "status": "PARTIAL_STA_DIAGNOSTIC_ONLY_SERIAL_RECOVERY_RUNNING",
-  "scope": "WDG filled routed physical-ECO candidate, fresh serial signoff recovery. Partial timing corners and restored-master geometry audit are not complete signoff.",
+  "schema": 2,
+  "captured_utc": "2026-12-09T07:30:53.968664+00:00",
+  "status": "ALL17_NATIVE_STA_COMPLETED_SIGNOFF_EXPORT_REJECTED",
+  "scope": "Collect the exact WDG serial signoff attempt after its native driver exits.\n\nExecution, native quality, tool defects and missing manufacturing inputs are\nseparate. Large input hashes/logs stream; structured reports are bounded.\n",
+  "collector": {
+    "path": "build/ecc/evidence/3250c290c97538f92237cfd195ac87958903fd265e082d4e7113624fb77feafb/capture_wdg_signoff_terminal_20261209.py",
+    "sha256": "3250c290c97538f92237cfd195ac87958903fd265e082d4e7113624fb77feafb",
+    "observed_path": "build/ecc/diagnostics/capture_wdg_signoff_terminal_20261209.py"
+  },
+  "previous_progress_snapshot": {
+    "path": "build/ecc/evidence/2fee1910c7e523c3b690ce0666e2434370d963b3a3d4149a841f1039875c7164/wdg_clean_timing_progress_20261209.json",
+    "sha256": "2fee1910c7e523c3b690ce0666e2434370d963b3a3d4149a841f1039875c7164",
+    "observed_path": "backend/ecc/reports/wdg_clean_timing_progress_20261209.json"
+  },
   "design": {
     "branch": "wdg",
     "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+    "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
     "manifest": {
       "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
       "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
       "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
     },
     "workspace": "bonded-new20261208-hard-m1-serial-tail",
-    "filled_def_sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
-    "filled_verilog_sha256": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
-    "golden_sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
-    "sdc_sha256": "587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c",
-    "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e"
-  },
-  "tool": {
-    "lock": {
-      "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
-      "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
-      "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+    "immutable_inputs_sha256": {
+      "13_filler_ecc/output/minidemo_wdg_filler.def.gz": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+      "13_filler_ecc/output/minidemo_wdg_filler.v.gz": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
+      "01_synthesis_yosys/output/minidemo_wdg_synthesis.v.gz": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+      "origin/minidemo_contract.sdc": "587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c",
+      "18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef": "4963675bf5dddefaa1c264774be1a42583517275e478bd132774de2ea8916207",
+      "18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef": "0afe862cec106223dbd4f9312633932924fb480b5282c50c168e98f7c1af8296",
+      "18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef": "71612a405185a4be9aee92e2a05f68370eca6a30cfdfc7b5b51e90cda895a31c",
+      "18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef": "2641202d8300503c2467c230e10aae547e80096ee1816f14c23c7c4735b57e26",
+      "18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef": "e4992d5dfa66a6fac97bb8505e0e631e6b21cd199aa5c5846ba8d64273b23e76",
+      "18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef": "21573c451feab6d72e286872745cdd8f05cf15e9bbe8a0016bcbe5178ebe7da1",
+      "18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef": "b054b8ed6d489fd5f1d561e1d6fe0a69f0f5b877497663632f14c095d106e8d1",
+      "18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef": "d93eff2fe0f46bd85a2fff0fca45b0737eb1da85f6cc9a9da40a007436a2a8ac",
+      "18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef": "c220554a3b435beef66db751b3a130d85da31ab69027d6d973e84e3822ce11f7"
     },
-    "version": "v0.1.0-nightly.20261208"
+    "source_files_verified": 52,
+    "pdk_views_verified": 52
   },
-  "prerequisite_physical_checks": {
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/a46e41b8b7fe2225aa37c0a2a073a78e29e3d1dbb33098d1a179618fe9946723/record.json",
+    "sha256": "a46e41b8b7fe2225aa37c0a2a073a78e29e3d1dbb33098d1a179618fe9946723",
+    "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/record.json"
+  },
+  "terminal_service": {
+    "MainPID": "0",
+    "Result": "success",
+    "ExecMainStatus": "0",
+    "ActiveState": "inactive",
+    "SubState": "dead"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/fb877e48bc6cbf5a60ab0bc4c41dc34722d1acdc881aa9b1b4a123acf39e8cde/flow.json",
+    "sha256": "fb877e48bc6cbf5a60ab0bc4c41dc34722d1acdc881aa9b1b4a123acf39e8cde",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/home/flow.json"
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Success",
+    "rcx": "Success",
+    "sta": "Success",
+    "power_analysis": "Success",
+    "emir": "Incomplete",
+    "harden": "Unstart"
+  },
+  "sta_config": {
+    "path": "build/ecc/evidence/26da002f3b0d3e41222f9e28e648d821c9bda29556ed120f4b197cf8f2f57fc9/sta_ecc.json",
+    "sha256": "26da002f3b0d3e41222f9e28e648d821c9bda29556ed120f4b197cf8f2f57fc9",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/sta_ecc.json"
+  },
+  "native_sta_feature": {
+    "path": "build/ecc/evidence/f738cbc42290b5230a959baffb68e2600f596943b557f70ff274ced0adc8a6e4/sta.step.json",
+    "sha256": "f738cbc42290b5230a959baffb68e2600f596943b557f70ff274ced0adc8a6e4",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/sta.step.json"
+  },
+  "native_sta_quality": {
+    "path": "build/ecc/evidence/90ba9fc10f5df41f37ad1b7c4d81d8a66a5618e55d0ff368e0d4968f8dae5385/qor_summary.json",
+    "sha256": "90ba9fc10f5df41f37ad1b7c4d81d8a66a5618e55d0ff368e0d4968f8dae5385",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/analysis/qor_summary.json"
+  },
+  "sta_quality_status": "blocked",
+  "maximum_parallel_corners": 1,
+  "corner_count": 17,
+  "required_corner_count": 17,
+  "captured_corners": [
+    {
+      "corner": "MAX_125/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.453797498782212,
+      "minimum_hold_ns": -1.031469980917665,
+      "paths_with_nonbounding_rc_fallback": 8,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -2.454,
+              "tns": -2.5,
+              "nvp": 1,
+              "frequency_mhz": 80
+            },
+            "hold": {
+              "wns": 10.169,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 0.335,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 103
+            },
+            "hold": {
+              "wns": -1.031,
+              "tns": -1.0,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 4.42,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 179
+            },
+            "hold": {
+              "wns": 1.06,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -2.454,
+            "tns": -2.5,
+            "nvp": 1,
+            "frequency_mhz": 80
+          },
+          "hold": {
+            "wns": -1.031,
+            "tns": -1.0,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 25,
+          "tdrc": 28,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/a260e71f1b37fc0d58c301a6fff00a774085e21e860ddcc367ae96c9b79493b5/timing_paths.json",
+        "sha256": "a260e71f1b37fc0d58c301a6fff00a774085e21e860ddcc367ae96c9b79493b5",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/2a5a92bf574bd7ea6be32d77525ebd7c047cda095e2e806a294304456e9a7062/qor_summary.json",
+        "sha256": "2a5a92bf574bd7ea6be32d77525ebd7c047cda095e2e806a294304456e9a7062",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.486905744291653,
+      "minimum_hold_ns": -1.039283046147922,
+      "paths_with_nonbounding_rc_fallback": 6,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -2.487,
+              "tns": -2.5,
+              "nvp": 1,
+              "frequency_mhz": 80
+            },
+            "hold": {
+              "wns": 10.202,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 0.177,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 102
+            },
+            "hold": {
+              "wns": -1.039,
+              "tns": -1.0,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 3.676,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 158
+            },
+            "hold": {
+              "wns": 1.099,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -2.487,
+            "tns": -2.5,
+            "nvp": 1,
+            "frequency_mhz": 80
+          },
+          "hold": {
+            "wns": -1.039,
+            "tns": -1.0,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 4,
+          "fanout": 0,
+          "tran": 41,
+          "tdrc": 45,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/3ab6f870f79873ba26fd416961bad37fef03e27c810a9a0e8a41452586a7aa4f/timing_paths.json",
+        "sha256": "3ab6f870f79873ba26fd416961bad37fef03e27c810a9a0e8a41452586a7aa4f",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/db06aa29da44c2f69fdf0072c85cb19ccb36ec38117f16b074adfbab5dcffdbf/qor_summary.json",
+        "sha256": "db06aa29da44c2f69fdf0072c85cb19ccb36ec38117f16b074adfbab5dcffdbf",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MAX_125/RCbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.442639549399978,
+      "minimum_hold_ns": -1.006368320205228,
+      "paths_with_nonbounding_rc_fallback": 8,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -2.443,
+              "tns": -2.4,
+              "nvp": 1,
+              "frequency_mhz": 80
+            },
+            "hold": {
+              "wns": 10.157,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 0.37,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 104
+            },
+            "hold": {
+              "wns": -1.006,
+              "tns": -1.0,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 4.22,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 173
+            },
+            "hold": {
+              "wns": 1.072,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -2.443,
+            "tns": -2.4,
+            "nvp": 1,
+            "frequency_mhz": 80
+          },
+          "hold": {
+            "wns": -1.006,
+            "tns": -1.0,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 26,
+          "tdrc": 29,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/71a25b6eec68107d91b26f73bac7e2f3dbc9b0bff11442f8589e1d20d3d7a2e2/timing_paths.json",
+        "sha256": "71a25b6eec68107d91b26f73bac7e2f3dbc9b0bff11442f8589e1d20d3d7a2e2",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/RCbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/b6fcdb789da2db360ecc41fb165ec1d4eb8d86bac40918d2e49b4c3f9e84ccd2/qor_summary.json",
+        "sha256": "b6fcdb789da2db360ecc41fb165ec1d4eb8d86bac40918d2e49b4c3f9e84ccd2",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/RCbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MAX_125/RCworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.476532314354504,
+      "minimum_hold_ns": -1.049351610581587,
+      "paths_with_nonbounding_rc_fallback": 8,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -2.477,
+              "tns": -2.5,
+              "nvp": 1,
+              "frequency_mhz": 80
+            },
+            "hold": {
+              "wns": 10.191,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 0.238,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 102
+            },
+            "hold": {
+              "wns": -1.049,
+              "tns": -1.0,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 4.171,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 172
+            },
+            "hold": {
+              "wns": 1.071,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -2.477,
+            "tns": -2.5,
+            "nvp": 1,
+            "frequency_mhz": 80
+          },
+          "hold": {
+            "wns": -1.049,
+            "tns": -1.0,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 26,
+          "tdrc": 29,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/16f3e505ab4472e502d40d472076445b642dbc1dbf3a54a31ea65dbf88af98cc/timing_paths.json",
+        "sha256": "16f3e505ab4472e502d40d472076445b642dbc1dbf3a54a31ea65dbf88af98cc",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/RCworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/2cccbf186573def353160701f83100f5a7dec20e841a6787299e9c824b52bcd7/qor_summary.json",
+        "sha256": "2cccbf186573def353160701f83100f5a7dec20e841a6787299e9c824b52bcd7",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/RCworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MIN_m40/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 1.851170988006092,
+      "minimum_hold_ns": -0.534407097991204,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 1.851,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 123
+            },
+            "hold": {
+              "wns": 6.796,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.238,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 174
+            },
+            "hold": {
+              "wns": -0.534,
+              "tns": -0.5,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.893,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 475
+            },
+            "hold": {
+              "wns": 0.29,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 1.851,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 123
+          },
+          "hold": {
+            "wns": -0.534,
+            "tns": -0.5,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 1,
+          "fanout": 0,
+          "tran": 5,
+          "tdrc": 6,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/c562b6a6ecc5a2ea6ac15dd3e43d9e142d29b0ea1de6c478469bacd011b88e67/timing_paths.json",
+        "sha256": "c562b6a6ecc5a2ea6ac15dd3e43d9e142d29b0ea1de6c478469bacd011b88e67",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/Cbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/b0714addcacf0be3093caa49ee303868ac0fd47ac0d1eae08cadf3ccd3fc9110/qor_summary.json",
+        "sha256": "b0714addcacf0be3093caa49ee303868ac0fd47ac0d1eae08cadf3ccd3fc9110",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/Cbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MIN_m40/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 1.846067563329533,
+      "minimum_hold_ns": -0.530725942281821,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 1.846,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 123
+            },
+            "hold": {
+              "wns": 6.802,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.22,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 173
+            },
+            "hold": {
+              "wns": -0.531,
+              "tns": -0.5,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.661,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 428
+            },
+            "hold": {
+              "wns": 0.305,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 1.846,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 123
+          },
+          "hold": {
+            "wns": -0.531,
+            "tns": -0.5,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 20,
+          "tdrc": 23,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/177dfa6d59054b98e46821c7a393229a42dd8fbef40ee25b95794140e1ff18d0/timing_paths.json",
+        "sha256": "177dfa6d59054b98e46821c7a393229a42dd8fbef40ee25b95794140e1ff18d0",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/Cworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/568debdafb2bbcf194640fa4a99c80f6ee9a3dbc7cec3d2c4cc34694bf9ee9f8/qor_summary.json",
+        "sha256": "568debdafb2bbcf194640fa4a99c80f6ee9a3dbc7cec3d2c4cc34694bf9ee9f8",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/Cworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MIN_m40/RCbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 1.861049552901068,
+      "minimum_hold_ns": -0.517480860203639,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 1.861,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 123
+            },
+            "hold": {
+              "wns": 6.787,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.234,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 173
+            },
+            "hold": {
+              "wns": -0.517,
+              "tns": -0.5,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.83,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 461
+            },
+            "hold": {
+              "wns": 0.297,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 1.861,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 123
+          },
+          "hold": {
+            "wns": -0.517,
+            "tns": -0.5,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 12,
+          "tdrc": 15,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/3ef375be73a90a08244f7a87dc8625a81a1c48a9246c86f71e5b8bc61b690732/timing_paths.json",
+        "sha256": "3ef375be73a90a08244f7a87dc8625a81a1c48a9246c86f71e5b8bc61b690732",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/RCbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/3dfe9d1e815252a640a08c32c97639594135e738b65fa3f529986b3cb8235cd1/qor_summary.json",
+        "sha256": "3dfe9d1e815252a640a08c32c97639594135e738b65fa3f529986b3cb8235cd1",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/RCbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MIN_m40/RCworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 1.84304664083007,
+      "minimum_hold_ns": -0.542379209906828,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 1.843,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 123
+            },
+            "hold": {
+              "wns": 6.805,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.232,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 173
+            },
+            "hold": {
+              "wns": -0.542,
+              "tns": -0.5,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.814,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 458
+            },
+            "hold": {
+              "wns": 0.293,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 1.843,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 123
+          },
+          "hold": {
+            "wns": -0.542,
+            "tns": -0.5,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 12,
+          "tdrc": 15,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/ce69ec88b474bf3c76fc6ec5fc007880f98bea7dabde7c2ac9fb92738322f7a7/timing_paths.json",
+        "sha256": "ce69ec88b474bf3c76fc6ec5fc007880f98bea7dabde7c2ac9fb92738322f7a7",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/RCworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/6ad7428e08e5e16bd0d41bc61ac89d1e0baec7ff0ab7d3268b3d8695ba3e8f70/qor_summary.json",
+        "sha256": "6ad7428e08e5e16bd0d41bc61ac89d1e0baec7ff0ab7d3268b3d8695ba3e8f70",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MIN_m40/RCworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "ML_125/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 0.861427883992899,
+      "minimum_hold_ns": -0.716863865873135,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 0.861,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 109
+            },
+            "hold": {
+              "wns": 7.504,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.241,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 174
+            },
+            "hold": {
+              "wns": -0.717,
+              "tns": -0.7,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.62,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 420
+            },
+            "hold": {
+              "wns": 0.337,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 0.861,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 109
+          },
+          "hold": {
+            "wns": -0.717,
+            "tns": -0.7,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 20,
+          "tdrc": 23,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/9cbdae003deb00c70b3ee5da86fe267f9e348e4c52acb4f1887fa32780671d73/timing_paths.json",
+        "sha256": "9cbdae003deb00c70b3ee5da86fe267f9e348e4c52acb4f1887fa32780671d73",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/Cbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/5c83fdd16e84f0d12f62d91b8b71b4025d9c53b547ac8fbfbf78b4efd866782b/qor_summary.json",
+        "sha256": "5c83fdd16e84f0d12f62d91b8b71b4025d9c53b547ac8fbfbf78b4efd866782b",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/Cbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "ML_125/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 0.858794364718264,
+      "minimum_hold_ns": -0.70719697716526,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 0.859,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 109
+            },
+            "hold": {
+              "wns": 7.506,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.214,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 173
+            },
+            "hold": {
+              "wns": -0.707,
+              "tns": -0.7,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.379,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 382
+            },
+            "hold": {
+              "wns": 0.356,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 0.859,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 109
+          },
+          "hold": {
+            "wns": -0.707,
+            "tns": -0.7,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 21,
+          "tdrc": 24,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/b1242be34e6fe1dba78df7fea59c2f0b26557f473ffd7cb51f98987c7032385b/timing_paths.json",
+        "sha256": "b1242be34e6fe1dba78df7fea59c2f0b26557f473ffd7cb51f98987c7032385b",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/Cworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/52df528a01c3d0fac79d0029e7ac1b0011b862b13e637ff3012bc114e8a5a119/qor_summary.json",
+        "sha256": "52df528a01c3d0fac79d0029e7ac1b0011b862b13e637ff3012bc114e8a5a119",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/Cworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "ML_125/RCbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 0.877867828327313,
+      "minimum_hold_ns": -0.688401985801965,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 0.878,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 110
+            },
+            "hold": {
+              "wns": 7.487,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.241,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 174
+            },
+            "hold": {
+              "wns": -0.688,
+              "tns": -0.7,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.571,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 412
+            },
+            "hold": {
+              "wns": 0.347,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 0.878,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 110
+          },
+          "hold": {
+            "wns": -0.688,
+            "tns": -0.7,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 20,
+          "tdrc": 23,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/363be5d540f545331f096b3dede7273aaaa9c452d3ff8d800937f1df43c9b128/timing_paths.json",
+        "sha256": "363be5d540f545331f096b3dede7273aaaa9c452d3ff8d800937f1df43c9b128",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/RCbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/56dda7876af968debb134af91e4da5b0779999d59ea22bd1845541e5d66986de/qor_summary.json",
+        "sha256": "56dda7876af968debb134af91e4da5b0779999d59ea22bd1845541e5d66986de",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/RCbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "ML_125/RCworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 0.850857039279143,
+      "minimum_hold_ns": -0.728113457034011,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 0.851,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 109
+            },
+            "hold": {
+              "wns": 7.514,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 4.229,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 173
+            },
+            "hold": {
+              "wns": -0.728,
+              "tns": -0.7,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 7.531,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 405
+            },
+            "hold": {
+              "wns": 0.34,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 0.851,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 109
+          },
+          "hold": {
+            "wns": -0.728,
+            "tns": -0.7,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 20,
+          "tdrc": 23,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/7fe373a3ee4766030e7b888c175ccda8c3b9916d0c78d98ea10cc99ad88eb4cf/timing_paths.json",
+        "sha256": "7fe373a3ee4766030e7b888c175ccda8c3b9916d0c78d98ea10cc99ad88eb4cf",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/RCworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/e822efad0ce1817d3c48ab3be52dd2b9c1964d05dc8b547f728a13266600c25d/qor_summary.json",
+        "sha256": "e822efad0ce1817d3c48ab3be52dd2b9c1964d05dc8b547f728a13266600c25d",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/ML_125/RCworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "TYP_25/TYPICAL",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": 0.556732456521077,
+      "minimum_hold_ns": -0.670927129929581,
+      "paths_with_nonbounding_rc_fallback": 14,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": 0.557,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 106
+            },
+            "hold": {
+              "wns": 7.809,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 3.948,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 165
+            },
+            "hold": {
+              "wns": -0.671,
+              "tns": -0.7,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 6.683,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 302
+            },
+            "hold": {
+              "wns": 0.521,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": 0.557,
+            "tns": 0.0,
+            "nvp": 0,
+            "frequency_mhz": 106
+          },
+          "hold": {
+            "wns": -0.671,
+            "tns": -0.7,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 21,
+          "tdrc": 24,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/13fca53868dd6d6bce94f83d03058a9ad40286e6dbf649c8fbee54947ff61fc1/timing_paths.json",
+        "sha256": "13fca53868dd6d6bce94f83d03058a9ad40286e6dbf649c8fbee54947ff61fc1",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/TYP_25/TYPICAL/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/c33ce53343a269925736c79c077ce15fe375f0e86066500cd5c5d3e93a43fa23/qor_summary.json",
+        "sha256": "c33ce53343a269925736c79c077ce15fe375f0e86066500cd5c5d3e93a43fa23",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/TYP_25/TYPICAL/qor_summary.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.026057693108147,
+      "minimum_hold_ns": -0.77740376751283,
+      "paths_with_nonbounding_rc_fallback": 4,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -1.026,
+              "tns": -1.0,
+              "nvp": 1,
+              "frequency_mhz": 91
+            },
+            "hold": {
+              "wns": 9.221,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 1.335,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 115
+            },
+            "hold": {
+              "wns": -0.777,
+              "tns": -0.8,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 4.196,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 172
+            },
+            "hold": {
+              "wns": 1.089,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -1.026,
+            "tns": -1.0,
+            "nvp": 1,
+            "frequency_mhz": 91
+          },
+          "hold": {
+            "wns": -0.777,
+            "tns": -0.8,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 26,
+          "tdrc": 29,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/7d4a57601ed624609259a3274db28bc0998b30448f42efee5ebdea627d16fccf/timing_paths.json",
+        "sha256": "7d4a57601ed624609259a3274db28bc0998b30448f42efee5ebdea627d16fccf",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/Cbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/425f4915a2e018f539c1103f12a81e8bdb1a4940b34e6bc1129b43ac544701cc/qor_summary.json",
+        "sha256": "425f4915a2e018f539c1103f12a81e8bdb1a4940b34e6bc1129b43ac544701cc",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/Cbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.054671513793013,
+      "minimum_hold_ns": -0.792514932503398,
+      "paths_with_nonbounding_rc_fallback": 2,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -1.055,
+              "tns": -1.1,
+              "nvp": 1,
+              "frequency_mhz": 90
+            },
+            "hold": {
+              "wns": 9.259,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 1.165,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 113
+            },
+            "hold": {
+              "wns": -0.793,
+              "tns": -0.8,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 3.337,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 150
+            },
+            "hold": {
+              "wns": 1.125,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -1.055,
+            "tns": -1.1,
+            "nvp": 1,
+            "frequency_mhz": 90
+          },
+          "hold": {
+            "wns": -0.793,
+            "tns": -0.8,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 47,
+          "tdrc": 50,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/28314737c74ac20c798341b17823fd093658eac2a62cc5bb80d2078d46fbd28f/timing_paths.json",
+        "sha256": "28314737c74ac20c798341b17823fd093658eac2a62cc5bb80d2078d46fbd28f",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/Cworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/172cc6e430a8e0f1f3df4639a4709280c15beca389a9ac18c9f2279bd8ffbfb9/qor_summary.json",
+        "sha256": "172cc6e430a8e0f1f3df4639a4709280c15beca389a9ac18c9f2279bd8ffbfb9",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/Cworst/qor_summary.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/RCbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.020978264349438,
+      "minimum_hold_ns": -0.769931372102873,
+      "paths_with_nonbounding_rc_fallback": 4,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -1.021,
+              "tns": -1.0,
+              "nvp": 1,
+              "frequency_mhz": 91
+            },
+            "hold": {
+              "wns": 9.223,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 1.341,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 115
+            },
+            "hold": {
+              "wns": -0.77,
+              "tns": -0.8,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 3.942,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 165
+            },
+            "hold": {
+              "wns": 1.102,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -1.021,
+            "tns": -1.0,
+            "nvp": 1,
+            "frequency_mhz": 91
+          },
+          "hold": {
+            "wns": -0.77,
+            "tns": -0.8,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 27,
+          "tdrc": 30,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/4ed4f8c088d54a9f26a5a503d4ae14f767fc610fe320ee5ecc5a5228c8bc15d0/timing_paths.json",
+        "sha256": "4ed4f8c088d54a9f26a5a503d4ae14f767fc610fe320ee5ecc5a5228c8bc15d0",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/RCbest/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/c89bcd6ae539a71ad0af4eca0a1b67f7a961b56dff40fe829242eb76fdc93ced/qor_summary.json",
+        "sha256": "c89bcd6ae539a71ad0af4eca0a1b67f7a961b56dff40fe829242eb76fdc93ced",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/RCbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/RCworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.041985129684111,
+      "minimum_hold_ns": -0.790023130176049,
+      "paths_with_nonbounding_rc_fallback": 4,
+      "native_qor_summary": {
+        "path_groups": [
+          {
+            "name": "SPI_SCK",
+            "setup": {
+              "wns": -1.042,
+              "tns": -1.0,
+              "nvp": 1,
+              "frequency_mhz": 91
+            },
+            "hold": {
+              "wns": 9.238,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          },
+          {
+            "name": "SYS",
+            "setup": {
+              "wns": 1.25,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 114
+            },
+            "hold": {
+              "wns": -0.79,
+              "tns": -0.8,
+              "nvp": 1
+            }
+          },
+          {
+            "name": "**async_default**",
+            "setup": {
+              "wns": 3.921,
+              "tns": 0.0,
+              "nvp": 0,
+              "frequency_mhz": 165
+            },
+            "hold": {
+              "wns": 1.1,
+              "tns": 0.0,
+              "nvp": 0
+            }
+          }
+        ],
+        "summary": {
+          "setup": {
+            "wns": -1.042,
+            "tns": -1.0,
+            "nvp": 1,
+            "frequency_mhz": 91
+          },
+          "hold": {
+            "wns": -0.79,
+            "tns": -0.8,
+            "nvp": 1
+          }
+        },
+        "design_statistics": {
+          "cap": 3,
+          "fanout": 0,
+          "tran": 27,
+          "tdrc": 30,
+          "min_period": 0,
+          "min_pulse_width": 0,
+          "cella": 2261979,
+          "bufs": null,
+          "leafs_k": 220,
+          "tnets_k": null,
+          "ctbuf": null,
+          "regs": null
+        }
+      },
+      "raw_paths": {
+        "path": "build/ecc/evidence/167b4ffe2fdaaa46b02fb49e73cb0706f63a45c391feffd316dff189422a8cae/timing_paths.json",
+        "sha256": "167b4ffe2fdaaa46b02fb49e73cb0706f63a45c391feffd316dff189422a8cae",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/RCworst/timing_paths.json"
+      },
+      "qor_evidence": {
+        "path": "build/ecc/evidence/5335a7da7805861c4857dad873b96daff9a98e2d0fd7656a72700e8dd3b56e64/qor_summary.json",
+        "sha256": "5335a7da7805861c4857dad873b96daff9a98e2d0fd7656a72700e8dd3b56e64",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/WCL_m40/RCworst/qor_summary.json"
+      }
+    }
+  ],
+  "critical_reported_paths": [
+    {
+      "corner": "MAX_125/Cbest",
+      "analysis_type": "setup",
+      "slack_ns": -2.453797498782212,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.8825425332643455,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MAX_125/Cbest",
+      "analysis_type": "hold",
+      "slack_ns": -1.031469980917665,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.874797033450753,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "analysis_type": "setup",
+      "slack_ns": -2.486905744291653,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.9079541029708906,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "analysis_type": "hold",
+      "slack_ns": -1.039283046147922,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.880763057294449,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MAX_125/RCbest",
+      "analysis_type": "setup",
+      "slack_ns": -2.442639549399978,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.8703629650814815,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MAX_125/RCbest",
+      "analysis_type": "hold",
+      "slack_ns": -1.006368320205228,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.846417024434443,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MAX_125/RCworst",
+      "analysis_type": "setup",
+      "slack_ns": -2.476532314354504,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.901797704798196,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MAX_125/RCworst",
+      "analysis_type": "hold",
+      "slack_ns": -1.049351610581587,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.893664809379199,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MIN_m40/Cbest",
+      "analysis_type": "setup",
+      "slack_ns": 1.851170988006092,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 0.7297473084498511,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MIN_m40/Cbest",
+      "analysis_type": "hold",
+      "slack_ns": -0.534407097991204,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 0.735746518384914,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MIN_m40/Cworst",
+      "analysis_type": "setup",
+      "slack_ns": 1.846067563329533,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 0.7327656415468109,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MIN_m40/Cworst",
+      "analysis_type": "hold",
+      "slack_ns": -0.530725942281821,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 0.730905178582064,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MIN_m40/RCbest",
+      "analysis_type": "setup",
+      "slack_ns": 1.861049552901068,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 0.7197219408238489,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MIN_m40/RCbest",
+      "analysis_type": "hold",
+      "slack_ns": -0.517480860203639,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 0.716990714922064,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "MIN_m40/RCworst",
+      "analysis_type": "setup",
+      "slack_ns": 1.84304664083007,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 0.7369725433124525,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "MIN_m40/RCworst",
+      "analysis_type": "hold",
+      "slack_ns": -0.542379209906828,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 0.744177750406965,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "ML_125/Cbest",
+      "analysis_type": "setup",
+      "slack_ns": 0.861427883992899,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.0050684633881843,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "ML_125/Cbest",
+      "analysis_type": "hold",
+      "slack_ns": -0.716863865873135,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.023031033678574,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "ML_125/Cworst",
+      "analysis_type": "setup",
+      "slack_ns": 0.858794364718264,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.0055556434888704,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "ML_125/Cworst",
+      "analysis_type": "hold",
+      "slack_ns": -0.70719697716526,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.009042555682917,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "ML_125/RCbest",
+      "analysis_type": "setup",
+      "slack_ns": 0.877867828327313,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 0.9885732878685349,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "ML_125/RCbest",
+      "analysis_type": "hold",
+      "slack_ns": -0.688401985801965,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 0.989278224770403,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "ML_125/RCworst",
+      "analysis_type": "setup",
+      "slack_ns": 0.850857039279143,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.0146893871373637,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "ML_125/RCworst",
+      "analysis_type": "hold",
+      "slack_ns": -0.728113457034011,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.034891206447383,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "TYP_25/TYPICAL",
+      "analysis_type": "setup",
+      "slack_ns": 0.556732456521077,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.0792067475066327,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "TYP_25/TYPICAL",
+      "analysis_type": "hold",
+      "slack_ns": -0.670927129929581,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.075619612099877,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "WCL_m40/Cbest",
+      "analysis_type": "setup",
+      "slack_ns": -1.026057693108147,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.4246854568207432,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "WCL_m40/Cbest",
+      "analysis_type": "hold",
+      "slack_ns": -0.77740376751283,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.408210672856193,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "WCL_m40/Cworst",
+      "analysis_type": "setup",
+      "slack_ns": -1.054671513793013,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.4488419990256105,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "WCL_m40/Cworst",
+      "analysis_type": "hold",
+      "slack_ns": -0.792514932503398,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.418586896814958,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "WCL_m40/RCbest",
+      "analysis_type": "setup",
+      "slack_ns": -1.020978264349438,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.42119755713939,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "WCL_m40/RCbest",
+      "analysis_type": "hold",
+      "slack_ns": -0.769931372102873,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.392317018527864,
+      "rc_nonbounding": null
+    },
+    {
+      "corner": "WCL_m40/RCworst",
+      "analysis_type": "setup",
+      "slack_ns": -1.041985129684111,
+      "start_point": "core_spi_mosi_reg_n:Q",
+      "end_point": "spi_mosi",
+      "path_group": "SPI_SCK",
+      "launch_clock": "SYS",
+      "capture_clock": "SPI_SCK",
+      "launch_clock_network_delay_ns": 1.4376144201024221,
+      "capture_clock_network_delay_ns": 0.0,
+      "rc_nonbounding": true
+    },
+    {
+      "corner": "WCL_m40/RCworst",
+      "analysis_type": "hold",
+      "slack_ns": -0.790023130176049,
+      "start_point": "spi_miso",
+      "end_point": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+      "path_group": "SYS",
+      "launch_clock": "SPI_SCK",
+      "capture_clock": "SYS",
+      "launch_clock_network_delay_ns": 0.0,
+      "capture_clock_network_delay_ns": 1.423172189088678,
+      "rc_nonbounding": null
+    }
+  ],
+  "summary": {
+    "minimum_setup_ns": -2.486905744291653,
+    "minimum_hold_ns": -1.049351610581587,
+    "native_signoff_metrics": {
+      "schema_version": 1,
+      "coverage": {
+        "status": "pass",
+        "expected_count": 17,
+        "available_count": 17,
+        "missing_count": 0,
+        "unparseable_count": 0,
+        "missing_corners": [],
+        "unparseable_corners": []
+      },
+      "corners": [
+        {
+          "sta_corner": "MAX_125/Cbest",
+          "configured_role": "MAX",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "Cbest",
+          "label": "MAX - SS - voltage unknown - 125 C - Cbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MAX_125/Cbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "MAX_125/Cworst",
+          "configured_role": "MAX",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "Cworst",
+          "label": "MAX - SS - voltage unknown - 125 C - Cworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MAX_125/Cworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "MAX_125/RCbest",
+          "configured_role": "MAX",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "RCbest",
+          "label": "MAX - SS - voltage unknown - 125 C - RCbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MAX_125/RCbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "MAX_125/RCworst",
+          "configured_role": "MAX",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "RCworst",
+          "label": "MAX - SS - voltage unknown - 125 C - RCworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MAX_125/RCworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "WCL_m40/Cbest",
+          "configured_role": "WCL",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "Cbest",
+          "label": "WCL - SS - voltage unknown - -40 C - Cbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/WCL_m40/Cbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "WCL_m40/Cworst",
+          "configured_role": "WCL",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "Cworst",
+          "label": "WCL - SS - voltage unknown - -40 C - Cworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/WCL_m40/Cworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "WCL_m40/RCbest",
+          "configured_role": "WCL",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "RCbest",
+          "label": "WCL - SS - voltage unknown - -40 C - RCbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/WCL_m40/RCbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "WCL_m40/RCworst",
+          "configured_role": "WCL",
+          "process_corner": "SS",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "RCworst",
+          "label": "WCL - SS - voltage unknown - -40 C - RCworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/WCL_m40/RCworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "TYP_25/TYPICAL",
+          "configured_role": "TYP",
+          "process_corner": "TT",
+          "voltage_v": null,
+          "temperature_c": 25,
+          "rc_corner": "TYPICAL",
+          "label": "TYP - TT - voltage unknown - 25 C - TYPICAL",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/TYP_25/TYPICAL/qor_summary.json"
+        },
+        {
+          "sta_corner": "MIN_m40/Cbest",
+          "configured_role": "MIN",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "Cbest",
+          "label": "MIN - FF - voltage unknown - -40 C - Cbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MIN_m40/Cbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "MIN_m40/Cworst",
+          "configured_role": "MIN",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "Cworst",
+          "label": "MIN - FF - voltage unknown - -40 C - Cworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MIN_m40/Cworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "MIN_m40/RCbest",
+          "configured_role": "MIN",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "RCbest",
+          "label": "MIN - FF - voltage unknown - -40 C - RCbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MIN_m40/RCbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "MIN_m40/RCworst",
+          "configured_role": "MIN",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": -40,
+          "rc_corner": "RCworst",
+          "label": "MIN - FF - voltage unknown - -40 C - RCworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/MIN_m40/RCworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "ML_125/Cbest",
+          "configured_role": "ML",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "Cbest",
+          "label": "ML - FF - voltage unknown - 125 C - Cbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/ML_125/Cbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "ML_125/Cworst",
+          "configured_role": "ML",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "Cworst",
+          "label": "ML - FF - voltage unknown - 125 C - Cworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/ML_125/Cworst/qor_summary.json"
+        },
+        {
+          "sta_corner": "ML_125/RCbest",
+          "configured_role": "ML",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "RCbest",
+          "label": "ML - FF - voltage unknown - 125 C - RCbest",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/ML_125/RCbest/qor_summary.json"
+        },
+        {
+          "sta_corner": "ML_125/RCworst",
+          "configured_role": "ML",
+          "process_corner": "FF",
+          "voltage_v": null,
+          "temperature_c": 125,
+          "rc_corner": "RCworst",
+          "label": "ML - FF - voltage unknown - 125 C - RCworst",
+          "availability": "available",
+          "reason": null,
+          "summary_file": "feature/ML_125/RCworst/qor_summary.json"
+        }
+      ],
+      "setup": {
+        "status": "blocked",
+        "worst_wns_ns": -2.487,
+        "worst_wns_corner": "MAX_125/Cworst",
+        "worst_tns_ns": -2.5,
+        "worst_tns_corner": "MAX_125/Cbest",
+        "violation_count": 8
+      },
+      "hold": {
+        "status": "blocked",
+        "worst_wns_ns": -1.049,
+        "worst_wns_corner": "MAX_125/RCworst",
+        "worst_tns_ns": -1.0,
+        "worst_tns_corner": "MAX_125/Cbest",
+        "violation_count": 17
+      },
+      "frequency": {
+        "status": "pass",
+        "minimum_mhz": 80,
+        "corner": "MAX_125/Cbest"
+      },
+      "drv": {
+        "status": "blocked",
+        "max_transition_violation_count": 396,
+        "max_capacitance_violation_count": 50,
+        "max_fanout_violation_count": 0
+      }
+    },
+    "reported_paths": 680,
+    "reported_paths_with_nonbounding_rc": 170,
+    "corners_with_reported_nonbounding_rc": 17,
+    "rc_warning_occurrences": 1768,
+    "rc_warning_distinct_arcs": {
+      "buffer_coord17:Y -> u_spi_sck_pad.u_PDBSDU:A": 68,
+      "buffer_coord:Y -> u_fault_pad.u_PDBSDU:A": 68,
+      "u_i2c_scl_pad.u_pad_OE_BUFX6_9TLVT_Y:Y -> u_i2c_scl_pad.u_pad:OE": 68,
+      "u_i2c_scl_pad.u_pad_OE_BUFX6_9TLVT_Y:Y -> u_soc.targets[2].apb.peripherals.i2c.u_i2c_master_byte_ctrl.u_i2c_master_bit_ctrl.r_dscl_dir_NOR2X0P5_9TSVT_B:A": 68,
+      "buffer_coord16:Y -> u_spi_mosi_pad.u_PDBSDU:A": 68,
+      "u_i2c_sda_pad.u_pad_OE_BUFX6_9TLVT_Y:Y -> core_i2c_sda_release_reg_p_D_BUFX6_9TLVT_Y_A_OAI22X1_9TLVT_Y:B1": 68,
+      "u_i2c_sda_pad.u_pad_OE_BUFX6_9TLVT_Y:Y -> u_i2c_sda_pad.u_pad:OE": 68,
+      "core_gpio_oe_2__BUFX5_9TLVT_Y:Y -> gpio_pads[2].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_oe_6__BUFX6_9TLVT_Y:Y -> gpio_pads[6].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_o_6__BUFX6_9TLVT_Y:Y -> gpio_pads[6].u_gpio_pad.u_pad:A": 68,
+      "core_gpio_oe_0__BUFX6_9TLVT_Y:Y -> gpio_pads[0].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_o_2__BUFX6_9TLVT_Y:Y -> gpio_pads[2].u_gpio_pad.u_pad:A": 68,
+      "core_gpio_oe_7__BUFX6_9TLVT_Y:Y -> gpio_pads[7].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_oe_4__BUFX5_9TLVT_Y:Y -> gpio_pads[4].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_oe_3__BUFX5_9TLVT_Y:Y -> gpio_pads[3].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_o_3__BUFX6_9TLVT_Y:Y -> gpio_pads[3].u_gpio_pad.u_pad:A": 68,
+      "core_gpio_o_1__BUFX6_9TLVT_Y:Y -> gpio_pads[1].u_gpio_pad.u_pad:A": 68,
+      "core_gpio_o_4__BUFX6_9TLVT_Y:Y -> gpio_pads[4].u_gpio_pad.u_pad:A": 68,
+      "core_gpio_o_7__BUFX6_9TLVT_Y:Y -> gpio_pads[7].u_gpio_pad.u_pad:A": 68,
+      "wire212:Y -> gpio_pads[1].u_gpio_pad.u_pad:OE": 68,
+      "core_uart_tx_BUFX6_9TLVT_Y:Y -> core_gpio_o_0__BUFX5_9TLVT_Y_A_CLKMX2X0P5_9TSVT_Y_B_CLKMX2X0P5_9TSVT_Y:A": 68,
+      "core_uart_tx_BUFX6_9TLVT_Y:Y -> u_uart_tx_pad.u_PDBSDU:A": 68,
+      "core_spi_cs_n_BUFX6_9TLVT_Y:Y -> u_spi_cs_pad.u_PDBSDU:A": 68,
+      "core_gpio_oe_5__BUFX6_9TLVT_Y:Y -> gpio_pads[5].u_gpio_pad.u_pad:OE": 68,
+      "core_gpio_o_5__BUFX6_9TLVT_Y:Y -> gpio_pads[5].u_gpio_pad.u_pad:A": 68,
+      "core_gpio_o_0__BUFX5_9TLVT_Y:Y -> gpio_pads[0].u_gpio_pad.u_pad:A": 68
+    },
+    "native_path_group_minima": {
+      "SPI_SCK": {
+        "setup": {
+          "wns_ns": -2.487,
+          "corner": "MAX_125/Cworst"
+        },
+        "hold": {
+          "wns_ns": 6.787,
+          "corner": "MIN_m40/RCbest"
+        }
+      },
+      "SYS": {
+        "setup": {
+          "wns_ns": 0.177,
+          "corner": "MAX_125/Cworst"
+        },
+        "hold": {
+          "wns_ns": -1.049,
+          "corner": "MAX_125/RCworst"
+        }
+      },
+      "**async_default**": {
+        "setup": {
+          "wns_ns": 3.337,
+          "corner": "WCL_m40/Cworst"
+        },
+        "hold": {
+          "wns_ns": 0.29,
+          "corner": "MIN_m40/Cbest"
+        }
+      }
+    },
+    "negative_reported_endpoint_pairs": [
+      {
+        "analysis": "hold",
+        "group": "SYS",
+        "start": "spi_miso",
+        "end": "u_soc.targets[2].apb.peripherals.flash.miso_sample_reg_n:D",
+        "reported_occurrences": 17
+      },
+      {
+        "analysis": "setup",
+        "group": "SPI_SCK",
+        "start": "core_spi_mosi_reg_n:Q",
+        "end": "spi_mosi",
+        "reported_occurrences": 8
+      }
+    ],
+    "counts_scope": "Native counts sum corner reports, not unique endpoints. Path JSON is truncated to configured top paths; no clean claim for unreported paths. SYS group includes external-input checks. No accepted Fmax.",
+    "sta_resource_observation": {
+      "schema_version": 1,
+      "kind": "ecc-step-resource-observation",
+      "attempt_id": "step-attempt-777ba897d25d49a899e74f1397aa132c",
+      "step": "sta",
+      "tool": "ecc",
+      "started_at": "2026-12-09T03:57:42.395752+00:00",
+      "finished_at": "2026-12-09T07:25:14.665918+00:00",
+      "elapsed_seconds": 12452.272604797967,
+      "root_pid": 2857467,
+      "process_start_id": "372302665",
+      "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+      "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+      "logical_cpu_count": 384,
+      "peak_rss_bytes": 32841072640,
+      "sample_count": 61907,
+      "sample_interval_seconds": 0.2,
+      "missed_processes": 0,
+      "method": "linux_proc_stat_rss_sum",
+      "scope": "isolated_worker_process_tree",
+      "frozen": true,
+      "status": "available",
+      "reason": null,
+      "limitations": [
+        "Sampled RSS may miss short peaks and double-count shared pages",
+        "Elapsed time covers the tool and observation, excluding the rest of the flow",
+        "Shared process measurements cannot be attributed to one step"
+      ]
+    }
+  },
+  "physical_checks": {
+    "lvs": {
+      "quality": "pass",
+      "evidence": {
+        "path": "build/ecc/evidence/19d52b8599ab7babce489612fb68991278785c6a6a346f0a8f7599bc422ebc27/qor_summary.json",
+        "sha256": "19d52b8599ab7babce489612fb68991278785c6a6a346f0a8f7599bc422ebc27",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/14_lvs_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "lvs_count": 0
+      }
+    },
+    "drc": {
+      "quality": "pass",
+      "evidence": {
+        "path": "build/ecc/evidence/c579bca02174913ce33f6b257abe2df84767fc240e937fc00db2499d26edd48c/qor_summary.json",
+        "sha256": "c579bca02174913ce33f6b257abe2df84767fc240e937fc00db2499d26edd48c",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/15_drc_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "drc_count": 0
+      }
+    },
+    "antenna_check": {
+      "quality": "pass",
+      "evidence": {
+        "path": "build/ecc/evidence/3379fc2d60e95f691e2611ffabb2a00d00cec8ebe80d4aa8ba89e29800fc5843/qor_summary.json",
+        "sha256": "3379fc2d60e95f691e2611ffabb2a00d00cec8ebe80d4aa8ba89e29800fc5843",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/16_antenna_check_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "antenna_violation_count": 0,
+        "antenna_signal_net_count": 45781,
+        "antenna_gate_pin_count": 108369
+      }
+    },
+    "original_macro_drc": {
+      "20261207": {
+        "status": "MATCHED_EXACT_FILLED_DEF",
+        "count": 0,
+        "evidence": {
+          "path": "build/ecc/evidence/97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2/result.json",
+          "sha256": "97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261207/result.json"
+        },
+        "selected_filled_def_sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+        "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6"
+      },
+      "20261208": {
+        "status": "MATCHED_EXACT_FILLED_DEF",
+        "count": 0,
+        "evidence": {
+          "path": "build/ecc/evidence/9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8/result.json",
+          "sha256": "9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261208/result.json"
+        },
+        "selected_filled_def_sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+        "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+      }
+    }
+  },
+  "original_synthesis_equivalence": {
+    "status": "proven",
+    "evidence": {
+      "path": "build/ecc/evidence/cd2ba1df9e01dd0de4a61443e17e607df0fb9a22a75f8fc95cbec7e0eb680657/minidemo_wdg_post_route_lec_result.json",
+      "sha256": "cd2ba1df9e01dd0de4a61443e17e607df0fb9a22a75f8fc95cbec7e0eb680657",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/17_post_route_lec_kepler_formal/output/minidemo_wdg_post_route_lec_result.json"
+    }
+  },
+  "sta_log": {
+    "path": "build/ecc/evidence/4633ea1c83fc3e1c0c1cb4c279b827a98e87733a4d1c36b373b1a173d433c87d/sta.log",
+    "sha256": "4633ea1c83fc3e1c0c1cb4c279b827a98e87733a4d1c36b373b1a173d433c87d",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/log/sta.log"
+  },
+  "power": {
+    "state": "Success",
+    "feature": {
+      "path": "build/ecc/evidence/4bc26cec6341a4f78d94959701c4abe9073da7ebdd5e4c90b0cc9da4a5ba2c87/power_analysis.step.json",
+      "sha256": "4bc26cec6341a4f78d94959701c4abe9073da7ebdd5e4c90b0cc9da4a5ba2c87",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/20_power_analysis_ecc/feature/power_analysis.step.json"
+    },
+    "native_power_summary": {
+      "schema_version": 1,
+      "internal_uw": 385.8339,
+      "switching_uw": 126.4695,
+      "dynamic_uw": 512.3034,
+      "leakage_uw": 256.3784
+    },
+    "scope_limit": "Default native activity, not qualified workload power."
+  },
+  "emir": {
+    "state": "Incomplete",
+    "errors": [
+      "[EMIR 20261209 15:29:44 WVms4sJD /__w/ecc-tools/ecc-tools/src/operation/iEMIR/source/data_manager/DataManager.cpp:326 Error readInstancePower] Missing return ground for IO_POWER_vdd_bottom_0/VDD; provide supply_ground_pins explicitly (Liberty has no unambiguous related_ground_pin)"
+    ],
+    "log": {
+      "path": "build/ecc/evidence/81c6df4206cde61fa0b8e7b564335d425e99e81e757d07d3b4efb8f64d5db569/emir.log",
+      "sha256": "81c6df4206cde61fa0b8e7b564335d425e99e81e757d07d3b4efb8f64d5db569",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/21_emir_ecc/log/emir.log"
+    },
+    "config": {
+      "path": "build/ecc/evidence/92c7113cf1b881542a24db6ac71bdc0c749d0dd449bc96210587233816b84d40/emir_ecc.json",
+      "sha256": "92c7113cf1b881542a24db6ac71bdc0c749d0dd449bc96210587233816b84d40",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/emir_ecc.json"
+    },
+    "synthetic_tech": {
+      "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+      "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/ics55_synthetic.tech"
+    },
+    "scope_limit": "Native execution errors and missing qualified process/package/activity inputs remain separate; no IR/EM acceptance."
+  },
+  "harden": {
+    "state": "Unstart",
+    "evidence": {
+      "path": "build/ecc/evidence/0d39cbd92fe3bd001cf0e2cb6b7d64b01e55966669a408a78074374f6945f0c9/state.json",
+      "sha256": "0d39cbd92fe3bd001cf0e2cb6b7d64b01e55966669a408a78074374f6945f0c9",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/22_harden_ecc/state.json"
+    }
+  },
+  "gds": {
     "original_macro_drc_rechecks": {
       "20261207": {
         "reported_drc_count": 0,
@@ -70,66 +2622,52 @@
       "scope_limit": "Geometry identity screen only; not electrical LVS or foundry-deck GDS signoff."
     }
   },
-  "sta_config": {
-    "path": "build/ecc/evidence/26da002f3b0d3e41222f9e28e648d821c9bda29556ed120f4b197cf8f2f57fc9/sta_ecc.json",
-    "sha256": "26da002f3b0d3e41222f9e28e648d821c9bda29556ed120f4b197cf8f2f57fc9",
-    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/sta_ecc.json"
-  },
-  "sta_flow_state": {
-    "path": "build/ecc/evidence/2bd28c35d1696ad495562a76ab26977f2b043f702f8b9e888c8a8e5d2848ddb4/state.json",
-    "sha256": "2bd28c35d1696ad495562a76ab26977f2b043f702f8b9e888c8a8e5d2848ddb4",
-    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/state.json"
-  },
-  "flow": {
-    "path": "build/ecc/evidence/61a0963cb568103ac303fabb6ea57c4f763b6ec40b1e4b4fb18900d519b3f2dc/flow.json",
-    "sha256": "61a0963cb568103ac303fabb6ea57c4f763b6ec40b1e4b4fb18900d519b3f2dc",
-    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/home/flow.json"
-  },
-  "execution": {
-    "path": "build/ecc/evidence/8ae604ae3228460ea044cb2ad7b8a5944208534349aba868732de5c4c2627ba9/record.json",
-    "sha256": "8ae604ae3228460ea044cb2ad7b8a5944208534349aba868732de5c4c2627ba9",
-    "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/record.json"
-  },
-  "captured_corners": [
-    {
-      "corner": "MAX_125/Cbest",
-      "path_limit": 20,
-      "path_count": 40,
-      "minimum_setup_ns": -2.453797498782212,
-      "minimum_hold_ns": -1.031469980917665,
-      "paths_with_nonbounding_rc_fallback": 8,
-      "timing_paths": {
-        "path": "build/ecc/evidence/a260e71f1b37fc0d58c301a6fff00a774085e21e860ddcc367ae96c9b79493b5/timing_paths.json",
-        "sha256": "a260e71f1b37fc0d58c301a6fff00a774085e21e860ddcc367ae96c9b79493b5",
-        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cbest/timing_paths.json"
-      },
-      "qor_summary": {
-        "path": "build/ecc/evidence/2a5a92bf574bd7ea6be32d77525ebd7c047cda095e2e806a294304456e9a7062/qor_summary.json",
-        "sha256": "2a5a92bf574bd7ea6be32d77525ebd7c047cda095e2e806a294304456e9a7062",
-        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cbest/qor_summary.json"
-      }
+  "signoff": {
+    "status": "BLOCKED_EXPORT_REJECTED",
+    "inspect": {
+      "path": "build/ecc/evidence/fb72e481f9ef09d03fa3c9f87bba00be9db06a57671939f6e51a363ecc5695fb/signoff_inspect.log",
+      "sha256": "fb72e481f9ef09d03fa3c9f87bba00be9db06a57671939f6e51a363ecc5695fb",
+      "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/signoff_inspect.log"
     },
-    {
-      "corner": "MAX_125/Cworst",
-      "path_limit": 20,
-      "path_count": 40,
-      "minimum_setup_ns": -2.486905744291653,
-      "minimum_hold_ns": -1.039283046147922,
-      "paths_with_nonbounding_rc_fallback": 6,
-      "timing_paths": {
-        "path": "build/ecc/evidence/3ab6f870f79873ba26fd416961bad37fef03e27c810a9a0e8a41452586a7aa4f/timing_paths.json",
-        "sha256": "3ab6f870f79873ba26fd416961bad37fef03e27c810a9a0e8a41452586a7aa4f",
-        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cworst/timing_paths.json"
+    "export": {
+      "path": "build/ecc/evidence/b3319ff7892f00e99ee9fc0d493580c20e83845d74bea189496ed8d983257261/signoff_export.log",
+      "sha256": "b3319ff7892f00e99ee9fc0d493580c20e83845d74bea189496ed8d983257261",
+      "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/signoff_export.log"
+    },
+    "calls": {
+      "sta": {
+        "exit_code": 0,
+        "log": {
+          "path": "build/ecc/evidence/653a334b88ff2e444d9f7ce7e546e163e720ea35300520c9a37c6a546304d88d/sta.log",
+          "sha256": "653a334b88ff2e444d9f7ce7e546e163e720ea35300520c9a37c6a546304d88d",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/sta.log"
+        }
       },
-      "qor_summary": {
-        "path": "build/ecc/evidence/db06aa29da44c2f69fdf0072c85cb19ccb36ec38117f16b074adfbab5dcffdbf/qor_summary.json",
-        "sha256": "db06aa29da44c2f69fdf0072c85cb19ccb36ec38117f16b074adfbab5dcffdbf",
-        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cworst/qor_summary.json"
+      "power_analysis": {
+        "exit_code": 0,
+        "log": {
+          "path": "build/ecc/evidence/2bd8d735638d2381e1b2e3d571e70db045fe5b5a202f583598b8299efd883884/power_analysis.log",
+          "sha256": "2bd8d735638d2381e1b2e3d571e70db045fe5b5a202f583598b8299efd883884",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/power_analysis.log"
+        }
+      },
+      "emir": {
+        "exit_code": 0,
+        "log": {
+          "path": "build/ecc/evidence/8d62d0ab2317294a0690c26380f9edc6c9a2050bb71edefad3753f3ccf9435dd/emir.log",
+          "sha256": "8d62d0ab2317294a0690c26380f9edc6c9a2050bb71edefad3753f3ccf9435dd",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/emir.log"
+        }
+      },
+      "harden": {
+        "exit_code": 1,
+        "log": {
+          "path": "build/ecc/evidence/07e6c837de2abed5e0d60c7011fa57f045535a7687bddc5a3af5baa511810a19/harden.log",
+          "sha256": "07e6c837de2abed5e0d60c7011fa57f045535a7687bddc5a3af5baa511810a19",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/harden.log"
+        }
       }
     }
-  ],
-  "corner_count": 2,
-  "required_corner_count": 17,
-  "maximum_parallel_corners": 1,
-  "acceptance": "NO_COMPLETE_STA_RESULT_OR_SIGNOFF; captured corners have negative setup/hold and nonbounding RC fallback"
+  },
+  "acceptance": "NOT_SIGNOFF: completed native STA has timing/DRV failures and nonbounding RC fallback; EMIR/harden/export gates and independent foundry-deck/manufacturing coverage remain unresolved. Physical clean required external ECO and is not automatic ECC convergence."
 }

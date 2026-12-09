@@ -386,8 +386,8 @@
       "next_action": "Keep original threshold and pin geometry. Evaluate a separately frozen 20261208 routing control on the same checkpoint; do not label a reduced internal count as closure."
     },
     "new_router_met1_followup": {
-      "captured_utc": "2026-12-09T06:07:17.091403+00:00",
-      "status_at_capture": "WAITING_RESOURCE_SLOT",
+      "captured_utc": "2026-12-09T07:38:55.521215+00:00",
+      "status_at_capture": "RUNNING_MET1_COMPONENT",
       "driver": {
         "path": "build/ecc/evidence/01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a/run_base_channel_m1_new20261208_20261209.py",
         "sha256": "01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a",
@@ -399,16 +399,61 @@
         "observed_path": "build/ecc/diagnostics/base-channel-m1-new20261208-preflight-20261209.json"
       },
       "queue": {
-        "path": "build/ecc/evidence/cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f/manifest.json",
-        "sha256": "cea6adf57a4ba6246b403105cac9e001d38770f8365c7d30cd2ad1256cdf296f",
-        "observed_path": "build/ecc/experiments/bounded-followup-queue-v6-20261209/manifest.json"
+        "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
+        "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
+        "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
       },
       "resource_controls": {
         "path": "build/ecc/evidence/f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23/resource_management.json",
         "sha256": "f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23",
         "observed_path": "backend/ecc/reports/resource_management.json"
       },
-      "scope": "Same completed checkpoint/PDK/source/PG/SDC/MET1-to-MET5/50 router threads; change native router from20261207 to20261208. Record original-macro pre-route DRC first. Kernel affinity16/job48GiB/aggregate96GiB unchanged. Not a new signoff or DRC result."
+      "scope": "Same frozen MET1-to-MET5 checkpoint and parameters under native20261208; router in progress. No filled-layout DRC or signoff claim.",
+      "execution": {
+        "path": "build/ecc/evidence/04214634f72bd1ee409cd5d7c32bf24f7b18bc9a6e9a698fa7d22c6313feb706/record.json",
+        "sha256": "04214634f72bd1ee409cd5d7c32bf24f7b18bc9a6e9a698fa7d22c6313feb706",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/record.json"
+      },
+      "live_service": {
+        "MainPID": "3359596",
+        "ActiveState": "active",
+        "start_ticks": 373579207
+      },
+      "preroute_original_macro_drc": {
+        "count": 72,
+        "distribution": {
+          "metal_short": 61,
+          "parallel_run_length_spacing": 11
+        },
+        "net_label_counts": [
+          {
+            "nets": [
+              "obs",
+              "VDD"
+            ],
+            "count": 24
+          },
+          {
+            "nets": [
+              "obs",
+              "VSS"
+            ],
+            "count": 48
+          }
+        ],
+        "result": {
+          "path": "build/ecc/evidence/3abb78f566ac4d26bca5e883cf37e9089c87ccf46e7f90bf969bdc2bad3f4260/result.json",
+          "sha256": "3abb78f566ac4d26bca5e883cf37e9089c87ccf46e7f90bf969bdc2bad3f4260",
+          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/preroute-original-drc/result.json"
+        },
+        "markers": {
+          "path": "build/ecc/evidence/7e57257339925c8552a6909be9ed4ff2a96aeed31302b61927c9976d7e1b3ed7/violation_map.json",
+          "sha256": "7e57257339925c8552a6909be9ed4ff2a96aeed31302b61927c9976d7e1b3ed7",
+          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/preroute-original-drc/drc/violation_map.json"
+        },
+        "input_def_sha256": "056ece5e7a669b0bfb923b98e1cb965656861fc564db5f2b466a242d00c5a553",
+        "scope": "Checkpoint before the router: all72 MET2 markers involve supply nets and cell obstructions. Does not prove router output, does not attribute the issue to a version change or a specific master without further geometry review."
+      }
     }
   },
   "latest_collector": {
@@ -421,7 +466,7 @@
     "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
   },
-  "latest_capture_utc": "2026-12-09T07:02:41.835090+00:00",
+  "latest_capture_utc": "2026-12-09T07:38:55.521215+00:00",
   "plic_local_channel_control": {
     "captured_utc": "2026-12-09T07:02:41.835090+00:00",
     "status": "GEOMETRY_AND_INPUT_PARITY_PASSED_FLOORPLAN_QUEUED",

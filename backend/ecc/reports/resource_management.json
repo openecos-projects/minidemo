@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T07:02:41.835090+00:00",
+  "captured_utc": "2026-12-09T07:33:59.833645+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T07:02:41.835090+00:00",
+  "latest_capture_utc": "2026-12-09T07:33:59.833645+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -301,15 +301,15 @@
     "terminal_scope": "Scheduler explicitly stopped after launching base, preserving that job. Pending jobs transferred once to v2; prior queue record retains historical ACTIVE state."
   },
   "serial_followup_queue": {
-    "status_at_capture": "WAITING_RESOURCE_SLOT",
+    "status_at_capture": "SERIAL_TASK_ACTIVE",
     "manifest": {
       "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
       "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
       "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/2d9cbe8f31c931f2a7ad0dcb03045465df5fea2e567553b00eab1ff2e522b961/record.json",
-      "sha256": "2d9cbe8f31c931f2a7ad0dcb03045465df5fea2e567553b00eab1ff2e522b961",
+      "path": "build/ecc/evidence/b9820b46d820481d0bbb7205ecbc2c3bf029a33f477194153cecf9e78f590fbf/record.json",
+      "sha256": "b9820b46d820481d0bbb7205ecbc2c3bf029a33f477194153cecf9e78f590fbf",
       "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/record.json"
     },
     "handover": {
@@ -344,21 +344,21 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "Existing branches retain priority. Appended local-channel task covers only a fresh floorplan/PG/PAD handoff; full implementation/signoff must follow."
+    "claim_limit": "WDG serial tail is terminal with failed signoff. Base new-router control admitted; PLIC full-flow STA continues independently. Remaining queued controls retain their frozen inputs and order. Local-channel final task is floorplan-only, requiring later full-flow evaluation."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/7a07fe8f323c23323bb887f2b5432df5543ca622ec58628170c5f9a1d1b932f7/resource-observation.json",
-    "sha256": "7a07fe8f323c23323bb887f2b5432df5543ca622ec58628170c5f9a1d1b932f7",
-    "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/resource-observation.json"
+    "path": "build/ecc/evidence/c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc/terminal-resource-observation.json",
+    "sha256": "c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc",
+    "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/terminal-resource-observation.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 82810982400,
+    "aggregate_current_bytes": 74550435840,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 917267\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 920145\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/7a07fe8f323c23323bb887f2b5432df5543ca622ec58628170c5f9a1d1b932f7/resource-observation.json",
-      "sha256": "7a07fe8f323c23323bb887f2b5432df5543ca622ec58628170c5f9a1d1b932f7",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/resource-observation.json"
+      "path": "build/ecc/evidence/c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc/terminal-resource-observation.json",
+      "sha256": "c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc",
+      "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/terminal-resource-observation.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -710,5 +710,32 @@
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
     "claim_limit": "WDG/PLIC full-flow jobs continue; added PLIC41via physical diagnostic has not run. Baseline PLIC original-macro DRC89 and native LVS6 remain failures."
+  },
+  "completed_wdg_serial_signoff": {
+    "status": "ALL17_NATIVE_STA_COMPLETED_SIGNOFF_EXPORT_REJECTED",
+    "result": {
+      "path": "build/ecc/evidence/e3381363a09529be76f8b63367274b260e1920e4712d5219979a14c8b867d36b/wdg_clean_timing_progress_20261209.json",
+      "sha256": "e3381363a09529be76f8b63367274b260e1920e4712d5219979a14c8b867d36b",
+      "observed_path": "backend/ecc/reports/wdg_clean_timing_progress_20261209.json"
+    },
+    "sta_elapsed_seconds": 12452.272604797967,
+    "sta_sampled_peak_rss_bytes": 32841072640,
+    "scope": "The serial attempt completed without a new resource kill. It did not pass timing or signoff."
+  },
+  "prepared_not_admitted_controls": {
+    "wdg_emir_return": {
+      "status": "INPUT_AUDIT_PASSED_NATIVE_CONTROL_NOT_ADMITTED",
+      "metadata": {
+        "path": "build/ecc/evidence/0d5e7bd139767adeda7e841288d296f4605adb634af161ef2b6f2a6a52df0f9c/wdg_emir_return_metadata.json",
+        "sha256": "0d5e7bd139767adeda7e841288d296f4605adb634af161ef2b6f2a6a52df0f9c",
+        "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c/preflight.json",
+        "sha256": "7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c",
+        "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
+      },
+      "claim_limit": "Not in frozen v9 queue. No native EMIR process launched; await an available bounded slot."
+    }
   }
 }
