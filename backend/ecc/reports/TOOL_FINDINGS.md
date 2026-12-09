@@ -810,13 +810,14 @@ MET2/MET3/MET5/T4M2 分别有 35/1/226/163 个窗口低于所选下限，MET1/ME
 首个 base 对照只移动 9 个宏，全部宏间至少留出 12 µm，但上移后顶部供电
 通道不足，两个 IO PG 端口没有接通。严格检查拒绝该候选，没有关闭连接门限。
 后续对照同时保留顶部 24 µm 供电通道，共移动 11 个宏；独立膨胀矩形、边界
-和轨道检查通过，floorplan 的 18 个 IO 供电端口现已全部接通，CTS 也已完成。
-首次时序优化被主机 `systemd-oomd` 终止；受限恢复已完成时序优化，核对了源、
-PDK 视图、原综合网表和 100 MHz SDC 哈希，Sizer 未见错误日志，并已进入
-detailed routing 第 5 轮。router 已处理 31,684 个 pin-access box；过程中的
-20,462 个 access 违例计数不代表最终 DRC。两组都保留 master 和容量，从头重建
-供电和实现，不在已有布线上移动宏。不能先行认定通道已解决布线问题。输入见
-[宏通道评估](macro_channels.json)。
+和轨道检查通过，floorplan 的 18 个 IO 供电端口全部接通，CTS 也已完成。
+首次时序优化被主机 `systemd-oomd` 终止；受限恢复完成时序优化，核对了源、
+PDK 视图、原综合网表和 100 MHz SDC 哈希，Sizer 未见错误日志。router 处理
+31,684 个 pin-access box 后进入详细布线，第 7 轮以 12,732 条内部过程违例
+超过 5,000 阈值而提前停止；ECC routing 状态为 `Incomplete`，缺少 routed DEF
+和 netlist。20,462 个 access 违例及后续迭代数均不是最终 DRC。两组都保留
+master 和容量，从头重建供电和实现，不在已有布线上移动宏。通道假设还没有
+解决布线问题。输入、参数及终态日志见[宏通道评估](macro_channels.json)。
 
 ## F27：WDG 局部接入修复的能力边界
 
