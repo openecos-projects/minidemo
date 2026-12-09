@@ -1077,5 +1077,99 @@
     "path": "build/ecc/evidence/426e832272417c14a216f2f5ec496bd39ab47b323f86c8eb6e2ebb92e56625ad/resource_management.json",
     "sha256": "426e832272417c14a216f2f5ec496bd39ab47b323f86c8eb6e2ebb92e56625ad",
     "observed_path": "backend/ecc/reports/resource_management.json"
+  },
+  "bounded_incremental_hard_pg_controls_20261209": {
+    "plic": {
+      "captured_utc": "2026-12-09T04:57:43.295874+00:00",
+      "status": "PREROUTE_2_DRC_REQUIRES_REPAIR_ROUTING_AND_COMPLETE_FLOW",
+      "scope": "20261208 hard-PG placement control under fixed kernel memory caps. No routed or signoff acceptance.",
+      "collector": {
+        "path": "build/ecc/evidence/11751e8d325cfba99a786bde2f335193bf0d685e67aaaa07612174a15bcca6b2/capture_plic_pg_terminal_20261209.py",
+        "sha256": "11751e8d325cfba99a786bde2f335193bf0d685e67aaaa07612174a15bcca6b2",
+        "observed_path": "build/ecc/diagnostics/capture_plic_pg_terminal_20261209.py"
+      },
+      "project_inputs": {
+        "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+        "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "tool_lock": {
+        "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+        "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+        "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+      },
+      "resource_controls": {
+        "path": "build/ecc/evidence/a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a/resource_management.json",
+        "sha256": "a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a",
+        "observed_path": "backend/ecc/reports/resource_management.json"
+      },
+      "execution": {
+        "path": "build/ecc/evidence/a1861403a96f72f06d5bbfc4ddeea8e8a56262eb3dc108ce27522a2d646cc46d/record.json",
+        "sha256": "a1861403a96f72f06d5bbfc4ddeea8e8a56262eb3dc108ce27522a2d646cc46d",
+        "observed_path": "build/ecc/experiments/plic-hard-pg-limited-20261209/record.json"
+      },
+      "component": {
+        "path": "build/ecc/evidence/2ec70e783e9c680bc37be47006c072e0c12c1fefe3a2ccd93a174f5b32a7c222/record.json",
+        "sha256": "2ec70e783e9c680bc37be47006c072e0c12c1fefe3a2ccd93a174f5b32a7c222",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-plic-hard-pg-recovery/record.json"
+      },
+      "geometry_review": {
+        "path": "build/ecc/evidence/7d48f52c9679bd0539a7a3adf62d28641a2ab3743f3316ee7da336e2e4a04933/geometry_review.json",
+        "sha256": "7d48f52c9679bd0539a7a3adf62d28641a2ab3743f3316ee7da336e2e4a04933",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-plic-hard-pg-recovery/geometry_review.json"
+      },
+      "original_preroute_drc_count": 29,
+      "original_preroute_drc": {
+        "path": "build/ecc/evidence/e7b320b502901caa29c9ffdfbd1d5ebdd696a44c493eaa1642120e3c60547bc8/result.json",
+        "sha256": "e7b320b502901caa29c9ffdfbd1d5ebdd696a44c493eaa1642120e3c60547bc8",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-plic-original-preroute-drc/result.json"
+      },
+      "candidate_preroute_drc_count": 2,
+      "candidate_preroute_drc": {
+        "path": "build/ecc/evidence/eb69579425e20a676ed8c54111924a9a92ab2e5f5c2d6aaadd252886bc4e1f5e/result.json",
+        "sha256": "eb69579425e20a676ed8c54111924a9a92ab2e5f5c2d6aaadd252886bc4e1f5e",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-plic-hard-pg-recovery/original-drc/result.json"
+      },
+      "violations": [
+        {
+          "is_routing": true,
+          "net": [
+            "obs",
+            "VDD"
+          ],
+          "original_layer": "MET2",
+          "shape": [
+            718800,
+            747150,
+            718890,
+            747250,
+            "MET2"
+          ],
+          "type": "parallel_run_length_spacing"
+        },
+        {
+          "is_routing": true,
+          "net": [
+            "obs",
+            "VDD"
+          ],
+          "original_layer": "MET2",
+          "shape": [
+            718800,
+            748150,
+            718880,
+            748250,
+            "MET2"
+          ],
+          "type": "parallel_run_length_spacing"
+        }
+      ],
+      "candidate_sha256": "9cfd7773f079b02e7aa0034653b1f6dc74b498ca9f1fb4f45142f26cd178e379",
+      "total_instances": 57381,
+      "fixed_instances": 18109,
+      "moved_instances": 20060,
+      "preserved": "Instance identities, masters, non-position attributes, logical endpoints, pins, actual PG geometry and fixed placements.",
+      "acceptance": "NOT_ACCEPTED: two pre-route spacing violations remain; final routing, filling, equivalence, timing and signoff remain pending."
+    }
   }
 }
