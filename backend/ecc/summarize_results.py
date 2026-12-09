@@ -9,7 +9,9 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
+import tempfile
 
 from campaign_status import process_snapshot, workspace_processes
 from audit_sizer_constraints import audit_workspace
@@ -21,18 +23,48 @@ BRANCHES = ['base', 'i2c', 'plic', 'gpio', 'timer', 'pwm', 'wdg']
 def ref(path, data=None):
     # Active workspaces rewrite configs and stage records. Preserve the exact
     # bytes used for this report instead of pointing a historical hash at them.
-    data = path.read_bytes() if data is None else data
-    digest = hashlib.sha256(data).hexdigest()
-    frozen = ROOT/'build/ecc/evidence'/digest/path.name
-    frozen.parent.mkdir(parents=True, exist_ok=True)
+    # Copy and hash the same stream with bounded memory. A temporary file also
+    # prevents another collector from seeing a partially published snapshot.
+    path = Path(path)
+    observed = str(path.relative_to(ROOT))
+    evidence = ROOT/'build/ecc/evidence'
+    evidence.mkdir(parents=True, exist_ok=True)
+    chunk_size = 1024 * 1024
+    digest = hashlib.sha256()
+    temporary = None
     try:
-        with frozen.open('xb') as stream:
-            stream.write(data)
-    except FileExistsError:
-        if frozen.read_bytes() != data:
-            raise ValueError('corrupted evidence snapshot: '+str(frozen))
-    return {'path': str(frozen.relative_to(ROOT)), 'sha256': digest,
-            'observed_path': str(path.relative_to(ROOT))}
+        with tempfile.NamedTemporaryFile(dir=evidence, prefix='.snapshot-',
+                                         delete=False) as stream:
+            temporary = Path(stream.name)
+            if data is None:
+                with path.open('rb') as source:
+                    while chunk := source.read(chunk_size):
+                        digest.update(chunk)
+                        stream.write(chunk)
+            else:
+                view = memoryview(data)
+                for offset in range(0, len(view), chunk_size):
+                    chunk = view[offset:offset + chunk_size]
+                    digest.update(chunk)
+                    stream.write(chunk)
+        hexdigest = digest.hexdigest()
+        frozen = evidence/hexdigest/path.name
+        frozen.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(temporary, frozen)
+        except FileExistsError:
+            with frozen.open('rb') as previous, temporary.open('rb') as snapshot:
+                while True:
+                    expected = snapshot.read(chunk_size)
+                    if previous.read(chunk_size) != expected:
+                        raise ValueError('corrupted evidence snapshot: '+str(frozen))
+                    if not expected:
+                        break
+        return {'path': str(frozen.relative_to(ROOT)), 'sha256': hexdigest,
+                'observed_path': observed}
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def portable(value):

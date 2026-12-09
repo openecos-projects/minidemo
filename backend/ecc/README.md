@@ -240,12 +240,15 @@ python3 backend/ecc/run_limited.py --name case-01 --cpus 0-15 \
 
 `--name` 和输出目录应为每次运行使用新名字；第三个并发任务会被拒绝。
 中断原因、正反向检查和恢复输入见 [资源管理](reports/resource_management.json)。
-当前 base 已启动；新版队列等待空位后，先运行 WDG 的原厂宏/GDS 复查及串行
-签核阶段，再逐项启动 PLIC、GPIO、Timer、PWM 的独立恢复工作区。
+任务的当前执行阶段及排队顺序以资源管理记录为准；调度器等待空位后逐项启动
+独立恢复工作区，已启动的任务不因调度器交接而重启。
 WDG 使用原生 `ecc run --only` 依次执行 STA、功耗、EMIR 和 harden，避免
 STA 与功耗分析在一个任务中并行占用内存；原生失败门限仍有效。
 轻量调度进程另限 128 MiB，并计入同一总内存上限。
 队列中各项只执行一次；完成执行不等于设计验收通过，仍需审核各项实际产物。
+证据归档按 1 MiB 分块复制、计算哈希和核对已有副本，完成后才原子发布，避免
+一次读入大型报告。完整性、并发及 64 MiB 文件的内存回归可运行
+`python3 -m unittest discover -s backend/ecc -p test_evidence_snapshot.py`。
 `diagnostics/import_route_geometry.py` 可将已审核的外部布线 ECO 导入独立填充版图，
 要求原实例、逻辑端点、原供电几何及过孔定义一致，保留全部 filler 和供电端点。
 导入成功仅表示几何转换通过，随后必须重跑物理、等价、RCX、时序及签核。
