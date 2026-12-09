@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T10:38:45.059108+00:00",
+  "status": "ACTUAL_IO_ABSTRACT_CONTACT_AUDIT_COMPLETED_NOT_SIGNOFF",
+  "scope": "Read-only IO PG contact audit on the actual WDG filled DEF and vendor LEF.\n\nCompare exact pin rectangles with explicit special-net wire metal, and trace\nsame-layer neighboring IO pin contacts. A logical PG pin may contain multiple\nports/layers connected inside its macro: this audit uses that LEF interface\ncontract but does not extract or prove internal macro resistance/vias. No IR/EM,\npackage, full-chip connectivity, device LVS or tapeout acceptance is granted.\n",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+  "collector": {
+    "path": "build/ecc/evidence/b6ad91b4b207b5318c1d4306398bebf4d8a9ed6e187189680cdc61cb767c105e/capture_wdg_io_contacts_20261209.py",
+    "sha256": "b6ad91b4b207b5318c1d4306398bebf4d8a9ed6e187189680cdc61cb767c105e",
+    "observed_path": "build/ecc/diagnostics/capture_wdg_io_contacts_20261209.py"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/ce57aeb7517c145d7c64d55ed1003e7b8ad0fe6244e97786e4f39c1b9ebd83ee/audit_wdg_io_contacts_streaming_20261209.py",
+    "sha256": "ce57aeb7517c145d7c64d55ed1003e7b8ad0fe6244e97786e4f39c1b9ebd83ee",
+    "observed_path": "build/ecc/diagnostics/audit_wdg_io_contacts_streaming_20261209.py"
+  },
+  "resource_log": {
+    "path": "build/ecc/evidence/d4e34befcd94f7faa0903649cfc1b28610d9cca2b81095651b7d189d6a55b647/wdg-io-stream-20261209.log",
+    "sha256": "d4e34befcd94f7faa0903649cfc1b28610d9cca2b81095651b7d189d6a55b647",
+    "observed_path": "build/ecc/diagnostics/wdg-io-stream-20261209.log"
+  },
+  "reported_peak_rss_kib": 104336,
+  "requested_memory_limit_mib": 256,
+  "streamed_def_components": true,
+  "bounded_specialnets_bytes": 5074543,
+  "resource_launch": {
+    "path": "build/ecc/evidence/998ffac59e2b0cb4136d6b05c1b1e50069635057169fa6dfb087cec551533312/wdg-io-stream-launch-20261209.json",
+    "sha256": "998ffac59e2b0cb4136d6b05c1b1e50069635057169fa6dfb087cec551533312",
+    "observed_path": "build/ecc/diagnostics/wdg-io-stream-launch-20261209.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/17ff94bf3ded4a3425ddc5e92b39ed0868297f2095854b27133ede8fedfd2ac1/record.json",
+    "sha256": "17ff94bf3ded4a3425ddc5e92b39ed0868297f2095854b27133ede8fedfd2ac1",
+    "observed_path": "build/ecc/experiments/wdg-io-contact-audit-20261209/record.json"
+  },
+  "all_io_pin_contacts": {
+    "path": "build/ecc/evidence/74b388645c72c42c771a82db0e45671848f7b61beea8acac16c0d0e69fc0e826/io_pin_contacts.json",
+    "sha256": "74b388645c72c42c771a82db0e45671848f7b61beea8acac16c0d0e69fc0e826",
+    "observed_path": "build/ecc/experiments/wdg-io-contact-audit-20261209/io_pin_contacts.json"
+  },
+  "input_sha256": {
+    "build/ecc/diagnostics/audit_wdg_io_contacts_streaming_20261209.py": "ce57aeb7517c145d7c64d55ed1003e7b8ad0fe6244e97786e4f39c1b9ebd83ee",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+    "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-env-control-20261209/13_filler_ecc/output/minidemo_wdg_filler.def.gz": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+    ".local/ecc_campaign/pdk/ics55-main-runtime/IP/IO/lef/IC055L_GPIO3P3V_CDG_6M.lef": "c7f86be69b313e4ee32fb6d38dd1530166dcd5d0fb75522f511a34ed167e34e8",
+    "backend/ecc/audit_padframe.py": "f7ce78531f1f5334aab144950ba5c862afe63260961080c92d1246f12ce24b68",
+    "backend/ecc/diagnostics/def_specialnets.py": "bd9fabe406fe736e4650875f381fc2cb04551fc6f5e791f581a93e75368a1291",
+    "build/ecc/experiments/wdg-emir-return-env-control-20261209/terminal_review.json": "44c28e7819eec54e9d061cb8c46454c3a17162e3e7891b115c96d0343ca3028b"
+  },
+  "total_def_instances": 221138,
+  "io_ring_instances": 360,
+  "io_pin_summary": {
+    "VDD": {
+      "io_pin_count": 360,
+      "native_bbox_wire_hit": 19,
+      "exact_native_footprint_wire_hit": 19,
+      "conservative_wire_hit": 19,
+      "bbox_hit_without_any_conservative_rectangle_contact": []
+    },
+    "VSS": {
+      "io_pin_count": 360,
+      "native_bbox_wire_hit": 19,
+      "exact_native_footprint_wire_hit": 19,
+      "conservative_wire_hit": 19,
+      "bbox_hit_without_any_conservative_rectangle_contact": []
+    },
+    "VDDD": {
+      "io_pin_count": 360,
+      "native_bbox_wire_hit": 0,
+      "exact_native_footprint_wire_hit": 0,
+      "conservative_wire_hit": 0,
+      "bbox_hit_without_any_conservative_rectangle_contact": []
+    },
+    "VSSD": {
+      "io_pin_count": 360,
+      "native_bbox_wire_hit": 0,
+      "exact_native_footprint_wire_hit": 0,
+      "conservative_wire_hit": 0,
+      "bbox_hit_without_any_conservative_rectangle_contact": []
+    }
+  },
+  "explicit_wire_segments_by_net_layer": {
+    "VDD": {
+      "MET1": 1214,
+      "MET2": 704,
+      "MET3": 445,
+      "MET4": 487,
+      "MET5": 80,
+      "T4M2": 80,
+      "RDL": 14
+    },
+    "VSS": {
+      "MET1": 1213,
+      "MET2": 601,
+      "MET3": 252,
+      "MET4": 517,
+      "MET5": 80,
+      "T4M2": 80,
+      "RDL": 13
+    },
+    "VDDD": {
+      "MET4": 0
+    },
+    "VSSD": {
+      "MET4": 0
+    }
+  },
+  "target": {
+    "instance": "IO_POWER_vdd_bottom_0",
+    "master": "PVDD1",
+    "pin": "VSS",
+    "native_bbox_wire_hit": false,
+    "exact_native_footprint_wire_hit": false,
+    "conservative_wire_hit": false,
+    "exact_contact_witnesses": []
+  },
+  "target_abutment_path": [
+    "IO_POWER_vdd_bottom_0/VSS",
+    "IO_POWER_vss_bottom_0/VSS"
+  ],
+  "target_abutment_edge_witnesses": [
+    {
+      "from": "IO_POWER_vdd_bottom_0/VSS",
+      "to": "IO_POWER_vss_bottom_0/VSS",
+      "layer": "MET4",
+      "left": [
+        149500,
+        88115,
+        179500,
+        91615
+      ],
+      "right": [
+        179500,
+        88115,
+        209500,
+        91615
+      ]
+    }
+  ],
+  "target_anchor": {
+    "instance": "IO_POWER_vss_bottom_0",
+    "master": "PVSS1",
+    "pin": "VSS",
+    "native_bbox_wire_hit": true,
+    "exact_native_footprint_wire_hit": true,
+    "conservative_wire_hit": true,
+    "exact_contact_witnesses": [
+      {
+        "layer": "MET2",
+        "pin_rect": [
+          183400,
+          117800,
+          205600,
+          119500
+        ],
+        "wire": {
+          "native": [
+            187500,
+            119200,
+            187800,
+            160000
+          ],
+          "conservative": [
+            187500,
+            119050,
+            187800,
+            160150
+          ],
+          "points": [
+            [
+              187650,
+              119200
+            ],
+            [
+              187650,
+              160000
+            ]
+          ],
+          "width": 300
+        }
+      },
+      {
+        "layer": "MET2",
+        "pin_rect": [
+          186400,
+          1,
+          187600,
+          119500
+        ],
+        "wire": {
+          "native": [
+            187500,
+            119200,
+            187800,
+            160000
+          ],
+          "conservative": [
+            187500,
+            119050,
+            187800,
+            160150
+          ],
+          "points": [
+            [
+              187650,
+              119200
+            ],
+            [
+              187650,
+              160000
+            ]
+          ],
+          "width": 300
+        }
+      },
+      {
+        "layer": "MET4",
+        "pin_rect": [
+          183260,
+          117800,
+          205740,
+          119500
+        ],
+        "wire": {
+          "native": [
+            184500,
+            118500,
+            185500,
+            160000
+          ],
+          "conservative": [
+            184500,
+            118000,
+            185500,
+            160500
+          ],
+          "points": [
+            [
+              185000,
+              118500
+            ],
+            [
+              185000,
+              160000
+            ]
+          ],
+          "width": 1000
+        }
+      }
+    ]
+  },
+  "def_component_zero_based_index7682": {
+    "name": "IO_POWER_vdd_bottom_0",
+    "master": "PVDD1"
+  },
+  "id_limit": "DEF order is independently observed; native database instance ID is not exported by this audit.",
+  "native_failure_reference": {
+    "path": "build/ecc/evidence/60e3028808300307e875595d69ce3f0cf5b84efa47cc630043aa2df5033c0c15/wdg_emir_return_metadata.json",
+    "sha256": "60e3028808300307e875595d69ce3f0cf5b84efa47cc630043aa2df5033c0c15",
+    "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
+  },
+  "positive_negative_native_control": {
+    "path": "build/ecc/evidence/9bfb8f7a1a31400e833d17d9b39e4e6772a78aef8f9fbb7d1093e93b599aa5bb/emir_pin_abutment.json",
+    "sha256": "9bfb8f7a1a31400e833d17d9b39e4e6772a78aef8f9fbb7d1093e93b599aa5bb",
+    "observed_path": "backend/ecc/reports/emir_pin_abutment.json"
+  },
+  "opposite_direction_native_control": {
+    "path": "build/ecc/evidence/286554db643c4521a9592442f6c618169430aae48a4871d0645def738fdfb080/emir_pin_gap.json",
+    "sha256": "286554db643c4521a9592442f6c618169430aae48a4871d0645def738fdfb080",
+    "observed_path": "backend/ecc/reports/emir_pin_gap.json"
+  },
+  "conclusion": "The actual PVDD1 VSS has no explicit wire contact in the inspected geometry, but its MET4 rectangles touch neighboring PVSS1 VSS at x=179.5um. That logical VSS pin has exact MET2/MET4 wire contacts. This supports the pin-abutment modeling limitation observed in native controls. No instance-level bbox-only false-contact candidate was found within the inspected IO PG scope; this does not negate the synthetic negative-control failure.",
+  "limits": "IO interface rectangles and explicit wire contacts only; via-only direct contacts, standard cells/SRAM and macro-internal resistance/vias are outside scope. Neighbor links use actual same-layer touching; transitions among shapes of one logical PG pin rely on the macro interface contract. No supply solver, package or full-chip signoff claim."
+}

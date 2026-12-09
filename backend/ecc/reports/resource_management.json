@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T10:25:28.369069+00:00",
+  "captured_utc": "2026-12-09T11:01:28.779047+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -272,7 +272,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T10:25:28.369069+00:00",
+  "latest_capture_utc": "2026-12-09T11:01:28.779047+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -362,21 +362,23 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "PLIC and WDG attempts terminal and rejected. GPIO serial STA continues; one macro-channel floorplan runs independently. Future PLIC floorplan uses corrected standalone orchestration. Base hard-PG interrupted by host oomd, no retry or cap increase."
+    "claim_limit": "GPIO baseline serial STA continues; scheduler waits for actual exit, then Timer, PWM and PLIC frontend. GPIO macro-channel A implementation runs in the other bounded slot; B prepared. No increase in task or aggregate limits."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2/plic-wdg-terminal-resource-observation-20261209.json",
-    "sha256": "95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2",
-    "observed_path": "build/ecc/diagnostics/plic-wdg-terminal-resource-observation-20261209.json"
+    "path": "build/ecc/evidence/a3a432ffafd8fef9a28e45a87271dee7ae56bccdf9f17dab8d34d2a34bad608d/gpio-channel-wdg-io-resource-observation-20261209.json",
+    "sha256": "a3a432ffafd8fef9a28e45a87271dee7ae56bccdf9f17dab8d34d2a34bad608d",
+    "observed_path": "build/ecc/diagnostics/gpio-channel-wdg-io-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 85898452992,
+    "aggregate_current_bytes": 85224308736,
+    "aggregate_anon_bytes": 31759687680,
+    "aggregate_file_bytes": 53029216256,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1022252\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1034440\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2/plic-wdg-terminal-resource-observation-20261209.json",
-      "sha256": "95e1027504c6737843fd1414b077d6460f15ca1fbc04267315969ea29b6f4ca2",
-      "observed_path": "build/ecc/diagnostics/plic-wdg-terminal-resource-observation-20261209.json"
+      "path": "build/ecc/evidence/a3a432ffafd8fef9a28e45a87271dee7ae56bccdf9f17dab8d34d2a34bad608d/gpio-channel-wdg-io-resource-observation-20261209.json",
+      "sha256": "a3a432ffafd8fef9a28e45a87271dee7ae56bccdf9f17dab8d34d2a34bad608d",
+      "observed_path": "build/ecc/diagnostics/gpio-channel-wdg-io-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -741,27 +743,20 @@
     "scope": "The serial attempt completed without a new resource kill. It did not pass timing or signoff."
   },
   "prepared_not_admitted_controls": {
-    "gpio_local_macro_channel_b": {
+    "gpio_local_macro_channel_b_implementation": {
       "preflight": {
-        "path": "build/ecc/evidence/249d5ec9b34560807dde315bead4eea97ddd5d513989c7d587ee19f901750c5b/gpio-local-channel-b_bank14_bank12-env-safe-preflight-20261209.json",
-        "sha256": "249d5ec9b34560807dde315bead4eea97ddd5d513989c7d587ee19f901750c5b",
-        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-env-safe-preflight-20261209.json"
+        "path": "build/ecc/evidence/93aea3ba3c7eb687aa1f504fa906c42972c0327682fddf1324124163dc1d4da9/gpio-local-channel-b_bank14_bank12-implementation-preflight-20261209.json",
+        "sha256": "93aea3ba3c7eb687aa1f504fa906c42972c0327682fddf1324124163dc1d4da9",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-implementation-preflight-20261209.json"
       },
-      "input_count": 131,
+      "input_count": 160,
       "driver": {
-        "path": "build/ecc/evidence/1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445/run_gpio_local_channel_floorplan_env_safe_20261209.py",
-        "sha256": "1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445",
-        "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_env_safe_20261209.py"
+        "path": "build/ecc/evidence/623edf2f0b857f51be43099bbc9a6126fd8828fe81835f98ba02cc96d7eaac19/run_gpio_channel_implementation_20261209.py",
+        "sha256": "623edf2f0b857f51be43099bbc9a6126fd8828fe81835f98ba02cc96d7eaac19",
+        "observed_path": "build/ecc/diagnostics/run_gpio_channel_implementation_20261209.py"
       },
-      "expected_bonding_pads": 95,
-      "launch_argument": "b_bank14_bank12",
-      "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN",
-      "previous_preflight": {
-        "path": "build/ecc/evidence/501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485/gpio-local-channel-b_bank14_bank12-preflight-20261209.json",
-        "sha256": "501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485",
-        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-preflight-20261209.json"
-      },
-      "runtime_environment_correction": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes."
+      "status": "FROZEN_NOT_ADMITTED",
+      "scope": "Placement through timing optimization, then original-macro preroute DRC. Routing and full signoff remain."
     }
   },
   "completed_component_controls": {
@@ -873,6 +868,367 @@
         "sha256": "e831459a2e64aff97dce03d12666677a221834d65a76e29c0466fb115fa54600",
         "observed_path": "build/ecc/experiments/gpio-supply-signal-native-controls-20261209/terminal_review.json"
       }
+    },
+    "gpio_local_macro_channel_a_frontend": {
+      "preflight": {
+        "path": "build/ecc/evidence/3965bd0d3bc793e1b9fbb2deb81aa1b2786bf67f396936a76a61848a46afe5bd/gpio-local-channel-a_bank14-env-safe-preflight-20261209.json",
+        "sha256": "3965bd0d3bc793e1b9fbb2deb81aa1b2786bf67f396936a76a61848a46afe5bd",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-env-safe-preflight-20261209.json"
+      },
+      "input_count": 131,
+      "driver": {
+        "path": "build/ecc/evidence/1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445/run_gpio_local_channel_floorplan_env_safe_20261209.py",
+        "sha256": "1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445",
+        "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_env_safe_20261209.py"
+      },
+      "expected_bonding_pads": 95,
+      "launch_argument": "a_bank14",
+      "status": "FRONTEND_AND_95PAD_HANDOFF_VERIFIED_FULL_IMPLEMENTATION_PENDING",
+      "previous_preflight": {
+        "path": "build/ecc/evidence/18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86/gpio-local-channel-a_bank14-preflight-20261209.json",
+        "sha256": "18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-preflight-20261209.json"
+      },
+      "runtime_environment_correction": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes.",
+      "execution": {
+        "path": "build/ecc/evidence/9e0f1061aa803b4c7f88f6056779e5c34f35e552e7cbe2f1289e2d97a9859b33/record.json",
+        "sha256": "9e0f1061aa803b4c7f88f6056779e5c34f35e552e7cbe2f1289e2d97a9859b33",
+        "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-floorplan-20261209/record.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/e159d0af500853f3a449927cdab5fbf01cd61498e99b25773edd56af79ec9742/launch.json",
+        "sha256": "e159d0af500853f3a449927cdab5fbf01cd61498e99b25773edd56af79ec9742",
+        "observed_path": "build/ecc/experiments/limited-gpio-local-channel-a-bank14-floorplan-20261209/launch.json"
+      },
+      "terminal_review": {
+        "path": "build/ecc/evidence/1931735b1ddfa1e16d33fa7bd8312d4352e3386e8b2c0224898089df73c949f2/terminal_review.json",
+        "sha256": "1931735b1ddfa1e16d33fa7bd8312d4352e3386e8b2c0224898089df73c949f2",
+        "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-floorplan-20261209/terminal_review.json"
+      },
+      "source_netlist_identity": "1eea5676144e715aedd348e391f08b1848a873d277bae31718eb32e5c90c1812",
+      "macro_count": 32,
+      "bonding_pad_count": 95,
+      "pg_connected_ports": 38,
+      "terminal_collection_resource": {
+        "log": {
+          "path": "build/ecc/evidence/0693afd7f61b35b9ac21fc73ee5adf6f6ddb5cd616baa99550bf176367c0f4e3/gpio-channel-a-collect-20261209.log",
+          "sha256": "0693afd7f61b35b9ac21fc73ee5adf6f6ddb5cd616baa99550bf176367c0f4e3",
+          "observed_path": "build/ecc/diagnostics/gpio-channel-a-collect-20261209.log"
+        },
+        "exit_code": 0,
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 23716,
+        "scope": "Diagnostic/collection RSS, not native implementation peak."
+      }
+    },
+    "gpio_local_macro_channel_b_frontend": {
+      "preflight": {
+        "path": "build/ecc/evidence/249d5ec9b34560807dde315bead4eea97ddd5d513989c7d587ee19f901750c5b/gpio-local-channel-b_bank14_bank12-env-safe-preflight-20261209.json",
+        "sha256": "249d5ec9b34560807dde315bead4eea97ddd5d513989c7d587ee19f901750c5b",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-env-safe-preflight-20261209.json"
+      },
+      "input_count": 131,
+      "driver": {
+        "path": "build/ecc/evidence/1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445/run_gpio_local_channel_floorplan_env_safe_20261209.py",
+        "sha256": "1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445",
+        "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_env_safe_20261209.py"
+      },
+      "expected_bonding_pads": 95,
+      "launch_argument": "b_bank14_bank12",
+      "status": "FRONTEND_AND_95PAD_HANDOFF_VERIFIED_FULL_IMPLEMENTATION_PENDING",
+      "previous_preflight": {
+        "path": "build/ecc/evidence/501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485/gpio-local-channel-b_bank14_bank12-preflight-20261209.json",
+        "sha256": "501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-preflight-20261209.json"
+      },
+      "runtime_environment_correction": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes.",
+      "terminal_review": {
+        "path": "build/ecc/evidence/eef3be9661517eaeef0e55516189f9c35ea771b5c60ffd2b6cf7acc78c571c77/terminal_review.json",
+        "sha256": "eef3be9661517eaeef0e55516189f9c35ea771b5c60ffd2b6cf7acc78c571c77",
+        "observed_path": "build/ecc/experiments/gpio-local-channel-b_bank14_bank12-floorplan-20261209/terminal_review.json"
+      },
+      "execution": {
+        "path": "build/ecc/evidence/bea4e8889391491b3a68b1ed0cc8266f442ea79a4a2bfcb9007a377678345f02/record.json",
+        "sha256": "bea4e8889391491b3a68b1ed0cc8266f442ea79a4a2bfcb9007a377678345f02",
+        "observed_path": "build/ecc/experiments/gpio-local-channel-b_bank14_bank12-floorplan-20261209/record.json"
+      },
+      "source_netlist_identity": "1eea5676144e715aedd348e391f08b1848a873d277bae31718eb32e5c90c1812",
+      "macro_count": 32,
+      "bonding_pad_count": 95,
+      "pg_connected_ports": 38,
+      "terminal_collection_resource": {
+        "log": {
+          "path": "build/ecc/evidence/bff8683bbe9d8c6cbee2d50bb2f8069e211d395cff0a003d3d1ae23ad2bcfc80/gpio-channel-b-collect-20261209.log",
+          "sha256": "bff8683bbe9d8c6cbee2d50bb2f8069e211d395cff0a003d3d1ae23ad2bcfc80",
+          "observed_path": "build/ecc/diagnostics/gpio-channel-b-collect-20261209.log"
+        },
+        "exit_code": 0,
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 23660,
+        "scope": "Diagnostic/collection RSS, not native implementation peak."
+      }
+    },
+    "gpio_obstacle_aware_routes": {
+      "status": "ISOLATED_ROUTE_CONTROLS_TERMINAL_PHYSICAL_GATES_REMAIN_FAILED",
+      "native_terminal_review": {
+        "path": "build/ecc/evidence/2fbb2f3f74cd25163d0258b0192a35bbad44bbfc96a9bda38c03ddeb28669f69/terminal_review.json",
+        "sha256": "2fbb2f3f74cd25163d0258b0192a35bbad44bbfc96a9bda38c03ddeb28669f69",
+        "observed_path": "build/ecc/experiments/gpio-obstacle-aware-native-controls-20261209/terminal_review.json"
+      },
+      "native_result_summary": {
+        "vss_left": {
+          "drc_count": 96,
+          "distribution": {
+            "metal_short": 26,
+            "parallel_run_length_spacing": 69,
+            "same_layer_cut_spacing": 1
+          },
+          "removed_exact_markers": 1,
+          "new_exact_markers": 3,
+          "lvs_connectivity": [
+            {
+              "connected": {
+                "count": 41261,
+                "percentage": 99.99
+              },
+              "connectivity": "Routing",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 6,
+                "percentage": 0.01
+              },
+              "total": 41267
+            },
+            {
+              "connected": {
+                "count": 213620,
+                "percentage": 100.0
+              },
+              "connectivity": "Power VDD",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "total": 213620
+            },
+            {
+              "connected": {
+                "count": 213980,
+                "percentage": 100.0
+              },
+              "connectivity": "Power VSS",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "total": 213980
+            }
+          ],
+          "entity_match": true
+        },
+        "vdd_pg": {
+          "drc_count": 95,
+          "distribution": {
+            "metal_short": 24,
+            "parallel_run_length_spacing": 70,
+            "same_layer_cut_spacing": 1
+          },
+          "removed_exact_markers": 1,
+          "new_exact_markers": 2,
+          "lvs_connectivity": [
+            {
+              "connected": {
+                "count": 41261,
+                "percentage": 99.99
+              },
+              "connectivity": "Routing",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 6,
+                "percentage": 0.01
+              },
+              "total": 41267
+            },
+            {
+              "connected": {
+                "count": 213620,
+                "percentage": 100.0
+              },
+              "connectivity": "Power VDD",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "total": 213620
+            },
+            {
+              "connected": {
+                "count": 213980,
+                "percentage": 100.0
+              },
+              "connectivity": "Power VSS",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "total": 213980
+            }
+          ],
+          "entity_match": true
+        },
+        "both": {
+          "drc_count": 97,
+          "distribution": {
+            "metal_short": 26,
+            "parallel_run_length_spacing": 70,
+            "same_layer_cut_spacing": 1
+          },
+          "removed_exact_markers": 2,
+          "new_exact_markers": 5,
+          "lvs_connectivity": [
+            {
+              "connected": {
+                "count": 41261,
+                "percentage": 99.99
+              },
+              "connectivity": "Routing",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 6,
+                "percentage": 0.01
+              },
+              "total": 41267
+            },
+            {
+              "connected": {
+                "count": 213620,
+                "percentage": 100.0
+              },
+              "connectivity": "Power VDD",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "total": 213620
+            },
+            {
+              "connected": {
+                "count": 213980,
+                "percentage": 100.0
+              },
+              "connectivity": "Power VSS",
+              "open": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "short": {
+                "count": 0,
+                "percentage": 0.0
+              },
+              "total": 213980
+            }
+          ],
+          "entity_match": true
+        }
+      },
+      "acceptance": "NOT_ACCEPTED. Local short-component reductions do not imply DRC clean. New markers are retained and candidates remain isolated; native physical, timing and full signoff checks are still required. This is external geometry experimentation, not native automatic closure.",
+      "proposal": {
+        "path": "build/ecc/evidence/4a920075993bff76c3cd149faad4d2e157bab31d1f3819cecb49dbda6e940ad8/record.json",
+        "sha256": "4a920075993bff76c3cd149faad4d2e157bab31d1f3819cecb49dbda6e940ad8",
+        "observed_path": "build/ecc/experiments/gpio-obstacle-aware-route-controls-20261209/record.json"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/b015f4a00395804be032428af3f6bdcfd2e1f6faf6debaa4bc5646d09cbd7ebb/gpio-obstacle-aware-controls-preflight-20261209.json",
+        "sha256": "b015f4a00395804be032428af3f6bdcfd2e1f6faf6debaa4bc5646d09cbd7ebb",
+        "observed_path": "build/ecc/diagnostics/gpio-obstacle-aware-controls-preflight-20261209.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/75d308be5295d587111da87e28ba8ce0d57108a9f9bbb23680d94734e5db1e4b/run_gpio_obstacle_aware_controls_20261209.py",
+        "sha256": "75d308be5295d587111da87e28ba8ce0d57108a9f9bbb23680d94734e5db1e4b",
+        "observed_path": "build/ecc/diagnostics/run_gpio_obstacle_aware_controls_20261209.py"
+      },
+      "preparation_resource": {
+        "log": {
+          "path": "build/ecc/evidence/04e00e5509ea09955ec27941a7632a5a6ae723b11d2da8603db9d1c5c8145e8b/gpio-obs-proposals-20261209.log",
+          "sha256": "04e00e5509ea09955ec27941a7632a5a6ae723b11d2da8603db9d1c5c8145e8b",
+          "observed_path": "build/ecc/diagnostics/gpio-obs-proposals-20261209.log"
+        },
+        "exit_code": 0,
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 23024,
+        "scope": "Diagnostic/collection RSS, not native implementation peak."
+      },
+      "terminal_collection_resource": {
+        "log": {
+          "path": "build/ecc/evidence/d2b12bca20eaed19af5a5700e182048ed1daa7f43ce5be6a167870a11b6b6151/gpio-obstacle-terminal-collection-20261209.log",
+          "sha256": "d2b12bca20eaed19af5a5700e182048ed1daa7f43ce5be6a167870a11b6b6151",
+          "observed_path": "build/ecc/diagnostics/gpio-obstacle-terminal-collection-20261209.log"
+        },
+        "exit_code": 0,
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 22460,
+        "scope": "Diagnostic/collection RSS, not native implementation peak."
+      },
+      "next_review": "Include complete nearby signal, PG and via metal before another candidate; obstruction-only screening missed routed conflicts. No candidate imported."
+    },
+    "wdg_independent_io_contact_audit": {
+      "result": {
+        "path": "build/ecc/evidence/0d58b0752704e0c93fc408c91c3ba12987cc071db11abedd57bbbd7bbd6174bb/wdg_emir_io_contacts.json",
+        "sha256": "0d58b0752704e0c93fc408c91c3ba12987cc071db11abedd57bbbd7bbd6174bb",
+        "observed_path": "backend/ecc/reports/wdg_emir_io_contacts.json"
+      },
+      "resource": {
+        "log": {
+          "path": "build/ecc/evidence/d4e34befcd94f7faa0903649cfc1b28610d9cca2b81095651b7d189d6a55b647/wdg-io-stream-20261209.log",
+          "sha256": "d4e34befcd94f7faa0903649cfc1b28610d9cca2b81095651b7d189d6a55b647",
+          "observed_path": "build/ecc/diagnostics/wdg-io-stream-20261209.log"
+        },
+        "exit_code": 0,
+        "hard_limit_mib": 256,
+        "maximum_rss_kib": 104336,
+        "scope": "Diagnostic/collection RSS, not native implementation peak."
+      },
+      "collector_resource": {
+        "log": {
+          "path": "build/ecc/evidence/8771286df7be1991128d4395c064e1b0451ec5395af1c6e44455fe098ea7fb47/wdg-io-collect-20261209.log",
+          "sha256": "8771286df7be1991128d4395c064e1b0451ec5395af1c6e44455fe098ea7fb47",
+          "observed_path": "build/ecc/diagnostics/wdg-io-collect-20261209.log"
+        },
+        "exit_code": 0,
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 26860,
+        "scope": "Diagnostic/collection RSS, not native implementation peak."
+      },
+      "scope": "Original LEF/DEF geometry, not qualified EMIR or internal macro PG connectivity proof."
     }
   },
   "terminal_collection_resource": {
@@ -1111,8 +1467,8 @@
     "wdg_emir_return": {
       "status": "RETURN_CONFIG_APPLIED_NATIVE_EMIR_FAILED",
       "metadata": {
-        "path": "build/ecc/evidence/60e3028808300307e875595d69ce3f0cf5b84efa47cc630043aa2df5033c0c15/wdg_emir_return_metadata.json",
-        "sha256": "60e3028808300307e875595d69ce3f0cf5b84efa47cc630043aa2df5033c0c15",
+        "path": "build/ecc/evidence/5c02631be8f3eca46f77d8c59163f8c3063d321e5be918c8af7f7dd9728b6a2e/wdg_emir_return_metadata.json",
+        "sha256": "5c02631be8f3eca46f77d8c59163f8c3063d321e5be918c8af7f7dd9728b6a2e",
         "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
       },
       "preflight": {
@@ -1187,36 +1543,29 @@
     "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
   },
   "active_component_controls": {
-    "gpio_local_macro_channel_a": {
+    "gpio_local_macro_channel_a_implementation": {
       "preflight": {
-        "path": "build/ecc/evidence/3965bd0d3bc793e1b9fbb2deb81aa1b2786bf67f396936a76a61848a46afe5bd/gpio-local-channel-a_bank14-env-safe-preflight-20261209.json",
-        "sha256": "3965bd0d3bc793e1b9fbb2deb81aa1b2786bf67f396936a76a61848a46afe5bd",
-        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-env-safe-preflight-20261209.json"
+        "path": "build/ecc/evidence/75074d4a065a711f09ce2983ecbb95b452663cd0f597e37f1137a9731d129404/gpio-local-channel-a_bank14-implementation-preflight-20261209.json",
+        "sha256": "75074d4a065a711f09ce2983ecbb95b452663cd0f597e37f1137a9731d129404",
+        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-implementation-preflight-20261209.json"
       },
-      "input_count": 131,
+      "input_count": 160,
       "driver": {
-        "path": "build/ecc/evidence/1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445/run_gpio_local_channel_floorplan_env_safe_20261209.py",
-        "sha256": "1a5c7712a43cc8c46be19410af2b8340921ae5995f77fa78ff54dd5aa459f445",
-        "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_env_safe_20261209.py"
+        "path": "build/ecc/evidence/623edf2f0b857f51be43099bbc9a6126fd8828fe81835f98ba02cc96d7eaac19/run_gpio_channel_implementation_20261209.py",
+        "sha256": "623edf2f0b857f51be43099bbc9a6126fd8828fe81835f98ba02cc96d7eaac19",
+        "observed_path": "build/ecc/diagnostics/run_gpio_channel_implementation_20261209.py"
       },
-      "expected_bonding_pads": 95,
-      "launch_argument": "a_bank14",
-      "status": "RUNNING_FLOORPLAN",
-      "previous_preflight": {
-        "path": "build/ecc/evidence/18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86/gpio-local-channel-a_bank14-preflight-20261209.json",
-        "sha256": "18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86",
-        "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-preflight-20261209.json"
-      },
-      "runtime_environment_correction": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes.",
+      "status": "RUNNING_PLACEMENT",
+      "scope": "Placement through timing optimization, then original-macro preroute DRC. Routing and full signoff remain.",
       "execution": {
-        "path": "build/ecc/evidence/ee5a6b919e63609b6d983a8d904a820382d42ea0726574c89c07b3ed6710a0d9/record.json",
-        "sha256": "ee5a6b919e63609b6d983a8d904a820382d42ea0726574c89c07b3ed6710a0d9",
-        "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-floorplan-20261209/record.json"
+        "path": "build/ecc/evidence/fb1b7907db74cc24ecc3d621a35c761cc25000c24bfc27028422df71807043a0/record.json",
+        "sha256": "fb1b7907db74cc24ecc3d621a35c761cc25000c24bfc27028422df71807043a0",
+        "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-implementation-20261209/record.json"
       },
       "launch": {
-        "path": "build/ecc/evidence/e159d0af500853f3a449927cdab5fbf01cd61498e99b25773edd56af79ec9742/launch.json",
-        "sha256": "e159d0af500853f3a449927cdab5fbf01cd61498e99b25773edd56af79ec9742",
-        "observed_path": "build/ecc/experiments/limited-gpio-local-channel-a-bank14-floorplan-20261209/launch.json"
+        "path": "build/ecc/evidence/6810e90f6db0f81cb66fffda9c78b0d3bc149bca8c5eb3412db832e78cf706f7/launch.json",
+        "sha256": "6810e90f6db0f81cb66fffda9c78b0d3bc149bca8c5eb3412db832e78cf706f7",
+        "observed_path": "build/ecc/experiments/limited-gpio-local-channel-a-implementation-20261209/launch.json"
       }
     }
   },

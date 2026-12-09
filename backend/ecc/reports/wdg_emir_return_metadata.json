@@ -3714,5 +3714,10 @@
     "hard_limit_mib": 64,
     "maximum_rss_kib": 24788,
     "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+  },
+  "independent_io_contact_audit": {
+    "path": "build/ecc/evidence/0d58b0752704e0c93fc408c91c3ba12987cc071db11abedd57bbbd7bbd6174bb/wdg_emir_io_contacts.json",
+    "sha256": "0d58b0752704e0c93fc408c91c3ba12987cc071db11abedd57bbbd7bbd6174bb",
+    "observed_path": "backend/ecc/reports/wdg_emir_io_contacts.json"
   }
 }
