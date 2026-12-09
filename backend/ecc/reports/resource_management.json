@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T04:49:30.632337+00:00",
+  "captured_utc": "2026-12-09T05:20:10.259277+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
-  "status": "I2C_TERMINAL_WDG_AND_BOUNDED_BRANCH_QUEUE_CONTINUING",
+  "status": "BOUNDED_V4_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
     "i2c": {
       "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
@@ -222,7 +222,7 @@
     }
   },
   "deferred": [
-    "Each remaining task in v3 waits for admission; native downstream continuation requires candidate review."
+    "v4 tasks wait for admission under the unchanged two-heavy-job and 48/96GiB limits."
   ],
   "route_import_validation": {
     "adapter": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T04:49:30.632337+00:00",
+  "latest_capture_utc": "2026-12-09T05:20:10.259277+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -303,56 +303,67 @@
   "serial_followup_queue": {
     "status_at_capture": "SERIAL_TASK_ACTIVE",
     "manifest": {
-      "path": "build/ecc/evidence/582e6c1eaa1c2889e6e345b4c305b8d2fa576e2ab60caca57b86c11646b0d167/manifest.json",
-      "sha256": "582e6c1eaa1c2889e6e345b4c305b8d2fa576e2ab60caca57b86c11646b0d167",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/manifest.json"
+      "path": "build/ecc/evidence/b6e058356fd31801cfac51aabbfee1ef7e483226d1900ea7b6c1c55cdddc03b7/manifest.json",
+      "sha256": "b6e058356fd31801cfac51aabbfee1ef7e483226d1900ea7b6c1c55cdddc03b7",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/manifest.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/ede8d86eb5e189088f7962da7e093b0d677d217825da216f92ca27b315ce92ed/record.json",
-      "sha256": "ede8d86eb5e189088f7962da7e093b0d677d217825da216f92ca27b315ce92ed",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/record.json"
+      "path": "build/ecc/evidence/251ffad33aad9ce7d1f74729120bee6e391dee49161931eb9683822c9912d5d9/record.json",
+      "sha256": "251ffad33aad9ce7d1f74729120bee6e391dee49161931eb9683822c9912d5d9",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/record.json"
     },
     "handover": {
-      "path": "build/ecc/evidence/1f9a7a3cd351ae26bfe121cae3a6edecaa7b350f50ef24fd16093668950ae5db/handover.json",
-      "sha256": "1f9a7a3cd351ae26bfe121cae3a6edecaa7b350f50ef24fd16093668950ae5db",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/handover.json"
+      "path": "build/ecc/evidence/ed25c8be88df8fff46c2680787b4fed21c325c57d25c311bef47e92eb3086f19/handover.json",
+      "sha256": "ed25c8be88df8fff46c2680787b4fed21c325c57d25c311bef47e92eb3086f19",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/handover.json"
     },
     "limited_launch": {
-      "path": "build/ecc/evidence/0ad3158098a18f8155698f1b2793927beb32535695c1389b908d5d4e657bea60/launch.json",
-      "sha256": "0ad3158098a18f8155698f1b2793927beb32535695c1389b908d5d4e657bea60",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/launch.json"
+      "path": "build/ecc/evidence/b45f14e4b20732d7c3c1eeea7ec9dfdb9e989fb8179f269e0491f939aa3c4217/launch.json",
+      "sha256": "b45f14e4b20732d7c3c1eeea7ec9dfdb9e989fb8179f269e0491f939aa3c4217",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/launch.json"
     },
+    "handover_guard_failure": {
+      "path": "build/ecc/evidence/3d002847c476ac0a243958ab534d690b20f36a34e3c1694ad8bf0753179ee28d/handover_guard_failure.json",
+      "sha256": "3d002847c476ac0a243958ab534d690b20f36a34e3c1694ad8bf0753179ee28d",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/handover_guard_failure.json"
+    },
+    "handover_guard_failure_limit": "Metadata-only assertion on garbage-collected completed PLIC service. Admitted WDG/GPIO services kept same PIDs; no ECC task was restarted.",
     "driver": {
-      "path": "build/ecc/evidence/0977622c48590cb6383221e20b0dfad8d847ab34c6439167a5f0887db7b74576/run_bounded_followup_queue_v3_20261209.py",
-      "sha256": "0977622c48590cb6383221e20b0dfad8d847ab34c6439167a5f0887db7b74576",
-      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v3_20261209.py"
+      "path": "build/ecc/evidence/dcc4e5d77501c4dc6c65886ad164a8c37a95c3d5f7b6ef484d251958d8651f81/run_bounded_followup_queue_v4_20261209.py",
+      "sha256": "dcc4e5d77501c4dc6c65886ad164a8c37a95c3d5f7b6ef484d251958d8651f81",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v4_20261209.py"
+    },
+    "handover_driver": {
+      "path": "build/ecc/evidence/b602275da257ba2d2b2e3447a005fa37a37e3cccbe61816ce4593341aa7c0bd4/handover_queue_v4_20261209.py",
+      "sha256": "b602275da257ba2d2b2e3447a005fa37a37e3cccbe61816ce4593341aa7c0bd4",
+      "observed_path": "build/ecc/diagnostics/handover_queue_v4_20261209.py"
     },
     "order": [
-      "plic-pg-recovery-20261209",
-      "gpio-pg-recovery-20261209",
+      "i2c-emir-returns-20261209",
       "timer-pg-recovery-20261209",
       "pwm-pg-recovery-20261209",
-      "base-channel-m1-20261209"
+      "base-channel-m1-20261209",
+      "plic-hard-m1-flow-20261209"
     ],
-    "wdg_continues_independently": true,
+    "admitted_services_continue_independently": true,
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "Controls require further routing and complete flow. Scheduler handover did not stop WDG or increase limits."
+    "claim_limit": "EMIR return configuration still requires a native test; PLIC one-site placement is a proposal requiring original-macro DRC and full downstream validation."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/f687c87bbd9cfd974c6445c66ed6a97a89542842e952134cf55166a4c3d8d596/v3-handover.json",
-    "sha256": "f687c87bbd9cfd974c6445c66ed6a97a89542842e952134cf55166a4c3d8d596",
-    "observed_path": "build/ecc/experiments/live-status-20261209/v3-handover.json"
+    "path": "build/ecc/evidence/58e127f664cd6a2d9a7eb222767e1e9746886a71b337e728fb0daab1da086464/resource-observation.json",
+    "sha256": "58e127f664cd6a2d9a7eb222767e1e9746886a71b337e728fb0daab1da086464",
+    "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/resource-observation.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 29159522304,
+    "aggregate_current_bytes": 56078716928,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 883023\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 900834\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/f687c87bbd9cfd974c6445c66ed6a97a89542842e952134cf55166a4c3d8d596/v3-handover.json",
-      "sha256": "f687c87bbd9cfd974c6445c66ed6a97a89542842e952134cf55166a4c3d8d596",
-      "observed_path": "build/ecc/experiments/live-status-20261209/v3-handover.json"
+      "path": "build/ecc/evidence/58e127f664cd6a2d9a7eb222767e1e9746886a71b337e728fb0daab1da086464/resource-observation.json",
+      "sha256": "58e127f664cd6a2d9a7eb222767e1e9746886a71b337e728fb0daab1da086464",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v4-20261209/resource-observation.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -409,5 +420,45 @@
       "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/record.json"
     },
     "no_parallel_task_added_by_this_update": true
+  },
+  "previous_serial_followup_queue_v3": {
+    "status_at_capture": "SERIAL_TASK_ACTIVE",
+    "manifest": {
+      "path": "build/ecc/evidence/582e6c1eaa1c2889e6e345b4c305b8d2fa576e2ab60caca57b86c11646b0d167/manifest.json",
+      "sha256": "582e6c1eaa1c2889e6e345b4c305b8d2fa576e2ab60caca57b86c11646b0d167",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/ede8d86eb5e189088f7962da7e093b0d677d217825da216f92ca27b315ce92ed/record.json",
+      "sha256": "ede8d86eb5e189088f7962da7e093b0d677d217825da216f92ca27b315ce92ed",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/record.json"
+    },
+    "handover": {
+      "path": "build/ecc/evidence/1f9a7a3cd351ae26bfe121cae3a6edecaa7b350f50ef24fd16093668950ae5db/handover.json",
+      "sha256": "1f9a7a3cd351ae26bfe121cae3a6edecaa7b350f50ef24fd16093668950ae5db",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/handover.json"
+    },
+    "limited_launch": {
+      "path": "build/ecc/evidence/0ad3158098a18f8155698f1b2793927beb32535695c1389b908d5d4e657bea60/launch.json",
+      "sha256": "0ad3158098a18f8155698f1b2793927beb32535695c1389b908d5d4e657bea60",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v3-20261209/launch.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/0977622c48590cb6383221e20b0dfad8d847ab34c6439167a5f0887db7b74576/run_bounded_followup_queue_v3_20261209.py",
+      "sha256": "0977622c48590cb6383221e20b0dfad8d847ab34c6439167a5f0887db7b74576",
+      "observed_path": "build/ecc/diagnostics/run_bounded_followup_queue_v3_20261209.py"
+    },
+    "order": [
+      "plic-pg-recovery-20261209",
+      "gpio-pg-recovery-20261209",
+      "timer-pg-recovery-20261209",
+      "pwm-pg-recovery-20261209",
+      "base-channel-m1-20261209"
+    ],
+    "wdg_continues_independently": true,
+    "one_queued_heavy_job_at_a_time": true,
+    "no_automatic_task_retry": true,
+    "scheduler_max_memory_mib": 128,
+    "claim_limit": "Controls require further routing and complete flow. Scheduler handover did not stop WDG or increase limits."
   }
 }

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T05:13:04.314546+00:00",
+  "status": "INPUT_SOURCE_COVERAGE_INCOMPLETE_NOT_SIGNOFF",
+  "scope": "Audit source-net coverage of existing native PLOC versus actual power rows.\n\nReports the provided inputs; invents no package sources or IR/EM parameters.\nPLOC presence is not proof of a physically qualified supply terminal model.\n",
+  "script": {
+    "path": "build/ecc/evidence/8b8b908298c9159a07fd86cd0d71e3295f03338cfe7fb7506f94d6c817060b2e/audit_i2c_emir_sources_20261209.py",
+    "sha256": "8b8b908298c9159a07fd86cd0d71e3295f03338cfe7fb7506f94d6c817060b2e",
+    "observed_path": "build/ecc/diagnostics/audit_i2c_emir_sources_20261209.py"
+  },
+  "ploc": {
+    "path": "build/ecc/evidence/6cecf4c63f5dd53588d0af4f9dcd5d3009e5389cee55dbadede2c52e78af1b4d/power.ploc",
+    "sha256": "6cecf4c63f5dd53588d0af4f9dcd5d3009e5389cee55dbadede2c52e78af1b4d",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc"
+  },
+  "input_sha256": {
+    "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/04_post_floorplan_ecc/data/fp/pdn_generator/power.ploc": "6cecf4c63f5dd53588d0af4f9dcd5d3009e5389cee55dbadede2c52e78af1b4d",
+    "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/20_power_analysis_ecc/data/pw/power_reporter/instance_power.tsv": "7b81af26588f90a9373cacc0d1f60da23ae5a4e1e455ca4cc98f8831a408cfe7",
+    "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/13_filler_ecc/output/minidemo_i2c_filler.def.gz": "61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b"
+  },
+  "native_power_rows": 414783,
+  "zero_generic_rows": 439,
+  "ploc_domains": {
+    "VDD": {
+      "source_count": 1131,
+      "min_x_um": 119.0,
+      "max_x_um": 1481.0,
+      "min_y_um": 119.0,
+      "max_y_um": 1481.0,
+      "layers": [
+        "MET3",
+        "MET4",
+        "RDL"
+      ]
+    },
+    "VSS": {
+      "source_count": 1051,
+      "min_x_um": 119.0,
+      "max_x_um": 1481.0,
+      "min_y_um": 119.0,
+      "max_y_um": 1481.0,
+      "layers": [
+        "MET3",
+        "MET4",
+        "RDL"
+      ]
+    }
+  },
+  "power_by_actual_def_net": {
+    "VDD": {
+      "rows": 414288,
+      "power_w": 0.0006324982520898546,
+      "current_a": 0.000527081876741533,
+      "nonzero_rows": 79011
+    },
+    "VDDD": {
+      "rows": 56,
+      "power_w": 2.97963268374311e-05,
+      "current_a": 9.029189950736697e-06,
+      "nonzero_rows": 45
+    }
+  },
+  "nonzero_power_domains_without_ploc_sources": {
+    "VDDD": {
+      "rows": 56,
+      "power_w": 2.97963268374311e-05,
+      "current_a": 9.029189950736697e-06,
+      "nonzero_rows": 45
+    }
+  },
+  "missing_ground_source_domains": [
+    "VSSD"
+  ],
+  "qualification": "Native generated source locations are not validated package/bond-wire inputs. There are no VDDD/VSSD PLOC sources. No coverage waiver, fictitious source or technology parameter is inserted."
+}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "captured_utc": "2026-12-09T04:53:54.702963+00:00",
-  "status": "RETURN_MAPPING_INPUT_AUDIT_PASSED_NATIVE_EMIR_PENDING",
+  "status": "RETURN_METADATA_LOADED_NATIVE_STRICT_PG_CONTACT_CHECK_FAILED",
   "scope": "Audit a proposed CDG return-pin config against native TSV, Liberty and DEF.\n\nNo source workspace, raw power file, vendor view or signoff gate is modified.\nOnly validates metadata/connectivity prerequisites, not physical IR/EM results.\n",
   "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
   "pdk": {
@@ -1996,5 +1996,87 @@
     "sha256": "267e555786c6da4c0f1029060e1b192ab46d74d24a75a63249f9100e59be62c1",
     "observed_path": "build/ecc/diagnostics/i2c-emir-return-metadata-20261209/emir_ecc.proposed.json"
   },
-  "acceptance": "METADATA_ONLY_NOT_EMIR_SIGNOFF. Native rerun pending; synthetic technology and missing qualified source/package/activity inputs remain."
+  "acceptance": "NOT_SIGNOFF. Return mapping is sufficient for native power load; PG contact failure, absent VDDD/VSSD source inputs, synthetic technology and inherited timing/manufacturing failures remain.",
+  "native_control": {
+    "captured_utc": "2026-12-09T05:19:21.788787+00:00",
+    "status": "RETURN_METADATA_LOADED_NATIVE_STRICT_PG_CONTACT_CHECK_FAILED",
+    "scope": "Native CLI returned0, but stage/worker failed. Original power/layout/SDC/SPEF/golden hashes unchanged. No missing-contact waiver.",
+    "execution": {
+      "path": "build/ecc/evidence/9bc1e804df6969adef3749aeff32fa3b4f4cabcfaaffd47a7cc48729fdcdcd6f/record.json",
+      "sha256": "9bc1e804df6969adef3749aeff32fa3b4f4cabcfaaffd47a7cc48729fdcdcd6f",
+      "observed_path": "build/ecc/experiments/i2c-emir-return-control-20261209/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/e36f6f4fa67e94106ee7e85ab8e47d369ee2aec38565aa537c70e5fe52ae1eb2/capture_i2c_emir_return_terminal_20261209.py",
+      "sha256": "e36f6f4fa67e94106ee7e85ab8e47d369ee2aec38565aa537c70e5fe52ae1eb2",
+      "observed_path": "build/ecc/diagnostics/capture_i2c_emir_return_terminal_20261209.py"
+    },
+    "tool_lock": {
+      "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
+      "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
+      "observed_path": "backend/ecc/toolchain.lock.json"
+    },
+    "config": {
+      "path": "build/ecc/evidence/ae00a0d8075bff0de821f3e46b5467476050cade9303635765792ebd99c06ea0/emir_ecc.json",
+      "sha256": "ae00a0d8075bff0de821f3e46b5467476050cade9303635765792ebd99c06ea0",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/config/emir_ecc.json"
+    },
+    "native_log": {
+      "path": "build/ecc/evidence/9d5b1bbe25c4dfa94d05c601008cef2de6ed0676a6f51996f18145459fb2c328/emir.log",
+      "sha256": "9d5b1bbe25c4dfa94d05c601008cef2de6ed0676a6f51996f18145459fb2c328",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/21_emir_ecc/data/emir/emir.log"
+    },
+    "worker": {
+      "path": "build/ecc/evidence/fb101024cdd3b7e730d0f786ff66bcda8afc04ddfa29084356a28e73a648e38b/step-worker.v1.json",
+      "sha256": "fb101024cdd3b7e730d0f786ff66bcda8afc04ddfa29084356a28e73a648e38b",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/21_emir_ecc/log/step-worker.v1.json"
+    },
+    "response": {
+      "path": "build/ecc/evidence/4d00fbb051563f75148d1498a001fd50380ad6e2ec8d2c5be4c15622b83c80da/rsp.json",
+      "sha256": "4d00fbb051563f75148d1498a001fd50380ad6e2ec8d2c5be4c15622b83c80da",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/21_emir_ecc/rsp.json"
+    },
+    "subflow": {
+      "path": "build/ecc/evidence/cc46a9a5aa285995b92d10e53ddd6a7e11676918228c68e2bd52788f3d654125/subflow.json",
+      "sha256": "cc46a9a5aa285995b92d10e53ddd6a7e11676918228c68e2bd52788f3d654125",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/21_emir_ecc/subflow.json"
+    },
+    "flow": {
+      "path": "build/ecc/evidence/1949ad705ba75b8adb927cf09d8853c8f7131ff72bafb63f5d672fbca9d2f5f1/flow.json",
+      "sha256": "1949ad705ba75b8adb927cf09d8853c8f7131ff72bafb63f5d672fbca9d2f5f1",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/home/flow.json"
+    },
+    "config_change_only_audited_return_mapping": true,
+    "power_input_coverage": {
+      "matched_instances": 207627,
+      "unknown_records": 0,
+      "percent": 100,
+      "limit": "Instance-power data matching only; not physical supply coverage or signoff."
+    },
+    "native_error": "RuntimeError: PG pin has no graph contact: instance 7466/VSS",
+    "native_stage_runtime": "0:2:13",
+    "native_stage_reported_peak_memory_mb": 2035.566,
+    "partial_supply_coverage": {
+      "path": "build/ecc/evidence/bfd4b5150bc7bfa5561da93173bb95da813d2e08e045c704e3536bb6524589c3/supply_coverage.tsv",
+      "sha256": "bfd4b5150bc7bfa5561da93173bb95da813d2e08e045c704e3536bb6524589c3",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-clean-emir-return-control-20261209/21_emir_ecc/data/emir/ir_analyzer/supply_coverage.tsv"
+    },
+    "partial_coverage_limit": "Aborted during strict contact validation; no complete coverage summary or IR/EM result.",
+    "source_coverage_audit": {
+      "path": "build/ecc/evidence/47da105ebe05f401aa2ff7111ae30328a688d48740ec165daf3c0bea12bbb1ec/emir_source_coverage.json",
+      "sha256": "47da105ebe05f401aa2ff7111ae30328a688d48740ec165daf3c0bea12bbb1ec",
+      "observed_path": "backend/ecc/reports/emir_source_coverage.json"
+    },
+    "signoff_inspect": {
+      "path": "build/ecc/evidence/bc25553e35b1e99a7f0fc99303f235808c4a3322a0f74908de2d1c90e8c6c1e7/inspect.log",
+      "sha256": "bc25553e35b1e99a7f0fc99303f235808c4a3322a0f74908de2d1c90e8c6c1e7",
+      "observed_path": "build/ecc/experiments/i2c-emir-return-control-20261209/inspect.log"
+    },
+    "signoff_export": {
+      "path": "build/ecc/evidence/fe0762d5801421ac57ed46a03377e214ee69ffdbf2f4f1661987aa57d33691f8/export.log",
+      "sha256": "fe0762d5801421ac57ed46a03377e214ee69ffdbf2f4f1661987aa57d33691f8",
+      "observed_path": "build/ecc/experiments/i2c-emir-return-control-20261209/export.log"
+    },
+    "acceptance": "NOT_SIGNOFF. Return mapping is sufficient for native power load; PG contact failure, absent VDDD/VSSD source inputs, synthetic technology and inherited timing/manufacturing failures remain."
+  }
 }

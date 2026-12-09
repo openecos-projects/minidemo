@@ -166,13 +166,13 @@
     }
   },
   "bounded_recovery_20261209": {
-    "path": "build/ecc/evidence/a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a/resource_management.json",
-    "sha256": "a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a",
+    "path": "build/ecc/evidence/a0a3bdafcd9429ba2049ae9df6a26eef9e6eace38fe72b86f30003cffac53e7a/resource_management.json",
+    "sha256": "a0a3bdafcd9429ba2049ae9df6a26eef9e6eace38fe72b86f30003cffac53e7a",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "resource_controls": {
-    "path": "build/ecc/evidence/a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a/resource_management.json",
-    "sha256": "a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a",
+    "path": "build/ecc/evidence/a0a3bdafcd9429ba2049ae9df6a26eef9e6eace38fe72b86f30003cffac53e7a/resource_management.json",
+    "sha256": "a0a3bdafcd9429ba2049ae9df6a26eef9e6eace38fe72b86f30003cffac53e7a",
     "observed_path": "backend/ecc/reports/resource_management.json"
   }
 }
