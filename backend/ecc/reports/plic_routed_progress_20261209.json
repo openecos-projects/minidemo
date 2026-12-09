@@ -536,5 +536,10 @@
       "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/diagnostic-plic-via-config-20261209/config/db_ecc.json"
     },
     "scope": "Only41existing VIA1 tokens changed. Unchanged via centers/cuts/uppermetal/resistance; M1 Yextent shrinks35nm and Xextent expands35nm. Direct M1pincenter witnesses; exact inverse-edit byte comparison passed. Two-version original-macro DRC and pre-ECO-netlist LVS remain required. No production import or improvement claim."
+  },
+  "local_macro_channel_followup": {
+    "path": "build/ecc/evidence/8d89445151b0978f683773b20a6bf10d57b6e47e7d4644bf71262abe0fd34d33/macro_channels.json",
+    "sha256": "8d89445151b0978f683773b20a6bf10d57b6e47e7d4644bf71262abe0fd34d33",
+    "observed_path": "backend/ecc/reports/macro_channels.json"
   }
 }

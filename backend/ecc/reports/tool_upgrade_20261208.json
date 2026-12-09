@@ -887,7 +887,7 @@
       "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-terminal-collection/record.json"
     }
   },
-  "latest_capture_utc": "2026-12-09T06:52:04.505191+00:00",
+  "latest_capture_utc": "2026-12-09T07:02:41.835090+00:00",
   "wdg_m1_external_via_control": {
     "path": "build/ecc/evidence/e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73/wdg_physical_repair.json",
     "sha256": "e4a4e725deba8fc643705de7a63c24614a4d7a25a7680152bcebf5ff27fe7c73",
@@ -1074,8 +1074,8 @@
     }
   },
   "resource_management": {
-    "path": "build/ecc/evidence/5edabb6d5831115424bb13b06577935b77a98ecbea8a5667d47e284cb3bd1208/resource_management.json",
-    "sha256": "5edabb6d5831115424bb13b06577935b77a98ecbea8a5667d47e284cb3bd1208",
+    "path": "build/ecc/evidence/bed1bace94192935b4992052e53de8a0013c1294676e65b736486974660298b5/resource_management.json",
+    "sha256": "bed1bace94192935b4992052e53de8a0013c1294676e65b736486974660298b5",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "bounded_incremental_hard_pg_controls_20261209": {
@@ -1224,8 +1224,8 @@
         "preroute_drc_count": 0,
         "acceptance": "Original-macro DRC89 and native LVS6 fail. LEC and nine RCX corners completed. Full STA/signoff and proposed41via control have not been accepted.",
         "routed_progress": {
-          "path": "build/ecc/evidence/478ba0b0cfc51074bcfd9d8aa5c1fc94bf66c72e960ec9f8ccb8bab5519d33da/plic_routed_progress_20261209.json",
-          "sha256": "478ba0b0cfc51074bcfd9d8aa5c1fc94bf66c72e960ec9f8ccb8bab5519d33da",
+          "path": "build/ecc/evidence/4604fdbd248db30b4a64321008e344a2cf5251537e51f1b443c005280f09e8a6/plic_routed_progress_20261209.json",
+          "sha256": "4604fdbd248db30b4a64321008e344a2cf5251537e51f1b443c005280f09e8a6",
           "observed_path": "backend/ecc/reports/plic_routed_progress_20261209.json"
         }
       }

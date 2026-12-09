@@ -420,5 +420,113 @@
     "path": "build/ecc/evidence/6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d/manifest.json",
     "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
+  },
+  "latest_capture_utc": "2026-12-09T07:02:41.835090+00:00",
+  "plic_local_channel_control": {
+    "captured_utc": "2026-12-09T07:02:41.835090+00:00",
+    "status": "GEOMETRY_AND_INPUT_PARITY_PASSED_FLOORPLAN_QUEUED",
+    "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+    "pdk": {
+      "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+      "branch": "main",
+      "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "data_version": "ics55-v2",
+      "asset_release": "v2-2026.10.28"
+    },
+    "changed_macro": "u_soc.targets[0].ram.memory.banks[10].macro512.memory",
+    "delta_dbu": [
+      -16400,
+      -12600
+    ],
+    "bank15_channel_before_dbu": 745,
+    "bank15_channel_after_dbu": 13345,
+    "bank14_separation_after_dbu": 12170,
+    "nearest_neighbor_separation_after_dbu": 7170,
+    "unchanged_macros": 31,
+    "macro_count": 32,
+    "negative_controls": {
+      "old_vertical_channel_dbu": 745,
+      "left_only_shift_detected_overlap": true
+    },
+    "proposal": {
+      "path": "build/ecc/evidence/89edc4b42d960f45e2c62c07395f54eff4a710360bdc6e5dd802b4df4578cd21/proposal.json",
+      "sha256": "89edc4b42d960f45e2c62c07395f54eff4a710360bdc6e5dd802b4df4578cd21",
+      "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/proposal.json"
+    },
+    "placements": {
+      "path": "build/ecc/evidence/c3f572171db1d58caf57960b3f1bd4f8d7699f3f054e4fa8ad76b7dbe9f91df8/placements.json",
+      "sha256": "c3f572171db1d58caf57960b3f1bd4f8d7699f3f054e4fa8ad76b7dbe9f91df8",
+      "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/placements.json"
+    },
+    "generator": {
+      "path": "build/ecc/evidence/5c6833fb75d8ca0f531ba5df18fe1aaeaee05d8fd1be487771e285b7cfc40ccf/prepare_plic_local_macro_channel_20261209.py",
+      "sha256": "5c6833fb75d8ca0f531ba5df18fe1aaeaee05d8fd1be487771e285b7cfc40ccf",
+      "observed_path": "build/ecc/diagnostics/prepare_plic_local_macro_channel_20261209.py"
+    },
+    "project_preparation": {
+      "path": "build/ecc/evidence/e8b1c0aec855d89e2a4421dca169da5383a673b973fd5c3b045ef785e9a01042/prepared-v2.json",
+      "sha256": "e8b1c0aec855d89e2a4421dca169da5383a673b973fd5c3b045ef785e9a01042",
+      "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/prepared-v2.json"
+    },
+    "prepared_manifest": {
+      "path": "build/ecc/evidence/e62cf9399ed5c3b8080e9f1df5002d8b2c2cc48a326973fc079fdae916e6c176/inputs.json",
+      "sha256": "e62cf9399ed5c3b8080e9f1df5002d8b2c2cc48a326973fc079fdae916e6c176",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/inputs.json"
+    },
+    "preparation_driver": {
+      "path": "build/ecc/evidence/1798d774ff02d4bf8ceaa73fa7ee519d264c8054badac851bdef8252404bbd68/prepare_plic_local_channel_project_v2_20261209.py",
+      "sha256": "1798d774ff02d4bf8ceaa73fa7ee519d264c8054badac851bdef8252404bbd68",
+      "observed_path": "build/ecc/diagnostics/prepare_plic_local_channel_project_v2_20261209.py"
+    },
+    "resource_execution_log": {
+      "path": "build/ecc/evidence/77db0a8a645ce2b8854aaac56358c42337364abbf2af716ecda7668040819ed1/plic-local-channel-project-prepare-v2-20261209.log",
+      "sha256": "77db0a8a645ce2b8854aaac56358c42337364abbf2af716ecda7668040819ed1",
+      "observed_path": "build/ecc/diagnostics/plic-local-channel-project-prepare-v2-20261209.log"
+    },
+    "environment_failure": {
+      "reason": "System Python lacks tomllib. No native implementation was launched. Explicit toolchain Python3.11 preparation then passed.",
+      "record": {
+        "path": "build/ecc/evidence/85a0587686ca59f4a3d271870a431c6b0963deec3a5bb28ba550b3863d638727/prepared.json",
+        "sha256": "85a0587686ca59f4a3d271870a431c6b0963deec3a5bb28ba550b3863d638727",
+        "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/prepared.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/2590e6d9c144b6fbbae73f5bb2fd7f5d0eada55f320844706aa3224356e21c2b/prepare.log",
+        "sha256": "2590e6d9c144b6fbbae73f5bb2fd7f5d0eada55f320844706aa3224356e21c2b",
+        "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/prepare.log"
+      }
+    },
+    "stage_driver": {
+      "path": "build/ecc/evidence/9430afad4ac41e8d40c70d5f38630c7c27449c840e4aecc79110325210f232e1/run_plic_local_channel_floorplan_20261209.py",
+      "sha256": "9430afad4ac41e8d40c70d5f38630c7c27449c840e4aecc79110325210f232e1",
+      "observed_path": "build/ecc/diagnostics/run_plic_local_channel_floorplan_20261209.py"
+    },
+    "stage_preflight": {
+      "path": "build/ecc/evidence/87db00a84939e27d69c88841afdc2d35b02ed6855593b492956447ac7fb589fa/plic-local-channel-floorplan-preflight-20261209.json",
+      "sha256": "87db00a84939e27d69c88841afdc2d35b02ed6855593b492956447ac7fb589fa",
+      "observed_path": "build/ecc/diagnostics/plic-local-channel-floorplan-preflight-20261209.json"
+    },
+    "queue": {
+      "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
+      "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
+      "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
+    },
+    "front_end_tool_lock": {
+      "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
+      "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
+      "observed_path": "backend/ecc/toolchain.lock.json"
+    },
+    "planned_downstream_tool_lock": {
+      "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+      "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+      "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+    },
+    "resource_controls": {
+      "path": "build/ecc/evidence/bed1bace94192935b4992052e53de8a0013c1294676e65b736486974660298b5/resource_management.json",
+      "sha256": "bed1bace94192935b4992052e53de8a0013c1294676e65b736486974660298b5",
+      "observed_path": "backend/ecc/reports/resource_management.json"
+    },
+    "scope": "Local physical parameter experiment, not an RTL change or automatic native convergence. Native floorplan/PG/PAD checks first, followed by full sequential implementation and signoff. All existing branch tasks retain priority.",
+    "acceptance": "No routed, timing, connectivity or signoff acceptance. Existing failed PLIC layout remains separately preserved; other narrow macro pairs are unchanged."
   }
 }
