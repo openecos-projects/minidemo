@@ -6,6 +6,7 @@ when a tool stage reports success without producing its required evidence.
 Legacy results remain in a separately hashed comparison reference.
 """
 import argparse
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -23,45 +24,75 @@ BRANCHES = ['base', 'i2c', 'plic', 'gpio', 'timer', 'pwm', 'wdg']
 def ref(path, data=None):
     # Active workspaces rewrite configs and stage records. Preserve the exact
     # bytes used for this report instead of pointing a historical hash at them.
-    # Copy and hash the same stream with bounded memory. A temporary file also
-    # prevents another collector from seeing a partially published snapshot.
+    # Hash with bounded memory, then verify/reuse an existing snapshot without
+    # rewriting its payload. Large repeated SPEF/DEF copies otherwise create
+    # avoidable dirty file cache even when Python RSS is small. Keep one source
+    # descriptor across passes so atomic source replacement remains consistent.
     path = Path(path)
     observed = str(path.relative_to(ROOT))
     evidence = ROOT/'build/ecc/evidence'
     evidence.mkdir(parents=True, exist_ok=True)
     chunk_size = 1024 * 1024
-    digest = hashlib.sha256()
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile(dir=evidence, prefix='.snapshot-',
-                                         delete=False) as stream:
-            temporary = Path(stream.name)
-            if data is None:
-                with path.open('rb') as source:
+        with (path.open('rb') if data is None else nullcontext()) as source:
+            def chunks():
+                if source is not None:
+                    source.seek(0)
                     while chunk := source.read(chunk_size):
-                        digest.update(chunk)
-                        stream.write(chunk)
-            else:
-                view = memoryview(data)
-                for offset in range(0, len(view), chunk_size):
-                    chunk = view[offset:offset + chunk_size]
-                    digest.update(chunk)
-                    stream.write(chunk)
-        hexdigest = digest.hexdigest()
-        frozen = evidence/hexdigest/path.name
-        frozen.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            os.link(temporary, frozen)
-        except FileExistsError:
-            with frozen.open('rb') as previous, temporary.open('rb') as snapshot:
-                while True:
-                    expected = snapshot.read(chunk_size)
-                    if previous.read(chunk_size) != expected:
+                        yield chunk
+                else:
+                    view = memoryview(data)
+                    for offset in range(0, len(view), chunk_size):
+                        # Freeze each bounded chunk even for a caller-supplied
+                        # mutable buffer: hashing and writing must see identical
+                        # bytes if the caller changes that buffer concurrently.
+                        yield bytes(view[offset:offset + chunk_size])
+
+            digest = hashlib.sha256()
+            for chunk in chunks():
+                digest.update(chunk)
+            hexdigest = digest.hexdigest()
+            frozen = evidence/hexdigest/path.name
+            result = {'path': str(frozen.relative_to(ROOT)), 'sha256': hexdigest,
+                      'observed_path': observed}
+
+            if frozen.exists():
+                verified = hashlib.sha256()
+                with frozen.open('rb') as previous:
+                    for expected in chunks():
+                        verified.update(expected)
+                        if previous.read(len(expected)) != expected:
+                            raise ValueError('corrupted evidence snapshot or changed source: '+str(frozen))
+                    if previous.read(1):
                         raise ValueError('corrupted evidence snapshot: '+str(frozen))
-                    if not expected:
-                        break
-        return {'path': str(frozen.relative_to(ROOT)), 'sha256': hexdigest,
-                'observed_path': observed}
+                if verified.hexdigest() != hexdigest:
+                    raise ValueError('source changed while verifying evidence: '+str(path))
+                return result
+
+            copied = hashlib.sha256()
+            with tempfile.NamedTemporaryFile(dir=evidence, prefix='.snapshot-',
+                                             delete=False) as stream:
+                temporary = Path(stream.name)
+                for chunk in chunks():
+                    copied.update(chunk)
+                    stream.write(chunk)
+            if copied.hexdigest() != hexdigest:
+                raise ValueError('source changed while copying evidence: '+str(path))
+            frozen.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                os.link(temporary, frozen)
+            except FileExistsError:
+                # Another publisher may have finished after the existence
+                # check. Verify its bytes before reusing the immutable object.
+                with frozen.open('rb') as previous, temporary.open('rb') as snapshot:
+                    while True:
+                        expected = snapshot.read(chunk_size)
+                        if previous.read(chunk_size) != expected:
+                            raise ValueError('corrupted evidence snapshot: '+str(frozen))
+                        if not expected:
+                            break
+            return result
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

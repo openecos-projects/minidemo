@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T11:44:35.103344+00:00",
+  "status": "INTEGRITY_AND_DUPLICATE_WRITE_REGRESSION_PASSED",
+  "scope": "Evidence collection optimization only; native tool, RTL, PDK, constraints and acceptance gates unchanged.",
+  "implementation": {
+    "path": "build/ecc/evidence/3c0d4d7e4253f33a952dea76f6a67a31f39a732787f121964b61e69765ea8058/summarize_results.py",
+    "sha256": "3c0d4d7e4253f33a952dea76f6a67a31f39a732787f121964b61e69765ea8058",
+    "observed_path": "backend/ecc/summarize_results.py"
+  },
+  "integrity_tests": {
+    "path": "build/ecc/evidence/d02945acd6c60d80185d1d0dfaa897c2c6aee564879938ddb0a9b6a187fa8c99/test_evidence_snapshot.py",
+    "sha256": "d02945acd6c60d80185d1d0dfaa897c2c6aee564879938ddb0a9b6a187fa8c99",
+    "observed_path": "backend/ecc/test_evidence_snapshot.py"
+  },
+  "collector_tests": {
+    "path": "build/ecc/evidence/e562c088a4c0b3d53e2bfa9b91bb1b7fb935f4ed577555dacdd53493a9ba12ee/test_current_progress.py",
+    "sha256": "e562c088a4c0b3d53e2bfa9b91bb1b7fb935f4ed577555dacdd53493a9ba12ee",
+    "observed_path": "backend/ecc/test_current_progress.py"
+  },
+  "regression": {
+    "path": "build/ecc/evidence/82847f0a3c0a5d6d98fb8a4fe048db492d925c7a2d4ede2933e4333772549b5a/evidence-reuse-regression-final-20261209.json",
+    "sha256": "82847f0a3c0a5d6d98fb8a4fe048db492d925c7a2d4ede2933e4333772549b5a",
+    "observed_path": "build/ecc/diagnostics/evidence-reuse-regression-final-20261209.json"
+  },
+  "tests": 18,
+  "resource": {
+    "log": {
+      "path": "build/ecc/evidence/468fe01291ce884b22c1c957b60f21a9e96bf048a40cc625ae11b862a102dbbc/evidence-reuse-regression-final-20261209.log",
+      "sha256": "468fe01291ce884b22c1c957b60f21a9e96bf048a40cc625ae11b862a102dbbc",
+      "observed_path": "build/ecc/diagnostics/evidence-reuse-regression-final-20261209.log"
+    },
+    "hard_limit_mib": 64,
+    "exit_code": 0,
+    "maximum_rss_kib": 34704,
+    "scope": "Diagnostic/collector RSS only, not native implementation peak."
+  },
+  "behavior": "Hash in 1MiB chunks. Reuse existing immutable objects only after byte-for-byte comparison and digest recheck; do not create a repeated payload copy. New copies must retain the same digest across passes and publish atomically. Same opened descriptor handles atomic source replacement; changed in-place input is rejected on mismatch. Mutable supplied buffers are frozen per bounded chunk before hashing/writing.",
+  "claim_limit": "Tests prove collector integrity and no temporary payload creation on reuse. No whole-campaign memory reduction percentage or signoff result is inferred."
+}

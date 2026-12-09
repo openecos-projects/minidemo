@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending.",
-  "latest_capture_utc": "2026-12-09T11:19:30.913687+00:00",
+  "latest_capture_utc": "2026-12-09T11:44:35.166471+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -277,7 +277,7 @@
     "scope": "Actual filled placement and native marker proximity identify candidate channels for a future controlled experiment. This is not root-cause proof, original-macro DRC rerun, connectivity calculation or acceptance."
   },
   "local_macro_channel_followup": {
-    "status": "BOTH_FRONTENDS_VERIFIED_A_IMPLEMENTATION_ADMITTED_B_IMPLEMENTATION_PREPARED",
+    "status": "BOTH_FRONTENDS_VERIFIED_IMPLEMENTATION_AND_PG_CONTROLS_TRACKED_SEPARATELY",
     "result": {
       "path": "build/ecc/evidence/4b7ec12198d317b46b653c4bdb34652564f078af2331f334c73c487fca6b2f2e/record.json",
       "sha256": "4b7ec12198d317b46b653c4bdb34652564f078af2331f334c73c487fca6b2f2e",
@@ -614,18 +614,19 @@
           "sha256": "623edf2f0b857f51be43099bbc9a6126fd8828fe81835f98ba02cc96d7eaac19",
           "observed_path": "build/ecc/diagnostics/run_gpio_channel_implementation_20261209.py"
         },
-        "status": "RUNNING_CTS",
+        "status": "RUNNING_TIMING_OPTIMIZATION",
         "scope": "Placement through timing optimization, then original-macro preroute DRC. Routing and full signoff remain.",
         "execution": {
-          "path": "build/ecc/evidence/68a72fc3e98d28e1ad479cc0600990c9ae757175bba6f4775f47488446f6dfed/record.json",
-          "sha256": "68a72fc3e98d28e1ad479cc0600990c9ae757175bba6f4775f47488446f6dfed",
+          "path": "build/ecc/evidence/4bb2c857a9532382b5ba1e1d098b0210082ab39206a4da982f38b427c490209f/record.json",
+          "sha256": "4bb2c857a9532382b5ba1e1d098b0210082ab39206a4da982f38b427c490209f",
           "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-implementation-20261209/record.json"
         },
         "launch": {
           "path": "build/ecc/evidence/6810e90f6db0f81cb66fffda9c78b0d3bc149bca8c5eb3412db832e78cf706f7/launch.json",
           "sha256": "6810e90f6db0f81cb66fffda9c78b0d3bc149bca8c5eb3412db832e78cf706f7",
           "observed_path": "build/ecc/experiments/limited-gpio-local-channel-a-implementation-20261209/launch.json"
-        }
+        },
+        "execution_status_at_capture": "RUNNING_TIMING_OPTIMIZATION"
       },
       "b_bank14_bank12": {
         "preflight": {
@@ -1675,7 +1676,62 @@
         "vdd_pg_gap",
         "both_pg_gaps"
       ],
-      "acceptance": "NOT_ACCEPTED. Removing PG metal changes supply topology. Local unchanged-via/pin checks do not prove whole-chip connectivity or power integrity. Native LVS must check all rail components/opens as well as logical entities; independent original-view DRC and complete downstream checks are mandatory. Qualified EMIR inputs are still unavailable. No candidate imported."
+      "acceptance": "NOT_ACCEPTED. Removing PG metal changes supply topology. Local unchanged-via/pin checks do not prove whole-chip connectivity or power integrity. Native LVS must check all rail components/opens as well as logical entities; independent original-view DRC and complete downstream checks are mandatory. Qualified EMIR inputs are still unavailable. No candidate imported.",
+      "independent_local_pg_bypass": {
+        "result": {
+          "path": "build/ecc/evidence/dea5dcb2d57339e8919571e4a9ca65c248299f2643b7dafde790d3241498abc6/record.json",
+          "sha256": "dea5dcb2d57339e8919571e4a9ca65c248299f2643b7dafde790d3241498abc6",
+          "observed_path": "build/ecc/experiments/gpio-pg-alternate-path-interior-audit-20261209/record.json"
+        },
+        "resource": {
+          "log": {
+            "path": "build/ecc/evidence/8b6661288e69af462c2aab20e30f2d9bdc803f53f0cb8a1b3e6e3b3e602ac5b9/gpio-pg-alternate-path-interior-audit-20261209.log",
+            "sha256": "8b6661288e69af462c2aab20e30f2d9bdc803f53f0cb8a1b3e6e3b3e602ac5b9",
+            "observed_path": "build/ecc/diagnostics/gpio-pg-alternate-path-interior-audit-20261209.log"
+          },
+          "hard_limit_mib": 128,
+          "exit_code": 0,
+          "maximum_rss_kib": 23368,
+          "scope": "Diagnostic/collector RSS only, not native implementation peak."
+        },
+        "earlier_broader_scope_resource": {
+          "log": {
+            "path": "build/ecc/evidence/11ea3e004ba654ae747aa47fbaff196fc1f85b181aadfe7971760b496e7f3885/gpio-pg-alternate-path-audit-20261209.log",
+            "sha256": "11ea3e004ba654ae747aa47fbaff196fc1f85b181aadfe7971760b496e7f3885",
+            "observed_path": "build/ecc/diagnostics/gpio-pg-alternate-path-audit-20261209.log"
+          },
+          "hard_limit_mib": 128,
+          "exit_code": 0,
+          "maximum_rss_kib": 24200,
+          "scope": "Diagnostic/collector RSS only, not native implementation peak."
+        },
+        "scope_refinement": {
+          "wire_contacts": "longitudinal segment interiors, no endcap extensions",
+          "excluded_nodes": "all MET1 wires and all vias involving MET1",
+          "prior_broader_audit": {
+            "path": "build/ecc/evidence/1233f2db8a8d417483dacb587759a91c05e136dfba4dffb306fd25abb5b157d3/record.json",
+            "sha256": "1233f2db8a8d417483dacb587759a91c05e136dfba4dffb306fd25abb5b157d3",
+            "observed_path": "build/ecc/experiments/gpio-pg-alternate-path-audit-20261209/record.json"
+          }
+        },
+        "results": {
+          "vss": {
+            "status": "CONSTRUCTIVE_EXPLICIT_METAL_BYPASS_FOUND",
+            "retained_nodes": 290,
+            "positive_contact_edges": 586,
+            "reachable_nodes": 290,
+            "wire_only_connected_without_vias": false
+          },
+          "vdd": {
+            "status": "CONSTRUCTIVE_EXPLICIT_METAL_BYPASS_FOUND",
+            "retained_nodes": 206,
+            "positive_contact_edges": 393,
+            "reachable_nodes": 161,
+            "wire_only_connected_without_vias": false
+          }
+        },
+        "acceptance": "NOT_ACCEPTED. Geometric alternate paths do not replace native full-layout original-view DRC/LVS or qualified EMIR. Every input signal/cell/via byte remains as recorded in the proposal; only the two reviewed PG intervals were removed."
+      }
     }
   }
 }

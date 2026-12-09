@@ -1448,8 +1448,8 @@
         "scope": "Four200nm placement corrections after native hard-PG; original-macro pre-route DRC0, routing/filler complete. Final physical and timing checks remain separate.",
         "captured_utc": "2026-12-09T08:33:41.900433+00:00",
         "routed_progress": {
-          "path": "build/ecc/evidence/c3f764b22d4f0b010132d331e389f5bafcb5ea289722b26d16fb99aa6c347fa8/gpio_routed_progress_20261209.json",
-          "sha256": "c3f764b22d4f0b010132d331e389f5bafcb5ea289722b26d16fb99aa6c347fa8",
+          "path": "build/ecc/evidence/6d080a0b51baa078a594b8a686a424488424dda0c993500f3e04e6d91dc57f69/gpio_routed_progress_20261209.json",
+          "sha256": "6d080a0b51baa078a594b8a686a424488424dda0c993500f3e04e6d91dc57f69",
           "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
         },
         "preroute_original_drc": {
