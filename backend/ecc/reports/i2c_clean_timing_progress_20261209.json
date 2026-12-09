@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T03:26:58.428771+00:00",
+  "status": "PARTIAL_STA_DIAGNOSTIC_ONLY_RECOVERY_STILL_RUNNING",
+  "scope": "Fresh full17 native ECC routed STA attempt on exact I2C clean filled ECO. Only emitted corners are reported; no partial data promoted to complete acceptance. Known nonbounding RC fallback marks invalidate any claim of timing signoff.",
+  "design": {
+    "branch": "i2c",
+    "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+    "manifest": {
+      "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+      "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+      "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "workspace": "bonded-pg-hard-no-g-m1-clean-sta-recovery",
+    "filled_def_sha256": "61e3db6a00be18dac07355beef18e0e5c7741e259542cf01a8d4d565bf3d7d8b",
+    "filled_verilog_sha256": "f16ba094b8d2dc234ee8add36d2e2b07433d9ca98432ddeee089f1d333bde70e",
+    "golden_sha256": "b33c995efad73ae548156614c8003d92f734605e050baa0d42f1ea217066c7f4",
+    "sdc_sha256": "79336961b4a1f589323f972245a991240c464f27aa3e3c63dcc9f86c31ba3414",
+    "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e"
+  },
+  "tool": "20261207 ECC exact runtime locked in project manifest; max_parallel_corners=1",
+  "recovery_driver": {
+    "path": "build/ecc/evidence/87847b8e8148e3c03c183933261db0ac9fe5aa95ddfca67c3cb69cb738efa7ba/recover_clean_i2c_sta_20261209.py",
+    "sha256": "87847b8e8148e3c03c183933261db0ac9fe5aa95ddfca67c3cb69cb738efa7ba",
+    "observed_path": "build/ecc/diagnostics/recover_clean_i2c_sta_20261209.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/ba25b4c46d68966243b72a959a9158e2736039cd47c5589b6a13e97d2cba76db/record.json",
+    "sha256": "ba25b4c46d68966243b72a959a9158e2736039cd47c5589b6a13e97d2cba76db",
+    "observed_path": "build/ecc/experiments/i2c-clean-sta-recovery-20261209/record.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/88efd23bbcfdb0b315c27da996543aeab0e808d9b86198a08f58e8ca571e725d/flow.json",
+    "sha256": "88efd23bbcfdb0b315c27da996543aeab0e808d9b86198a08f58e8ca571e725d",
+    "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/home/flow.json"
+  },
+  "captured_corners": [
+    {
+      "corner": "MAX_125/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.623012794475297,
+      "minimum_hold_ns": -1.142713694356381,
+      "paths_with_nonbounding_rc_fallback": 5,
+      "raw_paths": {
+        "path": "build/ecc/evidence/e2f41cbedb75dc3446b4622c039078487e4c10596e3d843c1b268981cbd77338/timing_paths.json",
+        "sha256": "e2f41cbedb75dc3446b4622c039078487e4c10596e3d843c1b268981cbd77338",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/MAX_125/Cbest/timing_paths.json"
+      }
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.621034975243657,
+      "minimum_hold_ns": -1.124753778945596,
+      "paths_with_nonbounding_rc_fallback": 2,
+      "raw_paths": {
+        "path": "build/ecc/evidence/1ab07c31d3681c5130071907da1ddc09a2943199453c62851bbb8d445d9029e5/timing_paths.json",
+        "sha256": "1ab07c31d3681c5130071907da1ddc09a2943199453c62851bbb8d445d9029e5",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/MAX_125/Cworst/timing_paths.json"
+      }
+    },
+    {
+      "corner": "MAX_125/RCbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.582297032831628,
+      "minimum_hold_ns": -1.095785416770067,
+      "paths_with_nonbounding_rc_fallback": 5,
+      "raw_paths": {
+        "path": "build/ecc/evidence/c75885fa6ec1ca9c4ea3d66916e10fe403003f196b6a07bb5038fe1a500543d3/timing_paths.json",
+        "sha256": "c75885fa6ec1ca9c4ea3d66916e10fe403003f196b6a07bb5038fe1a500543d3",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/MAX_125/RCbest/timing_paths.json"
+      }
+    },
+    {
+      "corner": "MAX_125/RCworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.644015245097144,
+      "minimum_hold_ns": -1.158397338575995,
+      "paths_with_nonbounding_rc_fallback": 5,
+      "raw_paths": {
+        "path": "build/ecc/evidence/c7a63f5440c1f54ec75d61a6441feba17e247231f3518e769dae78924d02c462/timing_paths.json",
+        "sha256": "c7a63f5440c1f54ec75d61a6441feba17e247231f3518e769dae78924d02c462",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/MAX_125/RCworst/timing_paths.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.169091590017441,
+      "minimum_hold_ns": -0.851751139139971,
+      "paths_with_nonbounding_rc_fallback": 2,
+      "raw_paths": {
+        "path": "build/ecc/evidence/1fa75c9af2beed65107dfc6f23d4ccf11663cdb68b75449f870855af71027529/timing_paths.json",
+        "sha256": "1fa75c9af2beed65107dfc6f23d4ccf11663cdb68b75449f870855af71027529",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/WCL_m40/Cbest/timing_paths.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.17384398052762,
+      "minimum_hold_ns": -0.84295564950455,
+      "paths_with_nonbounding_rc_fallback": 1,
+      "raw_paths": {
+        "path": "build/ecc/evidence/0019ecef46fff1bc0db112ba3887bd0b046954e31e8af09b6d25d0b37bf32805/timing_paths.json",
+        "sha256": "0019ecef46fff1bc0db112ba3887bd0b046954e31e8af09b6d25d0b37bf32805",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/WCL_m40/Cworst/timing_paths.json"
+      }
+    },
+    {
+      "corner": "WCL_m40/RCbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -1.142631784413283,
+      "minimum_hold_ns": -0.820216771398657,
+      "paths_with_nonbounding_rc_fallback": 1,
+      "raw_paths": {
+        "path": "build/ecc/evidence/694a3b03a6e11dacb7abfac3fa6302c007902651dc90a83d5871415c41a0b663/timing_paths.json",
+        "sha256": "694a3b03a6e11dacb7abfac3fa6302c007902651dc90a83d5871415c41a0b663",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/WCL_m40/RCbest/timing_paths.json"
+      }
+    }
+  ],
+  "corner_count": 7,
+  "acceptance": "NO_COMPLETE_STA_RESULT_OR_SIGNOFF; await all17 then audit RC fallback and timing gates"
+}
