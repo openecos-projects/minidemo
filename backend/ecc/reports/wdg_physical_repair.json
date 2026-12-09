@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "captured_utc": "2026-12-09T02:34:41.342282+00:00",
+  "captured_utc": "2026-12-09T04:31:34.770387+00:00",
   "scope": "Full WDG unfilled routed component, external signal and local M2 supply geometry ECO after native20261208 hard-PG legalization. Original masters, placements, logical endpoints, pins and supply vias preserved. Not a filled-flow, native automatic convergence or timing/manufacturing signoff result.",
-  "status": "UNFILLED_ORIGINAL_VIEW_AND_FILLED_NATIVE_PHYSICAL_GATES_PASSED_FULL_SIGNOFF_PENDING",
+  "status": "FILLED_NATIVE_AND_ORIGINAL_MACRO_DRC_PASSED_STA_AND_GDS_SIGNOFF_PENDING",
   "source_inputs": {
     "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
     "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
@@ -680,8 +680,8 @@
     }
   },
   "resource_controls": {
-    "path": "build/ecc/evidence/80238f688ed282cd02c04e7e01dfa846b6731329506137e2083dbebd8f127ca6/resource_management.json",
-    "sha256": "80238f688ed282cd02c04e7e01dfa846b6731329506137e2083dbebd8f127ca6",
+    "path": "build/ecc/evidence/a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a/resource_management.json",
+    "sha256": "a69dc91df7ee21ff99945509b6200bfee3a4881c55dabdc2e5e398e2dfd1cf5a",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "filled_route_import": {
@@ -1024,5 +1024,59 @@
     "path": "build/ecc/evidence/c2a0fcab5c50dc61eb875cf50fc4de5f9e0b1ed0b902336f08e2e9cfd0769e61/wdg_rcx_coverage.json",
     "sha256": "c2a0fcab5c50dc61eb875cf50fc4de5f9e0b1ed0b902336f08e2e9cfd0769e61",
     "observed_path": "backend/ecc/reports/wdg_rcx_coverage.json"
+  },
+  "serial_sta_progress": {
+    "path": "build/ecc/evidence/2fee1910c7e523c3b690ce0666e2434370d963b3a3d4149a841f1039875c7164/wdg_clean_timing_progress_20261209.json",
+    "sha256": "2fee1910c7e523c3b690ce0666e2434370d963b3a3d4149a841f1039875c7164",
+    "observed_path": "backend/ecc/reports/wdg_clean_timing_progress_20261209.json"
+  },
+  "serial_signoff_execution": {
+    "path": "build/ecc/evidence/8ae604ae3228460ea044cb2ad7b8a5944208534349aba868732de5c4c2627ba9/record.json",
+    "sha256": "8ae604ae3228460ea044cb2ad7b8a5944208534349aba868732de5c4c2627ba9",
+    "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/record.json"
+  },
+  "serial_signoff_prerequisite_checks": {
+    "original_macro_drc_rechecks": {
+      "20261207": {
+        "reported_drc_count": 0,
+        "result": {
+          "path": "build/ecc/evidence/97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2/result.json",
+          "sha256": "97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261207/result.json"
+        },
+        "result_sha256_in_driver_record": "97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2",
+        "tool_exit_code": 0
+      },
+      "20261208": {
+        "reported_drc_count": 0,
+        "result": {
+          "path": "build/ecc/evidence/9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8/result.json",
+          "sha256": "9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261208/result.json"
+        },
+        "result_sha256_in_driver_record": "9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8",
+        "tool_exit_code": 0
+      }
+    },
+    "native_ecc_export_gds_geometry": {
+      "acceptance": "FAIL_DELIVERY_GEOMETRY",
+      "error_master_count": 10,
+      "result": {
+        "path": "build/ecc/evidence/eaa0eff01843bfa7fab20a433208c9b08fe8cd47c407faa21125e65bef238008/result.json",
+        "sha256": "eaa0eff01843bfa7fab20a433208c9b08fe8cd47c407faa21125e65bef238008",
+        "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/native_gds/result.json"
+      },
+      "result_sha256_in_driver_record": "eaa0eff01843bfa7fab20a433208c9b08fe8cd47c407faa21125e65bef238008"
+    },
+    "restored_master_gds_geometry": {
+      "acceptance": "PASS_DELIVERY_GEOMETRY_NOT_SIGNOFF",
+      "result": {
+        "path": "build/ecc/evidence/ed685a1b1d77c77ffd33dec323513ff082b209dd12bf0532119959c7af753428/result.json",
+        "sha256": "ed685a1b1d77c77ffd33dec323513ff082b209dd12bf0532119959c7af753428",
+        "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/restored_check/result.json"
+      },
+      "result_sha256_in_driver_record": "ed685a1b1d77c77ffd33dec323513ff082b209dd12bf0532119959c7af753428",
+      "scope_limit": "Geometry identity screen only; not electrical LVS or foundry-deck GDS signoff."
+    }
   }
 }

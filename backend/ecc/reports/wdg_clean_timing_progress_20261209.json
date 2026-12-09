@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T04:31:34.770387+00:00",
+  "status": "PARTIAL_STA_DIAGNOSTIC_ONLY_SERIAL_RECOVERY_RUNNING",
+  "scope": "WDG filled routed physical-ECO candidate, fresh serial signoff recovery. Partial timing corners and restored-master geometry audit are not complete signoff.",
+  "design": {
+    "branch": "wdg",
+    "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+    "manifest": {
+      "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+      "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+      "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "workspace": "bonded-new20261208-hard-m1-serial-tail",
+    "filled_def_sha256": "19566b8a096483216693dbb0e935d6f8efb0bbd17ddf9a0bc1c660c8fa696a46",
+    "filled_verilog_sha256": "1228192744011e96170ffe5553faa7910eecec337c09d9b40c9b3ea181fb6eaa",
+    "golden_sha256": "2449a5618b8fe24fe8f7fab0451d11f1c107cefc76068ed53c52b588d263acdc",
+    "sdc_sha256": "587cd01d17efba610a3e8158035481bee3732ae0df677a9951952a0af794b57c",
+    "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e"
+  },
+  "tool": {
+    "lock": {
+      "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+      "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+      "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+    },
+    "version": "v0.1.0-nightly.20261208"
+  },
+  "prerequisite_physical_checks": {
+    "original_macro_drc_rechecks": {
+      "20261207": {
+        "reported_drc_count": 0,
+        "result": {
+          "path": "build/ecc/evidence/97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2/result.json",
+          "sha256": "97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261207/result.json"
+        },
+        "result_sha256_in_driver_record": "97885da1713c42abce833d660db323c7c94bfdd7c866d2398a5b93e3db718be2",
+        "tool_exit_code": 0
+      },
+      "20261208": {
+        "reported_drc_count": 0,
+        "result": {
+          "path": "build/ecc/evidence/9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8/result.json",
+          "sha256": "9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8",
+          "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/original-drc-20261208/result.json"
+        },
+        "result_sha256_in_driver_record": "9f1eebdf51101936d0989e05f662ea46f8636bd8b8d3f8a64345ee96e0d3f6c8",
+        "tool_exit_code": 0
+      }
+    },
+    "native_ecc_export_gds_geometry": {
+      "acceptance": "FAIL_DELIVERY_GEOMETRY",
+      "error_master_count": 10,
+      "result": {
+        "path": "build/ecc/evidence/eaa0eff01843bfa7fab20a433208c9b08fe8cd47c407faa21125e65bef238008/result.json",
+        "sha256": "eaa0eff01843bfa7fab20a433208c9b08fe8cd47c407faa21125e65bef238008",
+        "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/native_gds/result.json"
+      },
+      "result_sha256_in_driver_record": "eaa0eff01843bfa7fab20a433208c9b08fe8cd47c407faa21125e65bef238008"
+    },
+    "restored_master_gds_geometry": {
+      "acceptance": "PASS_DELIVERY_GEOMETRY_NOT_SIGNOFF",
+      "result": {
+        "path": "build/ecc/evidence/ed685a1b1d77c77ffd33dec323513ff082b209dd12bf0532119959c7af753428/result.json",
+        "sha256": "ed685a1b1d77c77ffd33dec323513ff082b209dd12bf0532119959c7af753428",
+        "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/restored_check/result.json"
+      },
+      "result_sha256_in_driver_record": "ed685a1b1d77c77ffd33dec323513ff082b209dd12bf0532119959c7af753428",
+      "scope_limit": "Geometry identity screen only; not electrical LVS or foundry-deck GDS signoff."
+    }
+  },
+  "sta_config": {
+    "path": "build/ecc/evidence/26da002f3b0d3e41222f9e28e648d821c9bda29556ed120f4b197cf8f2f57fc9/sta_ecc.json",
+    "sha256": "26da002f3b0d3e41222f9e28e648d821c9bda29556ed120f4b197cf8f2f57fc9",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/config/sta_ecc.json"
+  },
+  "sta_flow_state": {
+    "path": "build/ecc/evidence/2bd28c35d1696ad495562a76ab26977f2b043f702f8b9e888c8a8e5d2848ddb4/state.json",
+    "sha256": "2bd28c35d1696ad495562a76ab26977f2b043f702f8b9e888c8a8e5d2848ddb4",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/state.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/61a0963cb568103ac303fabb6ea57c4f763b6ec40b1e4b4fb18900d519b3f2dc/flow.json",
+    "sha256": "61a0963cb568103ac303fabb6ea57c4f763b6ec40b1e4b4fb18900d519b3f2dc",
+    "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/home/flow.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/8ae604ae3228460ea044cb2ad7b8a5944208534349aba868732de5c4c2627ba9/record.json",
+    "sha256": "8ae604ae3228460ea044cb2ad7b8a5944208534349aba868732de5c4c2627ba9",
+    "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/record.json"
+  },
+  "captured_corners": [
+    {
+      "corner": "MAX_125/Cbest",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.453797498782212,
+      "minimum_hold_ns": -1.031469980917665,
+      "paths_with_nonbounding_rc_fallback": 8,
+      "timing_paths": {
+        "path": "build/ecc/evidence/a260e71f1b37fc0d58c301a6fff00a774085e21e860ddcc367ae96c9b79493b5/timing_paths.json",
+        "sha256": "a260e71f1b37fc0d58c301a6fff00a774085e21e860ddcc367ae96c9b79493b5",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cbest/timing_paths.json"
+      },
+      "qor_summary": {
+        "path": "build/ecc/evidence/2a5a92bf574bd7ea6be32d77525ebd7c047cda095e2e806a294304456e9a7062/qor_summary.json",
+        "sha256": "2a5a92bf574bd7ea6be32d77525ebd7c047cda095e2e806a294304456e9a7062",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cbest/qor_summary.json"
+      }
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "path_limit": 20,
+      "path_count": 40,
+      "minimum_setup_ns": -2.486905744291653,
+      "minimum_hold_ns": -1.039283046147922,
+      "paths_with_nonbounding_rc_fallback": 6,
+      "timing_paths": {
+        "path": "build/ecc/evidence/3ab6f870f79873ba26fd416961bad37fef03e27c810a9a0e8a41452586a7aa4f/timing_paths.json",
+        "sha256": "3ab6f870f79873ba26fd416961bad37fef03e27c810a9a0e8a41452586a7aa4f",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cworst/timing_paths.json"
+      },
+      "qor_summary": {
+        "path": "build/ecc/evidence/db06aa29da44c2f69fdf0072c85cb19ccb36ec38117f16b074adfbab5dcffdbf/qor_summary.json",
+        "sha256": "db06aa29da44c2f69fdf0072c85cb19ccb36ec38117f16b074adfbab5dcffdbf",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/MAX_125/Cworst/qor_summary.json"
+      }
+    }
+  ],
+  "corner_count": 2,
+  "required_corner_count": 17,
+  "maximum_parallel_corners": 1,
+  "acceptance": "NO_COMPLETE_STA_RESULT_OR_SIGNOFF; captured corners have negative setup/hold and nonbounding RC fallback"
+}
