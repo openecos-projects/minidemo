@@ -135,7 +135,7 @@
     "strict_fail_on_unresolved_preserved": true
   },
   "top24_control": {
-    "status": "BASE_CHANNEL12_TOP24_ROUTING_STOPPED_AT_INTERNAL_THRESHOLD_NO_FINAL_ROUTE_ARTIFACTS",
+    "status": "ROUTED_COMPONENT_DRC2457_FULL_FLOW_NOT_RUN",
     "scope": "Retain12umallmacrochannels plus at least24umtop andrightcorecorridor. Elevenmacropositionschange; independentinflatedbox/bounds/alignmentcheckpasses. Source,32SRAM64KiB,PDK,SYS100/SPI50 and PGalgorithmparameters unchanged. Rebuildallfromfloorplan.",
     "proposal": {
       "path": "build/ecc/evidence/30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a/placements.json",
@@ -223,7 +223,7 @@
         "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.state.txt"
       }
     },
-    "next_action": "Keep original threshold and pin geometry. Evaluate a separately frozen 20261208 routing control on the same checkpoint; do not label a reduced internal count as closure.",
+    "next_action": "Run separately frozen native hard-PG placement control when bounded admission permits. Preserve original placement/PG/route evidence; rerun full downstream checks for any accepted new candidate.",
     "recovery_execution": {
       "path": "build/ecc/evidence/2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9/record.json",
       "sha256": "2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9",
@@ -386,87 +386,203 @@
       "next_action": "Keep original threshold and pin geometry. Evaluate a separately frozen 20261208 routing control on the same checkpoint; do not label a reduced internal count as closure."
     },
     "new_router_met1_followup": {
-      "captured_utc": "2026-12-09T07:38:55.521215+00:00",
-      "status_at_capture": "RUNNING_MET1_COMPONENT",
-      "driver": {
-        "path": "build/ecc/evidence/01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a/run_base_channel_m1_new20261208_20261209.py",
-        "sha256": "01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a",
-        "observed_path": "build/ecc/diagnostics/run_base_channel_m1_new20261208_20261209.py"
+      "schema": 1,
+      "captured_utc": "2026-12-09T08:18:54.252467+00:00",
+      "status": "ROUTED_COMPONENT_DRC2457_FULL_FLOW_NOT_RUN",
+      "scope": "Freeze completed base routing and PLIC via controls, without changing candidates.\n\nBound structured JSON to 2 MiB and stream all layout, netlist and log hashes.\nNative component completion is distinct from quality acceptance and full signoff.\n",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "pdk_main_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "tool": "ECC 20261208",
+      "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+      "collector": {
+        "path": "build/ecc/evidence/b92cd2fbe6aa19f45dc9921ab664bfc89ed07905faa92710416cd87aeb285bbe/capture_base_plic_component_terminals_20261209.py",
+        "sha256": "b92cd2fbe6aa19f45dc9921ab664bfc89ed07905faa92710416cd87aeb285bbe",
+        "observed_path": "build/ecc/diagnostics/capture_base_plic_component_terminals_20261209.py"
+      },
+      "execution": {
+        "path": "build/ecc/evidence/1a688124320abf5a5399b0a908916324c918ce93885657011b96e898c9d69178/record.json",
+        "sha256": "1a688124320abf5a5399b0a908916324c918ce93885657011b96e898c9d69178",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/record.json"
+      },
+      "native_component": {
+        "path": "build/ecc/evidence/d28cd6e252b2a9244c2d41eaa31ba44c3113041b0dedea7e4f9de86c3fd3a313/record.json",
+        "sha256": "d28cd6e252b2a9244c2d41eaa31ba44c3113041b0dedea7e4f9de86c3fd3a313",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/route/record.json"
       },
       "preflight": {
         "path": "build/ecc/evidence/ecf7302f40b46bc83eac4bad680a8b6bbe9156bc1b66fd082565f98e2f1034fa/base-channel-m1-new20261208-preflight-20261209.json",
         "sha256": "ecf7302f40b46bc83eac4bad680a8b6bbe9156bc1b66fd082565f98e2f1034fa",
         "observed_path": "build/ecc/diagnostics/base-channel-m1-new20261208-preflight-20261209.json"
       },
-      "queue": {
-        "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
-        "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
-        "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
+      "baseline_terminal": {
+        "path": "build/ecc/evidence/beea62a31846a6c19311b48b36481248dfdcc59fbf3cc2d9b164b61c26a88c8c/terminal_review.json",
+        "sha256": "beea62a31846a6c19311b48b36481248dfdcc59fbf3cc2d9b164b61c26a88c8c",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-20261209/terminal_review.json"
       },
-      "resource_controls": {
-        "path": "build/ecc/evidence/f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23/resource_management.json",
-        "sha256": "f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23",
-        "observed_path": "backend/ecc/reports/resource_management.json"
+      "candidate_def": {
+        "path": "build/ecc/evidence/ae807b7430699212551a5c8b1a948344431c80d512c90996e18e86520ab247f3/candidate.def.gz",
+        "sha256": "ae807b7430699212551a5c8b1a948344431c80d512c90996e18e86520ab247f3",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/route/candidate.def.gz"
       },
-      "scope": "Same frozen MET1-to-MET5 checkpoint and parameters under native20261208; router in progress. No filled-layout DRC or signoff claim.",
-      "execution": {
-        "path": "build/ecc/evidence/04214634f72bd1ee409cd5d7c32bf24f7b18bc9a6e9a698fa7d22c6313feb706/record.json",
-        "sha256": "04214634f72bd1ee409cd5d7c32bf24f7b18bc9a6e9a698fa7d22c6313feb706",
-        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/record.json"
+      "driver_log": {
+        "path": "build/ecc/evidence/5aea55c7256c5c8118aa6dd62919d98a4b15a1a260c9ef50dd2c438b13362c13/routing.log",
+        "sha256": "5aea55c7256c5c8118aa6dd62919d98a4b15a1a260c9ef50dd2c438b13362c13",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/routing.log"
       },
-      "live_service": {
-        "MainPID": "3359596",
-        "ActiveState": "active",
-        "start_ticks": 373579207
+      "router_log": {
+        "path": "build/ecc/evidence/07e72cc0baa6e9f55040ed1c83a8254594699af07f3e076eabf252904ab33cb8/rt.log",
+        "sha256": "07e72cc0baa6e9f55040ed1c83a8254594699af07f3e076eabf252904ab33cb8",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/route/rt/rt.log"
       },
-      "preroute_original_macro_drc": {
-        "count": 72,
+      "original_macro_drc": {
+        "count": 2457,
         "distribution": {
-          "metal_short": 61,
-          "parallel_run_length_spacing": 11
+          "metal_short": 1531,
+          "min_hole": 1,
+          "minimum_area": 2,
+          "parallel_run_length_spacing": 921,
+          "same_layer_cut_spacing": 2
         },
-        "net_label_counts": [
-          {
-            "nets": [
-              "obs",
-              "VDD"
-            ],
-            "count": 24
-          },
-          {
-            "nets": [
-              "obs",
-              "VSS"
-            ],
-            "count": 48
-          }
-        ],
+        "by_layer": {
+          "MET2": 1767,
+          "MET1": 675,
+          "MET3": 15
+        },
+        "supply_net_marker_count": 1782,
         "result": {
-          "path": "build/ecc/evidence/3abb78f566ac4d26bca5e883cf37e9089c87ccf46e7f90bf969bdc2bad3f4260/result.json",
-          "sha256": "3abb78f566ac4d26bca5e883cf37e9089c87ccf46e7f90bf969bdc2bad3f4260",
-          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/preroute-original-drc/result.json"
+          "path": "build/ecc/evidence/3e3917649fa1979372cb1919f4555c88b666ba3bafbdb4249a61e40faba527c0/result.json",
+          "sha256": "3e3917649fa1979372cb1919f4555c88b666ba3bafbdb4249a61e40faba527c0",
+          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/original-drc/result.json"
         },
         "markers": {
-          "path": "build/ecc/evidence/7e57257339925c8552a6909be9ed4ff2a96aeed31302b61927c9976d7e1b3ed7/violation_map.json",
-          "sha256": "7e57257339925c8552a6909be9ed4ff2a96aeed31302b61927c9976d7e1b3ed7",
-          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/preroute-original-drc/drc/violation_map.json"
+          "path": "build/ecc/evidence/929a012625a0d1f92eaf3504250809dc82343a9cd16fb22193488d7e65c8b579/violation_map.json",
+          "sha256": "929a012625a0d1f92eaf3504250809dc82343a9cd16fb22193488d7e65c8b579",
+          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/original-drc/drc/violation_map.json"
+        }
+      },
+      "controlled_inputs": {
+        "shared_checkpoint_files": 4,
+        "route_views_identical": true,
+        "route_parameters_excluding_temporary_output_path": {
+          "-bottom_routing_layer": "MET1",
+          "-top_routing_layer": "MET5",
+          "-thread_number": "50",
+          "-enable_timing": "0",
+          "-output_csv": "0",
+          "-output_inter_result": "0"
         },
-        "input_def_sha256": "056ece5e7a669b0bfb923b98e1cb965656861fc564db5f2b466a242d00c5a553",
-        "scope": "Checkpoint before the router: all72 MET2 markers involve supply nets and cell obstructions. Does not prove router output, does not attribute the issue to a version change or a specific master without further geometry review."
+        "placement_endpoints_pg_and_pins_identical": true,
+        "source_def_sha256": "056ece5e7a669b0bfb923b98e1cb965656861fc564db5f2b466a242d00c5a553"
+      },
+      "counts": {
+        "instances": 55275,
+        "nets": 37773
+      },
+      "execution_seconds": 2285.11444,
+      "routed_def_present": true,
+      "routed_netlist_emitted": false,
+      "full_flow_and_signoff_run_for_candidate": false,
+      "terminal_service": {
+        "MainPID": "0",
+        "Result": "success",
+        "ExecMainStatus": "0",
+        "ActiveState": "inactive"
+      },
+      "limited_launch": {
+        "path": "build/ecc/evidence/6bbfca44919b20d7aa339a61a5d476600a4fad54902afb80780061c64d35f685/launch.json",
+        "sha256": "6bbfca44919b20d7aa339a61a5d476600a4fad54902afb80780061c64d35f685",
+        "observed_path": "build/ecc/experiments/limited-base-channel-m1-new20261208-20261209/launch.json"
+      },
+      "interpretation": "New native router emits a routed DEF where the old version stopped. Old8578 is an internal iteration counter; new2457 is final original-macro component DRC. No percentage improvement or full-flow acceptance follows.",
+      "next_action": "Run separately frozen native hard-PG placement control when bounded admission permits. Preserve original placement/PG/route evidence; rerun full downstream checks for any accepted new candidate.",
+      "previous_running_observation": {
+        "captured_utc": "2026-12-09T07:38:55.521215+00:00",
+        "status_at_capture": "RUNNING_MET1_COMPONENT",
+        "driver": {
+          "path": "build/ecc/evidence/01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a/run_base_channel_m1_new20261208_20261209.py",
+          "sha256": "01c12f9806ad00f05c5e14e7d610dd119b9428c17d9cc127685503f9c9c3204a",
+          "observed_path": "build/ecc/diagnostics/run_base_channel_m1_new20261208_20261209.py"
+        },
+        "preflight": {
+          "path": "build/ecc/evidence/ecf7302f40b46bc83eac4bad680a8b6bbe9156bc1b66fd082565f98e2f1034fa/base-channel-m1-new20261208-preflight-20261209.json",
+          "sha256": "ecf7302f40b46bc83eac4bad680a8b6bbe9156bc1b66fd082565f98e2f1034fa",
+          "observed_path": "build/ecc/diagnostics/base-channel-m1-new20261208-preflight-20261209.json"
+        },
+        "queue": {
+          "path": "build/ecc/evidence/81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2/manifest.json",
+          "sha256": "81169e32035208910a74c269cb8dd5d11cbb990b2a3e95a32b9e2f1faf4259d2",
+          "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
+        },
+        "resource_controls": {
+          "path": "build/ecc/evidence/f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23/resource_management.json",
+          "sha256": "f248f74c6f2007c1103fc6101bc5d243fb96bf4df455416c7d898a1434dbbd23",
+          "observed_path": "backend/ecc/reports/resource_management.json"
+        },
+        "scope": "Same frozen MET1-to-MET5 checkpoint and parameters under native20261208; router in progress. No filled-layout DRC or signoff claim.",
+        "execution": {
+          "path": "build/ecc/evidence/04214634f72bd1ee409cd5d7c32bf24f7b18bc9a6e9a698fa7d22c6313feb706/record.json",
+          "sha256": "04214634f72bd1ee409cd5d7c32bf24f7b18bc9a6e9a698fa7d22c6313feb706",
+          "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/record.json"
+        },
+        "live_service": {
+          "MainPID": "3359596",
+          "ActiveState": "active",
+          "start_ticks": 373579207
+        },
+        "preroute_original_macro_drc": {
+          "count": 72,
+          "distribution": {
+            "metal_short": 61,
+            "parallel_run_length_spacing": 11
+          },
+          "net_label_counts": [
+            {
+              "nets": [
+                "obs",
+                "VDD"
+              ],
+              "count": 24
+            },
+            {
+              "nets": [
+                "obs",
+                "VSS"
+              ],
+              "count": 48
+            }
+          ],
+          "result": {
+            "path": "build/ecc/evidence/3abb78f566ac4d26bca5e883cf37e9089c87ccf46e7f90bf969bdc2bad3f4260/result.json",
+            "sha256": "3abb78f566ac4d26bca5e883cf37e9089c87ccf46e7f90bf969bdc2bad3f4260",
+            "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/preroute-original-drc/result.json"
+          },
+          "markers": {
+            "path": "build/ecc/evidence/7e57257339925c8552a6909be9ed4ff2a96aeed31302b61927c9976d7e1b3ed7/violation_map.json",
+            "sha256": "7e57257339925c8552a6909be9ed4ff2a96aeed31302b61927c9976d7e1b3ed7",
+            "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/preroute-original-drc/drc/violation_map.json"
+          },
+          "input_def_sha256": "056ece5e7a669b0bfb923b98e1cb965656861fc564db5f2b466a242d00c5a553",
+          "scope": "Checkpoint before the router: all72 MET2 markers involve supply nets and cell obstructions. Does not prove router output, does not attribute the issue to a version change or a specific master without further geometry review."
+        }
+      },
+      "terminal_review": {
+        "path": "build/ecc/evidence/025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63/terminal_review.json",
+        "sha256": "025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/terminal_review.json"
       }
     }
   },
   "latest_collector": {
-    "path": "build/ecc/evidence/6019e5c3784a75d61e0f984692e3677b1d0e5d4e2198841264eed287e37ed538/capture_base_channel_m1_terminal_20261209.py",
-    "sha256": "6019e5c3784a75d61e0f984692e3677b1d0e5d4e2198841264eed287e37ed538",
-    "observed_path": "build/ecc/diagnostics/capture_base_channel_m1_terminal_20261209.py"
+    "path": "build/ecc/evidence/b92cd2fbe6aa19f45dc9921ab664bfc89ed07905faa92710416cd87aeb285bbe/capture_base_plic_component_terminals_20261209.py",
+    "sha256": "b92cd2fbe6aa19f45dc9921ab664bfc89ed07905faa92710416cd87aeb285bbe",
+    "observed_path": "build/ecc/diagnostics/capture_base_plic_component_terminals_20261209.py"
   },
   "bounded_serial_queue": {
     "path": "build/ecc/evidence/6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d/manifest.json",
     "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
   },
-  "latest_capture_utc": "2026-12-09T07:53:16.599831+00:00",
+  "latest_capture_utc": "2026-12-09T08:18:54.252467+00:00",
   "plic_local_channel_control": {
     "captured_utc": "2026-12-09T07:02:41.835090+00:00",
     "status": "GEOMETRY_AND_INPUT_PARITY_PASSED_FLOORPLAN_QUEUED",

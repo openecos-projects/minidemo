@@ -302,7 +302,7 @@
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/resource-observation.json"
   },
   "acceptance": "Original-macro DRC89 and native LVS6 fail. LEC and nine RCX corners completed. Full STA/signoff and proposed41via control have not been accepted.",
-  "latest_capture_utc": "2026-12-09T06:52:04.505191+00:00",
+  "latest_capture_utc": "2026-12-09T08:18:54.252467+00:00",
   "original_macro_filled_drc": {
     "count": 89,
     "result": {
@@ -493,49 +493,266 @@
     "scope": "32markers near the bank10/bank15 pair with745nm verticalgap. Proximity is diagnostic, not a complete cause or waiver."
   },
   "via_enclosure_followup": {
-    "status": "QUEUED_NOT_RUN",
-    "selected_vias": 41,
-    "proposal": {
-      "path": "build/ecc/evidence/7c7e09ac06685afe9a41ceac562ecce00d0d67038a67349e6f7bafe5324907c4/record.json",
-      "sha256": "7c7e09ac06685afe9a41ceac562ecce00d0d67038a67349e6f7bafe5324907c4",
-      "observed_path": "build/ecc/experiments/plic-m1-via-proposal-20261209/record.json"
+    "schema": 1,
+    "captured_utc": "2026-12-09T08:18:54.252467+00:00",
+    "status": "VIA_CONTROL_DRC49_LVS6_SHORTS_NOT_ACCEPTED",
+    "scope": "Isolated external via-enclosure ECO on an already filled PLIC layout; no full-flow import or signoff acceptance.",
+    "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+    "pdk": {
+      "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+      "branch": "main",
+      "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "data_version": "ics55-v2",
+      "asset_release": "v2-2026.10.28"
     },
-    "candidate": {
-      "path": "build/ecc/evidence/5cb26fc06ef8f4a6ea5801c892eecca40225ce8f6e862a11800a545c7b14355a/candidate.def.gz",
-      "sha256": "5cb26fc06ef8f4a6ea5801c892eecca40225ce8f6e862a11800a545c7b14355a",
-      "observed_path": "build/ecc/experiments/plic-m1-via-proposal-20261209/candidate.def.gz"
+    "collector": {
+      "path": "build/ecc/evidence/b92cd2fbe6aa19f45dc9921ab664bfc89ed07905faa92710416cd87aeb285bbe/capture_base_plic_component_terminals_20261209.py",
+      "sha256": "b92cd2fbe6aa19f45dc9921ab664bfc89ed07905faa92710416cd87aeb285bbe",
+      "observed_path": "build/ecc/diagnostics/capture_base_plic_component_terminals_20261209.py"
     },
-    "generator": {
-      "path": "build/ecc/evidence/ac38e3db211cf7bbb26e726534d61e311d4b4bc72cbb6631a66a09654c656e46/prepare_plic_m1_via_control_20261209.py",
-      "sha256": "ac38e3db211cf7bbb26e726534d61e311d4b4bc72cbb6631a66a09654c656e46",
-      "observed_path": "build/ecc/diagnostics/prepare_plic_m1_via_control_20261209.py"
-    },
-    "resource_log": {
-      "path": "build/ecc/evidence/ded1e374b3ad1ada902dd7eb012c42e291e68d00053bc63f0f06398328b2fb08/plic-m1-via-prepare-20261209.log",
-      "sha256": "ded1e374b3ad1ada902dd7eb012c42e291e68d00053bc63f0f06398328b2fb08",
-      "observed_path": "build/ecc/diagnostics/plic-m1-via-prepare-20261209.log"
-    },
-    "driver": {
-      "path": "build/ecc/evidence/06d50a5506559c779a2e7058fc6edb9b266892839d6ed0e838e6eaffbe0a93a0/run_plic_m1_via_frozen_config_20261209.py",
-      "sha256": "06d50a5506559c779a2e7058fc6edb9b266892839d6ed0e838e6eaffbe0a93a0",
-      "observed_path": "build/ecc/diagnostics/run_plic_m1_via_frozen_config_20261209.py"
+    "execution": {
+      "path": "build/ecc/evidence/4e0572a595ef19c6c25275671e76b020e76950e68ee3356630fe7b688f9b9dab/record.json",
+      "sha256": "4e0572a595ef19c6c25275671e76b020e76950e68ee3356630fe7b688f9b9dab",
+      "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/record.json"
     },
     "preflight": {
       "path": "build/ecc/evidence/3d0774c3c7422534dc72141d8396e137d0e60818dc89eb2de651399e73fdff10/plic-m1-via-frozen-config-preflight-20261209.json",
       "sha256": "3d0774c3c7422534dc72141d8396e137d0e60818dc89eb2de651399e73fdff10",
       "observed_path": "build/ecc/diagnostics/plic-m1-via-frozen-config-preflight-20261209.json"
     },
-    "queue": {
-      "path": "build/ecc/evidence/6e1213f42ae514d4aabd44fc9b210d837fe43f9dbc2a80df7e8ca6dda30ee355/manifest.json",
-      "sha256": "6e1213f42ae514d4aabd44fc9b210d837fe43f9dbc2a80df7e8ca6dda30ee355",
-      "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/manifest.json"
+    "proposal": {
+      "path": "build/ecc/evidence/7c7e09ac06685afe9a41ceac562ecce00d0d67038a67349e6f7bafe5324907c4/record.json",
+      "sha256": "7c7e09ac06685afe9a41ceac562ecce00d0d67038a67349e6f7bafe5324907c4",
+      "observed_path": "build/ecc/experiments/plic-m1-via-proposal-20261209/record.json"
     },
-    "diagnostic_db": {
-      "path": "build/ecc/evidence/c04ddbc6cf425e7ef296b2a3db9698020fe1b7b9aea54f27216bc9d04d68c092/db_ecc.json",
-      "sha256": "c04ddbc6cf425e7ef296b2a3db9698020fe1b7b9aea54f27216bc9d04d68c092",
-      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/diagnostic-plic-via-config-20261209/config/db_ecc.json"
+    "candidate_def": {
+      "path": "build/ecc/evidence/5cb26fc06ef8f4a6ea5801c892eecca40225ce8f6e862a11800a545c7b14355a/candidate.def.gz",
+      "sha256": "5cb26fc06ef8f4a6ea5801c892eecca40225ce8f6e862a11800a545c7b14355a",
+      "observed_path": "build/ecc/experiments/plic-m1-via-proposal-20261209/candidate.def.gz"
     },
-    "scope": "Only41existing VIA1 tokens changed. Unchanged via centers/cuts/uppermetal/resistance; M1 Yextent shrinks35nm and Xextent expands35nm. Direct M1pincenter witnesses; exact inverse-edit byte comparison passed. Two-version original-macro DRC and pre-ECO-netlist LVS remain required. No production import or improvement claim."
+    "source_def": {
+      "path": "build/ecc/evidence/67d0f2bd771dbe56781aa401ca45fe3fc81e9c36104410a41b2fc6b4e083427b/minidemo_plic_filler.def.gz",
+      "sha256": "67d0f2bd771dbe56781aa401ca45fe3fc81e9c36104410a41b2fc6b4e083427b",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_plic_filler.def.gz"
+    },
+    "exact_geometry_review": {
+      "changed_via_tokens": 41,
+      "all_other_decompressed_bytes_identical": true,
+      "source_text_sha256": "6ec7efe535b0451783418fd009ab451ead7005ead77d835f13f579282baf743f",
+      "candidate_text_sha256": "e78be1a260da0bcdae9120e1f5d9caa850e72f6daeb8caf7f4572cd965235295"
+    },
+    "baseline_original_macro_drc": 89,
+    "dual_version_drc": {
+      "20261207": {
+        "count": 49,
+        "distribution": {
+          "metal_short": 32,
+          "parallel_run_length_spacing": 17
+        },
+        "result": {
+          "path": "build/ecc/evidence/0f8966d328358e80ad174707d342afcdd80a581476c15b8053524fba21ef66db/result.json",
+          "sha256": "0f8966d328358e80ad174707d342afcdd80a581476c15b8053524fba21ef66db",
+          "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/original-drc-20261207/result.json"
+        },
+        "markers": {
+          "path": "build/ecc/evidence/dc7bdafad9c4c143f81610a013fffe96d9481ba02b5dc0082fee5e22d73475b5/violation_map.json",
+          "sha256": "dc7bdafad9c4c143f81610a013fffe96d9481ba02b5dc0082fee5e22d73475b5",
+          "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/original-drc-20261207/drc/violation_map.json"
+        },
+        "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6"
+      },
+      "20261208": {
+        "count": 49,
+        "distribution": {
+          "metal_short": 32,
+          "parallel_run_length_spacing": 17
+        },
+        "result": {
+          "path": "build/ecc/evidence/3a2366abcdb13b6aaf2386afe9eae8da99ec784a8c1ff3cfbc1f76717170451f/result.json",
+          "sha256": "3a2366abcdb13b6aaf2386afe9eae8da99ec784a8c1ff3cfbc1f76717170451f",
+          "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/original-drc-20261208/result.json"
+        },
+        "markers": {
+          "path": "build/ecc/evidence/dc7bdafad9c4c143f81610a013fffe96d9481ba02b5dc0082fee5e22d73475b5/violation_map.json",
+          "sha256": "dc7bdafad9c4c143f81610a013fffe96d9481ba02b5dc0082fee5e22d73475b5",
+          "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/original-drc-20261208/drc/violation_map.json"
+        },
+        "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+      }
+    },
+    "exact_marker_parity": true,
+    "marker_delta": {
+      "removed_met1_spacing": 41,
+      "new_met1_spacing": 1,
+      "new_markers": [
+        {
+          "is_routing": true,
+          "net": [
+            "net877",
+            "u_soc.cpu.csr_new_11__BUFX5_9TLVT_Y_A"
+          ],
+          "original_layer": "MET1",
+          "shape": [
+            814190,
+            488535,
+            814245,
+            488635,
+            "MET1"
+          ],
+          "type": "parallel_run_length_spacing"
+        }
+      ],
+      "all32_short_markers_unchanged": true
+    },
+    "native_lvs": {
+      "result": {
+        "path": "build/ecc/evidence/2bbe477abef3daa6ea890749aa1975df152b305d776c295a95e1014d5be062d5/result.json",
+        "sha256": "2bbe477abef3daa6ea890749aa1975df152b305d776c295a95e1014d5be062d5",
+        "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/original-lvs-20261208/result.json"
+      },
+      "raw_report": {
+        "path": "build/ecc/evidence/cde8e10a833c35bd7f95f1792ac332edcaea3962a3f02a3becf2872a4e45fbcb/ilvs.json",
+        "sha256": "cde8e10a833c35bd7f95f1792ac332edcaea3962a3f02a3becf2872a4e45fbcb",
+        "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/original-lvs-20261208/lvs/lvs_reporter/ilvs.json"
+      },
+      "status": "NATIVE_CONNECTIVITY_FAILED",
+      "entity_match": true,
+      "connectivity_clean": false,
+      "connectivity": [
+        {
+          "connected": {
+            "count": 40307,
+            "percentage": 99.99
+          },
+          "connectivity": "Routing",
+          "open": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "short": {
+            "count": 6,
+            "percentage": 0.01
+          },
+          "total": 40313
+        },
+        {
+          "connected": {
+            "count": 211165,
+            "percentage": 100.0
+          },
+          "connectivity": "Power VDD",
+          "open": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "short": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "total": 211165
+        },
+        {
+          "connected": {
+            "count": 211605,
+            "percentage": 100.0
+          },
+          "connectivity": "Power VSS",
+          "open": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "short": {
+            "count": 0,
+            "percentage": 0.0
+          },
+          "total": 211605
+        }
+      ],
+      "reference_provenance": "Original filled Verilog was created before this isolated via candidate; baseline post-route LEC proved it against original synthesis before the ECO. Geometry connectivity remains independently checked.",
+      "baseline_original_golden_lec": {
+        "result": "IDENTICAL",
+        "request": {
+          "path": "build/ecc/evidence/d54f36e1025a03fd5011cbe7695998943157b8a72bf6b5a83893395273fbefed/req.json",
+          "sha256": "d54f36e1025a03fd5011cbe7695998943157b8a72bf6b5a83893395273fbefed",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/req.json"
+        },
+        "report": {
+          "path": "build/ecc/evidence/ffb76a6e33ca8f5f7a2da0baa22a47ccd00808ae79da6d2fd21214f827df0a5d/equiv_status.rpt",
+          "sha256": "ffb76a6e33ca8f5f7a2da0baa22a47ccd00808ae79da6d2fd21214f827df0a5d",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/report/equiv_status.rpt"
+        },
+        "original_synthesis_reference": {
+          "path": "build/ecc/evidence/50ce2b8f019ee2faa32041e34330f679be369bd0e111f311105513379e346bd0/minidemo_plic_synthesis.v.gz",
+          "sha256": "50ce2b8f019ee2faa32041e34330f679be369bd0e111f311105513379e346bd0",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/01_synthesis_yosys/output/minidemo_plic_synthesis.v.gz"
+        },
+        "limit": "Logical equivalence does not prove absence of physical shorts."
+      }
+    },
+    "terminal_service": {
+      "MainPID": "0",
+      "Result": "success",
+      "ExecMainStatus": "0",
+      "ActiveState": "inactive"
+    },
+    "limited_launch": {
+      "path": "build/ecc/evidence/e79a75f3fdb712bcf62e144bfaf2f1346d5e102852295c639307a5e3940d659d/launch.json",
+      "sha256": "e79a75f3fdb712bcf62e144bfaf2f1346d5e102852295c639307a5e3940d659d",
+      "observed_path": "build/ecc/experiments/limited-plic-m1-via-control-20261209/launch.json"
+    },
+    "execution_seconds": 43.912905,
+    "acceptance": "REJECTED_AS_FINAL_CANDIDATE: DRC and physical connectivity fail. The running baseline STA is not verification of this modified candidate. LEC cannot prove absence of physical shorts. No manufacturing or timing signoff.",
+    "next_action": "Keep the control as evidence of a limited enclosure improvement plus one regression. Evaluate the separately prepared macro-channel candidate; any future combined ECO requires new geometry, native DRC/LVS, original-golden LEC, RCX and full STA checks.",
+    "previous_preparation": {
+      "status": "QUEUED_NOT_RUN",
+      "selected_vias": 41,
+      "proposal": {
+        "path": "build/ecc/evidence/7c7e09ac06685afe9a41ceac562ecce00d0d67038a67349e6f7bafe5324907c4/record.json",
+        "sha256": "7c7e09ac06685afe9a41ceac562ecce00d0d67038a67349e6f7bafe5324907c4",
+        "observed_path": "build/ecc/experiments/plic-m1-via-proposal-20261209/record.json"
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/5cb26fc06ef8f4a6ea5801c892eecca40225ce8f6e862a11800a545c7b14355a/candidate.def.gz",
+        "sha256": "5cb26fc06ef8f4a6ea5801c892eecca40225ce8f6e862a11800a545c7b14355a",
+        "observed_path": "build/ecc/experiments/plic-m1-via-proposal-20261209/candidate.def.gz"
+      },
+      "generator": {
+        "path": "build/ecc/evidence/ac38e3db211cf7bbb26e726534d61e311d4b4bc72cbb6631a66a09654c656e46/prepare_plic_m1_via_control_20261209.py",
+        "sha256": "ac38e3db211cf7bbb26e726534d61e311d4b4bc72cbb6631a66a09654c656e46",
+        "observed_path": "build/ecc/diagnostics/prepare_plic_m1_via_control_20261209.py"
+      },
+      "resource_log": {
+        "path": "build/ecc/evidence/ded1e374b3ad1ada902dd7eb012c42e291e68d00053bc63f0f06398328b2fb08/plic-m1-via-prepare-20261209.log",
+        "sha256": "ded1e374b3ad1ada902dd7eb012c42e291e68d00053bc63f0f06398328b2fb08",
+        "observed_path": "build/ecc/diagnostics/plic-m1-via-prepare-20261209.log"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/06d50a5506559c779a2e7058fc6edb9b266892839d6ed0e838e6eaffbe0a93a0/run_plic_m1_via_frozen_config_20261209.py",
+        "sha256": "06d50a5506559c779a2e7058fc6edb9b266892839d6ed0e838e6eaffbe0a93a0",
+        "observed_path": "build/ecc/diagnostics/run_plic_m1_via_frozen_config_20261209.py"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/3d0774c3c7422534dc72141d8396e137d0e60818dc89eb2de651399e73fdff10/plic-m1-via-frozen-config-preflight-20261209.json",
+        "sha256": "3d0774c3c7422534dc72141d8396e137d0e60818dc89eb2de651399e73fdff10",
+        "observed_path": "build/ecc/diagnostics/plic-m1-via-frozen-config-preflight-20261209.json"
+      },
+      "queue": {
+        "path": "build/ecc/evidence/6e1213f42ae514d4aabd44fc9b210d837fe43f9dbc2a80df7e8ca6dda30ee355/manifest.json",
+        "sha256": "6e1213f42ae514d4aabd44fc9b210d837fe43f9dbc2a80df7e8ca6dda30ee355",
+        "observed_path": "build/ecc/experiments/bounded-followup-queue-v8-20261209/manifest.json"
+      },
+      "diagnostic_db": {
+        "path": "build/ecc/evidence/c04ddbc6cf425e7ef296b2a3db9698020fe1b7b9aea54f27216bc9d04d68c092/db_ecc.json",
+        "sha256": "c04ddbc6cf425e7ef296b2a3db9698020fe1b7b9aea54f27216bc9d04d68c092",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/diagnostic-plic-via-config-20261209/config/db_ecc.json"
+      },
+      "scope": "Only41existing VIA1 tokens changed. Unchanged via centers/cuts/uppermetal/resistance; M1 Yextent shrinks35nm and Xextent expands35nm. Direct M1pincenter witnesses; exact inverse-edit byte comparison passed. Two-version original-macro DRC and pre-ECO-netlist LVS remain required. No production import or improvement claim."
+    },
+    "terminal_review": {
+      "path": "build/ecc/evidence/a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f/terminal_review.json",
+      "sha256": "a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f",
+      "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/terminal_review.json"
+    }
   },
   "local_macro_channel_followup": {
     "path": "build/ecc/evidence/8d89445151b0978f683773b20a6bf10d57b6e47e7d4644bf71262abe0fd34d33/macro_channels.json",

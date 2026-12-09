@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T07:33:59.833645+00:00",
+  "captured_utc": "2026-12-09T08:21:11.568785+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T07:33:59.833645+00:00",
+  "latest_capture_utc": "2026-12-09T08:21:11.568785+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -308,8 +308,8 @@
       "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/manifest.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/b9820b46d820481d0bbb7205ecbc2c3bf029a33f477194153cecf9e78f590fbf/record.json",
-      "sha256": "b9820b46d820481d0bbb7205ecbc2c3bf029a33f477194153cecf9e78f590fbf",
+      "path": "build/ecc/evidence/fca14871ee7c68acd661ca2c2fa03ce3935bbfc481d2dfe0868c0478a8f138ee/record.json",
+      "sha256": "fca14871ee7c68acd661ca2c2fa03ce3935bbfc481d2dfe0868c0478a8f138ee",
       "observed_path": "build/ecc/experiments/bounded-followup-queue-v9-20261209/record.json"
     },
     "handover": {
@@ -344,21 +344,21 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "WDG serial tail is terminal with failed signoff. Base new-router control admitted; PLIC full-flow STA continues independently. Remaining queued controls retain their frozen inputs and order. Local-channel final task is floorplan-only, requiring later full-flow evaluation."
+    "claim_limit": "Base new-router and PLIC via controls terminal with failed physical gates. PLIC full-flow STA and GPIO implementation active. Timer/PWM/full-flow and PLIC local-channel floorplan remain queued. Prepared WDG EMIR and base hard-PG controls remain unadmitted. No third heavy task, cap increase or automatic retry."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc/terminal-resource-observation.json",
-    "sha256": "c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc",
-    "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/terminal-resource-observation.json"
+    "path": "build/ecc/evidence/fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3/base-plic-component-terminal-resource-observation-20261209.json",
+    "sha256": "fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3",
+    "observed_path": "build/ecc/diagnostics/base-plic-component-terminal-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 74550435840,
+    "aggregate_current_bytes": 81682616320,
     "aggregate_hard_limit_bytes": 103079215104,
     "memory_events": "low 0\nhigh 920145\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc/terminal-resource-observation.json",
-      "sha256": "c74ed8649e840011cb3891fc016dd179aece02173b628edad79e8e0ed8ac1ddc",
-      "observed_path": "build/ecc/experiments/wdg-serial-signoff-20261209/terminal-resource-observation.json"
+      "path": "build/ecc/evidence/fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3/base-plic-component-terminal-resource-observation-20261209.json",
+      "sha256": "fbc7f9ce7aae089f9257ef5c6fa3cb9a3a41471052ec4ed1a29e64a68c4866e3",
+      "observed_path": "build/ecc/diagnostics/base-plic-component-terminal-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -750,6 +750,74 @@
         "observed_path": "backend/ecc/reports/macro_channels.json"
       },
       "claim_limit": "Not in frozen v9 queue; native placement/DRC not launched. Preserve existing admitted jobs and queue order."
+    }
+  },
+  "completed_component_controls": {
+    "base_new_router": {
+      "status": "ROUTED_COMPONENT_DRC2457_FULL_FLOW_NOT_RUN",
+      "result": {
+        "path": "build/ecc/evidence/025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63/terminal_review.json",
+        "sha256": "025c77a8e36b846f416991440e6c3fcd9a380bb53d01f46ef5403630552f8b63",
+        "observed_path": "build/ecc/experiments/base-channel12-top24-m1-new20261208-20261209/terminal_review.json"
+      }
+    },
+    "plic_via_enclosure": {
+      "status": "VIA_CONTROL_DRC49_LVS6_SHORTS_NOT_ACCEPTED",
+      "result": {
+        "path": "build/ecc/evidence/a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f/terminal_review.json",
+        "sha256": "a4b39fc0097f84b0b4bbff81f1fd944d0d9892f4df4fd003371f7a1b8dc0fe4f",
+        "observed_path": "build/ecc/experiments/plic-m1-via-native-controls-20261209/terminal_review.json"
+      }
+    }
+  },
+  "terminal_collection_resource": {
+    "log": {
+      "path": "build/ecc/evidence/aa668ca920de16430a598cb1b12113900c8fc58bf8f5dd208dcc449201f38c7c/base-plic-component-terminal-collection-20261209.log",
+      "sha256": "aa668ca920de16430a598cb1b12113900c8fc58bf8f5dd208dcc449201f38c7c",
+      "observed_path": "build/ecc/diagnostics/base-plic-component-terminal-collection-20261209.log"
+    },
+    "maximum_rss_kib": 26124,
+    "exit_code": 0,
+    "scope": "Read-only result collection, streaming layout/netlist/log hashes and exact DEF diff; not native implementation peak memory."
+  },
+  "terminal_report_validation": {
+    "status": "PASS",
+    "captured_utc": "2026-12-09T08:23:09.774467+00:00",
+    "tests_passed": 12,
+    "frozen_input_counts": {
+      "queue_v9": 237,
+      "wdg_emir": 80,
+      "base_hard_pg": 116
+    },
+    "evidence_references_checked_before_this_validation_link": 2106,
+    "maximum_rss_kib": 42960,
+    "driver": {
+      "path": "build/ecc/evidence/c095e8e804b636829a538d9efd96f7c18884b3039968ef86bf11953553b56a13/validate_component_terminal_reports_20261209.py",
+      "sha256": "c095e8e804b636829a538d9efd96f7c18884b3039968ef86bf11953553b56a13",
+      "observed_path": "build/ecc/diagnostics/validate_component_terminal_reports_20261209.py"
+    },
+    "log": {
+      "path": "build/ecc/evidence/9783bd97482b96daff7cd6a869b15f6b980a1fa752e376da9c8df9d6a031f67e/component-terminal-report-validation-v2-20261209.log",
+      "sha256": "9783bd97482b96daff7cd6a869b15f6b980a1fa752e376da9c8df9d6a031f67e",
+      "observed_path": "build/ecc/diagnostics/component-terminal-report-validation-v2-20261209.log"
+    },
+    "evidence_audit": {
+      "path": "build/ecc/evidence/7f6543ea84827b8e4a43c4b0f8276059246237eeb975c53493d11ae55a12ab00/evidence-reference-audit-20261208-manufacturing.json",
+      "sha256": "7f6543ea84827b8e4a43c4b0f8276059246237eeb975c53493d11ae55a12ab00",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-20261208-manufacturing.json"
+    },
+    "initial_invocation_failure": {
+      "classification": "Python test import scope only; no native job or design input changed. Corrected test cwd and repeated validation.",
+      "driver": {
+        "path": "build/ecc/evidence/9ec96fe880b73b1a2efd441d1b8991a2f0dc6d08a5896ca1f5cc9f7514d326a1/validate_component_terminal_reports_20261209_import_scope_failed.py",
+        "sha256": "9ec96fe880b73b1a2efd441d1b8991a2f0dc6d08a5896ca1f5cc9f7514d326a1",
+        "observed_path": "build/ecc/diagnostics/validate_component_terminal_reports_20261209_import_scope_failed.py"
+      },
+      "log": {
+        "path": "build/ecc/evidence/05aeee86afae44a0017a0e73ba28b8fe2f76a380372ee9cef6e6e9530882bc60/component-terminal-report-validation-20261209.log",
+        "sha256": "05aeee86afae44a0017a0e73ba28b8fe2f76a380372ee9cef6e6e9530882bc60",
+        "observed_path": "build/ecc/diagnostics/component-terminal-report-validation-20261209.log"
+      }
     }
   }
 }
