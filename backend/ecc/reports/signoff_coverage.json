@@ -191,6 +191,26 @@
         "sha256": "45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c",
         "observed_path": "backend/ecc/reports/manufacturing_screens.json"
       }
+    },
+    {
+      "item": "native EMIR same-metal pin-abutment contact equivalence",
+      "status": "TOOL_LIMITATION_REPRODUCED",
+      "reason": "F29: pin-only abutment rejects a connected synthetic layout; redundant DEF wire inside identical metal passes. Both native versions reproduced; not full-chip IR/EM.",
+      "evidence": {
+        "path": "build/ecc/evidence/9bfb8f7a1a31400e833d17d9b39e4e6772a78aef8f9fbb7d1093e93b599aa5bb/emir_pin_abutment.json",
+        "sha256": "9bfb8f7a1a31400e833d17d9b39e4e6772a78aef8f9fbb7d1093e93b599aa5bb",
+        "observed_path": "backend/ecc/reports/emir_pin_abutment.json"
+      }
+    },
+    {
+      "item": "native EMIR exact pin-shape contact rejection",
+      "status": "FAIL_NEGATIVE_CONTROL",
+      "reason": "F30: a wire separated by 1 um from real PG rectangles is accepted when both rectangles share one PORT. Native supply coverage is not sufficient proof of actual contact. Both versions reproduced with positive and negative controls.",
+      "evidence": {
+        "path": "build/ecc/evidence/286554db643c4521a9592442f6c618169430aae48a4871d0645def738fdfb080/emir_pin_gap.json",
+        "sha256": "286554db643c4521a9592442f6c618169430aae48a4871d0645def738fdfb080",
+        "observed_path": "backend/ecc/reports/emir_pin_gap.json"
+      }
     }
   ],
   "current_fullfilled_i2c_delivery_review": {
@@ -202,5 +222,6 @@
     "path": "build/ecc/evidence/45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c/manufacturing_screens.json",
     "sha256": "45b980d5f6afdf15f54659c42c83515288e78958baa12d2d2caebb95d4f3a68c",
     "observed_path": "backend/ecc/reports/manufacturing_screens.json"
-  }
+  },
+  "emir_contact_review_utc": "2026-12-09T05:54:34.112069+00:00"
 }

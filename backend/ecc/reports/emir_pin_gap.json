@@ -1,0 +1,589 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T05:54:34.112069+00:00",
+  "status": "FALSE_POSITIVE_GAP_CONTACT_REPRODUCED_BOTH_NATIVE_VERSIONS",
+  "scope": "Check native EMIR contact rejection in gaps between rectangles of one PG pin.\n\nSynthetic one-cell geometry, fixed explicit current and both supply sources.\nReal pinned technology LEF, synthetic resistance/EM input. This probes graph\ncoverage only; it never modifies a chip view or qualifies physical IR/EM.\n",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/6af7c85667ce49828586c50ef5588053cb1ce513b09db194368796c828102b93/capture_emir_pin_gap_20261209.py",
+    "sha256": "6af7c85667ce49828586c50ef5588053cb1ce513b09db194368796c828102b93",
+    "observed_path": "build/ecc/diagnostics/capture_emir_pin_gap_20261209.py"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/515ed9b08bb69b85a885fd295e435148220e7cf4c2e6fa9391f74099304cb3d7/run_emir_pin_gap_control_20261209.py",
+    "sha256": "515ed9b08bb69b85a885fd295e435148220e7cf4c2e6fa9391f74099304cb3d7",
+    "observed_path": "build/ecc/diagnostics/run_emir_pin_gap_control_20261209.py"
+  },
+  "worker": {
+    "path": "build/ecc/evidence/cfc164a547fc0951461b2807b730f8b1b713228af41bb744f08fc666aca217d0/probe_emir_pin_abutment_worker_20261209.py",
+    "sha256": "cfc164a547fc0951461b2807b730f8b1b713228af41bb744f08fc666aca217d0",
+    "observed_path": "build/ecc/diagnostics/probe_emir_pin_abutment_worker_20261209.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/4997b49a9d9c5ee65406f56921f52bb2d33ab31754858f60634ba8fbe369b979/record.json",
+    "sha256": "4997b49a9d9c5ee65406f56921f52bb2d33ab31754858f60634ba8fbe369b979",
+    "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/record.json"
+  },
+  "resource_launch": {
+    "path": "build/ecc/evidence/12168bc033bc018eefa50f4a8da5f934574ba78f1977a1429fc06e3ffb01571f/launch.json",
+    "sha256": "12168bc033bc018eefa50f4a8da5f934574ba78f1977a1429fc06e3ffb01571f",
+    "observed_path": "build/ecc/experiments/limited-light-emir-pin-gap-20261209/launch.json"
+  },
+  "resource_launcher": {
+    "path": "build/ecc/evidence/8ebf295dc5258f8b3b66360525ff6c5ace878c906333ad7f08ff9d7ff65066a3/launch_emir_pin_gap_light_20261209.py",
+    "sha256": "8ebf295dc5258f8b3b66360525ff6c5ace878c906333ad7f08ff9d7ff65066a3",
+    "observed_path": "build/ecc/diagnostics/launch_emir_pin_gap_light_20261209.py"
+  },
+  "source_evidence": {
+    "20261207": {
+      "commit": "b45271fbea77976aff2313aab86bc10badae15d2",
+      "files": {
+        "src/operation/iEMIR/interface/EMIRInterface.cpp": {
+          "path": "build/ecc/evidence/94a2cc618ce042886d7022ecb0dfe80ae29a5bc4491528eff8b72c9fad33a368/EMIRInterface.cpp",
+          "sha256": "94a2cc618ce042886d7022ecb0dfe80ae29a5bc4491528eff8b72c9fad33a368",
+          "observed_path": "build/ecc/diagnostics/emir-pin-gap-source-review-20261209/20261207/EMIRInterface.cpp"
+        },
+        "src/operation/iEMIR/source/module/graph_builder/GraphBuilder.cpp": {
+          "path": "build/ecc/evidence/29ede6f249512d5fe6bc6bea92e7e16bca5752d7d02c2f3780ed19da7371137e/GraphBuilder.cpp",
+          "sha256": "29ede6f249512d5fe6bc6bea92e7e16bca5752d7d02c2f3780ed19da7371137e",
+          "observed_path": "build/ecc/diagnostics/emir-pin-gap-source-review-20261209/20261207/GraphBuilder.cpp"
+        }
+      }
+    },
+    "20261208": {
+      "commit": "fda11a98afec5ebf68131e5b35f3fa848b3a0d28",
+      "files": {
+        "src/operation/iEMIR/interface/EMIRInterface.cpp": {
+          "path": "build/ecc/evidence/94a2cc618ce042886d7022ecb0dfe80ae29a5bc4491528eff8b72c9fad33a368/EMIRInterface.cpp",
+          "sha256": "94a2cc618ce042886d7022ecb0dfe80ae29a5bc4491528eff8b72c9fad33a368",
+          "observed_path": "build/ecc/diagnostics/emir-pin-gap-source-review-20261209/20261208/EMIRInterface.cpp"
+        },
+        "src/operation/iEMIR/source/module/graph_builder/GraphBuilder.cpp": {
+          "path": "build/ecc/evidence/29ede6f249512d5fe6bc6bea92e7e16bca5752d7d02c2f3780ed19da7371137e/GraphBuilder.cpp",
+          "sha256": "29ede6f249512d5fe6bc6bea92e7e16bca5752d7d02c2f3780ed19da7371137e",
+          "observed_path": "build/ecc/diagnostics/emir-pin-gap-source-review-20261209/20261208/GraphBuilder.cpp"
+        }
+      }
+    }
+  },
+  "cases": {
+    "same_port_gap": {
+      "pin_rectangles_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            11000,
+            2500
+          ],
+          [
+            1000,
+            5500,
+            11000,
+            6500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            9500,
+            11000,
+            10500
+          ]
+        ]
+      },
+      "wire_rectangles_dbu": {
+        "VDD": [
+          1500,
+          3500,
+          10500,
+          4500
+        ],
+        "VSS": [
+          1500,
+          9500,
+          10500,
+          10500
+        ]
+      },
+      "min_wire_to_vdd_pin_clearance_nm": 1000,
+      "actual_positive_area_contacts": {
+        "VDD": [],
+        "VSS": [
+          0
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/d0f73f47aa42fff0ff3294e1168a82b1905d8ed40105f1a1123ec7e1e6c74b59/rail.lef",
+          "sha256": "d0f73f47aa42fff0ff3294e1168a82b1905d8ed40105f1a1123ec7e1e6c74b59",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/8bb26c48bf416e4ef9b5619fca98ca65524e92995929c6a7a8dd5753fd051506/db.json",
+          "sha256": "8bb26c48bf416e4ef9b5619fca98ca65524e92995929c6a7a8dd5753fd051506",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/9d58a96a9998b6c86dfaed2505e8111660d44e387ef7a0ae3f37cba35185448f/sources.ploc",
+          "sha256": "9d58a96a9998b6c86dfaed2505e8111660d44e387ef7a0ae3f37cba35185448f",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a/power.tsv",
+          "sha256": "a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/5a0270640c0f55e48659961ed1f7c2058372cc13c9203e1e626e5ee7e3672d0d/design.def",
+          "sha256": "5a0270640c0f55e48659961ed1f7c2058372cc13c9203e1e626e5ee7e3672d0d",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_COMPLETED_NOT_SIGNOFF",
+          "error": null,
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "elapsed_seconds": 0.267445582896471,
+          "result": {
+            "path": "build/ecc/evidence/14e8effdc2cbb053b093cb8a6bb98819fec910cfc29c182aa3c119c155509fe7/result.json",
+            "sha256": "14e8effdc2cbb053b093cb8a6bb98819fec910cfc29c182aa3c119c155509fe7",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/a005d9b0924203f4d24bbfd1edddb7d65d5b8d622785707c51add8566dbbb902/20261207-same_port_gap.log",
+            "sha256": "a005d9b0924203f4d24bbfd1edddb7d65d5b8d622785707c51add8566dbbb902",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261207-same_port_gap.log"
+          },
+          "coverage": {
+            "path": "build/ecc/evidence/9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1/supply_coverage.rpt",
+            "sha256": "9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/20261207/emir/emir_reporter/supply_coverage.rpt"
+          },
+          "coverage_metrics": {
+            "allow_unmapped_pg_pins": "0",
+            "total_explicit_supply_power_w": "1.1999999999999999e-06",
+            "power_side_analyzed_w": "1.1999999999999999e-06",
+            "incomplete_supply_power_w": "0",
+            "unmapped_power_current_a": "0",
+            "unmapped_ground_current_a": "0",
+            "supplies_without_both_contacts": "0"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_COMPLETED_NOT_SIGNOFF",
+          "error": null,
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "elapsed_seconds": 0.22617756016552448,
+          "result": {
+            "path": "build/ecc/evidence/03bb0e638562d4eb76e4447b8513089481519af7ca17ca4647a7a95f0eec1f50/result.json",
+            "sha256": "03bb0e638562d4eb76e4447b8513089481519af7ca17ca4647a7a95f0eec1f50",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/473619d2ecf4760f670ff497565c7ec552971ed8bb75f55c419419dbdc61a8a3/20261208-same_port_gap.log",
+            "sha256": "473619d2ecf4760f670ff497565c7ec552971ed8bb75f55c419419dbdc61a8a3",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261208-same_port_gap.log"
+          },
+          "coverage": {
+            "path": "build/ecc/evidence/9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1/supply_coverage.rpt",
+            "sha256": "9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_gap/20261208/emir/emir_reporter/supply_coverage.rpt"
+          },
+          "coverage_metrics": {
+            "allow_unmapped_pg_pins": "0",
+            "total_explicit_supply_power_w": "1.1999999999999999e-06",
+            "power_side_analyzed_w": "1.1999999999999999e-06",
+            "incomplete_supply_power_w": "0",
+            "unmapped_power_current_a": "0",
+            "unmapped_ground_current_a": "0",
+            "supplies_without_both_contacts": "0"
+          }
+        }
+      }
+    },
+    "separate_ports_gap": {
+      "pin_rectangles_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            11000,
+            2500
+          ],
+          [
+            1000,
+            5500,
+            11000,
+            6500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            9500,
+            11000,
+            10500
+          ]
+        ]
+      },
+      "wire_rectangles_dbu": {
+        "VDD": [
+          1500,
+          3500,
+          10500,
+          4500
+        ],
+        "VSS": [
+          1500,
+          9500,
+          10500,
+          10500
+        ]
+      },
+      "min_wire_to_vdd_pin_clearance_nm": 1000,
+      "actual_positive_area_contacts": {
+        "VDD": [],
+        "VSS": [
+          0
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/6674a2cde7ba577b50a8bcd0911dcc9002eae2ada0a9cad309b237d212eb130b/rail.lef",
+          "sha256": "6674a2cde7ba577b50a8bcd0911dcc9002eae2ada0a9cad309b237d212eb130b",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/2815a178d769fc8f32073e6d197cc012b157696be8ab29121444cbcc764d8b06/db.json",
+          "sha256": "2815a178d769fc8f32073e6d197cc012b157696be8ab29121444cbcc764d8b06",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/9d58a96a9998b6c86dfaed2505e8111660d44e387ef7a0ae3f37cba35185448f/sources.ploc",
+          "sha256": "9d58a96a9998b6c86dfaed2505e8111660d44e387ef7a0ae3f37cba35185448f",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a/power.tsv",
+          "sha256": "a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/5a0270640c0f55e48659961ed1f7c2058372cc13c9203e1e626e5ee7e3672d0d/design.def",
+          "sha256": "5a0270640c0f55e48659961ed1f7c2058372cc13c9203e1e626e5ee7e3672d0d",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "elapsed_seconds": 0.2164493198506534,
+          "result": {
+            "path": "build/ecc/evidence/d67305700c70ba5180718f97093006050bd92b2ffca211ae766c46000928ac7d/result.json",
+            "sha256": "d67305700c70ba5180718f97093006050bd92b2ffca211ae766c46000928ac7d",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/8ba801ace303ddc6ede50c8b6a1d11d64e6437792641575a2c1d4af436ba93e3/20261207-separate_ports_gap.log",
+            "sha256": "8ba801ace303ddc6ede50c8b6a1d11d64e6437792641575a2c1d4af436ba93e3",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261207-separate_ports_gap.log"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "elapsed_seconds": 0.21680015791207552,
+          "result": {
+            "path": "build/ecc/evidence/1a847fec43a4eb2a466b97748bc0b7734d9b763b275d9c7959f18aa877eab2cd/result.json",
+            "sha256": "1a847fec43a4eb2a466b97748bc0b7734d9b763b275d9c7959f18aa877eab2cd",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/separate_ports_gap/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/8597902e7e0d8c0c4077186914642c3e84fca9d00e86d3b03487413b502700d5/20261208-separate_ports_gap.log",
+            "sha256": "8597902e7e0d8c0c4077186914642c3e84fca9d00e86d3b03487413b502700d5",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261208-separate_ports_gap.log"
+          }
+        }
+      }
+    },
+    "same_port_contact": {
+      "pin_rectangles_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            11000,
+            2500
+          ],
+          [
+            1000,
+            5500,
+            11000,
+            6500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            9500,
+            11000,
+            10500
+          ]
+        ]
+      },
+      "wire_rectangles_dbu": {
+        "VDD": [
+          1500,
+          1500,
+          10500,
+          2500
+        ],
+        "VSS": [
+          1500,
+          9500,
+          10500,
+          10500
+        ]
+      },
+      "min_wire_to_vdd_pin_clearance_nm": 0,
+      "actual_positive_area_contacts": {
+        "VDD": [
+          0
+        ],
+        "VSS": [
+          0
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/d0f73f47aa42fff0ff3294e1168a82b1905d8ed40105f1a1123ec7e1e6c74b59/rail.lef",
+          "sha256": "d0f73f47aa42fff0ff3294e1168a82b1905d8ed40105f1a1123ec7e1e6c74b59",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/4a97619c0cbc0d38e4a734b92c5402e841d2fd137ab6fdf86bcb3d54ba849c67/db.json",
+          "sha256": "4a97619c0cbc0d38e4a734b92c5402e841d2fd137ab6fdf86bcb3d54ba849c67",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/ee6759484c621b51acc2a414eec77d1bdf1bf498b81c1a7d98059d54a67be896/sources.ploc",
+          "sha256": "ee6759484c621b51acc2a414eec77d1bdf1bf498b81c1a7d98059d54a67be896",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a/power.tsv",
+          "sha256": "a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/2aad831e769c56c0935b5d3c885609b87c7cbbe8cfb0e1cd6ae402feb604f761/design.def",
+          "sha256": "2aad831e769c56c0935b5d3c885609b87c7cbbe8cfb0e1cd6ae402feb604f761",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_COMPLETED_NOT_SIGNOFF",
+          "error": null,
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "elapsed_seconds": 0.21634103078395128,
+          "result": {
+            "path": "build/ecc/evidence/8033e7c85d7f63cd107e91b1e8d23ab0513b5eded77e9b34746bbdaaa6fc9918/result.json",
+            "sha256": "8033e7c85d7f63cd107e91b1e8d23ab0513b5eded77e9b34746bbdaaa6fc9918",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/ad1ef7bb600bc5637236e398af771e6e740078366156bf605a0a219b8140672b/20261207-same_port_contact.log",
+            "sha256": "ad1ef7bb600bc5637236e398af771e6e740078366156bf605a0a219b8140672b",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261207-same_port_contact.log"
+          },
+          "coverage": {
+            "path": "build/ecc/evidence/9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1/supply_coverage.rpt",
+            "sha256": "9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/20261207/emir/emir_reporter/supply_coverage.rpt"
+          },
+          "coverage_metrics": {
+            "allow_unmapped_pg_pins": "0",
+            "total_explicit_supply_power_w": "1.1999999999999999e-06",
+            "power_side_analyzed_w": "1.1999999999999999e-06",
+            "incomplete_supply_power_w": "0",
+            "unmapped_power_current_a": "0",
+            "unmapped_ground_current_a": "0",
+            "supplies_without_both_contacts": "0"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_COMPLETED_NOT_SIGNOFF",
+          "error": null,
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "elapsed_seconds": 0.2666718768887222,
+          "result": {
+            "path": "build/ecc/evidence/21308e1bb1c26141a455d7a898759ebb16999c558d4fa40e4d8cfe000b7133f3/result.json",
+            "sha256": "21308e1bb1c26141a455d7a898759ebb16999c558d4fa40e4d8cfe000b7133f3",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/39be570b15aca4ce16f97721643f45e33945f1949afa2e64c2650a9bb44ccc63/20261208-same_port_contact.log",
+            "sha256": "39be570b15aca4ce16f97721643f45e33945f1949afa2e64c2650a9bb44ccc63",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261208-same_port_contact.log"
+          },
+          "coverage": {
+            "path": "build/ecc/evidence/9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1/supply_coverage.rpt",
+            "sha256": "9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_contact/20261208/emir/emir_reporter/supply_coverage.rpt"
+          },
+          "coverage_metrics": {
+            "allow_unmapped_pg_pins": "0",
+            "total_explicit_supply_power_w": "1.1999999999999999e-06",
+            "power_side_analyzed_w": "1.1999999999999999e-06",
+            "incomplete_supply_power_w": "0",
+            "unmapped_power_current_a": "0",
+            "unmapped_ground_current_a": "0",
+            "supplies_without_both_contacts": "0"
+          }
+        }
+      }
+    },
+    "same_port_outside": {
+      "pin_rectangles_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            11000,
+            2500
+          ],
+          [
+            1000,
+            5500,
+            11000,
+            6500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            9500,
+            11000,
+            10500
+          ]
+        ]
+      },
+      "wire_rectangles_dbu": {
+        "VDD": [
+          1500,
+          7500,
+          10500,
+          8500
+        ],
+        "VSS": [
+          1500,
+          9500,
+          10500,
+          10500
+        ]
+      },
+      "min_wire_to_vdd_pin_clearance_nm": 1000,
+      "actual_positive_area_contacts": {
+        "VDD": [],
+        "VSS": [
+          0
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/d0f73f47aa42fff0ff3294e1168a82b1905d8ed40105f1a1123ec7e1e6c74b59/rail.lef",
+          "sha256": "d0f73f47aa42fff0ff3294e1168a82b1905d8ed40105f1a1123ec7e1e6c74b59",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/d53e56e60acced635a18eb7e9902a5527dc7321962389b1729091dbb6714425f/db.json",
+          "sha256": "d53e56e60acced635a18eb7e9902a5527dc7321962389b1729091dbb6714425f",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/8b77a912101b4d2bfe72e6045d8caa8ae5a178d3440a4f9cc8e0324477e78728/sources.ploc",
+          "sha256": "8b77a912101b4d2bfe72e6045d8caa8ae5a178d3440a4f9cc8e0324477e78728",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a/power.tsv",
+          "sha256": "a798436a6072864f1f40ae2fd072feca8db61ec12195039229e89c5a7355d47a",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/a29df80109c9e3698396a5c2d7a15772b6369d3b976d2e4381ba31cb96806b02/design.def",
+          "sha256": "a29df80109c9e3698396a5c2d7a15772b6369d3b976d2e4381ba31cb96806b02",
+          "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "elapsed_seconds": 0.17041085800155997,
+          "result": {
+            "path": "build/ecc/evidence/de9669aa2d1505ff6259707249d3417526b668ebadb770ac9e60aae4572af13f/result.json",
+            "sha256": "de9669aa2d1505ff6259707249d3417526b668ebadb770ac9e60aae4572af13f",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/9f4909cef0e169ec6c3a9b4dad9cf1a072bb86fde8c280602c3f07b7a51e0bb2/20261207-same_port_outside.log",
+            "sha256": "9f4909cef0e169ec6c3a9b4dad9cf1a072bb86fde8c280602c3f07b7a51e0bb2",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261207-same_port_outside.log"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "elapsed_seconds": 0.21650378918275237,
+          "result": {
+            "path": "build/ecc/evidence/4149a20832e5503f8172f9b1aa528db82acc7f1a04267c1742aacf0142471068/result.json",
+            "sha256": "4149a20832e5503f8172f9b1aa528db82acc7f1a04267c1742aacf0142471068",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/same_port_outside/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/99a9f7154ba0dc8b493757fb456e67889c412448456e190baa936b9a9fa9af36/20261208-same_port_outside.log",
+            "sha256": "99a9f7154ba0dc8b493757fb456e67889c412448456e190baa936b9a9fa9af36",
+            "observed_path": "build/ecc/experiments/emir-pin-gap-control-20261209/20261208-same_port_outside.log"
+          }
+        }
+      }
+    }
+  },
+  "conclusion": "With two MET4 rectangles in one LEF PORT, both native versions accept a VDD wire separated by 1 um from each actual pin rectangle. Splitting identical geometry into two PORTs rejects the contact. A real-contact positive and outside-bounding-box negative behave as expected. Pin wrapping collapses layer geometry to its bounding box.",
+  "acceptance_limit": "Native supply coverage is not sufficient proof of exact physical contact. This synthetic diagnostic supplies no qualified resistance/EM, package or chip result. No production geometry, current, rule or unmapped-contact policy changed."
+}
