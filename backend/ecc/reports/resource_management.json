@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T08:55:44.037667+00:00",
+  "captured_utc": "2026-12-09T09:14:32.456357+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T08:55:44.037667+00:00",
+  "latest_capture_utc": "2026-12-09T09:14:32.456357+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -347,18 +347,18 @@
     "claim_limit": "PLIC and GPIO serial STA live. GPIO original-macro DRC94 exactly agrees; original-golden LEC and9RCX complete but physical gates fail. No third native job. Existing Timer/PWM/PLIC-floorplan queue unchanged; WDG EMIR,base hard-PG and GPIO95PAD floorplan controls still unadmitted."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c/gpio-sta-controls-resource-observation-20261209.json",
-    "sha256": "3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c",
-    "observed_path": "build/ecc/diagnostics/gpio-sta-controls-resource-observation-20261209.json"
+    "path": "build/ecc/evidence/44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff/gpio-short-audit-resource-observation-20261209.json",
+    "sha256": "44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff",
+    "observed_path": "build/ecc/diagnostics/gpio-short-audit-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 85828382720,
+    "aggregate_current_bytes": 63986184192,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 984466\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 996319\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c/gpio-sta-controls-resource-observation-20261209.json",
-      "sha256": "3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c",
-      "observed_path": "build/ecc/diagnostics/gpio-sta-controls-resource-observation-20261209.json"
+      "path": "build/ecc/evidence/44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff/gpio-short-audit-resource-observation-20261209.json",
+      "sha256": "44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff",
+      "observed_path": "build/ecc/diagnostics/gpio-short-audit-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -915,5 +915,43 @@
       "observed_path": "build/ecc/diagnostics/gpio-sta-controls-validation-launch-20261209.json"
     },
     "scope": "Bounded report, frozen-input and evidence validation; native STA remains in progress. No change to implementation or signoff gates."
+  },
+  "gpio_short_component_audit": {
+    "log": {
+      "path": "build/ecc/evidence/841bf237beafd436157c535b6416f9bfbbc0ffed76362428db95b6ccd4a4c853/gpio-short-component-audit-20261209.log",
+      "sha256": "841bf237beafd436157c535b6416f9bfbbc0ffed76362428db95b6ccd4a4c853",
+      "observed_path": "build/ecc/diagnostics/gpio-short-component-audit-20261209.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/69f4f14985d802da42d9274401b86aec5b0f42f64cef532b9f1ee6d37c39237c/gpio-short-component-launch-20261209.json",
+      "sha256": "69f4f14985d802da42d9274401b86aec5b0f42f64cef532b9f1ee6d37c39237c",
+      "observed_path": "build/ecc/diagnostics/gpio-short-component-launch-20261209.json"
+    },
+    "maximum_rss_kib": 20644,
+    "exit_code": 0,
+    "hard_limit_mib": 64
+  },
+  "gpio_short_audit_validation": {
+    "status": "PASS",
+    "captured_utc": "2026-12-09T09:14:53.274996+00:00",
+    "evidence_references_checked_before_this_link": 2180,
+    "log": {
+      "path": "build/ecc/evidence/ff3a6b39701774bc0d341be98b29cf300c6a75f6158283b2e780080738ea7ffc/gpio-short-audit-validation-20261209.log",
+      "sha256": "ff3a6b39701774bc0d341be98b29cf300c6a75f6158283b2e780080738ea7ffc",
+      "observed_path": "build/ecc/diagnostics/gpio-short-audit-validation-20261209.log"
+    },
+    "evidence_audit": {
+      "path": "build/ecc/evidence/eb10971b2c2eb5e2dc1ae315273e840f9f3337e5bcd7eb9d4b1a8b21d7d42b97/evidence-reference-audit-20261208-manufacturing.json",
+      "sha256": "eb10971b2c2eb5e2dc1ae315273e840f9f3337e5bcd7eb9d4b1a8b21d7d42b97",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-20261208-manufacturing.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/c3618ae782c622bd7fd127d817b4c5e2ea3f5c2f1543c1b33ad5530d27572940/gpio-short-audit-validation-launch-20261209.json",
+      "sha256": "c3618ae782c622bd7fd127d817b4c5e2ea3f5c2f1543c1b33ad5530d27572940",
+      "observed_path": "build/ecc/diagnostics/gpio-short-audit-validation-launch-20261209.json"
+    },
+    "maximum_rss_kib": 43380,
+    "hard_limit_mib": 64,
+    "scope": "Streaming evidence validation and current actual-process observation; unchanged heavy limits, no new native admission."
   }
 }

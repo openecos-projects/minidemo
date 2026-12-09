@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T08:55:45.458507+00:00",
+  "captured_utc": "2026-12-09T09:14:34.072763+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/08e7729e473db9b62650bd6257eba906bf23863426d0dc53e255e2c5356b26dd/resource_management.json",
-    "sha256": "08e7729e473db9b62650bd6257eba906bf23863426d0dc53e255e2c5356b26dd",
+    "path": "build/ecc/evidence/db3f45128326519c6fab2bc86f72a43593afb6a11f89fa127e16a7df9262d559/resource_management.json",
+    "sha256": "db3f45128326519c6fab2bc86f72a43593afb6a11f89fa127e16a7df9262d559",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {
@@ -673,7 +673,7 @@
         "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
       },
       "lec": "proven",
-      "available_corner_reports": 11,
+      "available_corner_reports": 13,
       "corner_reports": [
         {
           "corner": "MAX_125/Cbest",
@@ -724,6 +724,22 @@
           }
         },
         {
+          "corner": "MIN_m40/RCbest",
+          "evidence": {
+            "path": "build/ecc/evidence/4e866d324da23df62fb0f60b02bf064f69d8f373c3b37d31b130d70013a28e10/qor_summary.json",
+            "sha256": "4e866d324da23df62fb0f60b02bf064f69d8f373c3b37d31b130d70013a28e10",
+            "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/feature/MIN_m40/RCbest/qor_summary.json"
+          }
+        },
+        {
+          "corner": "MIN_m40/RCworst",
+          "evidence": {
+            "path": "build/ecc/evidence/8fc12990babcaa2bf5dc22711d8b199e81a267a2ed27b3bd654d95a4c281943c/qor_summary.json",
+            "sha256": "8fc12990babcaa2bf5dc22711d8b199e81a267a2ed27b3bd654d95a4c281943c",
+            "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/feature/MIN_m40/RCworst/qor_summary.json"
+          }
+        },
+        {
           "corner": "TYP_25/TYPICAL",
           "evidence": {
             "path": "build/ecc/evidence/4267ee58c00da0fb1c672eaf8b99571885db50c164202027faeba41fd3e0c816/qor_summary.json",
@@ -770,8 +786,8 @@
         "observed": true,
         "first_warning": "[STA 20261209 14:42:54 wc8n7lFD WireDelayCalculator.cpp:33 \u001b[1;33mWarn\u001b[0m markFailed] RC receiver crossing failed: buffer_coord2:Y -> u_spi_sck_pad.u_PDBSDU:A max rise; nonbounding RC fallback: zero delay and source slew; timing path retained",
         "log": {
-          "path": "build/ecc/evidence/a00451b633b8b00002cae2ab221f1d7558de20eef9f151240bc874685d0c2c4f/sta.log",
-          "sha256": "a00451b633b8b00002cae2ab221f1d7558de20eef9f151240bc874685d0c2c4f",
+          "path": "build/ecc/evidence/8a8de985746052dd60e45b4f76e0ad6e7fae5f99fa40013c027e3f37ea535237/sta.log",
+          "sha256": "8a8de985746052dd60e45b4f76e0ad6e7fae5f99fa40013c027e3f37ea535237",
           "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
         },
         "limit": "Absence in this snapshot is not a proof of RC solver correctness."
@@ -981,16 +997,33 @@
         "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
       },
       "lec": "proven",
-      "available_corner_reports": 0,
-      "corner_reports": [],
+      "available_corner_reports": 2,
+      "corner_reports": [
+        {
+          "corner": "MAX_125/Cbest",
+          "evidence": {
+            "path": "build/ecc/evidence/3f2a8a0341363502f659d69dfe1e814a34e64b428ace7503493c48bd72ae5a22/qor_summary.json",
+            "sha256": "3f2a8a0341363502f659d69dfe1e814a34e64b428ace7503493c48bd72ae5a22",
+            "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/feature/MAX_125/Cbest/qor_summary.json"
+          }
+        },
+        {
+          "corner": "MAX_125/Cworst",
+          "evidence": {
+            "path": "build/ecc/evidence/a99ac6a3a1488371cbf606dbe28ab389af16063967b663b64aeb303682941232/qor_summary.json",
+            "sha256": "a99ac6a3a1488371cbf606dbe28ab389af16063967b663b64aeb303682941232",
+            "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/feature/MAX_125/Cworst/qor_summary.json"
+          }
+        }
+      ],
       "transient_unreadable_corner_files": [],
       "native_completed_sta_coverage": null,
       "rc_fallback": {
         "observed": true,
         "first_warning": "[STA 20261209 16:49:17 O9E0urUD WireDelayCalculator.cpp:33 \u001b[1;33mWarn\u001b[0m markFailed] RC receiver crossing failed: buffer_coord18:Y -> u_spi_sck_pad.u_PDBSDU:A max rise; nonbounding RC fallback: zero delay and source slew; timing path retained",
         "log": {
-          "path": "build/ecc/evidence/e09733457557a9ce07275d9e14d8e0adb7d4eef0944993a39fc41e59765e525e/sta.log",
-          "sha256": "e09733457557a9ce07275d9e14d8e0adb7d4eef0944993a39fc41e59765e525e",
+          "path": "build/ecc/evidence/3615a05c7998461916373449da9c9b32e87188b67332d67e03b75bb952b1c0d7/sta.log",
+          "sha256": "3615a05c7998461916373449da9c9b32e87188b67332d67e03b75bb952b1c0d7",
           "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
         },
         "limit": "Absence in this snapshot is not a proof of RC solver correctness."
@@ -1028,8 +1061,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/39d40b7c1fe453ff74c4c3001c6b384b770892abd1acb75d33b61905808d1a8f/gpio_routed_progress_20261209.json",
-        "sha256": "39d40b7c1fe453ff74c4c3001c6b384b770892abd1acb75d33b61905808d1a8f",
+        "path": "build/ecc/evidence/3822add2cfcd084cdb249053125628e2bbf5328400533ca56de4652138623b1a/gpio_routed_progress_20261209.json",
+        "sha256": "3822add2cfcd084cdb249053125628e2bbf5328400533ca56de4652138623b1a",
         "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
       },
       "config_evidence": [
@@ -1191,8 +1224,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/f8af8ed8e4898f409a78ee66ff2ccb3317fff3c37f3b18ec6a1ddb1ce6bd5579/tool_upgrade_20261208.json",
-        "sha256": "f8af8ed8e4898f409a78ee66ff2ccb3317fff3c37f3b18ec6a1ddb1ce6bd5579",
+        "path": "build/ecc/evidence/f627ed8c11a57729df76701dc5cacdb4921b14a5995cdfbfda460d413d91780c/tool_upgrade_20261208.json",
+        "sha256": "f627ed8c11a57729df76701dc5cacdb4921b14a5995cdfbfda460d413d91780c",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
@@ -1354,8 +1387,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/f8af8ed8e4898f409a78ee66ff2ccb3317fff3c37f3b18ec6a1ddb1ce6bd5579/tool_upgrade_20261208.json",
-        "sha256": "f8af8ed8e4898f409a78ee66ff2ccb3317fff3c37f3b18ec6a1ddb1ce6bd5579",
+        "path": "build/ecc/evidence/f627ed8c11a57729df76701dc5cacdb4921b14a5995cdfbfda460d413d91780c/tool_upgrade_20261208.json",
+        "sha256": "f627ed8c11a57729df76701dc5cacdb4921b14a5995cdfbfda460d413d91780c",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [

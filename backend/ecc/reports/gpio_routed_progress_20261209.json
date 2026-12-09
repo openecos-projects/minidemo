@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending.",
-  "latest_capture_utc": "2026-12-09T08:49:24.953179+00:00",
+  "latest_capture_utc": "2026-12-09T09:05:12.116413+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -589,6 +589,21 @@
       },
       "exit_code": 0,
       "maximum_rss_kib": 23516
+    },
+    "gpio-short-components": {
+      "log": {
+        "path": "build/ecc/evidence/841bf237beafd436157c535b6416f9bfbbc0ffed76362428db95b6ccd4a4c853/gpio-short-component-audit-20261209.log",
+        "sha256": "841bf237beafd436157c535b6416f9bfbbc0ffed76362428db95b6ccd4a4c853",
+        "observed_path": "build/ecc/diagnostics/gpio-short-component-audit-20261209.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/69f4f14985d802da42d9274401b86aec5b0f42f64cef532b9f1ee6d37c39237c/gpio-short-component-launch-20261209.json",
+        "sha256": "69f4f14985d802da42d9274401b86aec5b0f42f64cef532b9f1ee6d37c39237c",
+        "observed_path": "build/ecc/diagnostics/gpio-short-component-launch-20261209.json"
+      },
+      "maximum_rss_kib": 20644,
+      "exit_code": 0,
+      "hard_limit_mib": 64
     }
   },
   "sta_prerequisites_review": {
@@ -724,5 +739,133 @@
     "observed_process_pids": [
       1760389
     ]
+  },
+  "short_component_audit": {
+    "status": "SIX_NATIVE_SHORT_COMPONENTS_ASSOCIATED_WITH_FINAL_DRC_MARKERS",
+    "result": {
+      "path": "build/ecc/evidence/224031a47dbd23b5242ad10b27bdca2132d8a5c869a3a5c0e8cd1645fc069ec9/record.json",
+      "sha256": "224031a47dbd23b5242ad10b27bdca2132d8a5c869a3a5c0e8cd1645fc069ec9",
+      "observed_path": "build/ecc/experiments/gpio-short-component-audit-20261209/record.json"
+    },
+    "components": [
+      {
+        "component": 1,
+        "nets": [
+          "VDD",
+          "net575"
+        ],
+        "marker_indices": [
+          22
+        ],
+        "near_macro_marker_count": 0,
+        "macro_proximity_nonexclusive": {}
+      },
+      {
+        "component": 3,
+        "nets": [
+          "VSS",
+          "u_soc.cpu.x_asel_1__reg_p_D_BUFX6_9TLVT_Y_A_NOR2X1_9TSVT_Y_A_AOI21X4_9TSVT_B0_A1_AND3X2_9TLVT_C_Y"
+        ],
+        "marker_indices": [
+          20
+        ],
+        "near_macro_marker_count": 0,
+        "macro_proximity_nonexclusive": {}
+      },
+      {
+        "component": 1285,
+        "nets": [
+          "net155__buffer",
+          "u_soc.targets[1].arbiter.req_wdata_22___buffer2",
+          "u_soc.targets[1].arbiter.req_wdata_23___buffer2",
+          "u_soc.targets[1].arbiter.req_wdata_24___buffer2",
+          "u_soc.targets[1].arbiter.req_wdata_25___buffer2",
+          "u_soc.targets[1].arbiter.req_wdata_30___buffer2",
+          "u_soc.targets[1].ram.memory.bank_q_54_",
+          "u_soc.targets[1].ram.memory.bank_q_56_",
+          "u_soc.targets[1].ram.memory.bank_q_57_"
+        ],
+        "marker_indices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ],
+        "near_macro_marker_count": 11,
+        "macro_proximity_nonexclusive": {
+          "u_soc.targets[1].ram.memory.banks[10].macro512.memory": 11,
+          "u_soc.targets[1].ram.memory.banks[14].macro512.memory": 11
+        }
+      },
+      {
+        "component": 1415,
+        "nets": [
+          "net165__buffer",
+          "u_soc.targets[1].arbiter.req_wdata_27___buffer2",
+          "u_soc.targets[1].ram.memory.bank_q_55_",
+          "u_soc.targets[1].ram.memory.bank_q_58_"
+        ],
+        "marker_indices": [
+          0,
+          1
+        ],
+        "near_macro_marker_count": 2,
+        "macro_proximity_nonexclusive": {
+          "u_soc.targets[1].ram.memory.banks[10].macro512.memory": 2,
+          "u_soc.targets[1].ram.memory.banks[14].macro512.memory": 2
+        }
+      },
+      {
+        "component": 31388,
+        "nets": [
+          "u_soc.targets[1].arbiter.req_wdata_28___buffer2",
+          "u_soc.targets[1].ram.memory.bank_q_61_",
+          "u_soc.targets[1].ram.memory.bank_q_62_"
+        ],
+        "marker_indices": [
+          12,
+          14
+        ],
+        "near_macro_marker_count": 2,
+        "macro_proximity_nonexclusive": {
+          "u_soc.targets[1].ram.memory.banks[10].macro512.memory": 2,
+          "u_soc.targets[1].ram.memory.banks[14].macro512.memory": 2
+        }
+      },
+      {
+        "component": 31414,
+        "nets": [
+          "net1319",
+          "net1320",
+          "net1321",
+          "u_soc.targets[1].arbiter.req_wdata_3___buffer",
+          "u_soc.targets[1].arbiter.req_wdata_4___buffer",
+          "u_soc.targets[1].ram.memory.bank_q_354_",
+          "u_soc.targets[1].ram.memory.bank_q_355_",
+          "u_soc.targets[1].ram.memory.bank_q_356_"
+        ],
+        "marker_indices": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "near_macro_marker_count": 4,
+        "macro_proximity_nonexclusive": {
+          "u_soc.targets[1].ram.memory.banks[12].macro512.memory": 4,
+          "u_soc.targets[1].ram.memory.banks[4].macro512.memory": 4
+        }
+      }
+    ],
+    "conductor_short_markers": 21,
+    "separate_obstruction_short_markers": 3,
+    "interpretation": "LVS reports physical short components; DRC counts geometric markers. The VDD-connected component is a real supply-to-signal failure despite zero Power VDD/VSS summary counts. Macro proximity is a diagnostic association, not proof of cause or repair. Native LVS uses the recorded implementation views; original-view DRC parity does not establish original-view LVS or foundry/device coverage."
   }
 }
