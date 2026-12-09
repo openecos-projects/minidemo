@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending.",
-  "latest_capture_utc": "2026-12-09T09:22:24.987176+00:00",
+  "latest_capture_utc": "2026-12-09T09:32:25.215155+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -624,6 +624,26 @@
       "exit_code": 0,
       "maximum_rss_kib": 19712,
       "hard_limit_mib": 32
+    },
+    "gpio-supply-signal-route-prepare": {
+      "log": {
+        "path": "build/ecc/evidence/b9b663701b94cc10b8ca5e0f01c9aa500dbb88c3238390754c776f312f2cfba3/gpio-supply-signal-route-prepare-20261209.log",
+        "sha256": "b9b663701b94cc10b8ca5e0f01c9aa500dbb88c3238390754c776f312f2cfba3",
+        "observed_path": "build/ecc/diagnostics/gpio-supply-signal-route-prepare-20261209.log"
+      },
+      "maximum_rss_kib": 22496,
+      "exit_code": 0,
+      "hard_limit_mib": 64
+    },
+    "gpio-supply-signal-preflight": {
+      "log": {
+        "path": "build/ecc/evidence/d45373564749cd61637f81173139c4ca0e2b9110ca1b7cf3121a03590b6c0ec6/gpio-supply-signal-controls-preflight-20261209.log",
+        "sha256": "d45373564749cd61637f81173139c4ca0e2b9110ca1b7cf3121a03590b6c0ec6",
+        "observed_path": "build/ecc/diagnostics/gpio-supply-signal-controls-preflight-20261209.log"
+      },
+      "exit_code": 0,
+      "maximum_rss_kib": 20652,
+      "hard_limit_mib": 64
     }
   },
   "sta_prerequisites_review": {
@@ -898,6 +918,80 @@
     "short_components": 2,
     "overlapping_signal_via_occurrences": 4,
     "removing_only_patch_is_insufficient": true,
-    "repair_status": "NOT_PREPARED_OR_ADMITTED"
+    "repair_status": "THREE_ISOLATED_CANDIDATES_PREPARED_NATIVE_CHECKS_NOT_ADMITTED"
+  },
+  "supply_signal_route_controls": {
+    "status": "THREE_ISOLATED_SIGNAL_ROUTE_CANDIDATES_NATIVE_CHECKS_NOT_ADMITTED",
+    "proposal": {
+      "path": "build/ecc/evidence/edb73d28b931f7ace4017b41693e8bae3ae68ff085d497bead425b98503349de/record.json",
+      "sha256": "edb73d28b931f7ace4017b41693e8bae3ae68ff085d497bead425b98503349de",
+      "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/record.json"
+    },
+    "variants": {
+      "vss_signal": {
+        "candidate": {
+          "path": "build/ecc/evidence/37c75f7c0ddb2982bc22f3e58f3ab68469803476e0be804f77b99d4074c05a16/vss_signal.def.gz",
+          "sha256": "37c75f7c0ddb2982bc22f3e58f3ab68469803476e0be804f77b99d4074c05a16",
+          "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/vss_signal.def.gz"
+        },
+        "edited_supply_short_signals": [
+          "VSS"
+        ],
+        "exact_inverse_recovers_source_uncompressed_sha256": "7feea7c1a9406bb76f607dff05dc9201f6b35b060daaf721278dda06797d4aa5",
+        "status": "TEXT_PARITY_PASSED_NATIVE_DRC_LVS_PENDING"
+      },
+      "vdd_signal": {
+        "candidate": {
+          "path": "build/ecc/evidence/81f4edfd6e857b1b909e87a612fe2dc0d58e752650b857bc084cbd1b245333c1/vdd_signal.def.gz",
+          "sha256": "81f4edfd6e857b1b909e87a612fe2dc0d58e752650b857bc084cbd1b245333c1",
+          "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/vdd_signal.def.gz"
+        },
+        "edited_supply_short_signals": [
+          "VDD"
+        ],
+        "exact_inverse_recovers_source_uncompressed_sha256": "7feea7c1a9406bb76f607dff05dc9201f6b35b060daaf721278dda06797d4aa5",
+        "status": "TEXT_PARITY_PASSED_NATIVE_DRC_LVS_PENDING"
+      },
+      "both_signals": {
+        "candidate": {
+          "path": "build/ecc/evidence/628dea1b55f278094781e1806a49a949eb6ce90018618efce09e72d8f74ee79d/both_signals.def.gz",
+          "sha256": "628dea1b55f278094781e1806a49a949eb6ce90018618efce09e72d8f74ee79d",
+          "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/both_signals.def.gz"
+        },
+        "edited_supply_short_signals": [
+          "VSS",
+          "VDD"
+        ],
+        "exact_inverse_recovers_source_uncompressed_sha256": "7feea7c1a9406bb76f607dff05dc9201f6b35b060daaf721278dda06797d4aa5",
+        "status": "TEXT_PARITY_PASSED_NATIVE_DRC_LVS_PENDING"
+      }
+    },
+    "preflight": {
+      "path": "build/ecc/evidence/a8434965c2ba68f0c1c87cdd49bad9a7fa169b7b9036a0c6a049105610ddb00a/gpio-supply-signal-controls-preflight-20261209.json",
+      "sha256": "a8434965c2ba68f0c1c87cdd49bad9a7fa169b7b9036a0c6a049105610ddb00a",
+      "observed_path": "build/ecc/diagnostics/gpio-supply-signal-controls-preflight-20261209.json"
+    },
+    "input_count": 122,
+    "driver": {
+      "path": "build/ecc/evidence/ce4584bf13831c00dad2a3bdb5ac5f25ad5b20d6cbb6a929388fee0fe9b67d21/run_gpio_supply_signal_controls_20261209.py",
+      "sha256": "ce4584bf13831c00dad2a3bdb5ac5f25ad5b20d6cbb6a929388fee0fe9b67d21",
+      "observed_path": "build/ecc/diagnostics/run_gpio_supply_signal_controls_20261209.py"
+    },
+    "diagnostic_config_snapshot": {
+      "path": "build/ecc/evidence/543c3d08680387588bea031ea5b163f9fb8a586ce7792cfa2db58cdc1906a96c/db_ecc.json",
+      "sha256": "543c3d08680387588bea031ea5b163f9fb8a586ce7792cfa2db58cdc1906a96c",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/diagnostic-supply-routes-20261209/config/db_ecc.json"
+    },
+    "required_native_sequence": [
+      "baseline_original_lvs",
+      "vss_signal_original_drc",
+      "vss_signal_original_lvs",
+      "vdd_signal_original_drc",
+      "vdd_signal_original_lvs",
+      "both_signals_original_drc",
+      "both_signals_original_lvs"
+    ],
+    "native_admitted": false,
+    "limits": "No native component has been admitted. No ECO has been applied to any full-flow workspace."
   }
 }

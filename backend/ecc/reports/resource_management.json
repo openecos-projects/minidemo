@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T09:14:32.456357+00:00",
+  "captured_utc": "2026-12-09T09:39:30.046117+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T09:14:32.456357+00:00",
+  "latest_capture_utc": "2026-12-09T09:39:30.046117+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -347,18 +347,18 @@
     "claim_limit": "PLIC and GPIO serial STA live. GPIO original-macro DRC94 exactly agrees; original-golden LEC and9RCX complete but physical gates fail. No third native job. Existing Timer/PWM/PLIC-floorplan queue unchanged; WDG EMIR,base hard-PG and GPIO95PAD floorplan controls still unadmitted."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff/gpio-short-audit-resource-observation-20261209.json",
-    "sha256": "44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff",
-    "observed_path": "build/ecc/diagnostics/gpio-short-audit-resource-observation-20261209.json"
+    "path": "build/ecc/evidence/132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a/gpio-signal-controls-resource-observation-20261209.json",
+    "sha256": "132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a",
+    "observed_path": "build/ecc/diagnostics/gpio-signal-controls-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 63986184192,
+    "aggregate_current_bytes": 58731401216,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 996319\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 998653\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff/gpio-short-audit-resource-observation-20261209.json",
-      "sha256": "44dbd5e7dafc4a727c288e79bfc0194f41387f1d38e76b41f65a6fba5be84aff",
-      "observed_path": "build/ecc/diagnostics/gpio-short-audit-resource-observation-20261209.json"
+      "path": "build/ecc/evidence/132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a/gpio-signal-controls-resource-observation-20261209.json",
+      "sha256": "132f57996599c9f57ea20f724d1aa87525a145ae668c6915f97d63d3c90c7d1a",
+      "observed_path": "build/ecc/diagnostics/gpio-signal-controls-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -735,7 +735,7 @@
         "sha256": "7d66bdcda2757593b952b89b34be821149575759beb84b5a7a9fe32420ec759c",
         "observed_path": "build/ecc/diagnostics/wdg-emir-control-preparation-20261209/preflight.json"
       },
-      "claim_limit": "Not in frozen v9 queue. No native EMIR process launched; await an available bounded slot."
+      "claim_limit": "Bounded admission watcher waits for actual PLIC terminal service and a free heavy slot; native state is recorded separately. Existing v9 queue is unchanged."
     },
     "base_channel_hard_pg": {
       "status": "FROZEN_NATIVE_CONTROL_NOT_ADMITTED",
@@ -793,6 +793,84 @@
           "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
         }
       }
+    },
+    "gpio_supply_signal_routes": {
+      "status": "THREE_ISOLATED_SIGNAL_ROUTE_CANDIDATES_NATIVE_CHECKS_NOT_ADMITTED",
+      "controls": {
+        "status": "THREE_ISOLATED_SIGNAL_ROUTE_CANDIDATES_NATIVE_CHECKS_NOT_ADMITTED",
+        "proposal": {
+          "path": "build/ecc/evidence/edb73d28b931f7ace4017b41693e8bae3ae68ff085d497bead425b98503349de/record.json",
+          "sha256": "edb73d28b931f7ace4017b41693e8bae3ae68ff085d497bead425b98503349de",
+          "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/record.json"
+        },
+        "variants": {
+          "vss_signal": {
+            "candidate": {
+              "path": "build/ecc/evidence/37c75f7c0ddb2982bc22f3e58f3ab68469803476e0be804f77b99d4074c05a16/vss_signal.def.gz",
+              "sha256": "37c75f7c0ddb2982bc22f3e58f3ab68469803476e0be804f77b99d4074c05a16",
+              "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/vss_signal.def.gz"
+            },
+            "edited_supply_short_signals": [
+              "VSS"
+            ],
+            "exact_inverse_recovers_source_uncompressed_sha256": "7feea7c1a9406bb76f607dff05dc9201f6b35b060daaf721278dda06797d4aa5",
+            "status": "TEXT_PARITY_PASSED_NATIVE_DRC_LVS_PENDING"
+          },
+          "vdd_signal": {
+            "candidate": {
+              "path": "build/ecc/evidence/81f4edfd6e857b1b909e87a612fe2dc0d58e752650b857bc084cbd1b245333c1/vdd_signal.def.gz",
+              "sha256": "81f4edfd6e857b1b909e87a612fe2dc0d58e752650b857bc084cbd1b245333c1",
+              "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/vdd_signal.def.gz"
+            },
+            "edited_supply_short_signals": [
+              "VDD"
+            ],
+            "exact_inverse_recovers_source_uncompressed_sha256": "7feea7c1a9406bb76f607dff05dc9201f6b35b060daaf721278dda06797d4aa5",
+            "status": "TEXT_PARITY_PASSED_NATIVE_DRC_LVS_PENDING"
+          },
+          "both_signals": {
+            "candidate": {
+              "path": "build/ecc/evidence/628dea1b55f278094781e1806a49a949eb6ce90018618efce09e72d8f74ee79d/both_signals.def.gz",
+              "sha256": "628dea1b55f278094781e1806a49a949eb6ce90018618efce09e72d8f74ee79d",
+              "observed_path": "build/ecc/experiments/gpio-supply-signal-route-controls-20261209/both_signals.def.gz"
+            },
+            "edited_supply_short_signals": [
+              "VSS",
+              "VDD"
+            ],
+            "exact_inverse_recovers_source_uncompressed_sha256": "7feea7c1a9406bb76f607dff05dc9201f6b35b060daaf721278dda06797d4aa5",
+            "status": "TEXT_PARITY_PASSED_NATIVE_DRC_LVS_PENDING"
+          }
+        },
+        "preflight": {
+          "path": "build/ecc/evidence/a8434965c2ba68f0c1c87cdd49bad9a7fa169b7b9036a0c6a049105610ddb00a/gpio-supply-signal-controls-preflight-20261209.json",
+          "sha256": "a8434965c2ba68f0c1c87cdd49bad9a7fa169b7b9036a0c6a049105610ddb00a",
+          "observed_path": "build/ecc/diagnostics/gpio-supply-signal-controls-preflight-20261209.json"
+        },
+        "input_count": 122,
+        "driver": {
+          "path": "build/ecc/evidence/ce4584bf13831c00dad2a3bdb5ac5f25ad5b20d6cbb6a929388fee0fe9b67d21/run_gpio_supply_signal_controls_20261209.py",
+          "sha256": "ce4584bf13831c00dad2a3bdb5ac5f25ad5b20d6cbb6a929388fee0fe9b67d21",
+          "observed_path": "build/ecc/diagnostics/run_gpio_supply_signal_controls_20261209.py"
+        },
+        "diagnostic_config_snapshot": {
+          "path": "build/ecc/evidence/543c3d08680387588bea031ea5b163f9fb8a586ce7792cfa2db58cdc1906a96c/db_ecc.json",
+          "sha256": "543c3d08680387588bea031ea5b163f9fb8a586ce7792cfa2db58cdc1906a96c",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/diagnostic-supply-routes-20261209/config/db_ecc.json"
+        },
+        "required_native_sequence": [
+          "baseline_original_lvs",
+          "vss_signal_original_drc",
+          "vss_signal_original_lvs",
+          "vdd_signal_original_drc",
+          "vdd_signal_original_lvs",
+          "both_signals_original_drc",
+          "both_signals_original_lvs"
+        ],
+        "native_admitted": false,
+        "limits": "No native component has been admitted. No ECO has been applied to any full-flow workspace."
+      },
+      "claim_limit": "Separate candidate DEFs, original-view DRC/LVS pending; no full-flow import. Existing v9 scheduler unchanged."
     }
   },
   "completed_component_controls": {
@@ -976,5 +1054,53 @@
       "observed_path": "build/ecc/diagnostics/gpio-supply-geometry-finalize-launch-20261209.json"
     },
     "scope": "Bounded read-only supply overlap proof and targeted evidence verification; no native job admitted and no layout changed."
+  },
+  "wdg_emir_admission_watcher": {
+    "status_at_capture": "WAITING_ACTUAL_PLIC_SERVICE_TERMINATION",
+    "execution": {
+      "path": "build/ecc/evidence/563f3ee2b4543db67735130a34b381e669fe9f80e3970357415e548e98b0bf8b/record.json",
+      "sha256": "563f3ee2b4543db67735130a34b381e669fe9f80e3970357415e548e98b0bf8b",
+      "observed_path": "build/ecc/experiments/wdg-emir-admission-wait-20261209/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/1610d457a4c147d612106970375b9bedbad702939b6d536b440d9ea74903d15b/admit_wdg_emir_after_plic_20261209.py",
+      "sha256": "1610d457a4c147d612106970375b9bedbad702939b6d536b440d9ea74903d15b",
+      "observed_path": "build/ecc/diagnostics/admit_wdg_emir_after_plic_20261209.py"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/782dd41ce980cd60d12d56beb1dc39780bfd64945e43489dcffcb4ede444b467/wdg-emir-admission-wait-launch-20261209.json",
+      "sha256": "782dd41ce980cd60d12d56beb1dc39780bfd64945e43489dcffcb4ede444b467",
+      "observed_path": "build/ecc/diagnostics/wdg-emir-admission-wait-launch-20261209.json"
+    },
+    "light_task_hard_limit_mib": 64,
+    "native_admission": "One frozen WDG control after successful actual PLIC service termination, through unchanged run_limited cap. No retry on admission failure. Not a new heavy task until admitted."
+  },
+  "gpio_signal_controls_validation": {
+    "status": "PASS",
+    "captured_utc": "2026-12-09T09:39:48.800577+00:00",
+    "evidence_references_checked_before_this_link": 2205,
+    "frozen_inputs_verified": {
+      "queue_v9": 237,
+      "wdg_emir": 80,
+      "gpio_supply_signals": 122
+    },
+    "log": {
+      "path": "build/ecc/evidence/e48bc5c732d0b4383fda357689687311e2d98d1d09be6f52be4d0c73f1800f0c/gpio-signal-controls-validation-20261209.log",
+      "sha256": "e48bc5c732d0b4383fda357689687311e2d98d1d09be6f52be4d0c73f1800f0c",
+      "observed_path": "build/ecc/diagnostics/gpio-signal-controls-validation-20261209.log"
+    },
+    "evidence_audit": {
+      "path": "build/ecc/evidence/51e1f47a14406ad6c13fce79544619ba836f53983ef69e9a2d78e51783cc9351/evidence-reference-audit-20261208-manufacturing.json",
+      "sha256": "51e1f47a14406ad6c13fce79544619ba836f53983ef69e9a2d78e51783cc9351",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-20261208-manufacturing.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/832c7c6cfad516584149a30faca2c441266730e0bdada513014dd5334fcc60cb/gpio-signal-controls-validation-launch-20261209.json",
+      "sha256": "832c7c6cfad516584149a30faca2c441266730e0bdada513014dd5334fcc60cb",
+      "observed_path": "build/ecc/diagnostics/gpio-signal-controls-validation-launch-20261209.json"
+    },
+    "maximum_rss_kib": 43852,
+    "hard_limit_mib": 64,
+    "scope": "Candidate and watcher input/evidence validation. Candidate native DRC/LVS still pending; heavy concurrency remains at two."
   }
 }
