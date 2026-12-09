@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T05:33:57.798605+00:00",
+  "status": "NATIVE_PIN_ABUTMENT_GRAPH_COVERAGE_DIFFERENCE_REPRODUCED_BOTH_VERSIONS",
+  "scope": "Two synthetic rail macros, fixed explicit currents and both supply sources. PDK tech LEF unchanged; synthetic resistance/EM values. Component diagnosis only.",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/9d3ccdb4ef8c007905afcd03200984a7ecf1b2cdef551905562a5063c7dd3acc/capture_emir_pin_abutment_20261209.py",
+    "sha256": "9d3ccdb4ef8c007905afcd03200984a7ecf1b2cdef551905562a5063c7dd3acc",
+    "observed_path": "build/ecc/diagnostics/capture_emir_pin_abutment_20261209.py"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/e63655b1da043ab2f56698111f8583a4590f665bda63b88e0ebbd972e24309af/run_emir_pin_abutment_control_20261209.py",
+    "sha256": "e63655b1da043ab2f56698111f8583a4590f665bda63b88e0ebbd972e24309af",
+    "observed_path": "build/ecc/diagnostics/run_emir_pin_abutment_control_20261209.py"
+  },
+  "worker": {
+    "path": "build/ecc/evidence/cfc164a547fc0951461b2807b730f8b1b713228af41bb744f08fc666aca217d0/probe_emir_pin_abutment_worker_20261209.py",
+    "sha256": "cfc164a547fc0951461b2807b730f8b1b713228af41bb744f08fc666aca217d0",
+    "observed_path": "build/ecc/diagnostics/probe_emir_pin_abutment_worker_20261209.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/1492fcf8913251681157e288ff882f58380c2b5ff049099dc35e1f096afdaa9f/record.json",
+    "sha256": "1492fcf8913251681157e288ff882f58380c2b5ff049099dc35e1f096afdaa9f",
+    "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/record.json"
+  },
+  "resource_launch": {
+    "path": "build/ecc/evidence/ac89b618b2026da5817c3b2b15f5d50e643c25732ef71bf7eeb3f11a604ff8ae/launch.json",
+    "sha256": "ac89b618b2026da5817c3b2b15f5d50e643c25732ef71bf7eeb3f11a604ff8ae",
+    "observed_path": "build/ecc/experiments/limited-light-emir-pin-abutment-20261209/launch.json"
+  },
+  "resource_readback_limit": {
+    "path": "build/ecc/evidence/38ec9762990cce35013b1b8713a4891fec103c361fbb6e5e1a5800278c63f3a7/resource_review.json",
+    "sha256": "38ec9762990cce35013b1b8713a4891fec103c361fbb6e5e1a5800278c63f3a7",
+    "observed_path": "build/ecc/experiments/limited-light-emir-pin-abutment-20261209/resource_review.json"
+  },
+  "cases": {
+    "abutment": {
+      "conductive_union_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            21000,
+            2500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            3500,
+            21000,
+            4500
+          ]
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/aa5ba69a8f71bd8529e7168d6be870eeb1f7f9f098b223b50e90fe7e1ebc79a0/rail.lef",
+          "sha256": "aa5ba69a8f71bd8529e7168d6be870eeb1f7f9f098b223b50e90fe7e1ebc79a0",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/0c355dfccb2ad8b6fd8eb6fdcd41a38b5decfc851e8d79270ac2507323af421b/db.json",
+          "sha256": "0c355dfccb2ad8b6fd8eb6fdcd41a38b5decfc851e8d79270ac2507323af421b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/5a7fb75f6ae0757eb8f39676202c2002aa6151bdad11b04c641eb8995902f73b/sources.ploc",
+          "sha256": "5a7fb75f6ae0757eb8f39676202c2002aa6151bdad11b04c641eb8995902f73b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/cc76e84f446980638e896be165991e532e595c5ad093b1c1625c4b3af1d878b4/power.tsv",
+          "sha256": "cc76e84f446980638e896be165991e532e595c5ad093b1c1625c4b3af1d878b4",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/273bc974729be7cc69045e677376b845e48018ced44e231268f3066b65cd296d/design.def",
+          "sha256": "273bc974729be7cc69045e677376b845e48018ced44e231268f3066b65cd296d",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "elapsed_seconds": 0.36705254297703505,
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "result": {
+            "path": "build/ecc/evidence/8ae7a1e251a1667853e4a60f702bb8bcde1c87602cefabb78b5f7b470e7896fa/result.json",
+            "sha256": "8ae7a1e251a1667853e4a60f702bb8bcde1c87602cefabb78b5f7b470e7896fa",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/5aafc07d5e937490b033d488b5bcdba834cb25bc28c55eb5f10cdea27b748183/20261207-abutment.log",
+            "sha256": "5aafc07d5e937490b033d488b5bcdba834cb25bc28c55eb5f10cdea27b748183",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/20261207-abutment.log"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "elapsed_seconds": 0.2197171337902546,
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "result": {
+            "path": "build/ecc/evidence/18c25f720543f796c0841079a2fec85f3fb50965361cd4a928ee05688b97a585/result.json",
+            "sha256": "18c25f720543f796c0841079a2fec85f3fb50965361cd4a928ee05688b97a585",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/abutment/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/a8704fd790121c018f8a36d06b40c9027a113f96b494af5dd9c574098ac2ff19/20261208-abutment.log",
+            "sha256": "a8704fd790121c018f8a36d06b40c9027a113f96b494af5dd9c574098ac2ff19",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/20261208-abutment.log"
+          }
+        }
+      }
+    },
+    "explicit_covered_wire": {
+      "conductive_union_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            21000,
+            2500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            3500,
+            21000,
+            4500
+          ]
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/aa5ba69a8f71bd8529e7168d6be870eeb1f7f9f098b223b50e90fe7e1ebc79a0/rail.lef",
+          "sha256": "aa5ba69a8f71bd8529e7168d6be870eeb1f7f9f098b223b50e90fe7e1ebc79a0",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/901add26846b0de6521c96912bc0c6de62f4a5bc753f36cca67667047e7ae33e/db.json",
+          "sha256": "901add26846b0de6521c96912bc0c6de62f4a5bc753f36cca67667047e7ae33e",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/5a7fb75f6ae0757eb8f39676202c2002aa6151bdad11b04c641eb8995902f73b/sources.ploc",
+          "sha256": "5a7fb75f6ae0757eb8f39676202c2002aa6151bdad11b04c641eb8995902f73b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/cc76e84f446980638e896be165991e532e595c5ad093b1c1625c4b3af1d878b4/power.tsv",
+          "sha256": "cc76e84f446980638e896be165991e532e595c5ad093b1c1625c4b3af1d878b4",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/355c47e90ad53ebdcfdf0deaa27b2bcb5c7483bf93deb679c56f16600a2d7daa/design.def",
+          "sha256": "355c47e90ad53ebdcfdf0deaa27b2bcb5c7483bf93deb679c56f16600a2d7daa",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_COMPLETED_NOT_SIGNOFF",
+          "error": null,
+          "elapsed_seconds": 0.2208348149433732,
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "result": {
+            "path": "build/ecc/evidence/0644599af006d8f730e837b38051e7c83fe73db4f4e48df859e9991c18f56ed6/result.json",
+            "sha256": "0644599af006d8f730e837b38051e7c83fe73db4f4e48df859e9991c18f56ed6",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/88375f4da9d7e6352fbf66a2b43f24229179091a0516a04f062c2a277aff94b3/20261207-explicit_covered_wire.log",
+            "sha256": "88375f4da9d7e6352fbf66a2b43f24229179091a0516a04f062c2a277aff94b3",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/20261207-explicit_covered_wire.log"
+          },
+          "coverage": {
+            "path": "build/ecc/evidence/9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1/supply_coverage.rpt",
+            "sha256": "9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/20261207/emir/emir_reporter/supply_coverage.rpt"
+          },
+          "coverage_metrics": {
+            "allow_unmapped_pg_pins": "0",
+            "total_explicit_supply_power_w": "1.1999999999999999e-06",
+            "power_side_analyzed_w": "1.1999999999999999e-06",
+            "incomplete_supply_power_w": "0",
+            "unmapped_power_current_a": "0",
+            "unmapped_ground_current_a": "0",
+            "supplies_without_both_contacts": "0"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_COMPLETED_NOT_SIGNOFF",
+          "error": null,
+          "elapsed_seconds": 0.21708777593448758,
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "result": {
+            "path": "build/ecc/evidence/420b9b6ad596a31fdced04530f934ff9690741938f9d4c6349896f9a199dc8ad/result.json",
+            "sha256": "420b9b6ad596a31fdced04530f934ff9690741938f9d4c6349896f9a199dc8ad",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/5665375f87158cf56a3293c93272fbc9e545d2a1b7ad48ffd9e8afee2d731bae/20261208-explicit_covered_wire.log",
+            "sha256": "5665375f87158cf56a3293c93272fbc9e545d2a1b7ad48ffd9e8afee2d731bae",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/20261208-explicit_covered_wire.log"
+          },
+          "coverage": {
+            "path": "build/ecc/evidence/9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1/supply_coverage.rpt",
+            "sha256": "9c2b9a1b12ce42d93b52e7ea85efc7e264e9b7887616d57c1084aa2dc4bd78d1",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/explicit_covered_wire/20261208/emir/emir_reporter/supply_coverage.rpt"
+          },
+          "coverage_metrics": {
+            "allow_unmapped_pg_pins": "0",
+            "total_explicit_supply_power_w": "1.1999999999999999e-06",
+            "power_side_analyzed_w": "1.1999999999999999e-06",
+            "incomplete_supply_power_w": "0",
+            "unmapped_power_current_a": "0",
+            "unmapped_ground_current_a": "0",
+            "supplies_without_both_contacts": "0"
+          }
+        }
+      }
+    },
+    "gap_negative": {
+      "conductive_union_dbu": {
+        "VDD": [
+          [
+            1000,
+            1500,
+            11000,
+            2500
+          ],
+          [
+            11200,
+            1500,
+            21200,
+            2500
+          ]
+        ],
+        "VSS": [
+          [
+            1000,
+            3500,
+            11000,
+            4500
+          ],
+          [
+            11200,
+            3500,
+            21200,
+            4500
+          ]
+        ]
+      },
+      "input_files": [
+        {
+          "path": "build/ecc/evidence/aa5ba69a8f71bd8529e7168d6be870eeb1f7f9f098b223b50e90fe7e1ebc79a0/rail.lef",
+          "sha256": "aa5ba69a8f71bd8529e7168d6be870eeb1f7f9f098b223b50e90fe7e1ebc79a0",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/rail.lef"
+        },
+        {
+          "path": "build/ecc/evidence/7b46ce3551fa8263165db76a73855898aba5dba50e1d9dd01ec3fe9782f98ebf/db.json",
+          "sha256": "7b46ce3551fa8263165db76a73855898aba5dba50e1d9dd01ec3fe9782f98ebf",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/db.json"
+        },
+        {
+          "path": "build/ecc/evidence/af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b/synthetic.tech",
+          "sha256": "af86552f0a749ff6d95f1d813f0f4a174862850d123a08af3197a49d5f05ea9b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/5a7fb75f6ae0757eb8f39676202c2002aa6151bdad11b04c641eb8995902f73b/sources.ploc",
+          "sha256": "5a7fb75f6ae0757eb8f39676202c2002aa6151bdad11b04c641eb8995902f73b",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/sources.ploc"
+        },
+        {
+          "path": "build/ecc/evidence/cc76e84f446980638e896be165991e532e595c5ad093b1c1625c4b3af1d878b4/power.tsv",
+          "sha256": "cc76e84f446980638e896be165991e532e595c5ad093b1c1625c4b3af1d878b4",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/power.tsv"
+        },
+        {
+          "path": "build/ecc/evidence/0c05597b60007ff72a0e06baca85980abe965878564d69a11ff6d9e08908361f/design.def",
+          "sha256": "0c05597b60007ff72a0e06baca85980abe965878564d69a11ff6d9e08908361f",
+          "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/design.def"
+        }
+      ],
+      "versions": {
+        "20261207": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "elapsed_seconds": 0.16955753322690725,
+          "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6",
+          "result": {
+            "path": "build/ecc/evidence/158a6779a0b42312466b76e4be342844ddf16da5980f89c0febfbb899051c2ac/result.json",
+            "sha256": "158a6779a0b42312466b76e4be342844ddf16da5980f89c0febfbb899051c2ac",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/20261207/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/9d4f5aa21c46362c5746d45370859a593e99814ac499b38b4c24e2e218a7c264/20261207-gap_negative.log",
+            "sha256": "9d4f5aa21c46362c5746d45370859a593e99814ac499b38b4c24e2e218a7c264",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/20261207-gap_negative.log"
+          }
+        },
+        "20261208": {
+          "status": "NATIVE_COMPONENT_REJECTED",
+          "error": "RuntimeError('PG pin has no graph contact: instance 0/VDD')",
+          "elapsed_seconds": 0.17026206711307168,
+          "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+          "result": {
+            "path": "build/ecc/evidence/498850641ee46b94f5f2f1450bb5c79d236c78fb42cc31e5caa3947bfdd8ed3c/result.json",
+            "sha256": "498850641ee46b94f5f2f1450bb5c79d236c78fb42cc31e5caa3947bfdd8ed3c",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/gap_negative/20261208/result.json"
+          },
+          "log": {
+            "path": "build/ecc/evidence/ddbdd149d8b1b7e29a33ef37b20f337fcb04c4c296316d5855ac9dd189f57a18/20261208-gap_negative.log",
+            "sha256": "ddbdd149d8b1b7e29a33ef37b20f337fcb04c4c296316d5855ac9dd189f57a18",
+            "observed_path": "build/ecc/experiments/emir-pin-abutment-control-20261209/20261208-gap_negative.log"
+          }
+        }
+      }
+    }
+  },
+  "conclusion": "Identical continuous MET4 conductive unions with the same PG endpoints/current/source inputs produce different native EMIR contact coverage. Pin-only abutment is not represented as the equivalent explicit DEF wire graph in these versions.",
+  "full_chip_limit": "Consistent with the I2C PG-contact failure, but the complete chip graph and every skipped contact still require separate investigation. No resistive macro model, qualified package or actual EM rules are supplied by this diagnostic; no tapeout signoff."
+}
