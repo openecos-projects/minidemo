@@ -1,6 +1,6 @@
 {
   "scope": "Isolated official20261208 release evaluation, separate from pinned20261207 campaign evidence. Tool upgrade is not an accepted result. Keep main PDK daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e and unchanged source/physical inputs in comparisons.",
-  "status": "MATCHED_ROUTING_COMPARISONS_COMPLETE_EXTERNAL_REPAIRS_AND_NEW_BRANCH_CONTROLS_RUNNING",
+  "status": "MATCHED_ROUTING_COMPARISONS_COMPLETE_BOUNDED_RECOVERY_IN_PROGRESS",
   "release": {
     "path": "build/ecc/evidence/f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd/releases.json",
     "sha256": "f2a5277e217f9e97f88507ab909d55b82d0c2b1fd3441ae08125e189d55b9bcd",
@@ -887,14 +887,14 @@
       "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-terminal-collection/record.json"
     }
   },
-  "latest_capture_utc": "2026-12-08T13:20:28.757377+00:00",
+  "latest_capture_utc": "2026-12-09T02:34:41.342282+00:00",
   "wdg_m1_external_via_control": {
-    "path": "build/ecc/evidence/84e0af51dc9d5c44b8832c2ed9d4f97e077fd5fc8cebacd02d3599aae0d8a8e9/wdg_physical_repair.json",
-    "sha256": "84e0af51dc9d5c44b8832c2ed9d4f97e077fd5fc8cebacd02d3599aae0d8a8e9",
+    "path": "build/ecc/evidence/deae67ffa7b5548fcbbdd6a11fb2d5118492a7f73b10f4785ab56cec51d98155/wdg_physical_repair.json",
+    "sha256": "deae67ffa7b5548fcbbdd6a11fb2d5118492a7f73b10f4785ab56cec51d98155",
     "observed_path": "backend/ecc/reports/wdg_physical_repair.json"
   },
   "remaining_incremental_hard_pg_controls": {
-    "captured_utc": "2026-12-08T13:20:28.757377+00:00",
+    "captured_utc": "2026-12-09T02:34:41.342282+00:00",
     "driver": {
       "path": "build/ecc/evidence/f10a3265db6e3215c758d70d2b8c7349df4c1b0e377a53181be40527f2aa4453/launch_incremental_hard_pg_controls.py",
       "sha256": "f10a3265db6e3215c758d70d2b8c7349df4c1b0e377a53181be40527f2aa4453",
@@ -902,7 +902,7 @@
     },
     "cases": {
       "plic": {
-        "status_at_capture": "RUNNING",
+        "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
         "launch": {
           "path": "build/ecc/evidence/2a1771ee0ea47eb5234a69aff343ed25725526943145402226f7aa71eeb4a153/record.json",
           "sha256": "2a1771ee0ea47eb5234a69aff343ed25725526943145402226f7aa71eeb4a153",
@@ -924,10 +924,25 @@
           "sha256": "d0b805fcf1c65005e3409c89c27edd96488858717e3efc13c81daa00d658b8e7",
           "observed_path": "build/ecc/diagnostics/ecc20261208-plic-original-preroute-drc/drc/violation_map.json"
         },
-        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet.",
+        "terminal_execution": {
+          "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+          "unit": "minidemo-ecc20261208-plic-hard-pg",
+          "journal": {
+            "path": "build/ecc/evidence/731c0f28ad875e96b5cdde8d2ecbdcf2eafc3e800fd525262cdb7904b63ed201/plic.journal.txt",
+            "sha256": "731c0f28ad875e96b5cdde8d2ecbdcf2eafc3e800fd525262cdb7904b63ed201",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/plic.journal.txt"
+          },
+          "terminal_service_state": {
+            "path": "build/ecc/evidence/82b6aded4abfed3520f6889e79385fe0cfe4a65fcd36732183bc8bc7abca986f/plic.state.txt",
+            "sha256": "82b6aded4abfed3520f6889e79385fe0cfe4a65fcd36732183bc8bc7abca986f",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/plic.state.txt"
+          }
+        },
+        "next_action": "Serial retry under shared resource caps after an active job completes"
       },
       "gpio": {
-        "status_at_capture": "RUNNING",
+        "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
         "launch": {
           "path": "build/ecc/evidence/ffe8cfbc789e828ddcb7cf1da00935479d6997a65096ca0c39306560cbd6bf09/record.json",
           "sha256": "ffe8cfbc789e828ddcb7cf1da00935479d6997a65096ca0c39306560cbd6bf09",
@@ -949,10 +964,25 @@
           "sha256": "8b821fd4992fa993969a20a97cb0eed44282d02a88d45c2e440b07ad9a68589e",
           "observed_path": "build/ecc/diagnostics/ecc20261208-gpio-original-preroute-drc/drc/violation_map.json"
         },
-        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet.",
+        "terminal_execution": {
+          "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+          "unit": "minidemo-ecc20261208-gpio-hard-pg",
+          "journal": {
+            "path": "build/ecc/evidence/5d4b2f03a1e7af8709ca03ff057b75a03d99e118a568d2997da72092f8ce9302/gpio.journal.txt",
+            "sha256": "5d4b2f03a1e7af8709ca03ff057b75a03d99e118a568d2997da72092f8ce9302",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/gpio.journal.txt"
+          },
+          "terminal_service_state": {
+            "path": "build/ecc/evidence/70750c4ef679283ea25ef51c6548f0a16ccff29b3ca58d41129683d397df9a53/gpio.state.txt",
+            "sha256": "70750c4ef679283ea25ef51c6548f0a16ccff29b3ca58d41129683d397df9a53",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/gpio.state.txt"
+          }
+        },
+        "next_action": "Serial retry under shared resource caps after an active job completes"
       },
       "timer": {
-        "status_at_capture": "RUNNING",
+        "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
         "launch": {
           "path": "build/ecc/evidence/4a6976828b24997ebe05f43fb9af5e8135109f2647a43042f367c04778e3849a/record.json",
           "sha256": "4a6976828b24997ebe05f43fb9af5e8135109f2647a43042f367c04778e3849a",
@@ -974,10 +1004,25 @@
           "sha256": "ae8040cd7c7d5c1ea555b0b52d948c5e82e12619d2bd9b03242044bfd4de7c2c",
           "observed_path": "build/ecc/diagnostics/ecc20261208-timer-original-preroute-drc/drc/violation_map.json"
         },
-        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet.",
+        "terminal_execution": {
+          "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+          "unit": "minidemo-ecc20261208-timer-hard-pg",
+          "journal": {
+            "path": "build/ecc/evidence/33f277e23bf7030073c9266ac78147d1204139dbf693efd6aedc33e73990a0b0/timer.journal.txt",
+            "sha256": "33f277e23bf7030073c9266ac78147d1204139dbf693efd6aedc33e73990a0b0",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/timer.journal.txt"
+          },
+          "terminal_service_state": {
+            "path": "build/ecc/evidence/7ae85925fbef0b4eb0a4fc700adbda40441127207efba3f5a77a77412636ca12/timer.state.txt",
+            "sha256": "7ae85925fbef0b4eb0a4fc700adbda40441127207efba3f5a77a77412636ca12",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/timer.state.txt"
+          }
+        },
+        "next_action": "Serial retry under shared resource caps after an active job completes"
       },
       "pwm": {
-        "status_at_capture": "RUNNING",
+        "status_at_capture": "HOST_OOMD_INTERRUPTED_NO_CANDIDATE_NOT_DESIGN_FAILURE",
         "launch": {
           "path": "build/ecc/evidence/b48366e449535c4232f3de149abf09ef23f899bf2d44d0b77a5466668a5a7271/record.json",
           "sha256": "b48366e449535c4232f3de149abf09ef23f899bf2d44d0b77a5466668a5a7271",
@@ -999,8 +1044,33 @@
           "sha256": "a865e9d6747b33d50de904af9e6cf09ee07e22cc3f2991ef081d19d5f212dec7",
           "observed_path": "build/ecc/diagnostics/ecc20261208-pwm-original-preroute-drc/drc/violation_map.json"
         },
-        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet."
+        "scope": "Same branch original placement, hard M2PG legalization parameter only; no downstream acceptance yet.",
+        "terminal_execution": {
+          "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+          "unit": "minidemo-ecc20261208-pwm-hard-pg",
+          "journal": {
+            "path": "build/ecc/evidence/bdae93228a9efc80247c0792fa907cf8bf599a60c7cf747dfd3f9b7bcfac8340/pwm.journal.txt",
+            "sha256": "bdae93228a9efc80247c0792fa907cf8bf599a60c7cf747dfd3f9b7bcfac8340",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/pwm.journal.txt"
+          },
+          "terminal_service_state": {
+            "path": "build/ecc/evidence/60a066c5d2f90e1fa0cde4d6137b07d8c8b12bcb4aa5705cedbf298201ad7b4d/pwm.state.txt",
+            "sha256": "60a066c5d2f90e1fa0cde4d6137b07d8c8b12bcb4aa5705cedbf298201ad7b4d",
+            "observed_path": "build/ecc/experiments/host-oomd-review-20261209/pwm.state.txt"
+          }
+        },
+        "next_action": "Serial retry under shared resource caps after an active job completes"
       }
+    },
+    "watcher_terminal": {
+      "path": "build/ecc/evidence/7901590acc6a0f1a74f5521b6cc4f307ce609c59d6bae68096a91a548db41d27/record.json",
+      "sha256": "7901590acc6a0f1a74f5521b6cc4f307ce609c59d6bae68096a91a548db41d27",
+      "observed_path": "build/ecc/experiments/incremental-hard-pg-review-watch/record.json"
     }
+  },
+  "resource_management": {
+    "path": "build/ecc/evidence/ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea/resource_management.json",
+    "sha256": "ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea",
+    "observed_path": "backend/ecc/reports/resource_management.json"
   }
 }

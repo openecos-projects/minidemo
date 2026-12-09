@@ -164,5 +164,10 @@
       "sha256": "fc998dd18e9ccf9e08ba30513c14a84ab38286922fc5579a1a4c876689b7d2f4",
       "observed_path": "build/ecc/diagnostics/i2c-no-g-route-m1-top-t4m2/record.json"
     }
+  },
+  "bounded_recovery_20261209": {
+    "path": "build/ecc/evidence/ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea/resource_management.json",
+    "sha256": "ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea",
+    "observed_path": "backend/ecc/reports/resource_management.json"
   }
 }

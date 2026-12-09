@@ -224,6 +224,26 @@ power 及后续阶段，保留原实现和 STA 结论。PLIC/WDG 的该正式功
 恢复前检查 `/proc` 与工作区锁，不重复启动存活任务。当前作业记录见
 [执行记录](reports/durable_execution.json)，服务状态不代表设计质量通过。
 
+后续重任务统一通过 `run_limited.py` 启动：最多两个任务，总内存硬上限 96 GiB，
+单任务 48 GiB，分别在 80/40 GiB 开始回收节流；交换空间总计最多 4 GiB、
+单任务 2 GiB。每个任务及子进程绑定至最多 16 个 CPU，STA 每次只运行一个角。
+主机没有向用户服务委托 CPU quota 控制器，因此只声称实际核对过的 CPU 亲和性，
+内存与进程数限制则已核对内核 cgroup 文件。禁止启动脚本之外的并行重任务，
+也不自动提高额度或重启失败任务。示例：
+
+```sh
+python3 backend/ecc/run_limited.py --name case-01 --cpus 0-15 \
+  --output build/ecc/experiments/limited-case-01 -- \
+  python3 backend/ecc/run_case.py build/ecc/projects/example \
+  --workspace full --cpus 0-15
+```
+
+`--name` 和输出目录应为每次运行使用新名字；第三个并发任务会被拒绝。
+中断原因、正反向检查和恢复输入见 [资源管理](reports/resource_management.json)。
+`diagnostics/import_route_geometry.py` 可将已审核的外部布线 ECO 导入独立填充版图，
+要求原实例、逻辑端点、原供电几何及过孔定义一致，保留全部 filler 和供电端点。
+导入成功仅表示几何转换通过，随后必须重跑物理、等价、RCX、时序及签核。
+
 新整芯片参数实验可以在 `--sizer-conservative-slew` 基础上显式增加
 `--native-pattern-slew`，使原生功耗/STA 使用经对照验证的目标表达式。
 该开关写入输入清单，保存适配脚本哈希；不会重写既有案例。

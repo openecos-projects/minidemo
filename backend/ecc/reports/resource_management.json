@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T02:34:41.342282+00:00",
+  "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
+  "status": "TWO_CAPPED_RECOVERIES_ACTIVE_OTHER_HEAVY_WORK_WAITING",
+  "interruptions": {
+    "i2c": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc-i2c-m1-physical-clean-20261208",
+      "journal": {
+        "path": "build/ecc/evidence/aa73c79e6ab5af67332af317634463f17138e07389c83c8bcf631b7e3be76edb/i2c.journal.txt",
+        "sha256": "aa73c79e6ab5af67332af317634463f17138e07389c83c8bcf631b7e3be76edb",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/i2c.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/9d337f14ac88e7117ab0634c4edc1ef48a52dcbb220360b5a0b862b8f0d6f3f4/i2c.state.txt",
+        "sha256": "9d337f14ac88e7117ab0634c4edc1ef48a52dcbb220360b5a0b862b8f0d6f3f4",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/i2c.state.txt"
+      }
+    },
+    "wdg": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc-wdg-native-m1-fill-20261208",
+      "journal": {
+        "path": "build/ecc/evidence/fb9765ce66abf340e24d169043170f157e3c62dbce37bc297b1bf14b2fd56a00/wdg.journal.txt",
+        "sha256": "fb9765ce66abf340e24d169043170f157e3c62dbce37bc297b1bf14b2fd56a00",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/wdg.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/e743fca012ecbe2e34ed54d58bda0d2e90bdfc9b75bcb0e175a4ec649e3a76e0/wdg.state.txt",
+        "sha256": "e743fca012ecbe2e34ed54d58bda0d2e90bdfc9b75bcb0e175a4ec649e3a76e0",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/wdg.state.txt"
+      }
+    },
+    "base": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc-base-channel12-top24-20261208",
+      "journal": {
+        "path": "build/ecc/evidence/1b2106ea62212b3b46537e43b96bfd3e01297e17509feb600be0058b4aae63d5/base.journal.txt",
+        "sha256": "1b2106ea62212b3b46537e43b96bfd3e01297e17509feb600be0058b4aae63d5",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/170ff6e45916b3f4d86511107e3323b47326928b17292d2e2a7a47065d1de990/base.state.txt",
+        "sha256": "170ff6e45916b3f4d86511107e3323b47326928b17292d2e2a7a47065d1de990",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.state.txt"
+      }
+    },
+    "plic": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc20261208-plic-hard-pg",
+      "journal": {
+        "path": "build/ecc/evidence/731c0f28ad875e96b5cdde8d2ecbdcf2eafc3e800fd525262cdb7904b63ed201/plic.journal.txt",
+        "sha256": "731c0f28ad875e96b5cdde8d2ecbdcf2eafc3e800fd525262cdb7904b63ed201",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/plic.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/82b6aded4abfed3520f6889e79385fe0cfe4a65fcd36732183bc8bc7abca986f/plic.state.txt",
+        "sha256": "82b6aded4abfed3520f6889e79385fe0cfe4a65fcd36732183bc8bc7abca986f",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/plic.state.txt"
+      }
+    },
+    "gpio": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc20261208-gpio-hard-pg",
+      "journal": {
+        "path": "build/ecc/evidence/5d4b2f03a1e7af8709ca03ff057b75a03d99e118a568d2997da72092f8ce9302/gpio.journal.txt",
+        "sha256": "5d4b2f03a1e7af8709ca03ff057b75a03d99e118a568d2997da72092f8ce9302",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/gpio.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/70750c4ef679283ea25ef51c6548f0a16ccff29b3ca58d41129683d397df9a53/gpio.state.txt",
+        "sha256": "70750c4ef679283ea25ef51c6548f0a16ccff29b3ca58d41129683d397df9a53",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/gpio.state.txt"
+      }
+    },
+    "timer": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc20261208-timer-hard-pg",
+      "journal": {
+        "path": "build/ecc/evidence/33f277e23bf7030073c9266ac78147d1204139dbf693efd6aedc33e73990a0b0/timer.journal.txt",
+        "sha256": "33f277e23bf7030073c9266ac78147d1204139dbf693efd6aedc33e73990a0b0",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/timer.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/7ae85925fbef0b4eb0a4fc700adbda40441127207efba3f5a77a77412636ca12/timer.state.txt",
+        "sha256": "7ae85925fbef0b4eb0a4fc700adbda40441127207efba3f5a77a77412636ca12",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/timer.state.txt"
+      }
+    },
+    "pwm": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc20261208-pwm-hard-pg",
+      "journal": {
+        "path": "build/ecc/evidence/bdae93228a9efc80247c0792fa907cf8bf599a60c7cf747dfd3f9b7bcfac8340/pwm.journal.txt",
+        "sha256": "bdae93228a9efc80247c0792fa907cf8bf599a60c7cf747dfd3f9b7bcfac8340",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/pwm.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/60a066c5d2f90e1fa0cde4d6137b07d8c8b12bcb4aa5705cedbf298201ad7b4d/pwm.state.txt",
+        "sha256": "60a066c5d2f90e1fa0cde4d6137b07d8c8b12bcb4aa5705cedbf298201ad7b4d",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/pwm.state.txt"
+      }
+    }
+  },
+  "limits": {
+    "max_active_jobs": 2,
+    "aggregate_memory_high_gib": 80,
+    "aggregate_memory_max_gib": 96,
+    "job_memory_high_gib": 40,
+    "job_memory_max_gib": 48,
+    "aggregate_swap_max_gib": 4,
+    "job_swap_max_gib": 2,
+    "max_cpu_affinity_per_job": 16,
+    "max_tasks_per_job": 768,
+    "max_tasks_aggregate": 2048,
+    "sta_parallel_corners": 1,
+    "kernel_memory_and_admission_validation": {
+      "path": "build/ecc/evidence/2aba4e2bc34a2c4c68a251e78fbd825e49571c3a1717857627f0a3eae56a1a61/record.json",
+      "sha256": "2aba4e2bc34a2c4c68a251e78fbd825e49571c3a1717857627f0a3eae56a1a61",
+      "observed_path": "build/ecc/diagnostics/resource-limits-review-20261209/record.json"
+    },
+    "cpu_quota_limit": "Systemd accepts quota properties, but host delegates only memory and pids controllers. CPU quota is not claimed enforced; actual16-CPU affinity verified for every observed descendant.",
+    "automatic_limit_increase_or_retry": false
+  },
+  "launcher": {
+    "path": "build/ecc/evidence/12a33f2833e169618313cfd64184872189f1de434019cf4b00c60aa65943a2da/run_limited.py",
+    "sha256": "12a33f2833e169618313cfd64184872189f1de434019cf4b00c60aa65943a2da",
+    "observed_path": "backend/ecc/run_limited.py"
+  },
+  "recoveries": {
+    "i2c": {
+      "status_at_capture": "RUNNING_SERIAL_ALL17_AND_SIGNOFF_TAIL",
+      "execution": {
+        "path": "build/ecc/evidence/ba25b4c46d68966243b72a959a9158e2736039cd47c5589b6a13e97d2cba76db/record.json",
+        "sha256": "ba25b4c46d68966243b72a959a9158e2736039cd47c5589b6a13e97d2cba76db",
+        "observed_path": "build/ecc/experiments/i2c-clean-sta-recovery-20261209/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/87847b8e8148e3c03c183933261db0ac9fe5aa95ddfca67c3cb69cb738efa7ba/recover_clean_i2c_sta_20261209.py",
+        "sha256": "87847b8e8148e3c03c183933261db0ac9fe5aa95ddfca67c3cb69cb738efa7ba",
+        "observed_path": "build/ecc/diagnostics/recover_clean_i2c_sta_20261209.py"
+      },
+      "limited_launch": {
+        "path": "build/ecc/evidence/be58f86f8ed7e2cc43683b9eac2387420449d6e178350d6233769317e5435f21/launch.json",
+        "sha256": "be58f86f8ed7e2cc43683b9eac2387420449d6e178350d6233769317e5435f21",
+        "observed_path": "build/ecc/experiments/limited-i2c-clean-sta-20261209/launch.json"
+      },
+      "launch_implementation_snapshot": {
+        "path": "build/ecc/evidence/b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119/launcher_snapshot.py",
+        "sha256": "b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119",
+        "observed_path": "build/ecc/experiments/limited-i2c-clean-sta-20261209/launcher_snapshot.py"
+      },
+      "scope": "Fresh workspace; original interrupted layout, logs and partial results preserved. Actual descendant resource caps verified."
+    },
+    "wdg": {
+      "status_at_capture": "RUNNING_NATIVE_ROUTING_FILLER",
+      "execution": {
+        "path": "build/ecc/evidence/af9904284e01406e480aed0284394438825dbc455d8dd286650739c3b24f097c/record.json",
+        "sha256": "af9904284e01406e480aed0284394438825dbc455d8dd286650739c3b24f097c",
+        "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/8e0ad713411212278444bc039550476e6bf2eafb4d3d3715d6ca3d032fe34626/recover_wdg_clean_flow_20261209.py",
+        "sha256": "8e0ad713411212278444bc039550476e6bf2eafb4d3d3715d6ca3d032fe34626",
+        "observed_path": "build/ecc/diagnostics/recover_wdg_clean_flow_20261209.py"
+      },
+      "limited_launch": {
+        "path": "build/ecc/evidence/c287dc15c4fa02cc803dd4dddf351bfa269b8d3067ef58e002553b0d625de8f3/launch.json",
+        "sha256": "c287dc15c4fa02cc803dd4dddf351bfa269b8d3067ef58e002553b0d625de8f3",
+        "observed_path": "build/ecc/experiments/limited-wdg-clean-flow-20261209/launch.json"
+      },
+      "launch_implementation_snapshot": {
+        "path": "build/ecc/evidence/b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119/launcher_snapshot.py",
+        "sha256": "b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119",
+        "observed_path": "build/ecc/experiments/limited-wdg-clean-flow-20261209/launcher_snapshot.py"
+      },
+      "scope": "Fresh workspace; original interrupted layout, logs and partial results preserved. Actual descendant resource caps verified."
+    }
+  },
+  "deferred": [
+    "base: resume in a fresh workspace from timing_optimization after a resource slot is available",
+    "PLIC/GPIO/Timer/PWM: retry hardPG parameter controls serially, retaining interrupted attempts"
+  ],
+  "route_import_validation": {
+    "adapter": {
+      "path": "build/ecc/evidence/d495f497232de19ae550d256f5fbe5a6d71e12379608a6a53778785d7d9cc3d9/import_route_geometry.py",
+      "sha256": "d495f497232de19ae550d256f5fbe5a6d71e12379608a6a53778785d7d9cc3d9",
+      "observed_path": "backend/ecc/diagnostics/import_route_geometry.py"
+    },
+    "positive_actual_design": {
+      "path": "build/ecc/evidence/d51108ca63405220378898067a333e7bdcff158dabb0d9acdc63059b2f28f1a5/record.json",
+      "sha256": "d51108ca63405220378898067a333e7bdcff158dabb0d9acdc63059b2f28f1a5",
+      "observed_path": "build/ecc/diagnostics/route-import-positive-i2c-noop-v2/record.json"
+    },
+    "negative_controls": {
+      "path": "build/ecc/evidence/93839340aca8fa31cd9005e9abff7cda1ae97a58c918b43b53e154889b2843ce/record.json",
+      "sha256": "93839340aca8fa31cd9005e9abff7cda1ae97a58c918b43b53e154889b2843ce",
+      "observed_path": "build/ecc/diagnostics/route-import-controls-v3/record.json"
+    },
+    "test_driver": {
+      "path": "build/ecc/evidence/8661a0f6e8c06187fe3904a139d28b3c83ba545b2bf9f94a8522e340317e6afc/check_route_import_controls_v3.py",
+      "sha256": "8661a0f6e8c06187fe3904a139d28b3c83ba545b2bf9f94a8522e340317e6afc",
+      "observed_path": "build/ecc/diagnostics/check_route_import_controls_v3.py"
+    },
+    "scope": "55127 original instances plus152500 ordinary fillers retained. Exact signal geometry after segment-direction normalization, PG parity. Reject altered signal endpoint, originalmaster, PGgeometry, filler eligibility and removed original supply endpoint. Full downstream gates still mandatory."
+  },
+  "collector": {
+    "path": "build/ecc/evidence/82571d62093f7af85bb6b50f06373cb061bca1f54885cbaf0b9ae26f6da1038f/record_limited_recovery_20261209.py",
+    "sha256": "82571d62093f7af85bb6b50f06373cb061bca1f54885cbaf0b9ae26f6da1038f",
+    "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
+  }
+}

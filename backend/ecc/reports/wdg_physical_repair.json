@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "captured_utc": "2026-12-08T13:20:28.757377+00:00",
+  "captured_utc": "2026-12-09T02:34:41.342282+00:00",
   "scope": "Full WDG unfilled routed component, external signal and local M2 supply geometry ECO after native20261208 hard-PG legalization. Original masters, placements, logical endpoints, pins and supply vias preserved. Not a filled-flow, native automatic convergence or timing/manufacturing signoff result.",
   "status": "UNFILLED_ORIGINAL_MACRO_DRC0_AND_INDEPENDENT_REFERENCE_LVS_CLEAN_REQUIRES_FULL_FLOW",
   "source_inputs": {
@@ -601,18 +601,28 @@
     }
   },
   "full_flow_replay": {
-    "status_at_capture": "RUNNING_NATIVE_ROUTE_AND_FILLER",
+    "status_at_capture": "RUNNING_NATIVE_ROUTING_FILLER",
     "execution": {
-      "path": "build/ecc/evidence/a92d82deac9f56539fc56c98061c7108c71abf4b02a2f63d71a66fa88c9d0556/record.json",
-      "sha256": "a92d82deac9f56539fc56c98061c7108c71abf4b02a2f63d71a66fa88c9d0556",
-      "observed_path": "build/ecc/experiments/wdg-new20261208-m1-filled-checkpoint/record.json"
+      "path": "build/ecc/evidence/af9904284e01406e480aed0284394438825dbc455d8dd286650739c3b24f097c/record.json",
+      "sha256": "af9904284e01406e480aed0284394438825dbc455d8dd286650739c3b24f097c",
+      "observed_path": "build/ecc/experiments/wdg-clean-flow-recovery-20261209/record.json"
     },
     "driver": {
-      "path": "build/ecc/evidence/9c8b2035097a119fe3bc35d4a8cf141f034d506e4b6f75855943abb570411ebc/run_wdg_native_m1_filler_checkpoint.py",
-      "sha256": "9c8b2035097a119fe3bc35d4a8cf141f034d506e4b6f75855943abb570411ebc",
-      "observed_path": "build/ecc/diagnostics/run_wdg_native_m1_filler_checkpoint.py"
+      "path": "build/ecc/evidence/8e0ad713411212278444bc039550476e6bf2eafb4d3d3715d6ca3d032fe34626/recover_wdg_clean_flow_20261209.py",
+      "sha256": "8e0ad713411212278444bc039550476e6bf2eafb4d3d3715d6ca3d032fe34626",
+      "observed_path": "build/ecc/diagnostics/recover_wdg_clean_flow_20261209.py"
     },
-    "scope": "Native20261208 replay from route/filler with original20261207 synthesis/CTS/optimization checkpoint and audited hard-PG placement. Route ECO has not yet been imported into filledflow; original synthesis golden retained."
+    "limited_launch": {
+      "path": "build/ecc/evidence/c287dc15c4fa02cc803dd4dddf351bfa269b8d3067ef58e002553b0d625de8f3/launch.json",
+      "sha256": "c287dc15c4fa02cc803dd4dddf351bfa269b8d3067ef58e002553b0d625de8f3",
+      "observed_path": "build/ecc/experiments/limited-wdg-clean-flow-20261209/launch.json"
+    },
+    "launch_implementation_snapshot": {
+      "path": "build/ecc/evidence/b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119/launcher_snapshot.py",
+      "sha256": "b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119",
+      "observed_path": "build/ecc/experiments/limited-wdg-clean-flow-20261209/launcher_snapshot.py"
+    },
+    "scope": "Fresh workspace; original interrupted layout, logs and partial results preserved. Actual descendant resource caps verified."
   },
   "required_before_acceptance": [
     "Filledlayout originalmacroDRC0",
@@ -625,5 +635,38 @@
     "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
     "sha256": "80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd",
     "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
+  },
+  "interrupted_full_flow_replay": {
+    "status_at_capture": "RUNNING_NATIVE_ROUTE_AND_FILLER",
+    "execution": {
+      "path": "build/ecc/evidence/a92d82deac9f56539fc56c98061c7108c71abf4b02a2f63d71a66fa88c9d0556/record.json",
+      "sha256": "a92d82deac9f56539fc56c98061c7108c71abf4b02a2f63d71a66fa88c9d0556",
+      "observed_path": "build/ecc/experiments/wdg-new20261208-m1-filled-checkpoint/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/9c8b2035097a119fe3bc35d4a8cf141f034d506e4b6f75855943abb570411ebc/run_wdg_native_m1_filler_checkpoint.py",
+      "sha256": "9c8b2035097a119fe3bc35d4a8cf141f034d506e4b6f75855943abb570411ebc",
+      "observed_path": "build/ecc/diagnostics/run_wdg_native_m1_filler_checkpoint.py"
+    },
+    "scope": "Native20261208 replay from route/filler with original20261207 synthesis/CTS/optimization checkpoint and audited hard-PG placement. Route ECO has not yet been imported into filledflow; original synthesis golden retained.",
+    "terminal_execution": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc-wdg-native-m1-fill-20261208",
+      "journal": {
+        "path": "build/ecc/evidence/fb9765ce66abf340e24d169043170f157e3c62dbce37bc297b1bf14b2fd56a00/wdg.journal.txt",
+        "sha256": "fb9765ce66abf340e24d169043170f157e3c62dbce37bc297b1bf14b2fd56a00",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/wdg.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/e743fca012ecbe2e34ed54d58bda0d2e90bdfc9b75bcb0e175a4ec649e3a76e0/wdg.state.txt",
+        "sha256": "e743fca012ecbe2e34ed54d58bda0d2e90bdfc9b75bcb0e175a4ec649e3a76e0",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/wdg.state.txt"
+      }
+    }
+  },
+  "resource_controls": {
+    "path": "build/ecc/evidence/ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea/resource_management.json",
+    "sha256": "ccb5479124a7d95ece3ec44e26f6987505623597dfac0b9a0fc2be9ff9cb4cea",
+    "observed_path": "backend/ecc/reports/resource_management.json"
   }
 }

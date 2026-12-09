@@ -1,8 +1,7 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-08T13:20:28.757377+00:00",
-  "scope": "Partial native timing snapshot of actual physically clean I2C filled candidate. Remaining corners still running; not final all17summary or signoff.",
-  "status": "PARTIAL_NEW_LAYOUT_STA_HAS_FAILURES",
+  "scope": "Thirteen original partial corner files remain valid diagnostics of this exact physical-clean layout; native complete17 summary not produced before host SIGKILL. Fresh identical-layout serial full STA recovery runs separately.",
+  "status": "PARTIAL13CORNERS_HOST_OOMD_INTERRUPTED_FRESH_SERIAL_RECOVERY_RUNNING",
   "source_manifest": {
     "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
     "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
@@ -265,5 +264,45 @@
     "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
     "sha256": "80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd",
     "observed_path": "build/ecc/diagnostics/record_wdg_clean_component_and_controls.py"
+  },
+  "partial_snapshot_capture_utc": "2026-12-08T13:20:28.757377+00:00",
+  "latest_capture_utc": "2026-12-09T02:34:41.342282+00:00",
+  "interrupted_execution": {
+    "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+    "unit": "minidemo-ecc-i2c-m1-physical-clean-20261208",
+    "journal": {
+      "path": "build/ecc/evidence/aa73c79e6ab5af67332af317634463f17138e07389c83c8bcf631b7e3be76edb/i2c.journal.txt",
+      "sha256": "aa73c79e6ab5af67332af317634463f17138e07389c83c8bcf631b7e3be76edb",
+      "observed_path": "build/ecc/experiments/host-oomd-review-20261209/i2c.journal.txt"
+    },
+    "terminal_service_state": {
+      "path": "build/ecc/evidence/9d337f14ac88e7117ab0634c4edc1ef48a52dcbb220360b5a0b862b8f0d6f3f4/i2c.state.txt",
+      "sha256": "9d337f14ac88e7117ab0634c4edc1ef48a52dcbb220360b5a0b862b8f0d6f3f4",
+      "observed_path": "build/ecc/experiments/host-oomd-review-20261209/i2c.state.txt"
+    }
+  },
+  "recovery": {
+    "status_at_capture": "RUNNING_SERIAL_ALL17_AND_SIGNOFF_TAIL",
+    "execution": {
+      "path": "build/ecc/evidence/ba25b4c46d68966243b72a959a9158e2736039cd47c5589b6a13e97d2cba76db/record.json",
+      "sha256": "ba25b4c46d68966243b72a959a9158e2736039cd47c5589b6a13e97d2cba76db",
+      "observed_path": "build/ecc/experiments/i2c-clean-sta-recovery-20261209/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/87847b8e8148e3c03c183933261db0ac9fe5aa95ddfca67c3cb69cb738efa7ba/recover_clean_i2c_sta_20261209.py",
+      "sha256": "87847b8e8148e3c03c183933261db0ac9fe5aa95ddfca67c3cb69cb738efa7ba",
+      "observed_path": "build/ecc/diagnostics/recover_clean_i2c_sta_20261209.py"
+    },
+    "limited_launch": {
+      "path": "build/ecc/evidence/be58f86f8ed7e2cc43683b9eac2387420449d6e178350d6233769317e5435f21/launch.json",
+      "sha256": "be58f86f8ed7e2cc43683b9eac2387420449d6e178350d6233769317e5435f21",
+      "observed_path": "build/ecc/experiments/limited-i2c-clean-sta-20261209/launch.json"
+    },
+    "launch_implementation_snapshot": {
+      "path": "build/ecc/evidence/b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119/launcher_snapshot.py",
+      "sha256": "b04b126e7787a03b4e7c56719d0ee0c26be8f368d541223784692a8ffadee119",
+      "observed_path": "build/ecc/experiments/limited-i2c-clean-sta-20261209/launcher_snapshot.py"
+    },
+    "scope": "Fresh workspace; original interrupted layout, logs and partial results preserved. Actual descendant resource caps verified."
   }
 }

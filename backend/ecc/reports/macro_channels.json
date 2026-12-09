@@ -135,7 +135,7 @@
     "strict_fail_on_unresolved_preserved": true
   },
   "top24_control": {
-    "status": "FLOORPLAN_IO_PG_PASSED_IMPLEMENTATION_RUNNING",
+    "status": "FLOORPLAN_AND_CTS_COMPLETED_TIMING_OPT_INTERRUPTED_BY_HOST_OOMD",
     "scope": "Retain12umallmacrochannels plus at least24umtop andrightcorecorridor. Elevenmacropositionschange; independentinflatedbox/bounds/alignmentcheckpasses. Source,32SRAM64KiB,PDK,SYS100/SPI50 and PGalgorithmparameters unchanged. Rebuildallfromfloorplan.",
     "proposal": {
       "path": "build/ecc/evidence/30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a/placements.json",
@@ -172,10 +172,10 @@
       "sha256": "7fedb532338628ae7d67f4332bd2056c9dd2312cd51bb6de6dcbb5078f207932",
       "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/inputs.json"
     },
-    "capture_utc": "2026-12-08T13:20:28.757377+00:00",
+    "capture_utc": "2026-12-09T02:34:41.342282+00:00",
     "flow": {
-      "path": "build/ecc/evidence/029ad77e6df1efaf54988666fbca7dc6d302fec20f875532eb147fc9e2d63f2e/flow.json",
-      "sha256": "029ad77e6df1efaf54988666fbca7dc6d302fec20f875532eb147fc9e2d63f2e",
+      "path": "build/ecc/evidence/9064972e34cb6f43dab20f8466996929686975e46ad75e444a2cc64ea23e6132/flow.json",
+      "sha256": "9064972e34cb6f43dab20f8466996929686975e46ad75e444a2cc64ea23e6132",
       "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/bonded/home/flow.json"
     },
     "native_io_pg_report": {
@@ -191,12 +191,12 @@
       "macro_placement": "Success",
       "post_floorplan": "Success",
       "preplace": "Success",
-      "placement": "Ongoing",
-      "diff_opt": "Unstart",
-      "diff_sizing": "Unstart",
-      "cts": "Unstart",
-      "legalization": "Unstart",
-      "timing_optimization": "Unstart",
+      "placement": "Success",
+      "diff_opt": "Success",
+      "diff_sizing": "Success",
+      "cts": "Success",
+      "legalization": "Success",
+      "timing_optimization": "Ongoing",
       "routing": "Unstart",
       "filler": "Unstart",
       "lvs": "Unstart",
@@ -208,7 +208,22 @@
       "power_analysis": "Unstart",
       "emir": "Unstart",
       "harden": "Unstart"
-    }
+    },
+    "terminal_execution": {
+      "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
+      "unit": "minidemo-ecc-base-channel12-top24-20261208",
+      "journal": {
+        "path": "build/ecc/evidence/1b2106ea62212b3b46537e43b96bfd3e01297e17509feb600be0058b4aae63d5/base.journal.txt",
+        "sha256": "1b2106ea62212b3b46537e43b96bfd3e01297e17509feb600be0058b4aae63d5",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.journal.txt"
+      },
+      "terminal_service_state": {
+        "path": "build/ecc/evidence/170ff6e45916b3f4d86511107e3323b47326928b17292d2e2a7a47065d1de990/base.state.txt",
+        "sha256": "170ff6e45916b3f4d86511107e3323b47326928b17292d2e2a7a47065d1de990",
+        "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.state.txt"
+      }
+    },
+    "next_action": "Fresh timing_optimization fork queued for a free bounded job slot; no route result yet."
   },
   "latest_collector": {
     "path": "build/ecc/evidence/80d1187f2b62ba9e701eab70c836d35f473e03c3bd354217409bac50aa38a9fd/record_wdg_clean_component_and_controls.py",
