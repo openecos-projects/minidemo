@@ -135,7 +135,7 @@
     "strict_fail_on_unresolved_preserved": true
   },
   "top24_control": {
-    "status": "FLOORPLAN_AND_CTS_COMPLETED_TIMING_OPT_INTERRUPTED_BY_HOST_OOMD",
+    "status": "BASE_MACRO_CHANNEL12_TOP24_TIMING_OPT_SUCCESS_DETAILED_ROUTING_ACTIVE",
     "scope": "Retain12umallmacrochannels plus at least24umtop andrightcorecorridor. Elevenmacropositionschange; independentinflatedbox/bounds/alignmentcheckpasses. Source,32SRAM64KiB,PDK,SYS100/SPI50 and PGalgorithmparameters unchanged. Rebuildallfromfloorplan.",
     "proposal": {
       "path": "build/ecc/evidence/30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a/placements.json",
@@ -223,11 +223,22 @@
         "observed_path": "build/ecc/experiments/host-oomd-review-20261209/base.state.txt"
       }
     },
-    "next_action": "Bounded recovery is active from the completed CTS/legalization checkpoint, currently timing_optimization; no new routed result yet.",
+    "next_action": "Wait for complete routing and filler, then audit native and original-macro DRC/LVS/LEC/RCX/STA. Router remains Ongoing; no final route result.",
     "recovery_execution": {
       "path": "build/ecc/evidence/2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9/record.json",
       "sha256": "2579bd8ce3bc10a9182b3bf6ceeed1354da0fa415db41ac9b8f7161de3afd0b9",
       "observed_path": "build/ecc/experiments/base-channel-timing-recovery-20261209/record.json"
+    },
+    "recovery_latest_progress": {
+      "path": "build/ecc/evidence/66d3836d094a0b7c0e6e65fae06d8733e8ff9db8303b4c39fb3b3e463a095e77/base-channel-routing-progress-20261209.json",
+      "sha256": "66d3836d094a0b7c0e6e65fae06d8733e8ff9db8303b4c39fb3b3e463a095e77",
+      "observed_path": "build/ecc/diagnostics/base-channel-routing-progress-20261209.json"
+    },
+    "captured_utc": "2026-12-09T03:47:57.050002+00:00",
+    "recovery_input_audit": {
+      "path": "build/ecc/evidence/127fc23706f438af9f985e1c9176b3ea11bf74660810d3109b7dd8e87c6dd3f5/record.json",
+      "sha256": "127fc23706f438af9f985e1c9176b3ea11bf74660810d3109b7dd8e87c6dd3f5",
+      "observed_path": "build/ecc/diagnostics/base-recovery-input-audit-v2-20261209/record.json"
     }
   },
   "latest_collector": {
