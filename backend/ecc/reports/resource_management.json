@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T04:06:55.411434+00:00",
+  "captured_utc": "2026-12-09T04:17:13.091015+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
-  "status": "I2C_AND_WDG_ACTIVE_KERNEL_CAPPED_SERIAL_RECOVERY_QUEUE_RUNNING",
+  "status": "I2C_AND_WDG_STA_ACTIVE_KERNEL_CAPPED_TWO_JOB_RECOVERY",
   "interruptions": {
     "i2c": {
       "classification": "HOST_SYSTEMD_OOMD_SIGKILL_NOT_DESIGN_VERDICT",
@@ -243,7 +243,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T04:06:55.411434+00:00",
+  "latest_capture_utc": "2026-12-09T04:17:13.091015+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -291,7 +291,7 @@
     "terminal_scope": "Scheduler explicitly stopped after launching base, preserving that job. Pending jobs transferred once to v2; prior queue record retains historical ACTIVE state."
   },
   "serial_followup_queue": {
-    "status_at_capture": "ACTIVE_WDG_FIRST_TASK_I2C_STA_IN_PARALLEL_WITHIN_TWO_JOB_LIMIT",
+    "status_at_capture": "SERIAL_TASK_ACTIVE",
     "manifest": {
       "path": "build/ecc/evidence/6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d/manifest.json",
       "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
@@ -346,21 +346,23 @@
     "no_parallel_task_added_by_this_update": true
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/df91d295ac989e693d6f7af7f97097560c702f9af76cf2c5ae18f967b8d4e953/record-current.json",
-    "sha256": "df91d295ac989e693d6f7af7f97097560c702f9af76cf2c5ae18f967b8d4e953",
+    "path": "build/ecc/evidence/ac5582048c0baa514d8168ef77b14ccf36b76d8540b214ab4dd7b697a5e4bafd/record-current.json",
+    "sha256": "ac5582048c0baa514d8168ef77b14ccf36b76d8540b214ab4dd7b697a5e4bafd",
     "observed_path": "build/ecc/experiments/live-status-20261209/record-current.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 44960284672,
+    "aggregate_current_bytes": 54527705088,
     "aggregate_hard_limit_bytes": 103079215104,
-    "wdg_job_current_bytes": 33273806848,
+    "wdg_job_current_bytes": 33965330432,
     "wdg_job_high_bytes": 42949672960,
     "wdg_job_hard_limit_bytes": 51539607552,
-    "i2c_job_current_bytes": 3750330368,
+    "i2c_job_current_bytes": 12626268160,
+    "i2c_job_high_bytes": 42949672960,
+    "i2c_job_hard_limit_bytes": 51539607552,
     "memory_events": "low 0\nhigh 883023\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/df91d295ac989e693d6f7af7f97097560c702f9af76cf2c5ae18f967b8d4e953/record-current.json",
-      "sha256": "df91d295ac989e693d6f7af7f97097560c702f9af76cf2c5ae18f967b8d4e953",
+      "path": "build/ecc/evidence/ac5582048c0baa514d8168ef77b14ccf36b76d8540b214ab4dd7b697a5e4bafd/record-current.json",
+      "sha256": "ac5582048c0baa514d8168ef77b14ccf36b76d8540b214ab4dd7b697a5e4bafd",
       "observed_path": "build/ecc/experiments/live-status-20261209/record-current.json"
     }
   }
