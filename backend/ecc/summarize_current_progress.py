@@ -148,7 +148,7 @@ def main():
               'process_matcher': ref(ROOT/'backend/ecc/campaign_status.py'),
               'process_scan_access_denied': denied,
               'tool_locks': [ref(ROOT/'backend/ecc'/name) for name in ['toolchain.lock.json', 'toolchain.20261208.lock.json']],
-              'tool_phase_scope': 'Original synthesis/front-end20261207. PLIC/WDG recovered native implementation20261208; I2C main full flow20261207 with additional20261208 original-macro DRC. Per-control reports retain exact versions. No pure tool or PPA delta is inferred.',
+              'tool_phase_scope': 'Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.',
               'resource_controls': ref(ROOT/'backend/ecc/reports/resource_management.json'),
               'coverage': ref(ROOT/'backend/ecc/reports/signoff_coverage.json'),
               'legacy_reference': ref(ROOT/'backend/ecc/reports/legacy_reference.json'), 'cases': rows}
@@ -168,8 +168,12 @@ def main():
             show(metrics.get('drc_count'))+' / '+show(row['original_macro_drc']['count']),
             show(metrics.get('lvs_count')),show(row['lec']),str(row['available_corner_reports'])+' / 17',
             show(metrics.get('sta_setup_wns'))+' / '+show(metrics.get('sta_hold_wns'))])+' |')
+    fallback_cases = [('I²C' if r['id']=='i2c' else r['id'].upper()) for r in rows
+                      if r['rc_fallback'] and r['rc_fallback']['observed']]
+    fallback_note = ('、'.join(fallback_cases)+' 已观察到非保守 RC 回退，原生时序数值不能当作合格签核或 Fmax。'
+                     if fallback_cases else '本次日志快照尚未观察到非保守 RC 回退，不能据此证明 RC 求解器正确。')
     lines += ['', '— 表示该选定工作区没有可用的已完成阶段指标，不代表零违例。角报告数量只表示进度；完整 STA 还需原生覆盖检查。',
-              '所有分支均未获得可流片结论。I²C、PLIC、WDG 已观察到非保守 RC 回退，原生时序数值不能当作合格签核或 Fmax；物理 DRC/LVS 与器件级、工艺 deck 检查的范围不同。',
+              '所有分支均未获得可流片结论。'+fallback_note+'物理 DRC/LVS 与器件级、工艺 deck 检查的范围不同。',
               'base 的路由组件对照，以及 GPIO/Timer/PWM 的布线前检查不混入填充后 DRC 列。最新队列和分阶段工作见[资源管理](resource_management.json)，布局诊断见[评估说明](ASSESSMENT.md)。',
               '原固定参数矩阵保留在[基线结果](branch_results.md)。ECC 报告与旧工具、旧 PDK 结果分别保存，不能直接作面积或频率提升比例。', '']
     out.with_suffix('.md').write_text('\n'.join(lines))

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "captured_utc": "2026-12-09T08:33:41.900433+00:00",
-  "status": "FILLED_PHYSICAL_GATES_FAIL_DOWNSTREAM_EVALUATION_IN_PROGRESS",
+  "status": "EXACT_FILLED_LAYOUT_PHYSICAL_FAILURES_CONFIRMED_STA_RUNNING",
   "scope": "Bind completed GPIO implementation stages to their own filled layout.\n\nThis is a progress snapshot. Read only completed stages for quality metrics;\ndo not borrow component DRC or another layout's timing as final acceptance.\n",
   "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
   "pdk": {
@@ -29,8 +29,8 @@
     "observed_path": "build/ecc/diagnostics/capture_gpio_physical_progress_20261209.py"
   },
   "execution": {
-    "path": "build/ecc/evidence/0f467e1ae8aaa0143f14a96f7377cfdc114009b574a11e78b439e2be1d0aa350/record.json",
-    "sha256": "0f467e1ae8aaa0143f14a96f7377cfdc114009b574a11e78b439e2be1d0aa350",
+    "path": "build/ecc/evidence/c06738b8acc0d42983b0bc758874ab403b9af446c3173dff1e796e093841e9b6/record.json",
+    "sha256": "c06738b8acc0d42983b0bc758874ab403b9af446c3173dff1e796e093841e9b6",
     "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/record.json"
   },
   "driver": {
@@ -39,8 +39,8 @@
     "observed_path": "build/ecc/diagnostics/run_gpio_hard_m1_flow_20261209.py"
   },
   "flow": {
-    "path": "build/ecc/evidence/722ecc608dd512a04a978c69892573ba4b7b889f4318a3ced21a172e7547b7d2/flow.json",
-    "sha256": "722ecc608dd512a04a978c69892573ba4b7b889f4318a3ced21a172e7547b7d2",
+    "path": "build/ecc/evidence/9fc04972a88aa1fd4c578523a38cd20e4e023481a3444caf3b4506376601f623/flow.json",
+    "sha256": "9fc04972a88aa1fd4c578523a38cd20e4e023481a3444caf3b4506376601f623",
     "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
   },
   "native_stage_states": {
@@ -58,11 +58,11 @@
     "routing": "Success",
     "filler": "Success",
     "lvs": "Success",
-    "drc": "Unstart",
-    "antenna_check": "Unstart",
-    "post_route_lec": "Unstart",
-    "rcx": "Unstart",
-    "sta": "Unstart",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Success",
+    "rcx": "Success",
+    "sta": "Ongoing",
     "power_analysis": "Unstart",
     "emir": "Unstart",
     "harden": "Unstart"
@@ -161,12 +161,35 @@
       "supply_involved": 2
     },
     "antenna_check": {
-      "state": "Unstart",
-      "quality": null
+      "count": 0,
+      "feature": {
+        "path": "build/ecc/evidence/f8c38894a341b17742ddf7db98391806bcf2bbde4106cb67f2f6471eaed3adb6/antenna_check.step.json",
+        "sha256": "f8c38894a341b17742ddf7db98391806bcf2bbde4106cb67f2f6471eaed3adb6",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/16_antenna_check_ecc/feature/antenna_check.step.json"
+      },
+      "scope": "Native LEF antenna coverage only, not foundry GDS signoff."
     },
     "original_macro_filled_drc": {
-      "status": "MISSING",
-      "count": null
+      "status": "MATCHED_EXACT_FILLED_DEF",
+      "count": 94,
+      "evidence": {
+        "path": "build/ecc/evidence/07ec7d68eed921b2f6ba9314787063e11a7c6af5aa59a538a462b364fa953b21/result.json",
+        "sha256": "07ec7d68eed921b2f6ba9314787063e11a7c6af5aa59a538a462b364fa953b21",
+        "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/filled-original-drc/result.json"
+      },
+      "selected_filled_def_sha256": "6ccc2b299ffee279e6f414bf1d9379391a9fe1da104d9e9426e72e20fcd972a8",
+      "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+    },
+    "lec": {
+      "status": "proven",
+      "result": {
+        "path": "build/ecc/evidence/2f02622d75378ca6ef746856f707afbe760cd4b231d9b07df34ce87857ce4cf4/minidemo_gpio_post_route_lec_result.json",
+        "sha256": "2f02622d75378ca6ef746856f707afbe760cd4b231d9b07df34ce87857ce4cf4",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/output/minidemo_gpio_post_route_lec_result.json"
+      },
+      "golden_sha256": "c64b344a6369504c194fb3078fd3a32c5cf2e6ac9981953003a408a06c738521",
+      "gate_sha256": "4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070",
+      "limit": "Logic equivalence does not model physical routing shorts."
     }
   },
   "live_service": {
@@ -183,8 +206,8 @@
   "observed_workspace_pids": [
     806552
   ],
-  "acceptance": "NOT_SIGNOFF: native filled DRC/LVS fail. Continue original-macro, logical equivalence, RCX and timing evaluation on this exact candidate. Proximity does not prove a macro move will close routing.",
-  "latest_capture_utc": "2026-12-09T08:39:03.239464+00:00",
+  "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending.",
+  "latest_capture_utc": "2026-12-09T08:49:24.953179+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -254,7 +277,7 @@
     "scope": "Actual filled placement and native marker proximity identify candidate channels for a future controlled experiment. This is not root-cause proof, original-macro DRC rerun, connectivity calculation or acceptance."
   },
   "local_macro_channel_followup": {
-    "status": "BOTH_PROJECTS_PREPARED_NATIVE_FLOORPLAN_AND_FULL_FLOW_PENDING",
+    "status": "TWO_FLOORPLAN_CONTROLS_FROZEN_NOT_ADMITTED",
     "result": {
       "path": "build/ecc/evidence/4b7ec12198d317b46b653c4bdb34652564f078af2331f334c73c487fca6b2f2e/record.json",
       "sha256": "4b7ec12198d317b46b653c4bdb34652564f078af2331f334c73c487fca6b2f2e",
@@ -401,7 +424,7 @@
         }
       }
     },
-    "limits": "No native project stages have run. Existing serial queue is unchanged. These projects require bounded admission for fresh floorplan/PG, placement, routing/filler, full checks and signoff; no convergence claim.",
+    "limits": "Prepared and frozen source/view/config/driver; no native stages launched. Requires48GiB/96GiB cgroup and at most16CPU affinity. GPIO expects95PADs; existing PLIC control expects55. Floorplan handoff still requires complete implementation/signoff.",
     "prepared_projects": {
       "path": "build/ecc/evidence/8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66/prepared-projects.json",
       "sha256": "8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66",
@@ -476,6 +499,40 @@
           "native_pattern_slew": false
         }
       }
+    },
+    "native_floorplan_controls": {
+      "a_bank14": {
+        "preflight": {
+          "path": "build/ecc/evidence/18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86/gpio-local-channel-a_bank14-preflight-20261209.json",
+          "sha256": "18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86",
+          "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-preflight-20261209.json"
+        },
+        "input_count": 128,
+        "driver": {
+          "path": "build/ecc/evidence/f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2/run_gpio_local_channel_floorplan_20261209.py",
+          "sha256": "f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2",
+          "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_20261209.py"
+        },
+        "expected_bonding_pads": 95,
+        "launch_argument": "a_bank14",
+        "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
+      },
+      "b_bank14_bank12": {
+        "preflight": {
+          "path": "build/ecc/evidence/501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485/gpio-local-channel-b_bank14_bank12-preflight-20261209.json",
+          "sha256": "501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485",
+          "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-preflight-20261209.json"
+        },
+        "input_count": 128,
+        "driver": {
+          "path": "build/ecc/evidence/f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2/run_gpio_local_channel_floorplan_20261209.py",
+          "sha256": "f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2",
+          "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_20261209.py"
+        },
+        "expected_bonding_pads": 95,
+        "launch_argument": "b_bank14_bank12",
+        "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
+      }
     }
   },
   "collector_resource_evidence": {
@@ -514,6 +571,158 @@
       },
       "maximum_rss_kib": 23528,
       "exit_code": 0
+    },
+    "gpio-floorplan-control-preflight": {
+      "log": {
+        "path": "build/ecc/evidence/747d21b85ef58b604122ca718abcc9157ffa20842de1426f26128e795bbefb45/gpio-floorplan-control-preflight-20261209.log",
+        "sha256": "747d21b85ef58b604122ca718abcc9157ffa20842de1426f26128e795bbefb45",
+        "observed_path": "build/ecc/diagnostics/gpio-floorplan-control-preflight-20261209.log"
+      },
+      "exit_code": 0,
+      "maximum_rss_kib": 21900
+    },
+    "gpio-sta-prerequisites": {
+      "log": {
+        "path": "build/ecc/evidence/522fc874d6eda699b88b3ad928af4d4736e7ecb74598a8506b8c47753db43c2f/gpio-sta-prerequisites-20261209.log",
+        "sha256": "522fc874d6eda699b88b3ad928af4d4736e7ecb74598a8506b8c47753db43c2f",
+        "observed_path": "build/ecc/diagnostics/gpio-sta-prerequisites-20261209.log"
+      },
+      "exit_code": 0,
+      "maximum_rss_kib": 23516
     }
+  },
+  "sta_prerequisites_review": {
+    "path": "build/ecc/evidence/6f8354ab5238e5f3ea1cf63c996ae8bb13896cf50fb4f73a000f37820081e8e6/sta-prerequisites-review.json",
+    "sha256": "6f8354ab5238e5f3ea1cf63c996ae8bb13896cf50fb4f73a000f37820081e8e6",
+    "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/sta-prerequisites-review.json"
+  },
+  "original_macro_filled_drc": {
+    "status": "MATCHED_EXACT_FILLED_DEF",
+    "count": 94,
+    "evidence": {
+      "path": "build/ecc/evidence/07ec7d68eed921b2f6ba9314787063e11a7c6af5aa59a538a462b364fa953b21/result.json",
+      "sha256": "07ec7d68eed921b2f6ba9314787063e11a7c6af5aa59a538a462b364fa953b21",
+      "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/filled-original-drc/result.json"
+    },
+    "selected_filled_def_sha256": "6ccc2b299ffee279e6f414bf1d9379391a9fe1da104d9e9426e72e20fcd972a8",
+    "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+    "result": {
+      "path": "build/ecc/evidence/07ec7d68eed921b2f6ba9314787063e11a7c6af5aa59a538a462b364fa953b21/result.json",
+      "sha256": "07ec7d68eed921b2f6ba9314787063e11a7c6af5aa59a538a462b364fa953b21",
+      "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/filled-original-drc/result.json"
+    },
+    "markers": {
+      "path": "build/ecc/evidence/5399aabb2a0621d66028724535ad631069e73c494c62b842cf82a51679440fd3/violation_map.json",
+      "sha256": "5399aabb2a0621d66028724535ad631069e73c494c62b842cf82a51679440fd3",
+      "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/filled-original-drc/drc/violation_map.json"
+    },
+    "native_markers": {
+      "path": "build/ecc/evidence/5399aabb2a0621d66028724535ad631069e73c494c62b842cf82a51679440fd3/violation_map.json",
+      "sha256": "5399aabb2a0621d66028724535ad631069e73c494c62b842cf82a51679440fd3",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "exact_marker_parity": true,
+    "distribution": {
+      "metal_short": 24,
+      "parallel_run_length_spacing": 69,
+      "same_layer_cut_spacing": 1
+    }
+  },
+  "post_route_lec": {
+    "status": "proven",
+    "result": {
+      "path": "build/ecc/evidence/2f02622d75378ca6ef746856f707afbe760cd4b231d9b07df34ce87857ce4cf4/minidemo_gpio_post_route_lec_result.json",
+      "sha256": "2f02622d75378ca6ef746856f707afbe760cd4b231d9b07df34ce87857ce4cf4",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/output/minidemo_gpio_post_route_lec_result.json"
+    },
+    "golden_sha256": "c64b344a6369504c194fb3078fd3a32c5cf2e6ac9981953003a408a06c738521",
+    "gate_sha256": "4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070",
+    "limit": "Logic equivalence does not model physical routing shorts."
+  },
+  "rcx": {
+    "completed_corner_count": 9,
+    "feature": {
+      "path": "build/ecc/evidence/2d5673e08516c6c3eae3f40300a58e91186fd0248beb6edf4edbcb22de4a9047/rcx.step.json",
+      "sha256": "2d5673e08516c6c3eae3f40300a58e91186fd0248beb6edf4edbcb22de4a9047",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/feature/rcx.step.json"
+    },
+    "spefs": {
+      "rv32_asic_top_Cbest_125C.spef": {
+        "path": "build/ecc/evidence/bc427216c84899bb0d1c0999e6f2df7f1d4aa4d34236b24856df2efba0c07d7e/rv32_asic_top_Cbest_125C.spef",
+        "sha256": "bc427216c84899bb0d1c0999e6f2df7f1d4aa4d34236b24856df2efba0c07d7e",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef"
+      },
+      "rv32_asic_top_Cbest_m40C.spef": {
+        "path": "build/ecc/evidence/94df288385a5f9887a7bd13c1e917068c2da86602ed1627cadf60887ec70cc58/rv32_asic_top_Cbest_m40C.spef",
+        "sha256": "94df288385a5f9887a7bd13c1e917068c2da86602ed1627cadf60887ec70cc58",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef"
+      },
+      "rv32_asic_top_Cworst_125C.spef": {
+        "path": "build/ecc/evidence/480033eae47b67ae7cc140a7b1cf0e2a4fefa37bab613783fbabfcf719ba7f17/rv32_asic_top_Cworst_125C.spef",
+        "sha256": "480033eae47b67ae7cc140a7b1cf0e2a4fefa37bab613783fbabfcf719ba7f17",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef"
+      },
+      "rv32_asic_top_Cworst_m40C.spef": {
+        "path": "build/ecc/evidence/efb83a75f368a3b0854d1e80db79bd8a256da40a218eb78a70fd99b96fcce239/rv32_asic_top_Cworst_m40C.spef",
+        "sha256": "efb83a75f368a3b0854d1e80db79bd8a256da40a218eb78a70fd99b96fcce239",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef"
+      },
+      "rv32_asic_top_RCbest_125C.spef": {
+        "path": "build/ecc/evidence/c591fbce82f9295fba5d5ba8cb706ab27d317c4b09efd50963d9c85dd94697e9/rv32_asic_top_RCbest_125C.spef",
+        "sha256": "c591fbce82f9295fba5d5ba8cb706ab27d317c4b09efd50963d9c85dd94697e9",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef"
+      },
+      "rv32_asic_top_RCbest_m40C.spef": {
+        "path": "build/ecc/evidence/b6240f8deea8828c687fb21d236193cf462714ae88a232da1d6716c75f4e1c34/rv32_asic_top_RCbest_m40C.spef",
+        "sha256": "b6240f8deea8828c687fb21d236193cf462714ae88a232da1d6716c75f4e1c34",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef"
+      },
+      "rv32_asic_top_RCworst_125C.spef": {
+        "path": "build/ecc/evidence/cfa0531b500df12b3eed97fdfd25cb401f8b489fd2e9dc3ee7270931a028354d/rv32_asic_top_RCworst_125C.spef",
+        "sha256": "cfa0531b500df12b3eed97fdfd25cb401f8b489fd2e9dc3ee7270931a028354d",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef"
+      },
+      "rv32_asic_top_RCworst_m40C.spef": {
+        "path": "build/ecc/evidence/fdca6c6fc88e9dd8224ba891c3bd5dfaf0ae59c4051b133e5e5a82748b74abca/rv32_asic_top_RCworst_m40C.spef",
+        "sha256": "fdca6c6fc88e9dd8224ba891c3bd5dfaf0ae59c4051b133e5e5a82748b74abca",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef"
+      },
+      "rv32_asic_top_TYPICAL_25C.spef": {
+        "path": "build/ecc/evidence/dee175ad070c6128887607af23ed1f1388afe24878c721c4bfe2bd66505fe788/rv32_asic_top_TYPICAL_25C.spef",
+        "sha256": "dee175ad070c6128887607af23ed1f1388afe24878c721c4bfe2bd66505fe788",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef"
+      }
+    },
+    "coverage": {
+      "status": "pass",
+      "expected_count": 9,
+      "available_count": 9,
+      "missing_count": 0,
+      "unparseable_count": 0,
+      "missing_corners": [],
+      "unparseable_corners": []
+    },
+    "scope": "Native extraction completed on the physically failing filled layout; not circuit correctness or qualified STA."
+  },
+  "sta_input": {
+    "config": {
+      "path": "build/ecc/evidence/17e6a834197a82bc421fe54b647656ddc6f5edbdec270ae1197d2440bbd7ae80/sta_ecc.json",
+      "sha256": "17e6a834197a82bc421fe54b647656ddc6f5edbdec270ae1197d2440bbd7ae80",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+    },
+    "max_parallel_corners": 1,
+    "sdc": {
+      "path": "build/ecc/evidence/b166f7c40eaed2e9511aedf82bae0aa46fad953421e8d130228256c3f756cda3/minidemo_contract.sdc",
+      "sha256": "b166f7c40eaed2e9511aedf82bae0aa46fad953421e8d130228256c3f756cda3",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/origin/minidemo_contract.sdc"
+    },
+    "exact_slew_target_proof": {
+      "path": "build/ecc/evidence/dcd7da0ef78f39b96ee20a18074556b3e33b26957fc6c4a20e84a3fabf65a92d/record.json",
+      "sha256": "dcd7da0ef78f39b96ee20a18074556b3e33b26957fc6c4a20e84a3fabf65a92d",
+      "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/slew_pattern_proof/record.json"
+    },
+    "observed_process_pids": [
+      1760389
+    ]
   }
 }

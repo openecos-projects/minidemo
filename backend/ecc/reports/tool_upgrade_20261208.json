@@ -1370,7 +1370,7 @@
       "preserved": "Instance identities, masters, non-position attributes, logical endpoints, pins, actual PG geometry and fixed placements.",
       "acceptance": "NOT_ACCEPTED: five pre-route spacing violations remain; final routing, filling, equivalence, timing and signoff remain pending.",
       "one_site_followup": {
-        "status": "FILLED_PHYSICAL_GATES_FAIL_DOWNSTREAM_EVALUATION_IN_PROGRESS",
+        "status": "EXACT_FILLED_LAYOUT_PHYSICAL_FAILURES_CONFIRMED_STA_RUNNING",
         "proposal": {
           "path": "build/ecc/evidence/6ea151ab8eccae1a878f5185dc0bbe9f3523b199421b820e09ec99732daacdbf/record.json",
           "sha256": "6ea151ab8eccae1a878f5185dc0bbe9f3523b199421b820e09ec99732daacdbf",
@@ -1438,8 +1438,8 @@
         "scope": "Four200nm placement corrections after native hard-PG; original-macro pre-route DRC0, routing/filler complete. Final physical and timing checks remain separate.",
         "captured_utc": "2026-12-09T08:33:41.900433+00:00",
         "routed_progress": {
-          "path": "build/ecc/evidence/667ab893a32dfab2547dfdab0bb96145a5b5eced640a068662ef9b02dad73d36/gpio_routed_progress_20261209.json",
-          "sha256": "667ab893a32dfab2547dfdab0bb96145a5b5eced640a068662ef9b02dad73d36",
+          "path": "build/ecc/evidence/39d40b7c1fe453ff74c4c3001c6b384b770892abd1acb75d33b61905808d1a8f/gpio_routed_progress_20261209.json",
+          "sha256": "39d40b7c1fe453ff74c4c3001c6b384b770892abd1acb75d33b61905808d1a8f",
           "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
         },
         "preroute_original_drc": {
@@ -1448,7 +1448,7 @@
           "observed_path": "build/ecc/experiments/gpio-hard-m1-serial-20261209/preroute-drc/result.json"
         },
         "preroute_original_drc_count": 0,
-        "acceptance": "NOT_SIGNOFF: native filled DRC/LVS fail. Continue original-macro, logical equivalence, RCX and timing evaluation on this exact candidate. Proximity does not prove a macro move will close routing."
+        "acceptance": "NOT_SIGNOFF: final native/original-view DRC94 and LVS6shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;17STA and power/EMIR/harden/export still pending."
       },
       "full_flow_followup": {
         "captured_utc": "2026-12-09T06:07:17.091403+00:00",

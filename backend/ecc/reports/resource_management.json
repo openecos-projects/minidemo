@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-09T08:41:26.402149+00:00",
+  "captured_utc": "2026-12-09T08:55:44.037667+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "BOUNDED_V9_FOLLOWUPS_IN_PROGRESS",
   "interruptions": {
@@ -253,7 +253,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-09T08:41:26.402149+00:00",
+  "latest_capture_utc": "2026-12-09T08:55:44.037667+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -344,21 +344,21 @@
     "one_queued_heavy_job_at_a_time": true,
     "no_automatic_task_retry": true,
     "scheduler_max_memory_mib": 128,
-    "claim_limit": "PLIC STA continues. GPIO filled native DRC94/LVS6 failed; downstream checks continue. Timer/PWM and PLIC local floorplan remain queued. WDG EMIR/base hard-PG and two new GPIO channel projects are not admitted; no third heavy job or automatic retries."
+    "claim_limit": "PLIC and GPIO serial STA live. GPIO original-macro DRC94 exactly agrees; original-golden LEC and9RCX complete but physical gates fail. No third native job. Existing Timer/PWM/PLIC-floorplan queue unchanged; WDG EMIR,base hard-PG and GPIO95PAD floorplan controls still unadmitted."
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045/gpio-plic-progress-resource-observation-20261209.json",
-    "sha256": "437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045",
-    "observed_path": "build/ecc/diagnostics/gpio-plic-progress-resource-observation-20261209.json"
+    "path": "build/ecc/evidence/3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c/gpio-sta-controls-resource-observation-20261209.json",
+    "sha256": "3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c",
+    "observed_path": "build/ecc/diagnostics/gpio-sta-controls-resource-observation-20261209.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 82779529216,
+    "aggregate_current_bytes": 85828382720,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 921519\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 984466\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045/gpio-plic-progress-resource-observation-20261209.json",
-      "sha256": "437503a4ffe0d842e9133da09022b83a57ae6f6aa98aa41be958b950394f5045",
-      "observed_path": "build/ecc/diagnostics/gpio-plic-progress-resource-observation-20261209.json"
+      "path": "build/ecc/evidence/3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c/gpio-sta-controls-resource-observation-20261209.json",
+      "sha256": "3991931fe357070eb636ac9c9a854ecfa74dd5c1249d2640f2d83d0e02ae229c",
+      "observed_path": "build/ecc/diagnostics/gpio-sta-controls-resource-observation-20261209.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -752,13 +752,47 @@
       "claim_limit": "Not in frozen v9 queue; native placement/DRC not launched. Preserve existing admitted jobs and queue order."
     },
     "gpio_local_macro_channels": {
-      "status": "BOTH_PROJECTS_PREPARED_NATIVE_FLOORPLAN_AND_FULL_FLOW_PENDING",
+      "status": "TWO_FLOORPLAN_CONTROLS_FROZEN_NOT_ADMITTED",
       "prepared_projects": {
         "path": "build/ecc/evidence/8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66/prepared-projects.json",
         "sha256": "8fa6115d8112f4026ec72c70a961f546346a27618385bd1e148f66f71d7a6f66",
         "observed_path": "build/ecc/experiments/gpio-local-macro-channels-20261209/prepared-projects.json"
       },
-      "scope": "Two fresh projects with one then two macro moves, exact unchanged source/PDK/constraints; geometry feasibility only. No native floorplan or implementation yet. Existing queue untouched."
+      "scope": "Two fresh projects with one then two macro moves, exact unchanged source/PDK/constraints; geometry feasibility only. No native floorplan or implementation yet. Existing queue untouched.",
+      "native_floorplan_controls": {
+        "a_bank14": {
+          "preflight": {
+            "path": "build/ecc/evidence/18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86/gpio-local-channel-a_bank14-preflight-20261209.json",
+            "sha256": "18123f2ea7f868df746b6c80a2a947f8aa4556096f9648ef3e32f995b7009b86",
+            "observed_path": "build/ecc/diagnostics/gpio-local-channel-a_bank14-preflight-20261209.json"
+          },
+          "input_count": 128,
+          "driver": {
+            "path": "build/ecc/evidence/f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2/run_gpio_local_channel_floorplan_20261209.py",
+            "sha256": "f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2",
+            "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_20261209.py"
+          },
+          "expected_bonding_pads": 95,
+          "launch_argument": "a_bank14",
+          "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
+        },
+        "b_bank14_bank12": {
+          "preflight": {
+            "path": "build/ecc/evidence/501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485/gpio-local-channel-b_bank14_bank12-preflight-20261209.json",
+            "sha256": "501fb88a8f1fa4ff07a3a621800caf6d9d348eb19822dd3c31e0e6f2600aa485",
+            "observed_path": "build/ecc/diagnostics/gpio-local-channel-b_bank14_bank12-preflight-20261209.json"
+          },
+          "input_count": 128,
+          "driver": {
+            "path": "build/ecc/evidence/f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2/run_gpio_local_channel_floorplan_20261209.py",
+            "sha256": "f5c9001eadd7eb9b761d7cbb15976cc1bac4ded38a49b427df8999c42d31bef2",
+            "observed_path": "build/ecc/diagnostics/run_gpio_local_channel_floorplan_20261209.py"
+          },
+          "expected_bonding_pads": 95,
+          "launch_argument": "b_bank14_bank12",
+          "status": "FROZEN_NOT_ADMITTED_NO_NATIVE_RUN"
+        }
+      }
     }
   },
   "completed_component_controls": {
@@ -845,5 +879,41 @@
     },
     "maximum_rss_kib": 43656,
     "scope": "Frozen queue/proposals, tracked evidence hashes and portable report validation; native implementation remains live."
+  },
+  "gpio_sta_controls_validation": {
+    "status": "PASS",
+    "captured_utc": "2026-12-09T08:55:59.810233+00:00",
+    "tests_passed": 12,
+    "frozen_input_counts": {
+      "queue_v9": 237,
+      "wdg_emir": 80,
+      "base_hard_pg": 116,
+      "gpio_channel_a": 128,
+      "gpio_channel_b": 128
+    },
+    "evidence_references_checked_before_this_link": 2169,
+    "maximum_rss_kib": 43692,
+    "hard_limit_mib": 64,
+    "log": {
+      "path": "build/ecc/evidence/ba1c2333b6c179e2c7a604c65b3e1b136be7dc35a4a986d2376115089b58b1eb/gpio-sta-controls-validation-20261209.log",
+      "sha256": "ba1c2333b6c179e2c7a604c65b3e1b136be7dc35a4a986d2376115089b58b1eb",
+      "observed_path": "build/ecc/diagnostics/gpio-sta-controls-validation-20261209.log"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/2e64121a56e99e16cfed8f0a340ad9c42f4507baf9493875a3a7983bc3908760/finalize_gpio_sta_controls_20261209.py",
+      "sha256": "2e64121a56e99e16cfed8f0a340ad9c42f4507baf9493875a3a7983bc3908760",
+      "observed_path": "build/ecc/diagnostics/finalize_gpio_sta_controls_20261209.py"
+    },
+    "evidence_audit": {
+      "path": "build/ecc/evidence/e8239402bccb47699994a38e08bee5311d6d1c4b5906bfbe0bc0b18008460868/evidence-reference-audit-20261208-manufacturing.json",
+      "sha256": "e8239402bccb47699994a38e08bee5311d6d1c4b5906bfbe0bc0b18008460868",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-20261208-manufacturing.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/25fe5c3d3191dd180a5ed2dfe1d4d70674e5967cc7e073e70c633e825689b3b6/gpio-sta-controls-validation-launch-20261209.json",
+      "sha256": "25fe5c3d3191dd180a5ed2dfe1d4d70674e5967cc7e073e70c633e825689b3b6",
+      "observed_path": "build/ecc/diagnostics/gpio-sta-controls-validation-launch-20261209.json"
+    },
+    "scope": "Bounded report, frozen-input and evidence validation; native STA remains in progress. No change to implementation or signoff gates."
   }
 }
