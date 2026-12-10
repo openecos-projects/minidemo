@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:51:38.734889+00:00",
+  "scope": "Archive bounded PWM pin-access and width-preserving PG screening evidence.",
+  "status": "READ_ONLY_SCREENS_COMPLETE_NO_NEW_PHYSICAL_CANDIDATE_ACCEPTED",
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/0cee4515457f8e722b786a40678e4801e7ba7fe23d818436af8e66448e44b7e2/finalize_pwm_access_pg_screen_20261210.py",
+    "sha256": "0cee4515457f8e722b786a40678e4801e7ba7fe23d818436af8e66448e44b7e2",
+    "observed_path": "build/ecc/diagnostics/finalize_pwm_access_pg_screen_20261210.py"
+  },
+  "prior_local_route_screen": {
+    "path": "build/ecc/evidence/f673f1d4e50e0923455195bad518857ba51211d67a2f5e4817c6202597248ee7/pwm_local_route_screen_20261210.json",
+    "sha256": "f673f1d4e50e0923455195bad518857ba51211d67a2f5e4817c6202597248ee7",
+    "observed_path": "backend/ecc/reports/pwm_local_route_screen_20261210.json"
+  },
+  "geometry": {
+    "path": "build/ecc/evidence/6f051ac492896199079b8cc3f7b1831205592036c481f0d001d6c0bbc79e445e/record.json",
+    "sha256": "6f051ac492896199079b8cc3f7b1831205592036c481f0d001d6c0bbc79e445e",
+    "observed_path": "build/ecc/experiments/pwm-route-neighborhood-20261210/record.json"
+  },
+  "source_def": {
+    "path": "build/ecc/evidence/8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255/minidemo_pwm_filler.def.gz",
+    "sha256": "8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255",
+    "observed_path": "build/ecc/evidence/8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255/minidemo_pwm_filler.def.gz"
+  },
+  "pin_access": {
+    "record": {
+      "path": "build/ecc/evidence/2196d9edd469121da343033103b24448569c3ac432583c6abfa85fff820597fc/record.json",
+      "sha256": "2196d9edd469121da343033103b24448569c3ac432583c6abfa85fff820597fc",
+      "observed_path": "build/ecc/experiments/pwm-pin-access-search-v2-20261210/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/71138ea5837b6999d726a14f18d8a741a760f9ce2ba251b5f5659f3782e60e8b/search_pwm_pin_access_v2_20261210.py",
+      "sha256": "71138ea5837b6999d726a14f18d8a741a760f9ce2ba251b5f5659f3782e60e8b",
+      "observed_path": "build/ecc/diagnostics/search_pwm_pin_access_v2_20261210.py"
+    },
+    "grid_step_nm": 5,
+    "single_cut_via_shapes_per_layer_pair": 9,
+    "seed_policy": "Sample25nm interior centers and5nm-aligned boundaries/midpoints of the exact original cell pin. Never seed an unrelated fanout. All owned pin rectangles use the original LEF connectivity contract.",
+    "node_budget_per_case": 20000,
+    "edge_cache_budget": 30000,
+    "queue_budget": 40000,
+    "results": {
+      "cpu_reg19": {
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 14096,
+        "visited_nodes": 14096,
+        "screened_seed_count": 133,
+        "legal_seed_count": 38,
+        "selected_pin": [
+          {
+            "instance": "u_soc.cpu.x_r2_25__reg_p_D_BUFX8_9TLVT_Y_A_AOI31X1_9TLVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI221X0P5_9TSVT_Y_B0_AOI221X0P5_9TSVT_Y_A1_CLKMX2X0P5_9TSVT_Y",
+            "pin": "A",
+            "layer": "MET1",
+            "rect": [
+              494450,
+              558480,
+              494560,
+              558890
+            ]
+          }
+        ],
+        "coincident_rejection_and_far_translation_controls": 474
+      },
+      "cpu_aligner": {
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 17111,
+        "visited_nodes": 17111,
+        "screened_seed_count": 586,
+        "legal_seed_count": 332,
+        "selected_pin": [
+          {
+            "instance": "u_soc.cpu.x_r2_25__reg_p_D_BUFX8_9TLVT_Y_A_AOI31X1_9TLVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI221X0P5_9TSVT_Y_B0_AOI221X0P5_9TSVT_Y_A1_CLKMX2X0P5_9TSVT_Y",
+            "pin": "S",
+            "layer": "MET2",
+            "rect": [
+              494850,
+              558550,
+              495970,
+              558650
+            ]
+          },
+          {
+            "instance": "u_soc.cpu.x_r2_25__reg_p_D_BUFX8_9TLVT_Y_A_AOI31X1_9TLVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI221X0P5_9TSVT_Y_B0_AOI221X0P5_9TSVT_Y_A1_CLKMX2X0P5_9TSVT_Y",
+            "pin": "S",
+            "layer": "MET2",
+            "rect": [
+              494850,
+              558550,
+              494950,
+              558885
+            ]
+          },
+          {
+            "instance": "u_soc.cpu.x_r2_25__reg_p_D_BUFX8_9TLVT_Y_A_AOI31X1_9TLVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI221X0P5_9TSVT_Y_B0_AOI221X0P5_9TSVT_Y_A1_CLKMX2X0P5_9TSVT_Y",
+            "pin": "S",
+            "layer": "MET1",
+            "rect": [
+              495840,
+              558352,
+              495950,
+              558840
+            ]
+          },
+          {
+            "instance": "u_soc.cpu.x_r2_25__reg_p_D_BUFX8_9TLVT_Y_A_AOI31X1_9TLVT_Y_A2_OAI211X0P5_9TSVT_Y_B0_OAI221X0P5_9TSVT_Y_B0_AOI221X0P5_9TSVT_Y_A1_CLKMX2X0P5_9TSVT_Y",
+            "pin": "S",
+            "layer": "MET1",
+            "rect": [
+              494880,
+              558530,
+              495146,
+              558700
+            ]
+          }
+        ],
+        "coincident_rejection_and_far_translation_controls": 492
+      },
+      "mux865": {
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 3447,
+        "visited_nodes": 3447,
+        "screened_seed_count": 100,
+        "legal_seed_count": 52,
+        "selected_pin": [
+          {
+            "instance": "u_soc.targets\\[0\\].ram.memory.bank_q_53__MX4X0P5_9TSVT_B",
+            "pin": "S1",
+            "layer": "MET1",
+            "rect": [
+              1213650,
+              1303510,
+              1213750,
+              1303930
+            ]
+          }
+        ],
+        "coincident_rejection_and_far_translation_controls": 582
+      },
+      "mux866": {
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 3447,
+        "visited_nodes": 3447,
+        "screened_seed_count": 100,
+        "legal_seed_count": 52,
+        "selected_pin": [
+          {
+            "instance": "u_soc.targets\\[0\\].ram.memory.bank_q_441__MX4X0P5_9TSVT_A",
+            "pin": "S1",
+            "layer": "MET1",
+            "rect": [
+              1393650,
+              1033510,
+              1393750,
+              1033930
+            ]
+          }
+        ],
+        "coincident_rejection_and_far_translation_controls": 352
+      }
+    },
+    "conclusion": "No path on this bounded grid from the sampled pin access points. Budgets were not exhausted. This is not a global impossibility proof."
+  },
+  "pg_jog": {
+    "record": {
+      "path": "build/ecc/evidence/a6e49e342886ba964eb2c6c0cc884ce59b26a040e0024d46c7d891cfbe7dfa86/record.json",
+      "sha256": "a6e49e342886ba964eb2c6c0cc884ce59b26a040e0024d46c7d891cfbe7dfa86",
+      "observed_path": "build/ecc/experiments/pwm-pg-jog-screen-20261210/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/754dcdbbb1c4aa12014bd11cf9d3f5ad49e83daa8e9c572d93a52776a2126770/screen_pwm_pg_jog_20261210.py",
+      "sha256": "754dcdbbb1c4aa12014bd11cf9d3f5ad49e83daa8e9c572d93a52776a2126770",
+      "observed_path": "build/ecc/diagnostics/screen_pwm_pg_jog_20261210.py"
+    },
+    "results": [
+      {
+        "name": "mux865",
+        "status": "LOCAL_GEOMETRY_SCREEN_PASSED_NATIVE_CHECKS_REQUIRED",
+        "width_dbu": 300,
+        "offset_dbu": -300,
+        "added_centerline_length_dbu": 600,
+        "collision_count": 0,
+        "old_source_overlap_count": 2,
+        "all_local_pg_contacts_retained": true,
+        "original_pg_contacts_in_window": [
+          {
+            "owner": "route",
+            "geometry": {
+              "net": "VSS",
+              "section": "SPECIALNETS",
+              "layer": "MET2",
+              "rect": [
+                1213563,
+                1302850,
+                1213737,
+                1303150
+              ],
+              "kind": "via:VIA1_300x300",
+              "line_number": 499771,
+              "source_line": "     NEW MET1 0 + SHAPE STRIPE ( 1213650 1303000 ) VIA1_300x300",
+              "windows": [
+                "sram_mux865"
+              ]
+            },
+            "retained": true
+          },
+          {
+            "owner": "route",
+            "geometry": {
+              "net": "VSS",
+              "section": "SPECIALNETS",
+              "layer": "MET2",
+              "rect": [
+                1213563,
+                1306450,
+                1213737,
+                1306750
+              ],
+              "kind": "via:VIA1_300x300",
+              "line_number": 499803,
+              "source_line": "     NEW MET1 0 + SHAPE STRIPE ( 1213650 1306600 ) VIA1_300x300",
+              "windows": [
+                "sram_mux865"
+              ]
+            },
+            "retained": true
+          }
+        ],
+        "coincident_and_translation_controls": 58
+      },
+      {
+        "name": "mux866",
+        "status": "LOCAL_GEOMETRY_SCREEN_REJECTED",
+        "width_dbu": 300,
+        "offset_dbu": -300,
+        "added_centerline_length_dbu": 600,
+        "collision_count": 9,
+        "old_source_overlap_count": 2,
+        "all_local_pg_contacts_retained": true,
+        "original_pg_contacts_in_window": [
+          {
+            "owner": "route",
+            "geometry": {
+              "net": "VSS",
+              "section": "SPECIALNETS",
+              "layer": "MET2",
+              "rect": [
+                1393563,
+                1032850,
+                1393737,
+                1033150
+              ],
+              "kind": "via:VIA1_300x300",
+              "line_number": 496418,
+              "source_line": "     NEW MET1 0 + SHAPE STRIPE ( 1393650 1033000 ) VIA1_300x300",
+              "windows": [
+                "sram_mux866"
+              ]
+            },
+            "retained": true
+          },
+          {
+            "owner": "route",
+            "geometry": {
+              "net": "VSS",
+              "section": "SPECIALNETS",
+              "layer": "MET2",
+              "rect": [
+                1393563,
+                1036450,
+                1393737,
+                1036750
+              ],
+              "kind": "via:VIA1_300x300",
+              "line_number": 496462,
+              "source_line": "     NEW MET1 0 + SHAPE STRIPE ( 1393650 1036600 ) VIA1_300x300",
+              "windows": [
+                "sram_mux866"
+              ]
+            },
+            "retained": true
+          }
+        ],
+        "coincident_and_translation_controls": 40
+      }
+    ],
+    "conclusion": "mux865 passes local100nm MET2 clearance and contact screening. The same detour on mux866 collides with neighboring address/data metal and is rejected. No candidate DEF or native job was created.",
+    "acceptance": "No DEF has been written. A passed local geometry screen requires a separately frozen candidate, original-view native DRC/LVS and all downstream timing,antenna,power,reliability and signoff gates. Source-generation pin labels imply same-net contract only,not extracted cell/package resistance.",
+    "rule_scope": "MET2 minimum100nm rectangular spacing only. No area/enclosure/corner/advanced-rule or EMIR certification.",
+    "contact_scope": "Every retained-window original VSS route and cell-pin rectangle touching the source stripe remains in contact with the connected replacement. Exterior stripe geometry/endpoints remain identical. No via or PG pin is moved/deleted."
+  },
+  "preparation_error": {
+    "initial_script": {
+      "path": "build/ecc/evidence/0d8c8d756131d848b1f155bd92cc7caccf20ee76bc50260cb19a048220987386/search_pwm_pin_access_20261210.py",
+      "sha256": "0d8c8d756131d848b1f155bd92cc7caccf20ee76bc50260cb19a048220987386",
+      "observed_path": "build/ecc/diagnostics/search_pwm_pin_access_20261210.py"
+    },
+    "corrected_script": {
+      "path": "build/ecc/evidence/71138ea5837b6999d726a14f18d8a741a760f9ce2ba251b5f5659f3782e60e8b/search_pwm_pin_access_v2_20261210.py",
+      "sha256": "71138ea5837b6999d726a14f18d8a741a760f9ce2ba251b5f5659f3782e60e8b",
+      "observed_path": "build/ecc/diagnostics/search_pwm_pin_access_v2_20261210.py"
+    },
+    "scope": "First search reached an existing output-directory guard and wrote no result. V2 changes only that output path; algorithm/geometry/budgets are identical."
+  },
+  "resources": {
+    "pin_search_initial_output_path_error": {
+      "launch": {
+        "path": "build/ecc/evidence/7959d91742a0ad3cecf2d7968734640c05d8b086890327ebbed80a1960f41d5b/pwm-pin-access-search-launch-20261210.json",
+        "sha256": "7959d91742a0ad3cecf2d7968734640c05d8b086890327ebbed80a1960f41d5b",
+        "observed_path": "build/ecc/diagnostics/pwm-pin-access-search-launch-20261210.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/92b6763f333fc86ab6704d00a8593ab61c351f0b3bdbf594091fd1164896042b/pwm-pin-access-search-20261210.log",
+        "sha256": "92b6763f333fc86ab6704d00a8593ab61c351f0b3bdbf594091fd1164896042b",
+        "observed_path": "build/ecc/diagnostics/pwm-pin-access-search-20261210.log"
+      },
+      "hard_limit_mib": 128,
+      "exit_code": 1,
+      "maximum_rss_kib": 41056
+    },
+    "pin_search_corrected_output_path": {
+      "launch": {
+        "path": "build/ecc/evidence/bc17575786418702ac08dbec5a265ab9ac6e7cf3c783c235e9d5a1128740bbde/pwm-pin-access-search-v2-launch-20261210.json",
+        "sha256": "bc17575786418702ac08dbec5a265ab9ac6e7cf3c783c235e9d5a1128740bbde",
+        "observed_path": "build/ecc/diagnostics/pwm-pin-access-search-v2-launch-20261210.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/75103bf48028025049b3013048e3d4d2eae76f3eed5ce41627983e345734f078/pwm-pin-access-search-v2-20261210.log",
+        "sha256": "75103bf48028025049b3013048e3d4d2eae76f3eed5ce41627983e345734f078",
+        "observed_path": "build/ecc/diagnostics/pwm-pin-access-search-v2-20261210.log"
+      },
+      "hard_limit_mib": 128,
+      "exit_code": 0,
+      "maximum_rss_kib": 41056
+    },
+    "pg_jog_screen": {
+      "launch": {
+        "path": "build/ecc/evidence/0fc21af4dd8901f7c115af92bc99430aa94ce168b081ca38907fc8a92c92c28a/pwm-pg-jog-screen-20261210-launch.json",
+        "sha256": "0fc21af4dd8901f7c115af92bc99430aa94ce168b081ca38907fc8a92c92c28a",
+        "observed_path": "build/ecc/diagnostics/pwm-pg-jog-screen-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/23d87e9a3b5cdfdbd859892af359312e08f233ff24e3422cba003c246a495624/pwm-pg-jog-screen-20261210.log",
+        "sha256": "23d87e9a3b5cdfdbd859892af359312e08f233ff24e3422cba003c246a495624",
+        "observed_path": "build/ecc/diagnostics/pwm-pg-jog-screen-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "exit_code": 0,
+      "maximum_rss_kib": 25348
+    }
+  },
+  "native_jobs_admitted": 0,
+  "layout_changes": 0,
+  "next_step": "Review the already-queued8-via native result first. If retained, prepare the single locally passing PG jog as a separately frozen candidate and require original native DRC/LVS plus downstream gates. The other supply shorts still need access/placement/routing changes."
+}
