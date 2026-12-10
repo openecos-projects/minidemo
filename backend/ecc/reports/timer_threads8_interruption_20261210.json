@@ -1,0 +1,776 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:03:51.323678+00:00",
+  "scope": "Record a hostoomd termination without restarting native STA or relaxing limits.",
+  "status": "THREADS8_HOST_OOMD_INTERRUPTION_ZERO_COMPLETED_CORNERS",
+  "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/0a1afe6844a44fc6faf1b7d325aaa294de35391e8fdec7e9d17ed82599caf55d/capture_timer_threads8_interruption_20261210.py",
+    "sha256": "0a1afe6844a44fc6faf1b7d325aaa294de35391e8fdec7e9d17ed82599caf55d",
+    "observed_path": "build/ecc/diagnostics/capture_timer_threads8_interruption_20261210.py"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+    "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/6a09612b2eb901235a1fbca826c7ace8996f7d0bccfabddd408e48629a9181ee/timer-sta-threads8-preflight-20261210.json",
+    "sha256": "6a09612b2eb901235a1fbca826c7ace8996f7d0bccfabddd408e48629a9181ee",
+    "observed_path": "build/ecc/diagnostics/timer-sta-threads8-preflight-20261210.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/b6e84a09525379fd37ed7645a06de1dc4cf746c6375229bc313769ab12fee02b/record.json",
+    "sha256": "b6e84a09525379fd37ed7645a06de1dc4cf746c6375229bc313769ab12fee02b",
+    "observed_path": "build/ecc/experiments/timer-sta-threads8-20261210/record.json"
+  },
+  "launch": {
+    "path": "build/ecc/evidence/284894bdd7d8f757abb1ae7b7bdf54f926f74e312417bb41e3a7da628ea9f6a5/launch.json",
+    "sha256": "284894bdd7d8f757abb1ae7b7bdf54f926f74e312417bb41e3a7da628ea9f6a5",
+    "observed_path": "build/ecc/experiments/limited-timer-sta-threads8-20261210/launch.json"
+  },
+  "terminal_service": {
+    "classification": "TERMINAL_RETAINED_SERVICE",
+    "properties": {
+      "MainPID": "0",
+      "Result": "signal",
+      "ExecMainStatus": "9",
+      "LoadState": "loaded",
+      "ActiveState": "failed",
+      "SubState": "failed"
+    }
+  },
+  "host_journal": {
+    "path": "build/ecc/evidence/5f0f276c0f6fa58d2da36659833909bfae41270b3bd437bca1dd58341413d606/terminal_journal.txt",
+    "sha256": "5f0f276c0f6fa58d2da36659833909bfae41270b3bd437bca1dd58341413d606",
+    "observed_path": "build/ecc/experiments/timer-sta-threads8-20261210/terminal_journal.txt"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/20e376b00b9ee39034693cf62f0e9b6554103c216f47bed9ed4ff78aa82ac45b/flow.json",
+    "sha256": "20e376b00b9ee39034693cf62f0e9b6554103c216f47bed9ed4ff78aa82ac45b",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-20261210/home/flow.json"
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Success",
+    "rcx": "Success",
+    "sta": "Ongoing",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "preserved_source_and_target_files": [
+    {
+      "relative_path": "13_filler_ecc/output/minidemo_timer_filler.def.gz",
+      "sha256": "ff7e28b371dadc637731413bcaacdb290918c67505d8b60d8695b81a0bb87bd4",
+      "bytes": 7204988
+    },
+    {
+      "relative_path": "13_filler_ecc/output/minidemo_timer_filler.v.gz",
+      "sha256": "104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2",
+      "bytes": 1605947
+    },
+    {
+      "relative_path": "01_synthesis_yosys/output/minidemo_timer_synthesis.v.gz",
+      "sha256": "94f1112d1bfc381a074f44f7e3d647cbfa8c26b09db3acdd1f007ba177f15ce5",
+      "bytes": 1024038
+    },
+    {
+      "relative_path": "origin/minidemo_contract.sdc",
+      "sha256": "ba8125442b72acdc76b858401c2fa6fe43c087de751440e28ace389c17421f10",
+      "bytes": 7475
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef",
+      "sha256": "6f97b95343df46671fec68c35a34a5363c05942d79c86be93c8c9f9a33230d87",
+      "bytes": 93992801
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef",
+      "sha256": "f6a361c55603e2268536c56cb0b2fc26bfbca4c7ce5f05386ad6a85e764f6cd1",
+      "bytes": 93961397
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef",
+      "sha256": "e7e1d4f01414fc7315a0fea3028c816d00b283c71eef2804602dc26e44f4c051",
+      "bytes": 93960615
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef",
+      "sha256": "d183d008b3fa28fd9d31685b38b78a857bebfe8503a0c6f168ee480f1084fed2",
+      "bytes": 93943406
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef",
+      "sha256": "84d405c7e4e9671dd93296906213d5677bca2cff0b1f762f388509499c22421e",
+      "bytes": 93958857
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef",
+      "sha256": "6c9c11920e283577e5025a575c25b7e4e4dada36a90c56cb3c0f951cc6fd8d7a",
+      "bytes": 93941648
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef",
+      "sha256": "4b3674ef5a3d67f6aefb21e57dbb11cc8286b8de51aa437f2e6b5d688c560694",
+      "bytes": 93993432
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef",
+      "sha256": "1c4938a1dc5071fb4f72474c19e946c7faf7c82e435fc636436fd6e28cf5067a",
+      "bytes": 93962028
+    },
+    {
+      "relative_path": "18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef",
+      "sha256": "f7125cccc999497a65105db86f0804290e0042c6fa790c13f5f6355797769dc6",
+      "bytes": 93960400
+    }
+  ],
+  "native_log": {
+    "path": "build/ecc/evidence/f96a47fb66c4dc10fc55c0545acee74e0b0f87f682a3b0602997d35d1dd8d757/sta.log",
+    "sha256": "f96a47fb66c4dc10fc55c0545acee74e0b0f87f682a3b0602997d35d1dd8d757",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-20261210/19_sta_ecc/log/sta.log"
+  },
+  "native_threads_reported": [
+    8
+  ],
+  "completed_corner_count": 0,
+  "expected_corner_count": 17,
+  "native_config": {
+    "path": "build/ecc/evidence/e4ad33ea4a1fec033a041a14e3ba6e88cc840c347cd7b724bfc0424b3ca47ee7/sta_ecc.json",
+    "sha256": "e4ad33ea4a1fec033a041a14e3ba6e88cc840c347cd7b724bfc0424b3ca47ee7",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-20261210/config/sta_ecc.json"
+  },
+  "params": {
+    "path": "build/ecc/evidence/f316440b4f3202df91443621ba156dc1d4b074a7cf22fea0571b2ba3e5395770/params.toml",
+    "sha256": "f316440b4f3202df91443621ba156dc1d4b074a7cf22fea0571b2ba3e5395770",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-20261210/home/params.toml"
+  },
+  "observer": {
+    "path": "build/ecc/evidence/cc4056bf6fc77a7f08d08edb1b2401dab798d96a4837de9e47fef2b94e881fee/record.json",
+    "sha256": "cc4056bf6fc77a7f08d08edb1b2401dab798d96a4837de9e47fef2b94e881fee",
+    "observed_path": "build/ecc/experiments/timer-recovery-memory-observation-v3-20261210/record.json"
+  },
+  "observer_samples": {
+    "path": "build/ecc/evidence/727426e52f16234eb61c2f3c787121ca757288777397a2a42360d8ebd6db6944/samples.jsonl",
+    "sha256": "727426e52f16234eb61c2f3c787121ca757288777397a2a42360d8ebd6db6944",
+    "observed_path": "build/ecc/experiments/timer-recovery-memory-observation-v3-20261210/samples.jsonl"
+  },
+  "driver_samples": {
+    "path": "build/ecc/evidence/eb863fed1f62283f3393954aa6df19a65223824d374373d1c0a6b78179f96cd1/memory_samples.jsonl",
+    "sha256": "eb863fed1f62283f3393954aa6df19a65223824d374373d1c0a6b78179f96cd1",
+    "observed_path": "build/ecc/experiments/timer-sta-threads8-20261210/memory_samples.jsonl"
+  },
+  "memory": {
+    "samples": 29,
+    "maximum_sampled_cgroup_bytes": 42949767168,
+    "maximum_sampled_anon_bytes": 16057987072,
+    "maximum_sampled_file_bytes": 31500713984,
+    "maximum_observed_events": {
+      "low": 0,
+      "high": 23716,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "first_native_sta_sample": {
+      "utc": "2026-12-10T05:58:18.867334+00:00",
+      "stages": [
+        "sta"
+      ],
+      "current": 32315117568,
+      "anon": 2096152576,
+      "file": 30141677568,
+      "file_dirty": 0,
+      "file_writeback": 0,
+      "swap": 0
+    },
+    "last_sample": {
+      "utc": "2026-12-10T06:00:19.241566+00:00",
+      "stages": [
+        "sta"
+      ],
+      "current": 42949603328,
+      "anon": 16057987072,
+      "file": 26780504064,
+      "file_dirty": 0,
+      "file_writeback": 0,
+      "swap": 0
+    },
+    "largest_anon_process_samples": [
+      {
+        "utc": "2026-12-10T05:55:38.375998+00:00",
+        "pid": 2410063,
+        "threads": 1,
+        "rss_kib": 22176,
+        "rss_anon_kib": 11124
+      },
+      {
+        "utc": "2026-12-10T05:55:48.402322+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:55:58.426179+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:56:08.456088+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:56:18.488937+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:56:28.525027+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:56:38.558648+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:56:48.587329+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 54588,
+        "rss_anon_kib": 39924
+      },
+      {
+        "utc": "2026-12-10T05:56:58.612664+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 58728,
+        "rss_anon_kib": 43880
+      },
+      {
+        "utc": "2026-12-10T05:57:08.638706+00:00",
+        "pid": 2414886,
+        "threads": 1,
+        "rss_kib": 924392,
+        "rss_anon_kib": 909544
+      },
+      {
+        "utc": "2026-12-10T05:57:18.672010+00:00",
+        "pid": 2410063,
+        "threads": 1,
+        "rss_kib": 23072,
+        "rss_anon_kib": 11980
+      },
+      {
+        "utc": "2026-12-10T05:57:28.711614+00:00",
+        "pid": 2410063,
+        "threads": 1,
+        "rss_kib": 24916,
+        "rss_anon_kib": 13824
+      },
+      {
+        "utc": "2026-12-10T05:57:38.735955+00:00",
+        "pid": 2410063,
+        "threads": 1,
+        "rss_kib": 24920,
+        "rss_anon_kib": 13828
+      },
+      {
+        "utc": "2026-12-10T05:57:48.761646+00:00",
+        "pid": 2410063,
+        "threads": 1,
+        "rss_kib": 25116,
+        "rss_anon_kib": 14024
+      },
+      {
+        "utc": "2026-12-10T05:57:58.799564+00:00",
+        "pid": 2410063,
+        "threads": 1,
+        "rss_kib": 25116,
+        "rss_anon_kib": 14024
+      },
+      {
+        "utc": "2026-12-10T05:58:08.836935+00:00",
+        "pid": 2481335,
+        "threads": 1,
+        "rss_kib": 60140,
+        "rss_anon_kib": 45040
+      },
+      {
+        "utc": "2026-12-10T05:58:18.867334+00:00",
+        "pid": 2482515,
+        "threads": 4,
+        "rss_kib": 2001380,
+        "rss_anon_kib": 1957836
+      },
+      {
+        "utc": "2026-12-10T05:58:28.895917+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 4387600,
+        "rss_anon_kib": 4343496
+      },
+      {
+        "utc": "2026-12-10T05:58:38.916889+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 4883920,
+        "rss_anon_kib": 4836144
+      },
+      {
+        "utc": "2026-12-10T05:58:48.950014+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 4956428,
+        "rss_anon_kib": 4907428
+      },
+      {
+        "utc": "2026-12-10T05:58:58.978346+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 5114072,
+        "rss_anon_kib": 5064380
+      },
+      {
+        "utc": "2026-12-10T05:59:09.006612+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 7219572,
+        "rss_anon_kib": 7168824
+      },
+      {
+        "utc": "2026-12-10T05:59:19.032692+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 8865084,
+        "rss_anon_kib": 8814336
+      },
+      {
+        "utc": "2026-12-10T05:59:29.059478+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 10526616,
+        "rss_anon_kib": 10475348
+      },
+      {
+        "utc": "2026-12-10T05:59:39.103770+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 11526384,
+        "rss_anon_kib": 11475116
+      },
+      {
+        "utc": "2026-12-10T05:59:49.148692+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 12400224,
+        "rss_anon_kib": 12348956
+      },
+      {
+        "utc": "2026-12-10T05:59:59.163220+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 12890472,
+        "rss_anon_kib": 12839204
+      },
+      {
+        "utc": "2026-12-10T06:00:09.226785+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 13858820,
+        "rss_anon_kib": 13807548
+      },
+      {
+        "utc": "2026-12-10T06:00:19.241566+00:00",
+        "pid": 2482515,
+        "threads": 1,
+        "rss_kib": 15637124,
+        "rss_anon_kib": 15585852
+      }
+    ],
+    "timeline": [
+      {
+        "utc": "2026-12-10T05:55:38.375998+00:00",
+        "stages": [],
+        "current": 12505088,
+        "anon": 11603968,
+        "file": 1376256,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:55:48.402322+00:00",
+        "stages": [],
+        "current": 1210937344,
+        "anon": 53112832,
+        "file": 1155485696,
+        "file_dirty": 1232896,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:55:58.426179+00:00",
+        "stages": [],
+        "current": 5528829952,
+        "anon": 53112832,
+        "file": 5463392256,
+        "file_dirty": 6107136,
+        "file_writeback": 1679360,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:56:08.456088+00:00",
+        "stages": [],
+        "current": 10199093248,
+        "anon": 53116928,
+        "file": 10121580544,
+        "file_dirty": 0,
+        "file_writeback": 1077248,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:56:18.488937+00:00",
+        "stages": [],
+        "current": 14904668160,
+        "anon": 53116928,
+        "file": 14816387072,
+        "file_dirty": 0,
+        "file_writeback": 524288,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:56:28.525027+00:00",
+        "stages": [],
+        "current": 18711953408,
+        "anon": 53137408,
+        "file": 18614317056,
+        "file_dirty": 0,
+        "file_writeback": 978944,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:56:38.558648+00:00",
+        "stages": [],
+        "current": 23645773824,
+        "anon": 53137408,
+        "file": 23536402432,
+        "file_dirty": 1859584,
+        "file_writeback": 6750208,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:56:48.587329+00:00",
+        "stages": [],
+        "current": 27414843392,
+        "anon": 53137408,
+        "file": 27295715328,
+        "file_dirty": 589824,
+        "file_writeback": 65536,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:56:58.612664+00:00",
+        "stages": [],
+        "current": 31635509248,
+        "anon": 57114624,
+        "file": 31500713984,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:57:08.638706+00:00",
+        "stages": [],
+        "current": 32479555584,
+        "anon": 943603712,
+        "file": 31456776192,
+        "file_dirty": 8192,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:57:18.672010+00:00",
+        "stages": [],
+        "current": 30874578944,
+        "anon": 14233600,
+        "file": 30781390848,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:57:28.711614+00:00",
+        "stages": [],
+        "current": 29828124672,
+        "anon": 14237696,
+        "file": 29740441600,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:57:38.735955+00:00",
+        "stages": [],
+        "current": 29825781760,
+        "anon": 14237696,
+        "file": 29738012672,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:57:48.761646+00:00",
+        "stages": [],
+        "current": 29826273280,
+        "anon": 14438400,
+        "file": 29738516480,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:57:58.799564+00:00",
+        "stages": [],
+        "current": 29826641920,
+        "anon": 14438400,
+        "file": 29738778624,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:58:08.836935+00:00",
+        "stages": [],
+        "current": 29892345856,
+        "anon": 58679296,
+        "file": 29759614976,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:58:18.867334+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 32315117568,
+        "anon": 2096152576,
+        "file": 30141677568,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:58:28.895917+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 34877612032,
+        "anon": 4611166208,
+        "file": 30141677568,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:58:38.916889+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 35377000448,
+        "anon": 5048492032,
+        "file": 30238654464,
+        "file_dirty": 24576,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:58:48.950014+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 35451936768,
+        "anon": 5121581056,
+        "file": 30240006144,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:58:58.978346+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 35614474240,
+        "anon": 5282340864,
+        "file": 30241193984,
+        "file_dirty": 4096,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:59:09.006612+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 37771415552,
+        "anon": 7434919936,
+        "file": 30242398208,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:59:19.032692+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 39462379520,
+        "anon": 9121812480,
+        "file": 30242398208,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:59:29.059478+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 41166262272,
+        "anon": 10822328320,
+        "file": 30242779136,
+        "file_dirty": 4096,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:59:39.103770+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 42191196160,
+        "anon": 11845316608,
+        "file": 30242828288,
+        "file_dirty": 20480,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:59:49.148692+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 42949615616,
+        "anon": 12741558272,
+        "file": 30102581248,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T05:59:59.163220+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 42949627904,
+        "anon": 13243822080,
+        "file": 29599133696,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T06:00:09.226785+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 42949767168,
+        "anon": 14237278208,
+        "file": 28604133376,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      },
+      {
+        "utc": "2026-12-10T06:00:19.241566+00:00",
+        "stages": [
+          "sta"
+        ],
+        "current": 42949603328,
+        "anon": 16057987072,
+        "file": 26780504064,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swap": 0
+      }
+    ],
+    "limit": "10s samples can miss peaks. Cgroup accounting and largest-process RSS are not allocation profiles or proof of a specific source-code defect."
+  },
+  "workspace_inventory": {
+    "path": "build/ecc/evidence/8722c015a9ac98972e90a2cf05aa69d4835f21b3290d0aafc3bef547df5982fe/workspace_size_inventory.json",
+    "sha256": "8722c015a9ac98972e90a2cf05aa69d4835f21b3290d0aafc3bef547df5982fe",
+    "observed_path": "build/ecc/experiments/timer-sta-threads8-20261210/workspace_size_inventory.json"
+  },
+  "resource_limits": {
+    "job_gib": 48,
+    "high_gib": 40,
+    "aggregate_gib": 96,
+    "native_threads": 8,
+    "corners_parallel": 1
+  },
+  "conclusion": "The reviewed8thread experiment did not complete even one corner. Significant file-cache occupancy preceded STA and memory.high pressure preceded hostoomd selection. Thread count reduction is insufficient under this run; exact allocator cause remains unproven.",
+  "next_review": "Review fork preparation and file-scoped clean-cache management before any new experiment. No global cache drop, changed hostOOMpolicy, cap increase or automatic retry.",
+  "acceptance": "No timing or signoff acceptance. Prior physical406DRC/10short groups remain. Power,EMIR,harden and export commands were not reached.",
+  "collection_resources": {
+    "launch": {
+      "path": "build/ecc/evidence/ac8b4d826411cabae6e85e44c6e8804931808386b7c864a63c6af182dd838831/timer-threads8-interruption-capture-20261210-launch.json",
+      "sha256": "ac8b4d826411cabae6e85e44c6e8804931808386b7c864a63c6af182dd838831",
+      "observed_path": "build/ecc/diagnostics/timer-threads8-interruption-capture-20261210-launch.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/8944e4bf0d05ce94fdb08476732d5fc7f88beb7e7f2d7f7809c39dd9dcbfff5b/timer-threads8-interruption-capture-20261210.log",
+      "sha256": "8944e4bf0d05ce94fdb08476732d5fc7f88beb7e7f2d7f7809c39dd9dcbfff5b",
+      "observed_path": "build/ecc/diagnostics/timer-threads8-interruption-capture-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 24944
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:00:31.070537+00:00",
+  "scope": "Review the exact base PG24 floorplan handoff and freeze sequential ECC08 implementation.\n\nPreserve the original source,32SRAMs,64KiB capacity and logical netlist. Check\nall32macro coordinates and the isolated18to24um M2stripe-pitch change. This is not routed signoff.\n",
+  "status": "FRONTEND_VERIFIED_IMPLEMENTATION_QUEUED",
+  "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/9f0a0e7a1dc28a26558df4acc3ae6a7eac466a593b6def18a3802f3e62f7399b/inputs.json",
+    "sha256": "9f0a0e7a1dc28a26558df4acc3ae6a7eac466a593b6def18a3802f3e62f7399b",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/inputs.json"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/61448abec527ddd740656cd352638f711b06eb140e2c08892a44eab1a2187750/freeze_base_pg24_implementation_20261210.py",
+    "sha256": "61448abec527ddd740656cd352638f711b06eb140e2c08892a44eab1a2187750",
+    "observed_path": "build/ecc/diagnostics/freeze_base_pg24_implementation_20261210.py"
+  },
+  "frontend_execution": {
+    "path": "build/ecc/evidence/93ec4fb691c3f1e53e203e7a4c39a0ed6361d1a59b63a8cb5e25736b8bf75c24/record.json",
+    "sha256": "93ec4fb691c3f1e53e203e7a4c39a0ed6361d1a59b63a8cb5e25736b8bf75c24",
+    "observed_path": "build/ecc/experiments/base-pg24-floorplan-20261209/record.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/514c4be3fc4f57f88009ad6cca143b1a118ab99ec9d9e0bb7544b46a8fa2f5fa/flow.json",
+    "sha256": "514c4be3fc4f57f88009ad6cca143b1a118ab99ec9d9e0bb7544b46a8fa2f5fa",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/bonded/home/flow.json"
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Unstart",
+    "placement": "Unstart",
+    "diff_opt": "Unstart",
+    "diff_sizing": "Unstart",
+    "cts": "Unstart",
+    "legalization": "Unstart",
+    "timing_optimization": "Unstart",
+    "routing": "Unstart",
+    "filler": "Unstart",
+    "lvs": "Unstart",
+    "drc": "Unstart",
+    "antenna_check": "Unstart",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "layout": {
+    "path": "build/ecc/evidence/ca4316b90d27901f78d09a48e5659cc8e29bdde8b0a39a6754957342b1b358ba/minidemo_base_post_floorplan.def.gz",
+    "sha256": "ca4316b90d27901f78d09a48e5659cc8e29bdde8b0a39a6754957342b1b358ba",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/bonded/04_post_floorplan_ecc/output/minidemo_base_post_floorplan.def.gz"
+  },
+  "netlist": {
+    "path": "build/ecc/evidence/ffd26aaf5b16b7f28328021b5ff00ef8976504ab83b02bf8533d63a4429dfe5b/minidemo_base_post_floorplan.v.gz",
+    "sha256": "ffd26aaf5b16b7f28328021b5ff00ef8976504ab83b02bf8533d63a4429dfe5b",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/bonded/04_post_floorplan_ecc/output/minidemo_base_post_floorplan.v.gz"
+  },
+  "original_golden": {
+    "path": "build/ecc/evidence/32d307d13ec65864ffcb05d7ddbda0ee725927a3f1b983c1c8355f3d7a43e910/minidemo_base_synthesis.v.gz",
+    "sha256": "32d307d13ec65864ffcb05d7ddbda0ee725927a3f1b983c1c8355f3d7a43e910",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/bonded/01_synthesis_yosys/output/minidemo_base_synthesis.v.gz"
+  },
+  "baseline_golden": {
+    "path": "build/ecc/evidence/32d307d13ec65864ffcb05d7ddbda0ee725927a3f1b983c1c8355f3d7a43e910/minidemo_base_synthesis.v.gz",
+    "sha256": "32d307d13ec65864ffcb05d7ddbda0ee725927a3f1b983c1c8355f3d7a43e910",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-100/bonded/01_synthesis_yosys/output/minidemo_base_synthesis.v.gz"
+  },
+  "golden_uncompressed_sha256": "ef6c56a5b7f430c3314f6dd72fdf99a14e92feccb61bfd03c72dc0ef7c964d2d",
+  "golden_exact_decompressed_parity": true,
+  "native_component_count": 49868,
+  "macro_count": 32,
+  "sram_capacity_bytes": 65536,
+  "macro_placement_checked": {
+    "proposal": {
+      "path": "build/ecc/evidence/e65a3039252d2e17783dfe9d33e85a2343a0a66cd75b972c7913a78c7486c0ea/placements.audit.json",
+      "sha256": "e65a3039252d2e17783dfe9d33e85a2343a0a66cd75b972c7913a78c7486c0ea",
+      "observed_path": "build/ecc/experiments/base-macro-channel12-top24/placements.audit.json"
+    },
+    "placements": {
+      "path": "build/ecc/evidence/30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a/placements.json",
+      "sha256": "30817088a9acb28e5993760b421836509bb94b844ec3cdb306c4526d0245484a",
+      "observed_path": "build/ecc/experiments/base-macro-channel12-top24/placements.json"
+    },
+    "native_coordinates": {
+      "u_soc.targets[0].ram.memory.banks[0].macro512.memory": [
+        601720,
+        1321000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[10].macro512.memory": [
+        222720,
+        556000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[11].macro512.memory": [
+        225920,
+        179800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[12].macro512.memory": [
+        242720,
+        921400,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[13].macro512.memory": [
+        196920,
+        804400,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[14].macro512.memory": [
+        222320,
+        430000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[15].macro512.memory": [
+        170320,
+        305800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[1].macro512.memory": [
+        419920,
+        1000600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[2].macro512.memory": [
+        412120,
+        1241800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[3].macro512.memory": [
+        425120,
+        1137400,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[4].macro512.memory": [
+        620720,
+        1106800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[5].macro512.memory": [
+        602120,
+        966400,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[6].macro512.memory": [
+        202320,
+        1220200,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[7].macro512.memory": [
+        187920,
+        1324600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[8].macro512.memory": [
+        198720,
+        676600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[9].macro512.memory": [
+        188720,
+        1045600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[0].macro512.memory": [
+        1250920,
+        559600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[10].macro512.memory": [
+        778920,
+        1277800,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[11].macro512.memory": [
+        1250920,
+        1283200,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[12].macro512.memory": [
+        982120,
+        1011400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[13].macro512.memory": [
+        1057720,
+        1115800,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[14].macro512.memory": [
+        1073720,
+        1324600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[15].macro512.memory": [
+        956120,
+        1220200,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[1].macro512.memory": [
+        1048520,
+        370600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[2].macro512.memory": [
+        1240920,
+        961000,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[3].macro512.memory": [
+        1250920,
+        811600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[4].macro512.memory": [
+        1036520,
+        534400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[5].macro512.memory": [
+        1225720,
+        417400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[6].macro512.memory": [
+        1018720,
+        885400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[7].macro512.memory": [
+        1187120,
+        692800,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[8].macro512.memory": [
+        819520,
+        1115800,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[9].macro512.memory": [
+        1250520,
+        1106800,
+        "N"
+      ]
+    },
+    "coordinates_unchanged_from_channel12_top24_baseline": true
+  },
+  "pdn_control": {
+    "before": {
+      "path": "build/ecc/evidence/ab5a62153d9af04c0ae99edb21cbd744fa26fe5581e23cf45f4a8d7f179bfadf/pdn.json",
+      "sha256": "ab5a62153d9af04c0ae99edb21cbd744fa26fe5581e23cf45f4a8d7f179bfadf",
+      "observed_path": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json"
+    },
+    "after": {
+      "path": "build/ecc/evidence/8e48cd426424478e11f21acc988d7a5d93c8045afadf6c217903e90abbccbfde/pdn.json",
+      "sha256": "8e48cd426424478e11f21acc988d7a5d93c8045afadf6c217903e90abbccbfde",
+      "observed_path": "build/ecc/experiments/base-channel-pg24-preparation-20261209/pdn.json"
+    },
+    "only_difference": "MET2pitch18to24um,width0.3umunchanged",
+    "requires_reliability": true
+  },
+  "pad_ring": {
+    "audit": {
+      "path": "build/ecc/evidence/a2b77f1a1f1bbb30fb85febbfb56ac9bfd4f9090978280d3e2b0d0c37ca9e62e/pad_ring_interface.json",
+      "sha256": "a2b77f1a1f1bbb30fb85febbfb56ac9bfd4f9090978280d3e2b0d0c37ca9e62e",
+      "observed_path": "build/ecc/experiments/base-pg24-floorplan-20261209/pad_ring_interface.json"
+    },
+    "bonding_pad_count": 45,
+    "abstract_checks": "PASS"
+  },
+  "io_core_connect": {
+    "report": {
+      "path": "build/ecc/evidence/63a56e3415a7edf668236f902fc8b6ba688eaa23e48e2889d73d3490ed5c257a/io_core_connect.rpt",
+      "sha256": "63a56e3415a7edf668236f902fc8b6ba688eaa23e48e2889d73d3490ed5c257a",
+      "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/full/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt"
+    },
+    "connected_ports": 18,
+    "unresolved_ports": 0
+  },
+  "signoff_inspection": {
+    "path": "build/ecc/evidence/e73969e17f82b739605b13bf2b7236186c193d96a2567086939ce3fb00dcbcfd/inspect.log",
+    "sha256": "e73969e17f82b739605b13bf2b7236186c193d96a2567086939ce3fb00dcbcfd",
+    "observed_path": "build/ecc/experiments/base-pg24-floorplan-20261209/inspect.log"
+  },
+  "actual_export_attempt": {
+    "log": {
+      "path": "build/ecc/evidence/911c1b69ebff7c2da848fa13944b108aef32dac6d44edcc04004ac8a67325b50/export.log",
+      "sha256": "911c1b69ebff7c2da848fa13944b108aef32dac6d44edcc04004ac8a67325b50",
+      "observed_path": "build/ecc/experiments/base-pg24-floorplan-20261209/export.log"
+    },
+    "exit_code": 1
+  },
+  "implementation": {
+    "preflight": {
+      "path": "build/ecc/evidence/2e3483ab425d88ffbd76f2ab2af2c147cd2016e75715ee4d1d733e7596480da9/base-pg24-implementation-preflight-20261210.json",
+      "sha256": "2e3483ab425d88ffbd76f2ab2af2c147cd2016e75715ee4d1d733e7596480da9",
+      "observed_path": "build/ecc/diagnostics/base-pg24-implementation-preflight-20261210.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/215e26a3741c384c9bbc525992ddd1b45ba5e28b4f7ed8bf6e0323036f9f89c4/run_base_pg24_implementation_20261210.py",
+      "sha256": "215e26a3741c384c9bbc525992ddd1b45ba5e28b4f7ed8bf6e0323036f9f89c4",
+      "observed_path": "build/ecc/diagnostics/run_base_pg24_implementation_20261210.py"
+    },
+    "input_count": 158,
+    "parameters": {
+      "one_heavy": true,
+      "job_limit_gib": 48,
+      "aggregate_limit_gib": 96,
+      "cpu_affinity_count": 16,
+      "stages": [
+        "preplace",
+        "placement",
+        "diff_opt",
+        "diff_sizing",
+        "cts",
+        "legalization",
+        "timing_optimization",
+        "original_macro_preroute_DRC"
+      ],
+      "target_workspace": "bonded-impl20261208-m1-serial-20261210",
+      "automatic_retry": false
+    }
+  },
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/7718ce41139998bc5602caca55eeeed8fd60abb745a2e6c83b65ac28e24c29d9/manifest.json",
+      "sha256": "7718ce41139998bc5602caca55eeeed8fd60abb745a2e6c83b65ac28e24c29d9",
+      "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/manifest.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/71d95c6c2d2b878e6000d0a517afd7ad1cfbcd8339a1b71c9c16f1c31aa8a234/run_base_pg24_implementation_serial_followup_20261210.py",
+      "sha256": "71d95c6c2d2b878e6000d0a517afd7ad1cfbcd8339a1b71c9c16f1c31aa8a234",
+      "observed_path": "build/ecc/diagnostics/run_base_pg24_implementation_serial_followup_20261210.py"
+    },
+    "input_count": 162,
+    "wait_for": "minidemo-ecc-followup-gpio-b-hard-pg-20261210.service",
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "launch": {
+      "path": "build/ecc/evidence/9f7df1a04196cbcdea916a8db2cf0f59ae175ca79d5053bd0a2de8ac787fbb3a/launch.json",
+      "sha256": "9f7df1a04196cbcdea916a8db2cf0f59ae175ca79d5053bd0a2de8ac787fbb3a",
+      "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/b96d21a85660916c718c551019d71563fdf724b7173654989ede921697cf4b19/record.json",
+      "sha256": "b96d21a85660916c718c551019d71563fdf724b7173654989ede921697cf4b19",
+      "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/record.json"
+    }
+  },
+  "acceptance": "Only exact floorplan/PAD/netlist handoff verified. Previous base routed-component or timing results cannot be inherited. WiderPGpitch remains unqualified until reliable connectivity and supply-integrity checks pass. Fresh placement,preroute review,routing,original-view physical checks,LEC,RCX,allSTA,reliability and manufacturing gates remain. Export was correctly rejected at this incomplete checkpoint.",
+  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
+  "preparation_resources": {
+    "launch": {
+      "path": "build/ecc/evidence/2f9fb9e617cd502561ebb45b8372599c38de20a68545af762e907cae1d42b0f3/base-pg24-implementation-freeze-20261210-launch.json",
+      "sha256": "2f9fb9e617cd502561ebb45b8372599c38de20a68545af762e907cae1d42b0f3",
+      "observed_path": "build/ecc/diagnostics/base-pg24-implementation-freeze-20261210-launch.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/8d932fd6251daea35ed8e628c9c04d53bd8c2db9428aad75f8aa975b732435c9/base-pg24-implementation-freeze-20261210.log",
+      "sha256": "8d932fd6251daea35ed8e628c9c04d53bd8c2db9428aad75f8aa975b732435c9",
+      "observed_path": "build/ecc/diagnostics/base-pg24-implementation-freeze-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 28344
+  }
+}

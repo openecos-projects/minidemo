@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T05:58:11.418744+00:00",
+  "scope": "Review the completed36via diagnostic independently of GPIO's new macro-channel branch.",
+  "status": "COMPONENT_IMPROVEMENT_PHYSICAL_ACCEPTANCE_FAILED",
+  "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/aeaf35dc9f22764f86c12396c6272fd6b4ba63291eb71c4881812586c6814d35/capture_gpio_pg_via_terminal_20261210.py",
+    "sha256": "aeaf35dc9f22764f86c12396c6272fd6b4ba63291eb71c4881812586c6814d35",
+    "observed_path": "build/ecc/diagnostics/capture_gpio_pg_via_terminal_20261210.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/eaf2be5b60c38b4a51d90b9e61c7a898cfbdcb2de8474f6553d3bcf76d0ae32d/record.json",
+    "sha256": "eaf2be5b60c38b4a51d90b9e61c7a898cfbdcb2de8474f6553d3bcf76d0ae32d",
+    "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/record.json"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/9832c8eef861d7cf02fa33daa1118caa8635c1163c080443c6d6c3dc862b6606/gpio-pg-via-preflight-20261210.json",
+    "sha256": "9832c8eef861d7cf02fa33daa1118caa8635c1163c080443c6d6c3dc862b6606",
+    "observed_path": "build/ecc/diagnostics/gpio-pg-via-preflight-20261210.json"
+  },
+  "launch": {
+    "path": "build/ecc/evidence/2352e7b648989811743573b327fb2f7eb5f387e491ec9a46f189600e39e206b3/launch.json",
+    "sha256": "2352e7b648989811743573b327fb2f7eb5f387e491ec9a46f189600e39e206b3",
+    "observed_path": "build/ecc/experiments/limited-gpio-pg-via-controls-20261210/launch.json"
+  },
+  "terminal_service": {
+    "classification": "TERMINAL_MISSING_UNIT_AND_CGROUP",
+    "properties": {
+      "MainPID": "0",
+      "Result": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+      "ExecMainStatus": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "frozen_inputs_verified": 159,
+  "candidate": {
+    "path": "build/ecc/evidence/b8f8986015b134050038cd4ea833486e0c06b97798d88ba82273633f82838a74/candidate.def.gz",
+    "sha256": "b8f8986015b134050038cd4ea833486e0c06b97798d88ba82273633f82838a74",
+    "observed_path": "build/ecc/experiments/gpio-pg-m1-via-proposal-20261210/candidate.def.gz"
+  },
+  "pre_eco_reference_netlist": {
+    "path": "build/ecc/evidence/4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070/minidemo_gpio_filler.v.gz",
+    "sha256": "4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070",
+    "observed_path": "build/ecc/evidence/4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070/minidemo_gpio_filler.v.gz"
+  },
+  "pg_baseline": {
+    "markers": {
+      "path": "build/ecc/evidence/2f2abbb9017160f6190d8b0142fbed93fa627599adbda0be6f4ef716b27edce2/violation_map.json",
+      "sha256": "2f2abbb9017160f6190d8b0142fbed93fa627599adbda0be6f4ef716b27edce2",
+      "observed_path": "build/ecc/experiments/gpio-pg-gap-native-controls-20261209/both_pg_gaps-original-drc/drc/violation_map.json"
+    },
+    "count": 92,
+    "scope": "Previously reviewed both-PG-gap filled-layout diagnostic. This is not the new macro-channel B92-preroute checkpoint."
+  },
+  "native_original_drc": {
+    "20261207": {
+      "result": {
+        "path": "build/ecc/evidence/a4613c5419c14675191f079b62192809424b7046057747fb135d58f9fef253a4/result.json",
+        "sha256": "a4613c5419c14675191f079b62192809424b7046057747fb135d58f9fef253a4",
+        "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/original-drc-20261207/result.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/232d1d87ad05e2728fa106e2a4bf43005f121424c04b302a60590436d27880b5/violation_map.json",
+        "sha256": "232d1d87ad05e2728fa106e2a4bf43005f121424c04b302a60590436d27880b5",
+        "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/original-drc-20261207/drc/violation_map.json"
+      },
+      "count": 56,
+      "distribution": {
+        "metal_short": 22,
+        "parallel_run_length_spacing": 33,
+        "same_layer_cut_spacing": 1
+      },
+      "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6"
+    },
+    "20261208": {
+      "result": {
+        "path": "build/ecc/evidence/7491cdd70d69259a97ecab00bb1a9484528853b7db39a7548e32baac9fafb95a/result.json",
+        "sha256": "7491cdd70d69259a97ecab00bb1a9484528853b7db39a7548e32baac9fafb95a",
+        "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/original-drc-20261208/result.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/232d1d87ad05e2728fa106e2a4bf43005f121424c04b302a60590436d27880b5/violation_map.json",
+        "sha256": "232d1d87ad05e2728fa106e2a4bf43005f121424c04b302a60590436d27880b5",
+        "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/original-drc-20261208/drc/violation_map.json"
+      },
+      "count": 56,
+      "distribution": {
+        "metal_short": 22,
+        "parallel_run_length_spacing": 33,
+        "same_layer_cut_spacing": 1
+      },
+      "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+    }
+  },
+  "exact_dual_version_marker_parity": true,
+  "marker_delta": {
+    "before": 92,
+    "after": 56,
+    "removed": 36,
+    "added": 0,
+    "removed_types": {
+      "parallel_run_length_spacing": 36
+    },
+    "removed_layers": {
+      "MET1": 36
+    }
+  },
+  "lvs": {
+    "result": {
+      "path": "build/ecc/evidence/34a1998ac271131ff6308a026ef1e3f8ec217f7eb22e431a1431f8b2f6abc080/result.json",
+      "sha256": "34a1998ac271131ff6308a026ef1e3f8ec217f7eb22e431a1431f8b2f6abc080",
+      "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/original-lvs-20261208/result.json"
+    },
+    "native_report": {
+      "path": "build/ecc/evidence/14abd4903505a03c96ca93ce95d4312800437a00f21897e67386bc28ba16d181/ilvs.json",
+      "sha256": "14abd4903505a03c96ca93ce95d4312800437a00f21897e67386bc28ba16d181",
+      "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/original-lvs-20261208/lvs/lvs_reporter/ilvs.json"
+    },
+    "entity": [
+      {
+        "def": 19,
+        "difference": 0,
+        "entity": "IO(without pg)",
+        "netlist": 19
+      },
+      {
+        "def": 213355,
+        "difference": 0,
+        "entity": "Instance",
+        "netlist": 213355
+      },
+      {
+        "def": 41267,
+        "difference": 0,
+        "entity": "Net",
+        "netlist": 41267
+      }
+    ],
+    "entity_match": true,
+    "routing_short_groups": 4,
+    "routing_open": 0,
+    "connectivity_clean": false
+  },
+  "acceptance": "Candidate not imported or accepted.56DRC and4short groups remain. PhysicalPG gaps have not passed reliability/contact-graph or full timing validation; zero routing opens or power-summary counts do not qualify the supply network. Further geometry changes require independent review and complete downstream flow.",
+  "collection_resources": {
+    "launch": {
+      "path": "build/ecc/evidence/8e07223eb84a1a75628ec0b7f49589ebf27e8f6e32d0c0b91faa26826a5edc90/gpio-pg-via-terminal-capture-20261210-launch.json",
+      "sha256": "8e07223eb84a1a75628ec0b7f49589ebf27e8f6e32d0c0b91faa26826a5edc90",
+      "observed_path": "build/ecc/diagnostics/gpio-pg-via-terminal-capture-20261210-launch.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/041c3f61410fa2fab4f131a3c447808c902142fa988504af38f1b6e4c2d6569f/gpio-pg-via-terminal-capture-20261210.log",
+      "sha256": "041c3f61410fa2fab4f131a3c447808c902142fa988504af38f1b6e4c2d6569f",
+      "observed_path": "build/ecc/diagnostics/gpio-pg-via-terminal-capture-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 24992
+  }
+}

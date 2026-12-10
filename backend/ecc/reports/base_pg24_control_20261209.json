@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "captured_utc": "2026-12-09T11:59:40.868180+00:00",
-  "status": "FRONTEND_FROZEN_TRANSFERRED_TO_SINGLE_HEAVY_QUEUE",
+  "status": "FRONTEND_VERIFIED_ECC08_IMPLEMENTATION_QUEUED",
   "source_sha": "9c57bc792727940f1c596984d334035323b81971",
   "pdk": {
     "repository": "https://github.com/openecos-projects/icsprout55-pdk",
@@ -119,5 +119,12 @@
     "max_rss_kib": 22664,
     "hard_limit_mib": 64,
     "scope": "Isolated collector RSS, not native tool memory."
-  }
+  },
+  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
+  "handoff_and_implementation": {
+    "path": "build/ecc/evidence/230c9c361f5df0f1d61ed6ee006d8dd3a7e425c9c07947bfe3ffe291ac33459d/base_pg24_implementation_20261210.json",
+    "sha256": "230c9c361f5df0f1d61ed6ee006d8dd3a7e425c9c07947bfe3ffe291ac33459d",
+    "observed_path": "backend/ecc/reports/base_pg24_implementation_20261210.json"
+  },
+  "current_resource_policy": "One heavy job,48GiB job/96GiB aggregate; no automatic retry or cap increase."
 }

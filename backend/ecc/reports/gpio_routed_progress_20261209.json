@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: native/original-view DRC94 and six native LVS short components remain. All17STA execution does not remove physical failures or RC solver limitations; reliability and manufacturing coverage remain unqualified. No timing result is transferred to an isolated ECO.",
-  "latest_capture_utc": "2026-12-10T05:54:27.645708+00:00",
+  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -2438,5 +2438,10 @@
     "max_rss_kib": 30028,
     "hard_limit_mib": 64,
     "scope": "Isolated collector RSS, not native tool memory."
+  },
+  "isolated_pg_via_terminal": {
+    "path": "build/ecc/evidence/b7eb2009d77b8e34bbea5f46f73f2ef9187014770400dbc8f0f473216069f641/gpio_pg_via_component_result_20261210.json",
+    "sha256": "b7eb2009d77b8e34bbea5f46f73f2ef9187014770400dbc8f0f473216069f641",
+    "observed_path": "backend/ecc/reports/gpio_pg_via_component_result_20261210.json"
   }
 }

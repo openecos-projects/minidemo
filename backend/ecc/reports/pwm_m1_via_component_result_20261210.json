@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:06:03.428408+00:00",
+  "scope": "Review the completed43via diagnostic against the exact PWM filled baseline.",
+  "status": "COMPONENT_IMPROVEMENT_PHYSICAL_ACCEPTANCE_FAILED",
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/92d3b9bea8de8034b6c3cd2104c6c74db1cc370f66319ff02837a84f29b9bedc/capture_pwm_m1_via_terminal_v2_20261210.py",
+    "sha256": "92d3b9bea8de8034b6c3cd2104c6c74db1cc370f66319ff02837a84f29b9bedc",
+    "observed_path": "build/ecc/diagnostics/capture_pwm_m1_via_terminal_v2_20261210.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/71d31552acfcf6e2d50a3a54dbe772c4ff68bd5c48d1583e35c0f0af3d8813ec/record.json",
+    "sha256": "71d31552acfcf6e2d50a3a54dbe772c4ff68bd5c48d1583e35c0f0af3d8813ec",
+    "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/record.json"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/2becf7b6325ea85a8aa1b072cc6b6b4216bdee85ebc461895a6d12e2365815f1/pwm-m1-via-preflight-20261210.json",
+    "sha256": "2becf7b6325ea85a8aa1b072cc6b6b4216bdee85ebc461895a6d12e2365815f1",
+    "observed_path": "build/ecc/diagnostics/pwm-m1-via-preflight-20261210.json"
+  },
+  "launch": {
+    "path": "build/ecc/evidence/67fd919d005e1418c377cdf8ac0bfd4c6d9a0a80a4511194239520bc83db4647/launch.json",
+    "sha256": "67fd919d005e1418c377cdf8ac0bfd4c6d9a0a80a4511194239520bc83db4647",
+    "observed_path": "build/ecc/experiments/limited-pwm-m1-via-20261210/launch.json"
+  },
+  "terminal_service": {
+    "classification": "TERMINAL_MISSING_UNIT_AND_CGROUP",
+    "properties": {
+      "MainPID": "0",
+      "Result": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+      "ExecMainStatus": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "frozen_inputs_verified": 135,
+  "candidate": {
+    "path": "build/ecc/evidence/d324d77867d6006038b87825da5f1e73cd94d9d65f244de997c9f1dab03a1449/candidate.def.gz",
+    "sha256": "d324d77867d6006038b87825da5f1e73cd94d9d65f244de997c9f1dab03a1449",
+    "observed_path": "build/ecc/experiments/pwm-m1-via-proposal-20261210/candidate.def.gz"
+  },
+  "pre_eco_reference_netlist": {
+    "path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz",
+    "sha256": "287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131",
+    "observed_path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz"
+  },
+  "filled_baseline": {
+    "markers": {
+      "path": "build/ecc/evidence/8f68b11cd451ebf555b28d47f0db763ced0661deafd5c311e6529a0059cefbdd/violation_map.json",
+      "sha256": "8f68b11cd451ebf555b28d47f0db763ced0661deafd5c311e6529a0059cefbdd",
+      "observed_path": "build/ecc/experiments/pwm-hard-m1-serial-20261209/filled-original-drc/drc/violation_map.json"
+    },
+    "count": 63,
+    "scope": "Exact original PWM filled layout; physical PG unchanged."
+  },
+  "native_original_drc": {
+    "20261207": {
+      "result": {
+        "path": "build/ecc/evidence/871fd572c582b24bb4ab756b5469f0e10fbaa9144af31fde74381b14be8499b4/result.json",
+        "sha256": "871fd572c582b24bb4ab756b5469f0e10fbaa9144af31fde74381b14be8499b4",
+        "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-drc-20261207/result.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/ff64a07be042fa5e86800c67d952a8913d923c9b9e5a778a37a393d4a12143ce/violation_map.json",
+        "sha256": "ff64a07be042fa5e86800c67d952a8913d923c9b9e5a778a37a393d4a12143ce",
+        "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-drc-20261207/drc/violation_map.json"
+      },
+      "count": 20,
+      "distribution": {
+        "metal_short": 8,
+        "parallel_run_length_spacing": 12
+      },
+      "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6"
+    },
+    "20261208": {
+      "result": {
+        "path": "build/ecc/evidence/5c3c33d1ccd465f238e1a2bcd0079d1d307ebabf550d64e18c48bd5cb545df24/result.json",
+        "sha256": "5c3c33d1ccd465f238e1a2bcd0079d1d307ebabf550d64e18c48bd5cb545df24",
+        "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-drc-20261208/result.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/ff64a07be042fa5e86800c67d952a8913d923c9b9e5a778a37a393d4a12143ce/violation_map.json",
+        "sha256": "ff64a07be042fa5e86800c67d952a8913d923c9b9e5a778a37a393d4a12143ce",
+        "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-drc-20261208/drc/violation_map.json"
+      },
+      "count": 20,
+      "distribution": {
+        "metal_short": 8,
+        "parallel_run_length_spacing": 12
+      },
+      "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+    }
+  },
+  "exact_dual_version_marker_parity": true,
+  "marker_delta": {
+    "before": 63,
+    "after": 20,
+    "removed": 43,
+    "added": 0,
+    "removed_types": {
+      "parallel_run_length_spacing": 43
+    },
+    "removed_layers": {
+      "MET1": 43
+    }
+  },
+  "lvs": {
+    "result": {
+      "path": "build/ecc/evidence/22e28f9e9b9be3c6bc34664f367d8dca456be92eecd36373f9e498fb23a7aff0/result.json",
+      "sha256": "22e28f9e9b9be3c6bc34664f367d8dca456be92eecd36373f9e498fb23a7aff0",
+      "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-lvs-20261208/result.json"
+    },
+    "native_report": {
+      "path": "build/ecc/evidence/9a68bd5a3987e4453d22ddc42934da8efb989d4c9f04624f542f5be849bd14ea/ilvs.json",
+      "sha256": "9a68bd5a3987e4453d22ddc42934da8efb989d4c9f04624f542f5be849bd14ea",
+      "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-lvs-20261208/lvs/lvs_reporter/ilvs.json"
+    },
+    "entity": [
+      {
+        "def": 19,
+        "difference": 0,
+        "entity": "IO(without pg)",
+        "netlist": 19
+      },
+      {
+        "def": 219040,
+        "difference": 0,
+        "entity": "Instance",
+        "netlist": 219040
+      },
+      {
+        "def": 44853,
+        "difference": 0,
+        "entity": "Net",
+        "netlist": 44853
+      }
+    ],
+    "entity_match": true,
+    "routing_short_groups": 1,
+    "routing_open": 0,
+    "connectivity_clean": false
+  },
+  "acceptance": "Candidate not imported or accepted.20DRC and1short group remain. Supply shorts are unresolved; zero routing opens or power-summary counts do not qualify the supply network. Full LEC,RCX,17STA and reliability checks must follow any accepted physical change.",
+  "collection_resources": {
+    "launch": {
+      "path": "build/ecc/evidence/f7760ad55017d68e12127e1a4376efe4cd610b65435cac24012136a761faa48d/pwm-m1-via-terminal-capture-v2-20261210-launch.json",
+      "sha256": "f7760ad55017d68e12127e1a4376efe4cd610b65435cac24012136a761faa48d",
+      "observed_path": "build/ecc/diagnostics/pwm-m1-via-terminal-capture-v2-20261210-launch.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/71dae3803454771664c30e5356d9f4c6d5afeaf1a6aea5fa2d99e18b4019b85d/pwm-m1-via-terminal-capture-v2-20261210.log",
+      "sha256": "71dae3803454771664c30e5356d9f4c6d5afeaf1a6aea5fa2d99e18b4019b85d",
+      "observed_path": "build/ecc/diagnostics/pwm-m1-via-terminal-capture-v2-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 24480,
+    "previous_collector_error": {
+      "launch": {
+        "path": "build/ecc/evidence/d20753171301c191363f7847deb48189c27c9bb62f01baa9bdd1855f8e120db9/pwm-m1-via-terminal-capture-20261210-launch.json",
+        "sha256": "d20753171301c191363f7847deb48189c27c9bb62f01baa9bdd1855f8e120db9",
+        "observed_path": "build/ecc/diagnostics/pwm-m1-via-terminal-capture-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/94d0b3a45dc505ab40f0ee713ce2395901cc67a8791ca88a52b8dd73d8caa527/pwm-m1-via-terminal-capture-20261210.log",
+        "sha256": "94d0b3a45dc505ab40f0ee713ce2395901cc67a8791ca88a52b8dd73d8caa527",
+        "observed_path": "build/ecc/diagnostics/pwm-m1-via-terminal-capture-20261210.log"
+      },
+      "correction": "Corrected metadata collector launch/unit suffix. No native job repeated."
+    }
+  }
+}

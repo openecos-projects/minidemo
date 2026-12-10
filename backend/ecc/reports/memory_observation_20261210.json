@@ -273,7 +273,7 @@
     "harden": "Unstart"
   },
   "acceptance": "Instrumentation only. No native job restarted, no limits changed, no RTL/layout mutation. GPIO observation begins during TO, not from job start. Timer native recovery has not begun; no recovery memory benefit or thread-count causality claim.",
-  "latest_capture_utc": "2026-12-10T05:54:27.645708+00:00",
+  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
   "gpio_terminal_observation": {
     "record": {
       "path": "build/ecc/evidence/0213989ac7f9c40bd474165d52fcb64783f2f23e9938ab3e5898ccea5f976bf4/record.json",
@@ -316,5 +316,10 @@
         "SubState": "dead"
       }
     }
+  },
+  "timer_terminal_observation": {
+    "path": "build/ecc/evidence/5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388/timer_threads8_interruption_20261210.json",
+    "sha256": "5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388",
+    "observed_path": "backend/ecc/reports/timer_threads8_interruption_20261210.json"
   }
 }
