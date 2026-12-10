@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T04:27:50.808793+00:00",
+  "captured_utc": "2026-12-10T04:49:24.580868+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T04:27:50.808793+00:00",
+  "latest_capture_utc": "2026-12-10T04:49:24.580868+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -479,20 +479,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/46ceb78fc9bec08ea44a062a6b54a18133d4e2c4bd9bdb47f0d6cfcac704adc1/plic-handoff-resource-observation-20261210.json",
-    "sha256": "46ceb78fc9bec08ea44a062a6b54a18133d4e2c4bd9bdb47f0d6cfcac704adc1",
-    "observed_path": "build/ecc/diagnostics/plic-handoff-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149/pwm-local-route-resource-observation-20261210.json",
+    "sha256": "f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149",
+    "observed_path": "build/ecc/diagnostics/pwm-local-route-resource-observation-20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 52311027712,
-    "aggregate_anon_bytes": 13127184384,
-    "aggregate_file_bytes": 38818521088,
+    "aggregate_current_bytes": 45255684096,
+    "aggregate_anon_bytes": 7131979776,
+    "aggregate_file_bytes": 37827776512,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1133394\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1133447\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/46ceb78fc9bec08ea44a062a6b54a18133d4e2c4bd9bdb47f0d6cfcac704adc1/plic-handoff-resource-observation-20261210.json",
-      "sha256": "46ceb78fc9bec08ea44a062a6b54a18133d4e2c4bd9bdb47f0d6cfcac704adc1",
-      "observed_path": "build/ecc/diagnostics/plic-handoff-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149/pwm-local-route-resource-observation-20261210.json",
+      "sha256": "f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149",
+      "observed_path": "build/ecc/diagnostics/pwm-local-route-resource-observation-20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -1713,6 +1713,86 @@
         "maximum_rss_kib": 28220
       },
       "scope": "Exact frontend/netlist/PAD handoff; not placement,routing or signoff acceptance."
+    },
+    "pwm_local_signal_search_20261210": {
+      "report": {
+        "path": "build/ecc/evidence/f673f1d4e50e0923455195bad518857ba51211d67a2f5e4817c6202597248ee7/pwm_local_route_screen_20261210.json",
+        "sha256": "f673f1d4e50e0923455195bad518857ba51211d67a2f5e4817c6202597248ee7",
+        "observed_path": "backend/ecc/reports/pwm_local_route_screen_20261210.json"
+      },
+      "resources": {
+        "geometry": {
+          "log": {
+            "path": "build/ecc/evidence/e2eb26971ac4a8ed3230e6c5f7406c12004aec929ceaf2851fa25aff7ef1dc41/pwm-route-neighborhood-20261210.log",
+            "sha256": "e2eb26971ac4a8ed3230e6c5f7406c12004aec929ceaf2851fa25aff7ef1dc41",
+            "observed_path": "build/ecc/diagnostics/pwm-route-neighborhood-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/66c21ca9623703191c79428c910082d976bd65136fdd5d6a0c5bb2538c95ddb4/pwm-route-neighborhood-launch-20261210.json",
+            "sha256": "66c21ca9623703191c79428c910082d976bd65136fdd5d6a0c5bb2538c95ddb4",
+            "observed_path": "build/ecc/diagnostics/pwm-route-neighborhood-launch-20261210.json"
+          },
+          "hard_limit_mib": 128,
+          "maximum_rss_kib": 76440
+        },
+        "manual": {
+          "log": {
+            "path": "build/ecc/evidence/926386fa126be77b298790bdc0958f6899ee234f181411a9392a9c4a83d813a1/pwm-signal-detour-screen-20261210.log",
+            "sha256": "926386fa126be77b298790bdc0958f6899ee234f181411a9392a9c4a83d813a1",
+            "observed_path": "build/ecc/diagnostics/pwm-signal-detour-screen-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/502cbec6110294ac9594916d323800c538cd7319bed71ef7a7769988646352a0/pwm-signal-detour-screen-launch-20261210.json",
+            "sha256": "502cbec6110294ac9594916d323800c538cd7319bed71ef7a7769988646352a0",
+            "observed_path": "build/ecc/diagnostics/pwm-signal-detour-screen-launch-20261210.json"
+          },
+          "hard_limit_mib": 64,
+          "maximum_rss_kib": 25420
+        },
+        "coarse": {
+          "log": {
+            "path": "build/ecc/evidence/43580904a71bd1378085c869dadba492ebe1d43bbc02c201f38f92fb1897ac15/pwm-local-path-search-20261210.log",
+            "sha256": "43580904a71bd1378085c869dadba492ebe1d43bbc02c201f38f92fb1897ac15",
+            "observed_path": "build/ecc/diagnostics/pwm-local-path-search-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/b07388a6511ce4cf971a65362cd939c5d62d3de1f73f198d75d301497f8319ae/pwm-local-path-search-launch-20261210.json",
+            "sha256": "b07388a6511ce4cf971a65362cd939c5d62d3de1f73f198d75d301497f8319ae",
+            "observed_path": "build/ecc/diagnostics/pwm-local-path-search-launch-20261210.json"
+          },
+          "hard_limit_mib": 128,
+          "maximum_rss_kib": 27316
+        },
+        "fine": {
+          "log": {
+            "path": "build/ecc/evidence/ac4676c29aaebdbff64b69639bb37348b23da6f45a30a2703ab9d8b403bc34cd/pwm-local-path-search-fine-20261210.log",
+            "sha256": "ac4676c29aaebdbff64b69639bb37348b23da6f45a30a2703ab9d8b403bc34cd",
+            "observed_path": "build/ecc/diagnostics/pwm-local-path-search-fine-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/e2a046eea5586c65f4540a64222e0841bc9de90c50cfadf86e373885dee9d082/pwm-local-path-search-fine-launch-20261210.json",
+            "sha256": "e2a046eea5586c65f4540a64222e0841bc9de90c50cfadf86e373885dee9d082",
+            "observed_path": "build/ecc/diagnostics/pwm-local-path-search-fine-launch-20261210.json"
+          },
+          "hard_limit_mib": 128,
+          "maximum_rss_kib": 27316
+        }
+      },
+      "scope": "Read-only bounded diagnostic; all candidates rejected, no accepted repair or new native task.",
+      "finalizer_resources": {
+        "log": {
+          "path": "build/ecc/evidence/02981e21178afaf7f71116fcb456111ad7383420de77f354a6a906723a5eac66/pwm-local-route-finalize-20261210.log",
+          "sha256": "02981e21178afaf7f71116fcb456111ad7383420de77f354a6a906723a5eac66",
+          "observed_path": "build/ecc/diagnostics/pwm-local-route-finalize-20261210.log"
+        },
+        "launch": {
+          "path": "build/ecc/evidence/fad0ac242c1d84f2dfb93549a71e82af059534dc91acd3d5f65ed8d06b481ae4/pwm-local-route-finalize-launch-20261210.json",
+          "sha256": "fad0ac242c1d84f2dfb93549a71e82af059534dc91acd3d5f65ed8d06b481ae4",
+          "observed_path": "build/ecc/diagnostics/pwm-local-route-finalize-launch-20261210.json"
+        },
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 28272
+      }
     }
   },
   "terminal_collection_resource": {

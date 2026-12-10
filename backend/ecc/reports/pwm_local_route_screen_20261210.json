@@ -1,0 +1,483 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T04:49:24.580868+00:00",
+  "status": "PG_PRESERVING_LOCAL_SIGNAL_CANDIDATES_REJECTED_NO_LAYOUT_CHANGED",
+  "scope": "Freeze rejected PWM signal detours and bounded searches; no physical ECO.",
+  "collector": {
+    "path": "build/ecc/evidence/062f0c631213cd56b2793c59cb20561c4914eaba703d2fda5570edce06132388/finalize_pwm_local_route_screen_20261210.py",
+    "sha256": "062f0c631213cd56b2793c59cb20561c4914eaba703d2fda5570edce06132388",
+    "observed_path": "build/ecc/diagnostics/finalize_pwm_local_route_screen_20261210.py"
+  },
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "baseline": {
+    "path": "build/ecc/evidence/785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc/pwm_routed_progress_20261210.json",
+    "sha256": "785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc",
+    "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+  },
+  "source_def": {
+    "path": "build/ecc/evidence/8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255/minidemo_pwm_filler.def.gz",
+    "sha256": "8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_pwm_filler.def.gz"
+  },
+  "baseline_physical": {
+    "drc_markers": {
+      "path": "build/ecc/evidence/8f68b11cd451ebf555b28d47f0db763ced0661deafd5c311e6529a0059cefbdd/violation_map.json",
+      "sha256": "8f68b11cd451ebf555b28d47f0db763ced0661deafd5c311e6529a0059cefbdd",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "drc_by_type": {
+      "metal_short": 8,
+      "parallel_run_length_spacing": 55
+    },
+    "drc_by_layer": {
+      "MET3": 2,
+      "MET1": 57,
+      "MET2": 4
+    },
+    "lvs_text": {
+      "path": "build/ecc/evidence/27fd797562bfa9df61be6cfc52a364546a38e64108bdbbbb4fd55c1d0807d54d/lvs.rpt",
+      "sha256": "27fd797562bfa9df61be6cfc52a364546a38e64108bdbbbb4fd55c1d0807d54d",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/report/lvs.rpt"
+    },
+    "lvs_routing_connectivity": {
+      "opens": 0,
+      "shorts": 1,
+      "connected": 44852
+    },
+    "short_components": [
+      {
+        "net_count": 5,
+        "components": [
+          3
+        ],
+        "nets": [
+          "VSS",
+          "net865__buffer",
+          "net866__buffer",
+          "u_soc.cpu.aligner.inst_expanded_22__BUFX6_9TLVT_Y_A",
+          "u_soc.cpu.regfile.regs[19]_25_"
+        ]
+      }
+    ],
+    "conductor_short_marker_links": [
+      {
+        "index": 0,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 2,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 5,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 7,
+        "components": [
+          3
+        ]
+      }
+    ],
+    "unassociated_conductor_short_markers": [],
+    "limit": "Native LVS counts connected short components; DRC counts geometric markers. Power summary zeros do not exclude a supply-to-signal short listed in RoutingShort. This association does not recompute connectivity or establish a root cause."
+  },
+  "geometry": {
+    "record": {
+      "path": "build/ecc/evidence/6f051ac492896199079b8cc3f7b1831205592036c481f0d001d6c0bbc79e445e/record.json",
+      "sha256": "6f051ac492896199079b8cc3f7b1831205592036c481f0d001d6c0bbc79e445e",
+      "observed_path": "build/ecc/experiments/pwm-route-neighborhood-20261210/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/74d846784e636de2d0c5929af7d3fdc6d5b24c10d91343d6cb3f928e7be56192/extract_pwm_route_neighborhood_20261210.py",
+      "sha256": "74d846784e636de2d0c5929af7d3fdc6d5b24c10d91343d6cb3f928e7be56192",
+      "observed_path": "build/ecc/diagnostics/extract_pwm_route_neighborhood_20261210.py"
+    },
+    "inputs": [
+      {
+        "path": "build/ecc/evidence/8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255/minidemo_pwm_filler.def.gz",
+        "sha256": "8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255",
+        "observed_path": "build/ecc/evidence/8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255/minidemo_pwm_filler.def.gz"
+      },
+      {
+        "path": "build/ecc/evidence/157d3a6a2b3fe4b5749ff52a5ee867b2b5176ed6baef6d70dfc36fdb2e05896f/N551P6M_ecos.lef",
+        "sha256": "157d3a6a2b3fe4b5749ff52a5ee867b2b5176ed6baef6d70dfc36fdb2e05896f",
+        "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/prtech/techLEF/N551P6M_ecos.lef"
+      },
+      {
+        "path": "build/ecc/evidence/f15864a159ef6518170bdfa56ff931e226741007f7d84ce19f9f98d3695c2fed/ICsprout55_9TSVT_basic.lef",
+        "sha256": "f15864a159ef6518170bdfa56ff931e226741007f7d84ce19f9f98d3695c2fed",
+        "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/lef/ICsprout55_9TSVT_basic.lef"
+      },
+      {
+        "path": "build/ecc/evidence/675b2a5f2264d60269f2b73db663f97ed733e71eac79d71de9f8dd41870861e2/ICsprout55_9TLVT_basic.lef",
+        "sha256": "675b2a5f2264d60269f2b73db663f97ed733e71eac79d71de9f8dd41870861e2",
+        "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/IP/STD_cell/ICsprout55_SC9T_BASIC_LVT/lef/ICsprout55_9TLVT_basic.lef"
+      },
+      {
+        "path": "build/ecc/evidence/1839a6ab4345bee4d195a7c659924546a651f6848bb3b28297fbe4a7779cb340/ICsprout55_9THVT_basic.lef",
+        "sha256": "1839a6ab4345bee4d195a7c659924546a651f6848bb3b28297fbe4a7779cb340",
+        "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/IP/STD_cell/ICsprout55_SC9T_BASIC_HVT/lef/ICsprout55_9THVT_basic.lef"
+      },
+      {
+        "path": "build/ecc/evidence/e733a4364d47667ce1e1d6560983e5073212bac55504d2c2cd5751da71682ba4/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+        "sha256": "e733a4364d47667ce1e1d6560983e5073212bac55504d2c2cd5751da71682ba4",
+        "observed_path": ".local/ecc_campaign/cdg_output_fix/pwm/lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports.lef"
+      },
+      {
+        "path": "build/ecc/evidence/c7f86be69b313e4ee32fb6d38dd1530166dcd5d0fb75522f511a34ed167e34e8/IC055L_GPIO3P3V_CDG_6M.lef",
+        "sha256": "c7f86be69b313e4ee32fb6d38dd1530166dcd5d0fb75522f511a34ed167e34e8",
+        "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/IP/IO/lef/IC055L_GPIO3P3V_CDG_6M.lef"
+      },
+      {
+        "path": "build/ecc/evidence/6d07835764d8c84c791759bcc01a29107cecd56d649f2a825ced7b21d948efb4/IC055L_PAD_1P6M_5IM_T4M2.lef",
+        "sha256": "6d07835764d8c84c791759bcc01a29107cecd56d649f2a825ced7b21d948efb4",
+        "observed_path": ".local/ecc_campaign/pdk/ics55-main-runtime/IP/IO/lef/IC055L_PAD_1P6M_5IM_T4M2.lef"
+      }
+    ],
+    "db_config": {
+      "path": "build/ecc/evidence/2854ce21890794c41fdf394866f26b8712283e27c5466b2e581190ee0f9649b2/db_ecc.json",
+      "sha256": "2854ce21890794c41fdf394866f26b8712283e27c5466b2e581190ee0f9649b2",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/diagnostic-m1-via-20261210/config/db_ecc.json"
+    },
+    "manifest": {
+      "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+      "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+    },
+    "total_instances": 219040,
+    "retained_instances": 199,
+    "retained_route_shapes": 1398,
+    "retained_signal_nets": 175,
+    "source_route_statements": {
+      "SPECIALNETS": 79923,
+      "NETS": 1113171
+    },
+    "windows_dbu": {
+      "mux_cpu": [
+        490000,
+        555000,
+        499000,
+        563000
+      ],
+      "aoi_via": [
+        598000,
+        376000,
+        605000,
+        383000
+      ],
+      "maoi_via": [
+        626000,
+        703000,
+        633000,
+        711000
+      ],
+      "sram_mux865": [
+        1210000,
+        1300000,
+        1218000,
+        1308000
+      ],
+      "sram_mux772": [
+        1238000,
+        717000,
+        1245000,
+        725000
+      ],
+      "sram_mux866": [
+        1390000,
+        1030000,
+        1398000,
+        1038000
+      ]
+    },
+    "unsupported_route_statements": [],
+    "unsupported_nearby_cell_geometry": [],
+    "conventions": "Manhattan wire footprints use half-width end extensions unless explicit DEF extension; rectangle patches and original technology/generated-via shapes retained. All source route statements checked, only shapes intersecting fixed windows retained. Cell shapes include 2um margin."
+  },
+  "manual_detours": {
+    "record": {
+      "path": "build/ecc/evidence/00222d4443f5fa9743562b4e78018e4fb0b8051479e70a17dcd670fd6ce71350/record.json",
+      "sha256": "00222d4443f5fa9743562b4e78018e4fb0b8051479e70a17dcd670fd6ce71350",
+      "observed_path": "build/ecc/experiments/pwm-signal-detour-screen-20261210/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/978017c2edfc8a62fb21f0c3f4f78fd13a63c4bfb7e60a74884ef570fe0f3f5b/screen_pwm_signal_detours_20261210.py",
+      "sha256": "978017c2edfc8a62fb21f0c3f4f78fd13a63c4bfb7e60a74884ef570fe0f3f5b",
+      "observed_path": "build/ecc/diagnostics/screen_pwm_signal_detours_20261210.py"
+    },
+    "cases": [
+      {
+        "name": "cpu_reg19_join_existing_m3",
+        "net": "u_soc.cpu.regfile.regs[19]_25_",
+        "status": "LOCAL_CLEARANCE_SCREEN_REJECTED",
+        "collision_count": 1,
+        "collision_layers": [
+          "MET2"
+        ],
+        "coincident_and_far_translation_controls": 474
+      },
+      {
+        "name": "cpu_aligner_stack_y559250",
+        "net": "u_soc.cpu.aligner.inst_expanded_22__BUFX6_9TLVT_Y_A",
+        "status": "LOCAL_CLEARANCE_SCREEN_REJECTED",
+        "collision_count": 6,
+        "collision_layers": [
+          "MET2",
+          "MET3"
+        ],
+        "coincident_and_far_translation_controls": 492
+      },
+      {
+        "name": "mux865_direct",
+        "net": "net865__buffer",
+        "status": "LOCAL_CLEARANCE_SCREEN_REJECTED",
+        "collision_count": 6,
+        "collision_layers": [
+          "MET1"
+        ],
+        "coincident_and_far_translation_controls": 582
+      },
+      {
+        "name": "mux865_lower175",
+        "net": "net865__buffer",
+        "status": "LOCAL_CLEARANCE_SCREEN_REJECTED",
+        "collision_count": 8,
+        "collision_layers": [
+          "MET1"
+        ],
+        "coincident_and_far_translation_controls": 582
+      },
+      {
+        "name": "mux866_direct",
+        "net": "net866__buffer",
+        "status": "LOCAL_CLEARANCE_SCREEN_REJECTED",
+        "collision_count": 6,
+        "collision_layers": [
+          "MET1"
+        ],
+        "coincident_and_far_translation_controls": 352
+      },
+      {
+        "name": "mux866_lower175",
+        "net": "net866__buffer",
+        "status": "LOCAL_CLEARANCE_SCREEN_REJECTED",
+        "collision_count": 8,
+        "collision_layers": [
+          "MET1"
+        ],
+        "coincident_and_far_translation_controls": 352
+      }
+    ],
+    "metal_clearance_dbu": 100,
+    "cut_clearance_dbu": 110,
+    "new_coordinate_step_dbu": 5
+  },
+  "coarse_search": {
+    "record": {
+      "path": "build/ecc/evidence/f9873d354f5b96ba79db399feeb935efccec29a321344daef5df2e42348c1b9f/record.json",
+      "sha256": "f9873d354f5b96ba79db399feeb935efccec29a321344daef5df2e42348c1b9f",
+      "observed_path": "build/ecc/experiments/pwm-local-path-search-20261210/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/2e01b8989b95eed236027df445abea8fe9089fdc04ee584ec72f6a5636c2ff60/search_pwm_local_paths_20261210.py",
+      "sha256": "2e01b8989b95eed236027df445abea8fe9089fdc04ee584ec72f6a5636c2ff60",
+      "observed_path": "build/ecc/diagnostics/search_pwm_local_paths_20261210.py"
+    },
+    "grid_step_dbu": 100,
+    "layers": [
+      "MET1",
+      "MET2",
+      "MET3",
+      "MET4"
+    ],
+    "via_shapes_per_layer": 1,
+    "cases": {
+      "cpu_reg19": {
+        "net": "u_soc.cpu.regfile.regs[19]_25_",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 46,
+        "visited_nodes": 46,
+        "coincident_rejection_and_far_translation_controls": 474
+      },
+      "cpu_aligner": {
+        "net": "u_soc.cpu.aligner.inst_expanded_22__BUFX6_9TLVT_Y_A",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 64,
+        "visited_nodes": 64,
+        "coincident_rejection_and_far_translation_controls": 492
+      },
+      "mux865": {
+        "net": "net865__buffer",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 9,
+        "visited_nodes": 9,
+        "coincident_rejection_and_far_translation_controls": 582
+      },
+      "mux866": {
+        "net": "net866__buffer",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 9,
+        "visited_nodes": 9,
+        "coincident_rejection_and_far_translation_controls": 352
+      }
+    }
+  },
+  "fine_search": {
+    "record": {
+      "path": "build/ecc/evidence/b282ea9bea32cdbc8fca35df2a2d84aa6e477d4cdcec94a349230d41a0461f84/record.json",
+      "sha256": "b282ea9bea32cdbc8fca35df2a2d84aa6e477d4cdcec94a349230d41a0461f84",
+      "observed_path": "build/ecc/experiments/pwm-local-path-search-fine-20261210/record.json"
+    },
+    "collector": {
+      "path": "build/ecc/evidence/7b79497e2fe4889cb59775598a852b082ee7601e1c47c043091472dd28a6e137/search_pwm_local_paths_fine_20261210.py",
+      "sha256": "7b79497e2fe4889cb59775598a852b082ee7601e1c47c043091472dd28a6e137",
+      "observed_path": "build/ecc/diagnostics/search_pwm_local_paths_fine_20261210.py"
+    },
+    "grid_step_dbu": 25,
+    "layers": [
+      "MET1",
+      "MET2",
+      "MET3",
+      "MET4",
+      "MET5"
+    ],
+    "via_shapes_per_layer": 9,
+    "spacing_dbu": {
+      "CT": 110,
+      "MET1": 90,
+      "VIA1": 110,
+      "MET2": 100,
+      "VIA2": 110,
+      "MET3": 100,
+      "VIA3": 110,
+      "MET4": 100,
+      "VIA4": 110,
+      "MET5": 100,
+      "T4V2": 340,
+      "T4M2": 400,
+      "RV": 3000,
+      "RDL": 2000
+    },
+    "cases": {
+      "cpu_reg19": {
+        "net": "u_soc.cpu.regfile.regs[19]_25_",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 594,
+        "visited_nodes": 594,
+        "coincident_rejection_and_far_translation_controls": 474
+      },
+      "cpu_aligner": {
+        "net": "u_soc.cpu.aligner.inst_expanded_22__BUFX6_9TLVT_Y_A",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 726,
+        "visited_nodes": 726,
+        "coincident_rejection_and_far_translation_controls": 492
+      },
+      "mux865": {
+        "net": "net865__buffer",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 127,
+        "visited_nodes": 127,
+        "coincident_rejection_and_far_translation_controls": 582
+      },
+      "mux866": {
+        "net": "net866__buffer",
+        "status": "NO_PATH_ON_BOUNDED_GRID",
+        "expanded_nodes": 127,
+        "visited_nodes": 127,
+        "coincident_rejection_and_far_translation_controls": 352
+      }
+    },
+    "all_start_and_goal_points_passed_clearance_screen": true,
+    "node_limit_per_case": 20000,
+    "cache_edge_limit": 30000,
+    "queue_entry_limit": 40000
+  },
+  "resources": {
+    "geometry": {
+      "log": {
+        "path": "build/ecc/evidence/e2eb26971ac4a8ed3230e6c5f7406c12004aec929ceaf2851fa25aff7ef1dc41/pwm-route-neighborhood-20261210.log",
+        "sha256": "e2eb26971ac4a8ed3230e6c5f7406c12004aec929ceaf2851fa25aff7ef1dc41",
+        "observed_path": "build/ecc/diagnostics/pwm-route-neighborhood-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/66c21ca9623703191c79428c910082d976bd65136fdd5d6a0c5bb2538c95ddb4/pwm-route-neighborhood-launch-20261210.json",
+        "sha256": "66c21ca9623703191c79428c910082d976bd65136fdd5d6a0c5bb2538c95ddb4",
+        "observed_path": "build/ecc/diagnostics/pwm-route-neighborhood-launch-20261210.json"
+      },
+      "hard_limit_mib": 128,
+      "maximum_rss_kib": 76440
+    },
+    "manual": {
+      "log": {
+        "path": "build/ecc/evidence/926386fa126be77b298790bdc0958f6899ee234f181411a9392a9c4a83d813a1/pwm-signal-detour-screen-20261210.log",
+        "sha256": "926386fa126be77b298790bdc0958f6899ee234f181411a9392a9c4a83d813a1",
+        "observed_path": "build/ecc/diagnostics/pwm-signal-detour-screen-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/502cbec6110294ac9594916d323800c538cd7319bed71ef7a7769988646352a0/pwm-signal-detour-screen-launch-20261210.json",
+        "sha256": "502cbec6110294ac9594916d323800c538cd7319bed71ef7a7769988646352a0",
+        "observed_path": "build/ecc/diagnostics/pwm-signal-detour-screen-launch-20261210.json"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 25420
+    },
+    "coarse": {
+      "log": {
+        "path": "build/ecc/evidence/43580904a71bd1378085c869dadba492ebe1d43bbc02c201f38f92fb1897ac15/pwm-local-path-search-20261210.log",
+        "sha256": "43580904a71bd1378085c869dadba492ebe1d43bbc02c201f38f92fb1897ac15",
+        "observed_path": "build/ecc/diagnostics/pwm-local-path-search-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/b07388a6511ce4cf971a65362cd939c5d62d3de1f73f198d75d301497f8319ae/pwm-local-path-search-launch-20261210.json",
+        "sha256": "b07388a6511ce4cf971a65362cd939c5d62d3de1f73f198d75d301497f8319ae",
+        "observed_path": "build/ecc/diagnostics/pwm-local-path-search-launch-20261210.json"
+      },
+      "hard_limit_mib": 128,
+      "maximum_rss_kib": 27316
+    },
+    "fine": {
+      "log": {
+        "path": "build/ecc/evidence/ac4676c29aaebdbff64b69639bb37348b23da6f45a30a2703ab9d8b403bc34cd/pwm-local-path-search-fine-20261210.log",
+        "sha256": "ac4676c29aaebdbff64b69639bb37348b23da6f45a30a2703ab9d8b403bc34cd",
+        "observed_path": "build/ecc/diagnostics/pwm-local-path-search-fine-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/e2a046eea5586c65f4540a64222e0841bc9de90c50cfadf86e373885dee9d082/pwm-local-path-search-fine-launch-20261210.json",
+        "sha256": "e2a046eea5586c65f4540a64222e0841bc9de90c50cfadf86e373885dee9d082",
+        "observed_path": "build/ecc/diagnostics/pwm-local-path-search-fine-launch-20261210.json"
+      },
+      "hard_limit_mib": 128,
+      "maximum_rss_kib": 27316
+    }
+  },
+  "new_native_jobs_admitted": 0,
+  "layout_mutations": 0,
+  "conclusion": "Six simple detours collide with real nearby cell obstructions or existing routes. Neither bounded grid found a route. No signal or supply ECO is accepted.",
+  "limits": [
+    "Search uses fixed start/goal/window and rectangular clearance screening. A missing path is not a global impossibility proof.",
+    "The25nm grid is finer than the prior100nm grid but does not exhaust manufacturing-grid positions or all via types.",
+    "Area,enclosure,end-of-line and other native/foundry rules are not certified. Own-net routes are not obstacles; final connected topology would require full native LVS.",
+    "Geometry/RSS observations are not completed DRC/LVS/STA or a cgroup peak. No new signoff result is inferred."
+  ],
+  "next_step": "Review the queued43-via native control separately. Supply shorts require a different access/placement or routing solution; use PG and placement evidence before creating another native candidate."
+}
