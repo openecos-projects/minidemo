@@ -2,7 +2,7 @@
   "schema": 1,
   "captured_utc": "2026-12-10T07:07:35.384230+00:00",
   "scope": "Record one serial monitor replacing five unadmitted monitors, preserving tasks.",
-  "status": "CONSOLIDATED_MONITOR_ACTIVE_WAITING_FOR_PLIC",
+  "status": "SERIAL_TASK_ACTIVE_GPIO_B_HARD_PG",
   "collector": {
     "path": "build/ecc/evidence/2aaba4139a671dcdf57530d3d2d8709646e0dea253b44c87c6f7fe65ebb820a4/finalize_consolidated_queue_20261210.py",
     "sha256": "2aaba4139a671dcdf57530d3d2d8709646e0dea253b44c87c6f7fe65ebb820a4",
@@ -19,8 +19,8 @@
     "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
   },
   "execution": {
-    "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
-    "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+    "path": "build/ecc/evidence/b16a7296cb10e759914516615075b369aaccc3e654f8b51acffac16cc05882b7/record.json",
+    "sha256": "b16a7296cb10e759914516615075b369aaccc3e654f8b51acffac16cc05882b7",
     "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
   },
   "transition": {
@@ -70,8 +70,8 @@
   },
   "per_task_reports": {
     "gpio-b-hard-pg": {
-      "path": "build/ecc/evidence/3ee1473cdce0ef02dea0f533138da8d63214f178d81ba3d96fb7e743d0c2aff0/gpio_channel_b_physical_control_20261210.json",
-      "sha256": "3ee1473cdce0ef02dea0f533138da8d63214f178d81ba3d96fb7e743d0c2aff0",
+      "path": "build/ecc/evidence/2aa2535a460cfc82a52a3f586d65bfb2abbb95e71e455abe7176e682c290de82/gpio_channel_b_physical_control_20261210.json",
+      "sha256": "2aa2535a460cfc82a52a3f586d65bfb2abbb95e71e455abe7176e682c290de82",
       "observed_path": "backend/ecc/reports/gpio_channel_b_physical_control_20261210.json"
     },
     "pwm-via20-clearance": {
@@ -109,5 +109,6 @@
     "hard_limit_mib": 64,
     "maximum_rss_kib": 23872
   },
-  "acceptance": "Scheduling change only. No native task restarted or admitted during transition. No physical,timing or signoff result is inferred."
+  "acceptance": "Scheduling change only. No native task restarted or admitted during transition. No physical,timing or signoff result is inferred.",
+  "latest_capture_utc": "2026-12-10T07:15:53.878431+00:00"
 }

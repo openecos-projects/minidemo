@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T07:07:35.384230+00:00",
+  "latest_capture_utc": "2026-12-10T07:15:53.878431+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -488,61 +488,61 @@
     }
   },
   "latest_live_observation": {
-    "captured_utc": "2026-12-10T07:07:35.384230+00:00",
+    "captured_utc": "2026-12-10T07:15:53.878431+00:00",
     "active_heavy_units": [
-      "minidemo-ecc-limited-plic-channel-implementation-20261210.service"
+      "minidemo-ecc-limited-gpio-b-channel-hard-pg-20261210.service"
     ],
     "aggregate": {
-      "memory.current": "59924983808",
+      "memory.current": "46838603776",
       "memory.high": "85899345920",
       "memory.max": "103079215104",
       "memory.swap.current": "442368",
       "memory.swap.max": "4294967296",
       "memory.events": "low 0\nhigh 1171576\nmax 0\noom 0\noom_kill 0",
-      "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.30 total=970388474\nfull avg10=0.00 avg60=0.00 avg300=0.30 total=968441437",
+      "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.03 total=970388737\nfull avg10=0.00 avg60=0.00 avg300=0.03 total=968441701",
       "memory.stat": {
-        "anon": 15157690368,
-        "file": 44361248768,
-        "kernel_stack": 1507328,
-        "pagetables": 70348800,
-        "percpu": 58518528,
+        "anon": 1169383424,
+        "file": 45310390272,
+        "kernel_stack": 524288,
+        "pagetables": 3452928,
+        "percpu": 63962112,
         "sock": 0,
         "shmem": 57344,
-        "file_mapped": 233320448,
-        "file_dirty": 0,
+        "file_mapped": 130502656,
+        "file_dirty": 4096,
         "file_writeback": 0,
         "swapcached": 8192,
-        "anon_thp": 1499463680,
+        "anon_thp": 119537664,
         "file_thp": 0,
         "shmem_thp": 0,
-        "inactive_anon": 15074820096,
-        "active_anon": 94416896,
-        "inactive_file": 34196946944,
-        "active_file": 10164240384,
+        "inactive_anon": 1169424384,
+        "active_anon": 24576,
+        "inactive_file": 35142938624,
+        "active_file": 10167394304,
         "unevictable": 0,
-        "slab_reclaimable": 261445480,
-        "slab_unreclaimable": 1836920,
-        "slab": 263282400,
+        "slab_reclaimable": 263638632,
+        "slab_unreclaimable": 896952,
+        "slab": 264535584,
         "workingset_refault_anon": 5130204,
-        "workingset_refault_file": 33247925,
+        "workingset_refault_file": 33248058,
         "workingset_activate_anon": 1044320,
-        "workingset_activate_file": 7901451,
+        "workingset_activate_file": 7901473,
         "workingset_restore_anon": 393742,
-        "workingset_restore_file": 3446044,
+        "workingset_restore_file": 3446057,
         "workingset_nodereclaim": 941833,
-        "pgfault": 1421516690,
-        "pgmajfault": 2767937,
-        "pgrefill": 42178452,
-        "pgscan": 263503205,
-        "pgsteal": 127400648,
-        "pgactivate": 56324187,
-        "pgdeactivate": 40778854,
+        "pgfault": 1432968506,
+        "pgmajfault": 2768153,
+        "pgrefill": 42179151,
+        "pgscan": 263504906,
+        "pgsteal": 127400813,
+        "pgactivate": 56376050,
+        "pgdeactivate": 40779553,
         "pglazyfree": 0,
         "pglazyfreed": 0,
-        "thp_fault_alloc": 6901886,
-        "thp_collapse_alloc": 704
+        "thp_fault_alloc": 7829998,
+        "thp_collapse_alloc": 715
       },
-      "cpu.stat": "usage_usec 194713339524\nuser_usec 184584256920\nsystem_usec 10129082603",
+      "cpu.stat": "usage_usec 195263709201\nuser_usec 184976362305\nsystem_usec 10287346895",
       "optional_unavailable": {
         "io.stat": {
           "error": "FileNotFoundError",
@@ -551,57 +551,57 @@
       }
     },
     "jobs": {
-      "minidemo-ecc-limited-plic-channel-implementation-20261210.service": {
-        "memory.current": "21954670592",
+      "minidemo-ecc-limited-gpio-b-channel-hard-pg-20261210.service": {
+        "memory.current": "1223794688",
         "memory.high": "42949672960",
         "memory.max": "51539607552",
         "memory.swap.current": "0",
         "memory.swap.max": "2147483648",
         "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
-        "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.40 total=11422964\nfull avg10=0.00 avg60=0.00 avg300=0.40 total=11422775",
+        "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=328\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=328",
         "memory.stat": {
-          "anon": 15121403904,
-          "file": 6729490432,
-          "kernel_stack": 1490944,
-          "pagetables": 69967872,
+          "anon": 1177849856,
+          "file": 41009152,
+          "kernel_stack": 507904,
+          "pagetables": 3223552,
           "percpu": 0,
           "sock": 0,
           "shmem": 0,
-          "file_mapped": 30105600,
+          "file_mapped": 26263552,
           "file_dirty": 0,
           "file_writeback": 0,
           "swapcached": 0,
-          "anon_thp": 1499463680,
+          "anon_thp": 155189248,
           "file_thp": 0,
           "shmem_thp": 0,
-          "inactive_anon": 15038496768,
-          "active_anon": 94396416,
-          "inactive_file": 6384336896,
-          "active_file": 345149440,
+          "inactive_anon": 1177841664,
+          "active_anon": 8192,
+          "inactive_file": 28069888,
+          "active_file": 12939264,
           "unevictable": 0,
-          "slab_reclaimable": 19018376,
-          "slab_unreclaimable": 1586200,
-          "slab": 20604576,
+          "slab_reclaimable": 438536,
+          "slab_unreclaimable": 674560,
+          "slab": 1113096,
           "workingset_refault_anon": 0,
-          "workingset_refault_file": 10141,
+          "workingset_refault_file": 128,
           "workingset_activate_anon": 0,
-          "workingset_activate_file": 10123,
+          "workingset_activate_file": 17,
           "workingset_restore_anon": 0,
-          "workingset_restore_file": 355,
+          "workingset_restore_file": 13,
           "workingset_nodereclaim": 0,
-          "pgfault": 78142349,
-          "pgmajfault": 1511,
-          "pgrefill": 1202,
-          "pgscan": 115725,
-          "pgsteal": 3364,
-          "pgactivate": 913935,
-          "pgdeactivate": 1235,
+          "pgfault": 7976970,
+          "pgmajfault": 152,
+          "pgrefill": 7,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "pgactivate": 14666,
+          "pgdeactivate": 7,
           "pglazyfree": 0,
           "pglazyfreed": 0,
-          "thp_fault_alloc": 1852,
-          "thp_collapse_alloc": 274
+          "thp_fault_alloc": 928129,
+          "thp_collapse_alloc": 0
         },
-        "cpu.stat": "usage_usec 11042139234\nuser_usec 10617680705\nsystem_usec 424458528",
+        "cpu.stat": "usage_usec 431033884\nuser_usec 299460933\nsystem_usec 131572951",
         "optional_unavailable": {
           "io.stat": {
             "error": "FileNotFoundError",
@@ -610,7 +610,7 @@
         }
       }
     },
-    "scope": "Point-in-time accounting after consolidation; active PLIC native job unchanged."
+    "scope": "PLIC terminal; one GPIO hard-PG control active."
   },
   "memory_observation": {
     "aggregate_current_bytes": 44630319104,
@@ -2935,6 +2935,12 @@
       },
       "status": "SERIAL_TASK_ACTIVE",
       "captured_utc": "2026-12-10T06:07:12.756387+00:00"
+    },
+    "status": "EXECUTION_TERMINAL_CHECKPOINT_REVIEWED",
+    "checkpoint": {
+      "path": "build/ecc/evidence/fe43987378789227cabb1af89f3c92e5aaedc408bd956d8416747cbe22563656/plic_channel_placement_checkpoint_20261210.json",
+      "sha256": "fe43987378789227cabb1af89f3c92e5aaedc408bd956d8416747cbe22563656",
+      "observed_path": "backend/ecc/reports/plic_channel_placement_checkpoint_20261210.json"
     }
   },
   "sta_resource_comparison": {
@@ -3180,8 +3186,8 @@
       "observed_path": "build/ecc/diagnostics/observe_plic_channel_memory_20261210.py"
     },
     "record": {
-      "path": "build/ecc/evidence/31663d55b42671ba83cfa919ae9d21ee775ff8689e766e9d503018f76ce677c7/record.json",
-      "sha256": "31663d55b42671ba83cfa919ae9d21ee775ff8689e766e9d503018f76ce677c7",
+      "path": "build/ecc/evidence/b63d142a209261efc6b4b5e57a78ba3ca33c7f1211ce86bb9e88c55cec36c495/record.json",
+      "sha256": "b63d142a209261efc6b4b5e57a78ba3ca33c7f1211ce86bb9e88c55cec36c495",
       "observed_path": "build/ecc/experiments/plic-channel-memory-observation-20261210/record.json"
     },
     "service": {
@@ -3196,7 +3202,32 @@
     "maximum_samples": 720,
     "sample_count_at_capture": 5,
     "successful_memory_samples_at_capture": 5,
-    "scope": "Read-only memory accounting beginning during PLIC placement implementation. Does not restart or control native work.10s samples can miss peaks; no whole-job peak or allocator cause claim."
+    "scope": "Read-only memory accounting beginning during PLIC placement implementation. Does not restart or control native work.10s samples can miss peaks; no whole-job peak or allocator cause claim.",
+    "status": "OBSERVED_IMPLEMENTATION_TERMINAL_REQUIRES_GATE_REVIEW",
+    "terminal_summary": {
+      "record": {
+        "path": "build/ecc/evidence/b63d142a209261efc6b4b5e57a78ba3ca33c7f1211ce86bb9e88c55cec36c495/record.json",
+        "sha256": "b63d142a209261efc6b4b5e57a78ba3ca33c7f1211ce86bb9e88c55cec36c495",
+        "observed_path": "build/ecc/experiments/plic-channel-memory-observation-20261210/record.json"
+      },
+      "samples": {
+        "path": "build/ecc/evidence/676036a25063f159c8a1426b25e6f7eaa11b694c1931e488ad98e704b8709f9b/samples.jsonl",
+        "sha256": "676036a25063f159c8a1426b25e6f7eaa11b694c1931e488ad98e704b8709f9b",
+        "observed_path": "build/ecc/experiments/plic-channel-memory-observation-20261210/samples.jsonl"
+      },
+      "sample_count": 361,
+      "failed_samples": 0,
+      "maximum_sampled_cgroup_bytes": 35034304512,
+      "maximum_sampled_anon_bytes": 27836207104,
+      "maximum_sampled_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0
+      },
+      "scope": "Started during native implementation,not at job launch;10s sampling can miss peaks. Counters only cover the sampled interval."
+    }
   },
   "timer_threads8_cache_followup_queue": {
     "manifest": {
@@ -3343,10 +3374,10 @@
     }
   },
   "consolidated_serial_followup_queue": {
-    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "status": "SERIAL_TASK_ACTIVE",
     "report": {
-      "path": "build/ecc/evidence/7cf74f9301f6fe8b62857de32614eb486c5a903211308debf5b81e30fcb722d8/queue_consolidation_20261210.json",
-      "sha256": "7cf74f9301f6fe8b62857de32614eb486c5a903211308debf5b81e30fcb722d8",
+      "path": "build/ecc/evidence/5d96b256ea677421f4c5e3d054aece0736436c29a90fb1578786f4135abb8c50/queue_consolidation_20261210.json",
+      "sha256": "5d96b256ea677421f4c5e3d054aece0736436c29a90fb1578786f4135abb8c50",
       "observed_path": "backend/ecc/reports/queue_consolidation_20261210.json"
     },
     "manifest": {
@@ -3360,8 +3391,8 @@
       "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
-      "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+      "path": "build/ecc/evidence/b16a7296cb10e759914516615075b369aaccc3e654f8b51acffac16cc05882b7/record.json",
+      "sha256": "b16a7296cb10e759914516615075b369aaccc3e654f8b51acffac16cc05882b7",
       "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
     },
     "transition": {
@@ -3383,5 +3414,28 @@
       "aggregate_gib": 96,
       "no_automatic_retry": true
     }
+  },
+  "gpio_b_hard_pg_memory_observer": {
+    "captured_utc": "2026-12-10T07:15:53.878431+00:00",
+    "launch": {
+      "path": "build/ecc/evidence/e85f20cc94a21efe42eeff5b5f1cde66d1667353ac22582320da01dede64a4eb/gpio-b-hard-pg-memory-observer-launch-20261210.json",
+      "sha256": "e85f20cc94a21efe42eeff5b5f1cde66d1667353ac22582320da01dede64a4eb",
+      "observed_path": "build/ecc/diagnostics/gpio-b-hard-pg-memory-observer-launch-20261210.json"
+    },
+    "script": {
+      "path": "build/ecc/evidence/83990726dc6b33d4e8fd2d590eb4c70572934f2620a42df50e163eaf2d67217c/observe_gpio_b_hard_pg_memory_20261210.py",
+      "sha256": "83990726dc6b33d4e8fd2d590eb4c70572934f2620a42df50e163eaf2d67217c",
+      "observed_path": "build/ecc/diagnostics/observe_gpio_b_hard_pg_memory_20261210.py"
+    },
+    "record": {
+      "path": "build/ecc/evidence/0bff12fb95b09f8e31b00cea6ba503a02a2bcd1fb32ea6b3a2c7924e9a7dea74/record.json",
+      "sha256": "0bff12fb95b09f8e31b00cea6ba503a02a2bcd1fb32ea6b3a2c7924e9a7dea74",
+      "observed_path": "build/ecc/experiments/gpio-b-hard-pg-memory-observation-20261210/record.json"
+    },
+    "hard_limit_mib": 32,
+    "interval_seconds": 10,
+    "sample_count_at_capture": 17,
+    "failed_samples_at_capture": 0,
+    "scope": "Read-only observer started after native component admission. No native control, restart or whole-job-peak claim."
   }
 }
