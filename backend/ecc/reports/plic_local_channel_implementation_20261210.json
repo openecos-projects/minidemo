@@ -353,7 +353,7 @@
     }
   },
   "acceptance": "Only exact floorplan/PAD/netlist handoff verified. The89DRC/6LVSshorts and17STA of the separate baseline cannot be inherited. Fresh placement,preroute review,routing,original-view physical checks,LEC,RCX,allSTA,reliability and manufacturing gates remain. Export was correctly rejected at this incomplete checkpoint.",
-  "latest_capture_utc": "2026-12-10T06:42:03.709178+00:00",
+  "latest_capture_utc": "2026-12-10T07:01:13.296506+00:00",
   "preparation_resources": {
     "log": {
       "path": "build/ecc/evidence/17ce7de2ebc26ebbf4bdcaa216141577bd768527bfc2613f6ac3f8144c80ebbe/plic-implementation-freeze-20261210.log",
@@ -378,7 +378,7 @@
     "scope": "Implementation in progress. No native terminal, routing or signoff result accepted."
   },
   "memory_observation": {
-    "captured_utc": "2026-12-10T06:42:03.709178+00:00",
+    "captured_utc": "2026-12-10T07:01:13.296506+00:00",
     "collector": {
       "path": "build/ecc/evidence/64b8b38f8c8c37d5fea4300260b84ae2250586b29dc8f2b0acd8c01c042004e5/record_plic_memory_observer_20261210.py",
       "sha256": "64b8b38f8c8c37d5fea4300260b84ae2250586b29dc8f2b0acd8c01c042004e5",
@@ -395,8 +395,8 @@
       "observed_path": "build/ecc/diagnostics/observe_plic_channel_memory_20261210.py"
     },
     "record": {
-      "path": "build/ecc/evidence/47831fb8c6cd9e9184980bfbba8f2d9e666ac50b135678a87105e6b865481f45/record.json",
-      "sha256": "47831fb8c6cd9e9184980bfbba8f2d9e666ac50b135678a87105e6b865481f45",
+      "path": "build/ecc/evidence/f6b3f045382d0f31c7dcf20c3bb53456e8a21b12c3069eb229e24c55e6d65178/record.json",
+      "sha256": "f6b3f045382d0f31c7dcf20c3bb53456e8a21b12c3069eb229e24c55e6d65178",
       "observed_path": "build/ecc/experiments/plic-channel-memory-observation-20261210/record.json"
     },
     "service": {
@@ -409,8 +409,8 @@
     "hard_limit_mib": 32,
     "interval_seconds": 10,
     "maximum_samples": 720,
-    "sample_count_at_capture": 198,
-    "successful_memory_samples_at_capture": 198,
+    "sample_count_at_capture": 313,
+    "successful_memory_samples_at_capture": 313,
     "scope": "Read-only memory accounting beginning during PLIC placement implementation. Does not restart or control native work.10s samples can miss peaks; no whole-job peak or allocator cause claim."
   }
 }

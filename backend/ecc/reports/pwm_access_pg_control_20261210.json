@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:59:52.342937+00:00",
+  "scope": "Freeze one independent PWM signal-access and PG detour native control.\n\nCompare against the verified20marker original-view baseline. The queued8-via\ncontrol separately measures its contribution. No automatic candidate import.\n",
+  "status": "PROPOSAL_NATIVE_CHECKS_QUEUED_RESULTS_PENDING",
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/5056014a52efea660089c9fc6b97980569c2bc98855f13cf18e7d69a8cb6177a/freeze_pwm_access_pg_control_20261210.py",
+    "sha256": "5056014a52efea660089c9fc6b97980569c2bc98855f13cf18e7d69a8cb6177a",
+    "observed_path": "build/ecc/diagnostics/freeze_pwm_access_pg_control_20261210.py"
+  },
+  "baseline_component": {
+    "path": "build/ecc/evidence/f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d/pwm_m1_via_component_result_20261210.json",
+    "sha256": "f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d",
+    "observed_path": "backend/ecc/reports/pwm_m1_via_component_result_20261210.json"
+  },
+  "parent8_via_control": {
+    "path": "build/ecc/evidence/4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5/pwm_via20_clearance_control_20261210.json",
+    "sha256": "4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5",
+    "observed_path": "backend/ecc/reports/pwm_via20_clearance_control_20261210.json"
+  },
+  "proposal": {
+    "path": "build/ecc/evidence/744baab750376b7632e705fc622058064986036c82b28f2ed29979b0549ec801/record.json",
+    "sha256": "744baab750376b7632e705fc622058064986036c82b28f2ed29979b0549ec801",
+    "observed_path": "build/ecc/experiments/pwm-access-pg-proposal-20261210/record.json"
+  },
+  "candidate": {
+    "path": "build/ecc/evidence/2d4494487b0d803a031d42db4bff4ce95f0ef893d081558a00c52100ed5d51ee/candidate.def.gz",
+    "sha256": "2d4494487b0d803a031d42db4bff4ce95f0ef893d081558a00c52100ed5d51ee",
+    "observed_path": "build/ecc/experiments/pwm-access-pg-proposal-20261210/candidate.def.gz"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/a050928aca2af3708451d09d5e5719ae049edfc52a06a7c8174c506078c6a71c/pwm-access-pg-preflight-20261210.json",
+    "sha256": "a050928aca2af3708451d09d5e5719ae049edfc52a06a7c8174c506078c6a71c",
+    "observed_path": "build/ecc/diagnostics/pwm-access-pg-preflight-20261210.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/7bbe10ee12fc8d20c79d51ccd7dbf0c65f8a6bc7ab52b5194efb04634434152d/run_pwm_access_pg_control_20261210.py",
+    "sha256": "7bbe10ee12fc8d20c79d51ccd7dbf0c65f8a6bc7ab52b5194efb04634434152d",
+    "observed_path": "build/ecc/diagnostics/run_pwm_access_pg_control_20261210.py"
+  },
+  "input_count": 160,
+  "geometry": {
+    "path": "build/ecc/evidence/3f184da57c052544a6a15a105ab77a43da11a377344134595104343264a43da8/record.json",
+    "sha256": "3f184da57c052544a6a15a105ab77a43da11a377344134595104343264a43da8",
+    "observed_path": "build/ecc/experiments/pwm-via20-route-neighborhood-20261210/record.json"
+  },
+  "access_screen": {
+    "path": "build/ecc/evidence/758de93644a7434f0841749fc66b2f820c2ec61bb1b51e6295093f623fd05fe7/record.json",
+    "sha256": "758de93644a7434f0841749fc66b2f820c2ec61bb1b51e6295093f623fd05fe7",
+    "observed_path": "build/ecc/experiments/pwm-obs-via-access-screen-20261210/record.json"
+  },
+  "parameters": {
+    "parent8_via_changes": 8,
+    "prior43_changes_preserved": true,
+    "maoi_via_shift_nm": -130,
+    "pg_width_nm": 300,
+    "pg_offset_nm": -300,
+    "pg_added_length_nm": 600,
+    "native_checks": [
+      "original_DRC_20261207",
+      "original_DRC_20261208",
+      "original_LVS_20261208"
+    ],
+    "comparison_baseline_markers": 20,
+    "max_active_heavy": 1,
+    "job_limit_gib": 48,
+    "aggregate_limit_gib": 96
+  },
+  "acceptance": "Unaccepted physical proposal. Compare against the verified20marker baseline and the independently queued8-via control. Original-view native DRC/LVS and downstream equivalence,antenna,RCX,timing,power,reliability and signoff are required. Local contact witnesses do not certify full PDN or extracted resistance.",
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/61746b8ce91c98e0ec968ce52707c6f7f73a565a83a76208cb8f2b4ec1aa809e/manifest.json",
+      "sha256": "61746b8ce91c98e0ec968ce52707c6f7f73a565a83a76208cb8f2b4ec1aa809e",
+      "observed_path": "build/ecc/experiments/bounded-pwm-access-pg-followup-20261210/manifest.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/3ec86dd2d0742540fb02035baef8fabd83e5e07b33da2f8e2a7f22c3f6521a89/run_pwm_access_pg_serial_followup_20261210.py",
+      "sha256": "3ec86dd2d0742540fb02035baef8fabd83e5e07b33da2f8e2a7f22c3f6521a89",
+      "observed_path": "build/ecc/diagnostics/run_pwm_access_pg_serial_followup_20261210.py"
+    },
+    "input_count": 164,
+    "wait_for": "minidemo-ecc-followup-pwm-via20-clearance-20261210.service",
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "launch": {
+      "path": "build/ecc/evidence/ce2d4eadffd6871086892decd80fea8376b2b579ab00a476525caf6badeb5e3f/launch.json",
+      "sha256": "ce2d4eadffd6871086892decd80fea8376b2b579ab00a476525caf6badeb5e3f",
+      "observed_path": "build/ecc/experiments/bounded-pwm-access-pg-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/16e5bb9be7a67b0d59bd04c25e3194e9b88843595d72a0c8b0c6021b10152ccf/record.json",
+      "sha256": "16e5bb9be7a67b0d59bd04c25e3194e9b88843595d72a0c8b0c6021b10152ccf",
+      "observed_path": "build/ecc/experiments/bounded-pwm-access-pg-followup-20261210/record.json"
+    }
+  },
+  "latest_capture_utc": "2026-12-10T07:01:13.296506+00:00",
+  "preparation_resources": {
+    "geometry": {
+      "launch": {
+        "path": "build/ecc/evidence/fea9f0a47a3b8a1a3bd3f97b2a2a841d50fb9916f9d954a6143547551d35d177/pwm-via20-route-neighborhood-launch-20261210.json",
+        "sha256": "fea9f0a47a3b8a1a3bd3f97b2a2a841d50fb9916f9d954a6143547551d35d177",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-route-neighborhood-launch-20261210.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/2dde6e6d5981039cf13e57be75f82d4ea0221b5c406603921bcb5bcde0cec2a0/pwm-via20-route-neighborhood-20261210.log",
+        "sha256": "2dde6e6d5981039cf13e57be75f82d4ea0221b5c406603921bcb5bcde0cec2a0",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-route-neighborhood-20261210.log"
+      },
+      "hard_limit_mib": 128,
+      "maximum_rss_kib": 76352
+    },
+    "access_screen": {
+      "launch": {
+        "path": "build/ecc/evidence/58e0dcf4782cd89e9f405cb1fc54992acbce4bf37af050bf1670327b9074392c/pwm-obs-via-access-screen-20261210-launch.json",
+        "sha256": "58e0dcf4782cd89e9f405cb1fc54992acbce4bf37af050bf1670327b9074392c",
+        "observed_path": "build/ecc/diagnostics/pwm-obs-via-access-screen-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/5ac079404e757bcd91c9f4472ff9cc77d18fd0b10a63d13ec40b83369ea527a5/pwm-obs-via-access-screen-20261210.log",
+        "sha256": "5ac079404e757bcd91c9f4472ff9cc77d18fd0b10a63d13ec40b83369ea527a5",
+        "observed_path": "build/ecc/diagnostics/pwm-obs-via-access-screen-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 25552
+    },
+    "proposal": {
+      "launch": {
+        "path": "build/ecc/evidence/b13d06d34f99626aa284bb57facf7b569b8801e79ee15422c0de8b20a725432b/pwm-access-pg-prepare-20261210-launch.json",
+        "sha256": "b13d06d34f99626aa284bb57facf7b569b8801e79ee15422c0de8b20a725432b",
+        "observed_path": "build/ecc/diagnostics/pwm-access-pg-prepare-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/22c022bc986c13b8c1a4f244122e91ab290b5f9221b18744d01f647de33751fa/pwm-access-pg-prepare-20261210.log",
+        "sha256": "22c022bc986c13b8c1a4f244122e91ab290b5f9221b18744d01f647de33751fa",
+        "observed_path": "build/ecc/diagnostics/pwm-access-pg-prepare-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 29916
+    },
+    "freezing": {
+      "launch": {
+        "path": "build/ecc/evidence/74f8878d95802c6911235204ac279da0e9fd8ef2d0dd2d189e5e78cec8852097/pwm-access-pg-freeze-20261210-launch.json",
+        "sha256": "74f8878d95802c6911235204ac279da0e9fd8ef2d0dd2d189e5e78cec8852097",
+        "observed_path": "build/ecc/diagnostics/pwm-access-pg-freeze-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/5f191c1275ce72d0738a103eb384724ac298a70d77e56096fef6c44533fa58c5/pwm-access-pg-freeze-20261210.log",
+        "sha256": "5f191c1275ce72d0738a103eb384724ac298a70d77e56096fef6c44533fa58c5",
+        "observed_path": "build/ecc/diagnostics/pwm-access-pg-freeze-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 28144
+    }
+  },
+  "signal_access_screen": {
+    "record": {
+      "path": "build/ecc/evidence/758de93644a7434f0841749fc66b2f820c2ec61bb1b51e6295093f623fd05fe7/record.json",
+      "sha256": "758de93644a7434f0841749fc66b2f820c2ec61bb1b51e6295093f623fd05fe7",
+      "observed_path": "build/ecc/experiments/pwm-obs-via-access-screen-20261210/record.json"
+    },
+    "source_def": {
+      "path": "build/ecc/evidence/5f965cffbb19372ef281ddfe7cdb0f3391fb6994d08314d093d414745e0d0820/candidate.def.gz",
+      "sha256": "5f965cffbb19372ef281ddfe7cdb0f3391fb6994d08314d093d414745e0d0820",
+      "observed_path": "build/ecc/experiments/pwm-via20-clearance-proposal-20261210/candidate.def.gz"
+    },
+    "results": [
+      {
+        "name": "aoi_access",
+        "status": "ALL_LOCAL_ACCESS_POSITIONS_REJECTED",
+        "attempted": 459,
+        "passed_count": 0,
+        "negative_geometry_controls": 583
+      },
+      {
+        "name": "maoi_access",
+        "status": "LOCAL_ACCESS_PROPOSAL_REQUIRES_NATIVE_CHECKS",
+        "attempted": 279,
+        "passed_count": 5,
+        "negative_geometry_controls": 390
+      },
+      {
+        "name": "mux772_access",
+        "status": "ALL_LOCAL_ACCESS_POSITIONS_REJECTED",
+        "attempted": 279,
+        "passed_count": 0,
+        "negative_geometry_controls": 201
+      }
+    ],
+    "selection": {
+      "case": "maoi_access",
+      "old_xy_dbu": [
+        629100,
+        706500
+      ],
+      "new_xy_dbu": [
+        628970,
+        706500
+      ],
+      "scope": "Other two local candidates rejected by actual power-stripe clearance; no edits included for them."
+    }
+  }
+}
