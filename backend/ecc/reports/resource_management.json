@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T06:09:50.974622+00:00",
+  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -488,61 +488,61 @@
     }
   },
   "latest_live_observation": {
-    "captured_utc": "2026-12-10T06:07:12.756387+00:00",
+    "captured_utc": "2026-12-10T06:23:19.171998+00:00",
     "active_heavy_units": [
       "minidemo-ecc-limited-plic-channel-implementation-20261210.service"
     ],
     "aggregate": {
-      "memory.current": "62494822400",
+      "memory.current": "51590270976",
       "memory.high": "85899345920",
       "memory.max": "103079215104",
-      "memory.swap.current": "598016",
+      "memory.swap.current": "442368",
       "memory.swap.max": "4294967296",
       "memory.events": "low 0\nhigh 1171576\nmax 0\noom 0\noom_kill 0",
-      "memory.pressure": "some avg10=0.00 avg60=0.01 avg300=1.63 total=960984029\nfull avg10=0.00 avg60=0.01 avg300=1.63 total=959037139",
+      "memory.pressure": "some avg10=0.08 avg60=0.11 avg300=0.18 total=963631343\nfull avg10=0.08 avg60=0.11 avg300=0.18 total=961684453",
       "memory.stat": {
-        "anon": 5728284672,
-        "file": 56411283456,
-        "kernel_stack": 589824,
-        "pagetables": 17907712,
-        "percpu": 44909568,
+        "anon": 10605998080,
+        "file": 40547930112,
+        "kernel_stack": 327680,
+        "pagetables": 28835840,
+        "percpu": 54435840,
         "sock": 0,
         "shmem": 57344,
-        "file_mapped": 174272512,
-        "file_dirty": 8192,
+        "file_mapped": 166850560,
+        "file_dirty": 0,
         "file_writeback": 0,
         "swapcached": 45056,
-        "anon_thp": 18874368,
+        "anon_thp": 174063616,
         "file_thp": 0,
         "shmem_thp": 0,
-        "inactive_anon": 5728342016,
-        "active_anon": 45056,
-        "inactive_file": 46531035136,
-        "active_file": 9880190976,
+        "inactive_anon": 10705461248,
+        "active_anon": 53248,
+        "inactive_file": 30536949760,
+        "active_file": 10010923008,
         "unevictable": 0,
-        "slab_reclaimable": 289880216,
-        "slab_unreclaimable": 1274656,
-        "slab": 291154872,
+        "slab_reclaimable": 251362608,
+        "slab_unreclaimable": 1190288,
+        "slab": 252552896,
         "workingset_refault_anon": 5130204,
-        "workingset_refault_file": 33244860,
+        "workingset_refault_file": 33246900,
         "workingset_activate_anon": 1044320,
-        "workingset_activate_file": 7898408,
+        "workingset_activate_file": 7900444,
         "workingset_restore_anon": 393742,
-        "workingset_restore_file": 3445561,
-        "workingset_nodereclaim": 940425,
-        "pgfault": 1346525986,
-        "pgmajfault": 2766989,
-        "pgrefill": 42166531,
-        "pgscan": 263362902,
-        "pgsteal": 127372707,
-        "pgactivate": 55572137,
-        "pgdeactivate": 40766940,
+        "workingset_restore_file": 3445695,
+        "workingset_nodereclaim": 940553,
+        "pgfault": 1366950869,
+        "pgmajfault": 2767243,
+        "pgrefill": 42167425,
+        "pgscan": 263365055,
+        "pgsteal": 127374859,
+        "pgactivate": 55770705,
+        "pgdeactivate": 40767821,
         "pglazyfree": 0,
         "pglazyfreed": 0,
-        "thp_fault_alloc": 6900057,
-        "thp_collapse_alloc": 430
+        "thp_fault_alloc": 6900380,
+        "thp_collapse_alloc": 586
       },
-      "cpu.stat": "usage_usec 184945911932\nuser_usec 175263037461\nsystem_usec 9682874471",
+      "cpu.stat": "usage_usec 191278895754\nuser_usec 181510726621\nsystem_usec 9768169133",
       "optional_unavailable": {
         "io.stat": {
           "error": "FileNotFoundError",
@@ -550,7 +550,7 @@
         }
       }
     },
-    "scope": "One heavy job; no native process or source altered by this collector."
+    "scope": "Native state unchanged; no globalcache operation."
   },
   "memory_observation": {
     "aggregate_current_bytes": 44630319104,
@@ -2039,6 +2039,37 @@
         "observed_path": "backend/ecc/reports/pwm_m1_via_component_result_20261210.json"
       },
       "status": "NATIVE_CHECKS_COMPLETE_PHYSICAL_ACCEPTANCE_FAILED"
+    },
+    "timer_inactive_file_cache_advice_20261210": {
+      "record": {
+        "path": "build/ecc/evidence/b956f17898c3f6c760c95aa4463ec5c80e96b07619ca82d01dab9c0459eb8613/record.json",
+        "sha256": "b956f17898c3f6c760c95aa4463ec5c80e96b07619ca82d01dab9c0459eb8613",
+        "observed_path": "build/ecc/experiments/timer-inactive-workspace-cache-20261210/record.json"
+      },
+      "report": {
+        "path": "build/ecc/evidence/889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1/timer_cache_preparation_control_20261210.json",
+        "sha256": "889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1",
+        "observed_path": "backend/ecc/reports/timer_cache_preparation_control_20261210.json"
+      },
+      "status": "FILE_CACHE_ADVICE_RECORDED_CONTENT_AND_NATIVE_STATE_UNCHANGED",
+      "selected_files": 333,
+      "resident_bytes_before": 523464704,
+      "resident_bytes_after": 0,
+      "unchanged_design_inputs": 13,
+      "resources": {
+        "launch": {
+          "path": "build/ecc/evidence/47887f59f2896f95f5f82526717507cc287d0fff15e2784c52a7ed69f425e83d/timer-inactive-cache-advice-20261210-launch.json",
+          "sha256": "47887f59f2896f95f5f82526717507cc287d0fff15e2784c52a7ed69f425e83d",
+          "observed_path": "build/ecc/diagnostics/timer-inactive-cache-advice-20261210-launch.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/9e4191820561181784844cd58dd780ae942b18028eed8c69e0baf25be80fe51e/timer-inactive-cache-advice-20261210.log",
+          "sha256": "9e4191820561181784844cd58dd780ae942b18028eed8c69e0baf25be80fe51e",
+          "observed_path": "build/ecc/diagnostics/timer-inactive-cache-advice-20261210.log"
+        },
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 25216
+      }
     }
   },
   "terminal_collection_resource": {
@@ -3020,5 +3051,38 @@
     "sample_count_at_capture": 5,
     "successful_memory_samples_at_capture": 5,
     "scope": "Read-only memory accounting beginning during PLIC placement implementation. Does not restart or control native work.10s samples can miss peaks; no whole-job peak or allocator cause claim."
+  },
+  "timer_threads8_cache_followup_queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7/manifest.json",
+      "sha256": "63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/manifest.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8/launch.json",
+      "sha256": "eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98/record.json",
+      "sha256": "857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/record.json"
+    },
+    "report": {
+      "path": "build/ecc/evidence/889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1/timer_cache_preparation_control_20261210.json",
+      "sha256": "889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1",
+      "observed_path": "backend/ecc/reports/timer_cache_preparation_control_20261210.json"
+    },
+    "input_count": 186,
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "wait_for": [
+      "minidemo-ecc-followup-base-pg24-implementation-20261210.service"
+    ],
+    "policy": {
+      "max_active_heavy": 1,
+      "per_job_gib": 48,
+      "aggregate_gib": 96,
+      "no_automatic_retry": true
+    }
   }
 }

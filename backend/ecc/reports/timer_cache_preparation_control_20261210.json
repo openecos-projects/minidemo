@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:20:41.131544+00:00",
+  "scope": "Freeze one Timer8 cache-preparation experiment after the existing base queue.\n\nRetain48GiB/96GiB limits, all17corners and all functional/physical/timing gates.\nThis is a distinct reviewed preparation-policy experiment, not an automatic retry.\n",
+  "status": "CACHE_RESOURCE_CONTROL_QUEUED_NATIVE_RESULT_PENDING",
+  "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/c80465b47c7e021d439d344514b3c5250345c2d26fe1c7f7037d47c1103cc22f/freeze_timer_threads8_cache_20261210.py",
+    "sha256": "c80465b47c7e021d439d344514b3c5250345c2d26fe1c7f7037d47c1103cc22f",
+    "observed_path": "build/ecc/diagnostics/freeze_timer_threads8_cache_20261210.py"
+  },
+  "prior_threads8_terminal": {
+    "path": "build/ecc/evidence/5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388/timer_threads8_interruption_20261210.json",
+    "sha256": "5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388",
+    "observed_path": "backend/ecc/reports/timer_threads8_interruption_20261210.json"
+  },
+  "cache_advice": {
+    "record": {
+      "path": "build/ecc/evidence/b956f17898c3f6c760c95aa4463ec5c80e96b07619ca82d01dab9c0459eb8613/record.json",
+      "sha256": "b956f17898c3f6c760c95aa4463ec5c80e96b07619ca82d01dab9c0459eb8613",
+      "observed_path": "build/ecc/experiments/timer-inactive-workspace-cache-20261210/record.json"
+    },
+    "selected_files": 333,
+    "before_resident_bytes": 523464704,
+    "after_resident_bytes": 0,
+    "design_hashes_preserved": 13,
+    "scope": "Inactive-fork residency only; most historical cache had already been reclaimed. This does not prove the allocator cause or predict a fresh run.",
+    "before": {
+      "path": "build/ecc/evidence/e85d1e4e667f2c945c599f848c1111221b15993aaf3c20a6a84661f022a70e65/residency_before.json",
+      "sha256": "e85d1e4e667f2c945c599f848c1111221b15993aaf3c20a6a84661f022a70e65",
+      "observed_path": "build/ecc/experiments/timer-inactive-workspace-cache-20261210/residency_before.json"
+    },
+    "after": {
+      "path": "build/ecc/evidence/a57fc48a5d9eb0a744b885bbd6569ff2d4db95d2099f8ce6f74c379fc78b3b82/residency_after.json",
+      "sha256": "a57fc48a5d9eb0a744b885bbd6569ff2d4db95d2099f8ce6f74c379fc78b3b82",
+      "observed_path": "build/ecc/experiments/timer-inactive-workspace-cache-20261210/residency_after.json"
+    },
+    "unchanged_metadata": {
+      "path": "build/ecc/evidence/17bbb4c950f64db3f0c147d94ef3867a59043cd840a27de332eaa8f8c7014b44/selected_file_metadata.json",
+      "sha256": "17bbb4c950f64db3f0c147d94ef3867a59043cd840a27de332eaa8f8c7014b44",
+      "observed_path": "build/ecc/experiments/timer-inactive-workspace-cache-20261210/selected_file_metadata.json"
+    },
+    "unchanged_metadata_files": 333
+  },
+  "control": {
+    "preflight": {
+      "path": "build/ecc/evidence/2fd17d482f8dcf11e6ea2441339baf44e3428672d37eb000c4cdf728286d0834/timer-sta-threads8-cache-preflight-20261210.json",
+      "sha256": "2fd17d482f8dcf11e6ea2441339baf44e3428672d37eb000c4cdf728286d0834",
+      "observed_path": "build/ecc/diagnostics/timer-sta-threads8-cache-preflight-20261210.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/925a837710e26a104c509b2638ea41a105a1274ca3f018ed9d3c45f1734cfa05/run_timer_sta_threads8_cache_20261210.py",
+      "sha256": "925a837710e26a104c509b2638ea41a105a1274ca3f018ed9d3c45f1734cfa05",
+      "observed_path": "build/ecc/diagnostics/run_timer_sta_threads8_cache_20261210.py"
+    },
+    "cache_helper": {
+      "path": "build/ecc/evidence/7a107c9077ee4fdcb50ab2258ec46d8645159f88d2abeb027fd62998b4e157ce/prepare_workspace_cache_20261210.py",
+      "sha256": "7a107c9077ee4fdcb50ab2258ec46d8645159f88d2abeb027fd62998b4e157ce",
+      "observed_path": "build/ecc/diagnostics/prepare_workspace_cache_20261210.py"
+    },
+    "input_count": 182,
+    "source_workspace": "bonded-hard-m1-serial-20261209",
+    "target_workspace": "bonded-sta-threads8-cache-20261210",
+    "native_threads": 8,
+    "corner_concurrency": 1,
+    "expected_corners": 17,
+    "preserved_artifacts": 13,
+    "headroom": {
+      "job_total_gib_at_most": 16,
+      "job_anon_gib_at_most": 4,
+      "job_file_gib_at_most": 12,
+      "aggregate_additional_reserve_gib": 32,
+      "aggregate_high_gib": 80
+    },
+    "changes": "Relative to the failed8thread control, add measured source/target file-scoped clean-cache advice beforeSTA and a failclosed resource-headroom gate. Exact13preserved inputs, allPDKviews,17corners,SDC and acceptance gates unchanged.",
+    "limits": "One attempt only;48GiB job/96GiB aggregate. No globalcache drop, host-policy change or cap increase. Stop withoutSTA if headroom gate fails. No predicted peak or timing result."
+  },
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7/manifest.json",
+      "sha256": "63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/manifest.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/40e029e4355ba4e0bc13c852ed33af3f09928b081cb9ebae182ac3656f29399b/run_timer_threads8_cache_serial_followup_20261210.py",
+      "sha256": "40e029e4355ba4e0bc13c852ed33af3f09928b081cb9ebae182ac3656f29399b",
+      "observed_path": "build/ecc/diagnostics/run_timer_threads8_cache_serial_followup_20261210.py"
+    },
+    "input_count": 186,
+    "wait_for": "minidemo-ecc-followup-base-pg24-implementation-20261210.service",
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "launch": {
+      "path": "build/ecc/evidence/eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8/launch.json",
+      "sha256": "eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98/record.json",
+      "sha256": "857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/record.json"
+    }
+  },
+  "acceptance": "No new native result. DRC406/LVS10short groups remain. Headroom is only a resource admission check; timing,coverage,reliability and manufacturing requirements remain unchanged.",
+  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
+  "preparation_resources": {
+    "cache_measurement_and_advice": {
+      "launch": {
+        "path": "build/ecc/evidence/47887f59f2896f95f5f82526717507cc287d0fff15e2784c52a7ed69f425e83d/timer-inactive-cache-advice-20261210-launch.json",
+        "sha256": "47887f59f2896f95f5f82526717507cc287d0fff15e2784c52a7ed69f425e83d",
+        "observed_path": "build/ecc/diagnostics/timer-inactive-cache-advice-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/9e4191820561181784844cd58dd780ae942b18028eed8c69e0baf25be80fe51e/timer-inactive-cache-advice-20261210.log",
+        "sha256": "9e4191820561181784844cd58dd780ae942b18028eed8c69e0baf25be80fe51e",
+        "observed_path": "build/ecc/diagnostics/timer-inactive-cache-advice-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 25216
+    },
+    "freezing": {
+      "launch": {
+        "path": "build/ecc/evidence/642d22179c54682888a999010b68686c37226bce54c96ceb1b04227ce82f454c/timer-threads8-cache-freeze-20261210-launch.json",
+        "sha256": "642d22179c54682888a999010b68686c37226bce54c96ceb1b04227ce82f454c",
+        "observed_path": "build/ecc/diagnostics/timer-threads8-cache-freeze-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/e262f5c1a437947c0888a5bbba6b2b87549068f6616d60a7d7b5d3376f4b30f7/timer-threads8-cache-freeze-20261210.log",
+        "sha256": "e262f5c1a437947c0888a5bbba6b2b87549068f6616d60a7d7b5d3376f4b30f7",
+        "observed_path": "build/ecc/diagnostics/timer-threads8-cache-freeze-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 24668
+    }
+  }
+}

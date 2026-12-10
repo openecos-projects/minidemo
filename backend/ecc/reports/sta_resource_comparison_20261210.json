@@ -835,10 +835,15 @@
       }
     }
   },
-  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
+  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
   "timer_threads8_terminal": {
     "path": "build/ecc/evidence/5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388/timer_threads8_interruption_20261210.json",
     "sha256": "5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388",
     "observed_path": "backend/ecc/reports/timer_threads8_interruption_20261210.json"
+  },
+  "timer_cache_preparation_control": {
+    "path": "build/ecc/evidence/889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1/timer_cache_preparation_control_20261210.json",
+    "sha256": "889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1",
+    "observed_path": "backend/ecc/reports/timer_cache_preparation_control_20261210.json"
   }
 }

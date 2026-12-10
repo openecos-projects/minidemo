@@ -206,7 +206,7 @@
     ]
   },
   "acceptance": "NOT_SIGNOFF: final native/original-view DRC406 and LVS10shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;STA was interrupted with zero completed corner reports; power/EMIR/harden/export not reached. No automatic restart or cap increase.",
-  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
+  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
   "prior_routing_checkpoint": {
     "path": "build/ecc/evidence/b78d842d7983a3f04388e75e846560112198708f043ec0cf3b71b20dd344bf32/timer_routed_progress_20261210.json",
     "sha256": "b78d842d7983a3f04388e75e846560112198708f043ec0cf3b71b20dd344bf32",
@@ -2594,5 +2594,10 @@
     "path": "build/ecc/evidence/5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388/timer_threads8_interruption_20261210.json",
     "sha256": "5646eec3abd8ba7122d42f9b5c9ff1af2a9c175a1b01e6619db9f760aecab388",
     "observed_path": "backend/ecc/reports/timer_threads8_interruption_20261210.json"
+  },
+  "reviewed_cache_preparation_control": {
+    "path": "build/ecc/evidence/889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1/timer_cache_preparation_control_20261210.json",
+    "sha256": "889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1",
+    "observed_path": "backend/ecc/reports/timer_cache_preparation_control_20261210.json"
   }
 }

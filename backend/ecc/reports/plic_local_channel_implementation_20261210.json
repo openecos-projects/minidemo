@@ -353,7 +353,7 @@
     }
   },
   "acceptance": "Only exact floorplan/PAD/netlist handoff verified. The89DRC/6LVSshorts and17STA of the separate baseline cannot be inherited. Fresh placement,preroute review,routing,original-view physical checks,LEC,RCX,allSTA,reliability and manufacturing gates remain. Export was correctly rejected at this incomplete checkpoint.",
-  "latest_capture_utc": "2026-12-10T06:09:50.974622+00:00",
+  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
   "preparation_resources": {
     "log": {
       "path": "build/ecc/evidence/17ce7de2ebc26ebbf4bdcaa216141577bd768527bfc2613f6ac3f8144c80ebbe/plic-implementation-freeze-20261210.log",
@@ -370,15 +370,15 @@
   },
   "latest_native_progress": {
     "record": {
-      "path": "build/ecc/evidence/f035eff5514fbc0ef894f9f795fb95ad5c6bbb10c6e1d91e2da450ead3ee7ccc/record.json",
-      "sha256": "f035eff5514fbc0ef894f9f795fb95ad5c6bbb10c6e1d91e2da450ead3ee7ccc",
+      "path": "build/ecc/evidence/476516d166925bde6e5e0481e2f138ad07dde1b40ffbaf7d78f64e3954ecd816/record.json",
+      "sha256": "476516d166925bde6e5e0481e2f138ad07dde1b40ffbaf7d78f64e3954ecd816",
       "observed_path": "build/ecc/experiments/plic-local-channel-implementation-20261210/record.json"
     },
-    "status": "RUNNING_PLACEMENT",
-    "scope": "Running-stage progress only; no placement or signoff result accepted."
+    "status": "RUNNING_DIFF_OPT",
+    "scope": "Native implementation in progress; no placement or signoff result accepted."
   },
   "memory_observation": {
-    "captured_utc": "2026-12-10T06:09:50.974622+00:00",
+    "captured_utc": "2026-12-10T06:23:19.171998+00:00",
     "collector": {
       "path": "build/ecc/evidence/64b8b38f8c8c37d5fea4300260b84ae2250586b29dc8f2b0acd8c01c042004e5/record_plic_memory_observer_20261210.py",
       "sha256": "64b8b38f8c8c37d5fea4300260b84ae2250586b29dc8f2b0acd8c01c042004e5",
@@ -395,8 +395,8 @@
       "observed_path": "build/ecc/diagnostics/observe_plic_channel_memory_20261210.py"
     },
     "record": {
-      "path": "build/ecc/evidence/31663d55b42671ba83cfa919ae9d21ee775ff8689e766e9d503018f76ce677c7/record.json",
-      "sha256": "31663d55b42671ba83cfa919ae9d21ee775ff8689e766e9d503018f76ce677c7",
+      "path": "build/ecc/evidence/48408be86e2b59ec6fb1392c75f30be107124afdd26fc2201ba00c3c1d9dbaa9/record.json",
+      "sha256": "48408be86e2b59ec6fb1392c75f30be107124afdd26fc2201ba00c3c1d9dbaa9",
       "observed_path": "build/ecc/experiments/plic-channel-memory-observation-20261210/record.json"
     },
     "service": {
@@ -409,8 +409,8 @@
     "hard_limit_mib": 32,
     "interval_seconds": 10,
     "maximum_samples": 720,
-    "sample_count_at_capture": 5,
-    "successful_memory_samples_at_capture": 5,
+    "sample_count_at_capture": 87,
+    "successful_memory_samples_at_capture": 87,
     "scope": "Read-only memory accounting beginning during PLIC placement implementation. Does not restart or control native work.10s samples can miss peaks; no whole-job peak or allocator cause claim."
   }
 }
