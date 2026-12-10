@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T03:46:54.001892+00:00",
+  "captured_utc": "2026-12-10T04:08:11.912679+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T03:46:54.001892+00:00",
+  "latest_capture_utc": "2026-12-10T04:08:11.912679+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -442,8 +442,8 @@
       "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/manifest.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/a3a017fedae9760b32b92f385455d142e01712d8cc7a2b0ac8b420fafb6486f9/record.json",
-      "sha256": "a3a017fedae9760b32b92f385455d142e01712d8cc7a2b0ac8b420fafb6486f9",
+      "path": "build/ecc/evidence/a1ac63bdfb82a4a2c44ce8a692636615b2c37b0c1b9e5fdd8fb7d2fc75f730cc/record.json",
+      "sha256": "a1ac63bdfb82a4a2c44ce8a692636615b2c37b0c1b9e5fdd8fb7d2fc75f730cc",
       "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/record.json"
     },
     "launch": {
@@ -479,20 +479,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e/pwm-physical-resource-observation-20261210.json",
-    "sha256": "270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e",
-    "observed_path": "build/ecc/diagnostics/pwm-physical-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/1b986067335b740bcad8c05d369c7364834b895a61060148444a336377bb9e46/pwm-prerequisites-resource-observation-20261210.json",
+    "sha256": "1b986067335b740bcad8c05d369c7364834b895a61060148444a336377bb9e46",
+    "observed_path": "build/ecc/diagnostics/pwm-prerequisites-resource-observation-20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 39259123712,
-    "aggregate_anon_bytes": 261160960,
-    "aggregate_file_bytes": 38733557760,
+    "aggregate_current_bytes": 40805199872,
+    "aggregate_anon_bytes": 5846560768,
+    "aggregate_file_bytes": 34674913280,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1086689\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1133350\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e/pwm-physical-resource-observation-20261210.json",
-      "sha256": "270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e",
-      "observed_path": "build/ecc/diagnostics/pwm-physical-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/1b986067335b740bcad8c05d369c7364834b895a61060148444a336377bb9e46/pwm-prerequisites-resource-observation-20261210.json",
+      "sha256": "1b986067335b740bcad8c05d369c7364834b895a61060148444a336377bb9e46",
+      "observed_path": "build/ecc/diagnostics/pwm-prerequisites-resource-observation-20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -1652,6 +1652,45 @@
         }
       },
       "native_jobs_added": 0
+    },
+    "pwm_prerequisites_20261210": {
+      "report": {
+        "path": "build/ecc/evidence/785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc/pwm_routed_progress_20261210.json",
+        "sha256": "785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc",
+        "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+      },
+      "resources": {
+        "pwm-sta-prerequisites": {
+          "log": {
+            "path": "build/ecc/evidence/c86610906337ff000123b98b8d754f3ed8feb831e3d608c32bb5613727eb7da0/pwm-sta-prerequisites-20261210.log",
+            "sha256": "c86610906337ff000123b98b8d754f3ed8feb831e3d608c32bb5613727eb7da0",
+            "observed_path": "build/ecc/diagnostics/pwm-sta-prerequisites-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/e90780bf5e3ecf074ab730857273c3d56496a034b38fbebf10db1abd7a04c8fd/pwm-sta-prerequisites-launch-20261210.json",
+            "sha256": "e90780bf5e3ecf074ab730857273c3d56496a034b38fbebf10db1abd7a04c8fd",
+            "observed_path": "build/ecc/diagnostics/pwm-sta-prerequisites-launch-20261210.json"
+          },
+          "hard_limit_mib": 64,
+          "maximum_rss_kib": 26652
+        },
+        "pwm-m1-via-freeze": {
+          "log": {
+            "path": "build/ecc/evidence/cd176917901fc5b810acbd4ffa4b35f1eff9feaf1c45a9914269f8073f889ea8/pwm-m1-via-freeze-20261210.log",
+            "sha256": "cd176917901fc5b810acbd4ffa4b35f1eff9feaf1c45a9914269f8073f889ea8",
+            "observed_path": "build/ecc/diagnostics/pwm-m1-via-freeze-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/e06eb250cbc9c79f2b6e888f0f7db33550497e36bbbc8b471e94b02c85899965/pwm-m1-via-freeze-launch-20261210.json",
+            "sha256": "e06eb250cbc9c79f2b6e888f0f7db33550497e36bbbc8b471e94b02c85899965",
+            "observed_path": "build/ecc/diagnostics/pwm-m1-via-freeze-launch-20261210.json"
+          },
+          "hard_limit_mib": 64,
+          "maximum_rss_kib": 23228
+        }
+      },
+      "new_native_admissions": 0,
+      "scope": "Completed LEC,9RCX and independent original-macroDRC evidence; unaccepted43-via proposal frozen and queued."
     }
   },
   "terminal_collection_resource": {
@@ -2211,8 +2250,8 @@
   },
   "pwm_live_resource_observer": {
     "execution_snapshot": {
-      "path": "build/ecc/evidence/a71e75b04c560e9821a714a20719791fab1d0d2d903f8ec160cf518ead94ea63/record.json",
-      "sha256": "a71e75b04c560e9821a714a20719791fab1d0d2d903f8ec160cf518ead94ea63",
+      "path": "build/ecc/evidence/a06cb7a4e33afbda81404d39776ba90b9bb13601adc7edef93f47cedc0f8f2c5/record.json",
+      "sha256": "a06cb7a4e33afbda81404d39776ba90b9bb13601adc7edef93f47cedc0f8f2c5",
       "observed_path": "build/ecc/experiments/pwm-live-resource-observation-20261210/record.json"
     },
     "launch": {
@@ -2237,6 +2276,52 @@
     },
     "interval_seconds": 10,
     "hard_limit_mib": 32,
-    "scope": "Read-only samples start after routing/filler; no earlier whole-run peak or native outcome inferred."
+    "scope": "Read-only samples start after routing/filler; no earlier whole-run peak or native outcome inferred.",
+    "status": "OBSERVED_SERVICE_TERMINAL_REQUIRES_NATIVE_GATE_REVIEW",
+    "latest_observed_peak_cgroup_bytes": 42949787648,
+    "latest_observed_peak_anon_bytes": 26652692480,
+    "sample_count": 115,
+    "latest_sample_utc": "2026-12-10T03:59:19.857259+00:00"
+  },
+  "pwm_via_followup_queue": {
+    "report": {
+      "path": "build/ecc/evidence/785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc/pwm_routed_progress_20261210.json",
+      "sha256": "785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc",
+      "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+    },
+    "manifest": {
+      "path": "build/ecc/evidence/c94dde09156c8e79bb8b565eb97f93bd46d7214292761fecafa47f6944769ff4/manifest.json",
+      "sha256": "c94dde09156c8e79bb8b565eb97f93bd46d7214292761fecafa47f6944769ff4",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via-followup-20261210/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/109e6b149f2cea9bca874e394308297ca9791ed84a690952eea092683d802de0/record.json",
+      "sha256": "109e6b149f2cea9bca874e394308297ca9791ed84a690952eea092683d802de0",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via-followup-20261210/record.json"
+    },
+    "status_at_capture": "WAITING_INHERITED_SERIAL_TASK",
+    "inputs_verified": 139,
+    "launch": {
+      "path": "build/ecc/evidence/d0dddfcb6b4ae636e112c32b92c981af0e0fcb1ba3a27b68a291c65dce9a3880/launch.json",
+      "sha256": "d0dddfcb6b4ae636e112c32b92c981af0e0fcb1ba3a27b68a291c65dce9a3880",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via-followup-20261210/launch.json"
+    },
+    "service": {
+      "MainPID": "2685722",
+      "ControlGroup": "/user.slice/user-417800021.slice/user@417800021.service/minidemo_ecc.slice/minidemo-ecc-followup-pwm-via-20261210.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "kernel": {
+        "memory.current": "7749632",
+        "memory.high": "100663296",
+        "memory.max": "134217728",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+      },
+      "anon_bytes": 7589888,
+      "file_bytes": 8192
+    },
+    "max_active_heavy": 1,
+    "no_automatic_retry": true
   }
 }

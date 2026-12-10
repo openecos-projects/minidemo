@@ -1868,8 +1868,8 @@
     "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
   },
   "pwm_routing_checkpoint_20261210": {
-    "path": "build/ecc/evidence/40acdac6793e5c1f748406596525f19a072e5ce04c586d90324d764363551fd6/pwm_routed_progress_20261210.json",
-    "sha256": "40acdac6793e5c1f748406596525f19a072e5ce04c586d90324d764363551fd6",
+    "path": "build/ecc/evidence/785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc/pwm_routed_progress_20261210.json",
+    "sha256": "785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc",
     "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
   }
 }

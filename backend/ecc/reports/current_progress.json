@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T03:46:55.137046+00:00",
+  "captured_utc": "2026-12-10T04:08:13.209896+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/48501265d861175d530702aaae8e038f4aec6d7ae52dc30684690e2613f055c6/resource_management.json",
-    "sha256": "48501265d861175d530702aaae8e038f4aec6d7ae52dc30684690e2613f055c6",
+    "path": "build/ecc/evidence/7719bf5e86d95f082f99989595b7a01620c1b21879f2c608f456eb0736883ba8/resource_management.json",
+    "sha256": "7719bf5e86d95f082f99989595b7a01620c1b21879f2c608f456eb0736883ba8",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {
@@ -1473,8 +1473,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/54d5c1d21673604517a31953408e3c27f3360e470affd3dad99ff3c9ae99cd37/tool_upgrade_20261208.json",
-        "sha256": "54d5c1d21673604517a31953408e3c27f3360e470affd3dad99ff3c9ae99cd37",
+        "path": "build/ecc/evidence/8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245/tool_upgrade_20261208.json",
+        "sha256": "8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
@@ -1580,25 +1580,16 @@
         "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
       },
       "flow": {
-        "path": "build/ecc/evidence/b25c158c2b808c72c723666c466b94aba6564b282f7be2bd4197095d0a673567/flow.json",
-        "sha256": "b25c158c2b808c72c723666c466b94aba6564b282f7be2bd4197095d0a673567",
+        "path": "build/ecc/evidence/f66ea205a94a87592ff73bbf678d4c2bcfe078c4bb836478335945ec54f0ecd1/flow.json",
+        "sha256": "f66ea205a94a87592ff73bbf678d4c2bcfe078c4bb836478335945ec54f0ecd1",
         "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
       },
-      "execution": "RUNNING_PROCESS_OBSERVED",
+      "execution": "INTERRUPTED_NO_LIVE_PROCESS",
       "active": [
-        "post_route_lec"
+        "sta"
       ],
       "failed": [],
-      "observed_processes": [
-        {
-          "pid": 2017831,
-          "start_ticks": 380866535
-        },
-        {
-          "pid": 2095209,
-          "start_ticks": 380877382
-        }
-      ],
+      "observed_processes": [],
       "native_states": {
         "synthesis": "Success",
         "pre_floorplan": "Success",
@@ -1616,9 +1607,9 @@
         "lvs": "Success",
         "drc": "Success",
         "antenna_check": "Success",
-        "post_route_lec": "Ongoing",
-        "rcx": "Unstart",
-        "sta": "Unstart",
+        "post_route_lec": "Success",
+        "rcx": "Success",
+        "sta": "Ongoing",
         "power_analysis": "Unstart",
         "emir": "Unstart",
         "harden": "Unstart"
@@ -1638,15 +1629,31 @@
         "antenna_check": "pass"
       },
       "original_macro_drc": {
-        "status": "MISSING",
-        "count": null
+        "status": "MATCHED_EXACT_FILLED_DEF",
+        "count": 63,
+        "evidence": {
+          "path": "build/ecc/evidence/5c4f6c92a003543926d2920af7c3bbad65752711a2e517c8d562dca323fbf8b7/result.json",
+          "sha256": "5c4f6c92a003543926d2920af7c3bbad65752711a2e517c8d562dca323fbf8b7",
+          "observed_path": "build/ecc/experiments/pwm-hard-m1-serial-20261209/filled-original-drc/result.json"
+        },
+        "selected_filled_def_sha256": "8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255",
+        "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
       },
-      "lec": null,
+      "lec": "proven",
       "available_corner_reports": 0,
       "corner_reports": [],
       "transient_unreadable_corner_files": [],
       "native_completed_sta_coverage": null,
-      "rc_fallback": null,
+      "rc_fallback": {
+        "observed": true,
+        "first_warning": "[STA 20261210 11:57:53 6Rvp3iQD WireDelayCalculator.cpp:33 \u001b[1;33mWarn\u001b[0m markFailed] RC receiver crossing failed: buffer_coord17:Y -> u_spi_sck_pad.u_PDBSDU:A max rise; nonbounding RC fallback: zero delay and source slew; timing path retained",
+        "log": {
+          "path": "build/ecc/evidence/9aedde0a6736497a5a72bd796d4e464841ea08e96f65ae177b65e6beec1977f0/sta.log",
+          "sha256": "9aedde0a6736497a5a72bd796d4e464841ea08e96f65ae177b65e6beec1977f0",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
+        },
+        "limit": "Absence in this snapshot is not a proof of RC solver correctness."
+      },
       "stage_evidence": [
         {
           "path": "build/ecc/evidence/e9b7c287b203f60d38e9d4b18043a3f7b3c020732754f8b0303edc9120ef163a/qor_summary.json",
@@ -1672,11 +1679,16 @@
           "path": "build/ecc/evidence/bb95005f0f2a39f7f59f395f4d35e6e78e18246f6bcea62415ef9da814698605/filler.db.json",
           "sha256": "bb95005f0f2a39f7f59f395f4d35e6e78e18246f6bcea62415ef9da814698605",
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/feature/filler.db.json"
+        },
+        {
+          "path": "build/ecc/evidence/4861db54666f90ca0e81da91452fea20cd570ef6664b7cf5268f1aefdd5aaec9/minidemo_pwm_post_route_lec_result.json",
+          "sha256": "4861db54666f90ca0e81da91452fea20cd570ef6664b7cf5268f1aefdd5aaec9",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/output/minidemo_pwm_post_route_lec_result.json"
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/54d5c1d21673604517a31953408e3c27f3360e470affd3dad99ff3c9ae99cd37/tool_upgrade_20261208.json",
-        "sha256": "54d5c1d21673604517a31953408e3c27f3360e470affd3dad99ff3c9ae99cd37",
+        "path": "build/ecc/evidence/8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245/tool_upgrade_20261208.json",
+        "sha256": "8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
@@ -1686,8 +1698,8 @@
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/cts_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/2854ce21890794c41fdf394866f26b8712283e27c5466b2e581190ee0f9649b2/db_ecc.json",
-          "sha256": "2854ce21890794c41fdf394866f26b8712283e27c5466b2e581190ee0f9649b2",
+          "path": "build/ecc/evidence/98d79eb43d2ea7b69146e2c1f8da2d6200bf35bcfb6b4afdd631082bf2ddb42b/db_ecc.json",
+          "sha256": "98d79eb43d2ea7b69146e2c1f8da2d6200bf35bcfb6b4afdd631082bf2ddb42b",
           "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/db_ecc.json"
         },
         {
