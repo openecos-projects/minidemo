@@ -183,5 +183,51 @@
       "hard_limit_mib": 64,
       "maximum_rss_kib": 24668
     }
+  },
+  "finite_scope_terminal_update": {
+    "inherited_timer": "SCOPE_CANCELLED_PARTIAL_STA_ONLY",
+    "result": {
+      "path": "build/ecc/evidence/259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745/timer_partial_scope_stop_20261210.json",
+      "sha256": "259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745",
+      "observed_path": "backend/ecc/reports/timer_partial_scope_stop_20261210.json"
+    },
+    "remaining_configuration": "timer-O2",
+    "finite_queue": {
+      "status_at_capture": "RUNNING_ONLY_MISSING_CONFIGURATION",
+      "manifest": {
+        "path": "build/ecc/evidence/ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9/manifest.json",
+        "sha256": "ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/manifest.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2/launch.json",
+        "sha256": "507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/launch.json"
+      },
+      "execution": {
+        "path": "build/ecc/evidence/348e6f39c283f938433f16e528fd9eab031aa4cdff27f843f0dc22d79efcc261/record.json",
+        "sha256": "348e6f39c283f938433f16e528fd9eab031aa4cdff27f843f0dc22d79efcc261",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb/queue_finite_timer_density_20261210.py",
+        "sha256": "47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb",
+        "observed_path": "build/ecc/diagnostics/queue_finite_timer_density_20261210.py"
+      },
+      "case_driver": {
+        "path": "build/ecc/evidence/f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0/run_finite_timer_density32_20261210.py",
+        "sha256": "f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0",
+        "observed_path": "build/ecc/diagnostics/run_finite_timer_density32_20261210.py"
+      },
+      "attempt_limit": 1,
+      "runtime_limit_seconds": 7200,
+      "heavy_concurrency": 1,
+      "after_this_task": "Stop launching new configurations; collect terminal evidence and finalize matrix.",
+      "native_launch": {
+        "path": "build/ecc/evidence/61d6e1db75a0d82418d418d352c66caa89ce0ecdd816404d6de142f6af651f6d/launch.json",
+        "sha256": "61d6e1db75a0d82418d418d352c66caa89ce0ecdd816404d6de142f6af651f6d",
+        "observed_path": "build/ecc/experiments/limited-finite-timer-density32-20261210/launch.json"
+      }
+    }
   }
 }

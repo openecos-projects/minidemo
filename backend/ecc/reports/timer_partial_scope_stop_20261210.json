@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T07:58:08.117601+00:00",
+  "status": "SCOPE_CANCELLED_PARTIAL_STA_ONLY",
+  "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+  "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+  "classification": "Stopped intentionally under revised finite scope, not OOM, timeout or native design verdict. Does not count as a separate optimization configuration.",
+  "expected_corners": 17,
+  "completed_corner_reports": 2,
+  "full_sta_complete": false,
+  "corners": [
+    {
+      "corner": "MAX_125/Cbest",
+      "reported_summary": {
+        "setup": {
+          "wns": -2.413,
+          "tns": -2.4,
+          "nvp": 1,
+          "frequency_mhz": 81
+        },
+        "hold": {
+          "wns": -1.001,
+          "tns": -1.0,
+          "nvp": 1
+        }
+      },
+      "qor": {
+        "path": "build/ecc/evidence/c73cf0e3e56a56a05f1ced96c0e5fd3737e2fed93838439a86dfd044bf42097d/qor_summary.json",
+        "sha256": "c73cf0e3e56a56a05f1ced96c0e5fd3737e2fed93838439a86dfd044bf42097d",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/19_sta_ecc/feature/MAX_125/Cbest/qor_summary.json"
+      },
+      "paths": {
+        "path": "build/ecc/evidence/793f6f01f9ae5426bb94516fb296965e5a56de21c583d9c00e77c013ffdd53fe/timing_paths.json",
+        "sha256": "793f6f01f9ae5426bb94516fb296965e5a56de21c583d9c00e77c013ffdd53fe",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/19_sta_ecc/feature/MAX_125/Cbest/timing_paths.json"
+      }
+    },
+    {
+      "corner": "MAX_125/Cworst",
+      "reported_summary": {
+        "setup": {
+          "wns": -2.423,
+          "tns": -2.4,
+          "nvp": 1,
+          "frequency_mhz": 80
+        },
+        "hold": {
+          "wns": -1.0,
+          "tns": -1.0,
+          "nvp": 1
+        }
+      },
+      "qor": {
+        "path": "build/ecc/evidence/2b4b672b9cac80365fa636ba6be2bea6a08eb3f3ce59ed0b6215e697098a6457/qor_summary.json",
+        "sha256": "2b4b672b9cac80365fa636ba6be2bea6a08eb3f3ce59ed0b6215e697098a6457",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/19_sta_ecc/feature/MAX_125/Cworst/qor_summary.json"
+      },
+      "paths": {
+        "path": "build/ecc/evidence/667642824ace93a3bcf0ebe76c2a41de83ce7c4846de51deabb73d34bd5cb7e1/timing_paths.json",
+        "sha256": "667642824ace93a3bcf0ebe76c2a41de83ce7c4846de51deabb73d34bd5cb7e1",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/19_sta_ecc/feature/MAX_125/Cworst/timing_paths.json"
+      }
+    }
+  ],
+  "whole_design_setup_ns": null,
+  "whole_design_hold_ns": null,
+  "physical_context": {
+    "filled_drc": 406,
+    "lvs_short_groups": 10,
+    "report": {
+      "path": "build/ecc/evidence/63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959/timer_routed_progress_20261210.json",
+      "sha256": "63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959",
+      "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+    }
+  },
+  "stop_transition": {
+    "path": "build/ecc/evidence/044455e3c39bee7e1c63654ffd4f6e6ccf002422117bd3eca4fbe87cb910dc77/transition.json",
+    "sha256": "044455e3c39bee7e1c63654ffd4f6e6ccf002422117bd3eca4fbe87cb910dc77",
+    "observed_path": "build/ecc/experiments/finite-scope-stop-timer-resource-control-20261210/transition.json"
+  },
+  "original_driver_record": {
+    "path": "build/ecc/evidence/261dec24601499e81a2983788e3a29d941af2efbd9e4a510ad8590a2af39d312/record.json",
+    "sha256": "261dec24601499e81a2983788e3a29d941af2efbd9e4a510ad8590a2af39d312",
+    "observed_path": "build/ecc/experiments/timer-sta-threads8-cache-20261210/record.json"
+  },
+  "frozen_preflight": {
+    "path": "build/ecc/evidence/2fd17d482f8dcf11e6ea2441339baf44e3428672d37eb000c4cdf728286d0834/timer-sta-threads8-cache-preflight-20261210.json",
+    "sha256": "2fd17d482f8dcf11e6ea2441339baf44e3428672d37eb000c4cdf728286d0834",
+    "observed_path": "build/ecc/diagnostics/timer-sta-threads8-cache-preflight-20261210.json"
+  },
+  "flow_snapshot": {
+    "path": "build/ecc/evidence/b93ab561213c8158e6d64e09706cd42e193c75bd813a0c0d77ae64c2cde0b13a/flow.json",
+    "sha256": "b93ab561213c8158e6d64e09706cd42e193c75bd813a0c0d77ae64c2cde0b13a",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/home/flow.json"
+  },
+  "sta_log": {
+    "path": "build/ecc/evidence/fa641ca088d048bcdcf2d8c81ad3f6c83f408ad1991967dd4fbacbad97654d5c/sta.log",
+    "sha256": "fa641ca088d048bcdcf2d8c81ad3f6c83f408ad1991967dd4fbacbad97654d5c",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/19_sta_ecc/log/sta.log"
+  },
+  "sta_configuration": {
+    "path": "build/ecc/evidence/e4ad33ea4a1fec033a041a14e3ba6e88cc840c347cd7b724bfc0424b3ca47ee7/sta_ecc.json",
+    "sha256": "e4ad33ea4a1fec033a041a14e3ba6e88cc840c347cd7b724bfc0424b3ca47ee7",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/config/sta_ecc.json"
+  },
+  "native_thread_budget": 8,
+  "parallel_corners": 1,
+  "verified_unchanged_design_artifacts": [
+    {
+      "path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/13_filler_ecc/output/minidemo_timer_filler.def.gz",
+      "sha256": "ff7e28b371dadc637731413bcaacdb290918c67505d8b60d8695b81a0bb87bd4"
+    },
+    {
+      "path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/13_filler_ecc/output/minidemo_timer_filler.v.gz",
+      "sha256": "104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2"
+    },
+    {
+      "path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/01_synthesis_yosys/output/minidemo_timer_synthesis.v.gz",
+      "sha256": "94f1112d1bfc381a074f44f7e3d647cbfa8c26b09db3acdd1f007ba177f15ce5"
+    },
+    {
+      "path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-sta-threads8-cache-20261210/origin/minidemo_contract.sdc",
+      "sha256": "ba8125442b72acdc76b858401c2fa6fe43c087de751440e28ace389c17421f10"
+    }
+  ],
+  "memory_observation": {
+    "samples": 177,
+    "sampled_max_cgroup_bytes": 30461034496,
+    "sampled_max_anon_bytes": 29283168256,
+    "sampled_max_file_bytes": 23125057536,
+    "first_utc": "2026-12-10T07:25:55.314240+00:00",
+    "last_utc": "2026-12-10T07:56:09.161608+00:00",
+    "sample_interval_seconds": 10,
+    "scope": "Sampled cgroup including cache, not guaranteed instantaneous peak; includes fork/cache preparation as well as STA.",
+    "samples_evidence": {
+      "path": "build/ecc/evidence/aa55a5f3cf8a2bfb47846ccf2368cf06cd0e31417359b8f9a42b0c029af0ebf7/memory_samples.jsonl",
+      "sha256": "aa55a5f3cf8a2bfb47846ccf2368cf06cd0e31417359b8f9a42b0c029af0ebf7",
+      "observed_path": "build/ecc/experiments/timer-sta-threads8-cache-20261210/memory_samples.jsonl"
+    },
+    "memory_before_stop": {
+      "memory.current": "30440255488",
+      "memory.max": "51539607552",
+      "memory.high": "42949672960",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+    }
+  },
+  "limits": {
+    "job_gib": 48,
+    "aggregate_gib": 96,
+    "retries": 0
+  },
+  "scope_limit": "Two reported corners contain setup/hold failures. Previously observed nonbounding RC warnings remain; no full17corner timing or qualified Fmax conclusion. No further resource diagnosis will run.",
+  "collector": {
+    "path": "build/ecc/evidence/f8d7b97488f183bc2634b9969db8144aa4620326dcdd084c857640fabd68ff1a/capture_finite_timer_partial_20261210.py",
+    "sha256": "f8d7b97488f183bc2634b9969db8144aa4620326dcdd084c857640fabd68ff1a",
+    "observed_path": "build/ecc/diagnostics/capture_finite_timer_partial_20261210.py"
+  }
+}

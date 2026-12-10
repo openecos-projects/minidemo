@@ -1767,7 +1767,7 @@
         "setup_ns": null,
         "hold_ns": null
       },
-      "summary": "填充后 DRC 406，LVS 10 组短路，LEC proven。原时序尝试中断，不能报告完整 STA 数值。",
+      "summary": "填充后 DRC 406，LVS 10 组短路，LEC proven。补测保留 2/17 个角报告，因范围调整主动停止；无完整 STA 数值。",
       "evidence": [
         {
           "report": {
@@ -1934,7 +1934,17 @@
             "selector": ""
           }
         }
-      ]
+      ],
+      "supplemental_partial_sta": {
+        "completed_corners": 2,
+        "expected_corners": 17,
+        "full_sta_complete": false,
+        "result": {
+          "path": "build/ecc/evidence/259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745/timer_partial_scope_stop_20261210.json",
+          "sha256": "259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745",
+          "observed_path": "backend/ecc/reports/timer_partial_scope_stop_20261210.json"
+        }
+      }
     },
     {
       "id": "timer-O2",
@@ -1943,7 +1953,7 @@
       "role": "optimization_trial",
       "configuration": "目标布局密度 0.40 → 0.32；其余与完整约束基线相同",
       "change_kind": "native_flow_configuration",
-      "status": "QUEUED_SINGLE_BOUNDED_RUN",
+      "status": "RUNNING_SINGLE_BOUNDED_RUN",
       "stage": null,
       "tool_scope": "20261207 (same installed version as density baseline)",
       "parameters": {
@@ -1954,7 +1964,7 @@
         "padding": 1
       },
       "metrics": {},
-      "summary": "仅补这一组新配置；在当前 Timer 检查结束后串行执行一次，最多 2 小时，不自动重试。",
+      "summary": "密度 0.32 配置已开始原生流程；最多执行一次、限时两小时，尚无终点结论。",
       "evidence": [
         {
           "queue_manifest": {
@@ -2926,6 +2936,11 @@
       "path": "build/ecc/evidence/fe43987378789227cabb1af89f3c92e5aaedc408bd956d8416747cbe22563656/plic_channel_placement_checkpoint_20261210.json",
       "sha256": "fe43987378789227cabb1af89f3c92e5aaedc408bd956d8416747cbe22563656",
       "observed_path": "backend/ecc/reports/plic_channel_placement_checkpoint_20261210.json"
+    },
+    {
+      "path": "build/ecc/evidence/259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745/timer_partial_scope_stop_20261210.json",
+      "sha256": "259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745",
+      "observed_path": "backend/ecc/reports/timer_partial_scope_stop_20261210.json"
     }
   ],
   "interpretation": [
@@ -2943,7 +2958,7 @@
     "observed_path": "build/ecc/diagnostics/record_finite_evaluation_plan_20261210.py"
   },
   "finite_queue": {
-    "status_at_capture": "WAITING_CURRENT_TIMER",
+    "status_at_capture": "RUNNING_ONLY_MISSING_CONFIGURATION",
     "manifest": {
       "path": "build/ecc/evidence/ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9/manifest.json",
       "sha256": "ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9",
@@ -2955,8 +2970,8 @@
       "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/launch.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239/record.json",
-      "sha256": "e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239",
+      "path": "build/ecc/evidence/348e6f39c283f938433f16e528fd9eab031aa4cdff27f843f0dc22d79efcc261/record.json",
+      "sha256": "348e6f39c283f938433f16e528fd9eab031aa4cdff27f843f0dc22d79efcc261",
       "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/record.json"
     },
     "driver": {
@@ -2972,7 +2987,30 @@
     "attempt_limit": 1,
     "runtime_limit_seconds": 7200,
     "heavy_concurrency": 1,
-    "after_this_task": "Stop launching new configurations; collect terminal evidence and finalize matrix."
+    "after_this_task": "Stop launching new configurations; collect terminal evidence and finalize matrix.",
+    "native_launch": {
+      "path": "build/ecc/evidence/61d6e1db75a0d82418d418d352c66caa89ce0ecdd816404d6de142f6af651f6d/launch.json",
+      "sha256": "61d6e1db75a0d82418d418d352c66caa89ce0ecdd816404d6de142f6af651f6d",
+      "observed_path": "build/ecc/experiments/limited-finite-timer-density32-20261210/launch.json"
+    },
+    "memory_observer": {
+      "launch": {
+        "path": "build/ecc/evidence/c59cbdfa964113a6ad1cd502097484f1cd75d89e170442d8c87e124523acb5ee/launch.json",
+        "sha256": "c59cbdfa964113a6ad1cd502097484f1cd75d89e170442d8c87e124523acb5ee",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-memory-20261210/launch.json"
+      },
+      "script": {
+        "path": "build/ecc/evidence/50d4d71f6e8227d4c919e0120513887b5ff8bff90783027c793ceb4993f0ac55/observe_finite_timer_density_20261210.py",
+        "sha256": "50d4d71f6e8227d4c919e0120513887b5ff8bff90783027c793ceb4993f0ac55",
+        "observed_path": "build/ecc/diagnostics/observe_finite_timer_density_20261210.py"
+      },
+      "record_at_capture": {
+        "path": "build/ecc/evidence/5e49ab218fd88d3a0c307101bd385a40067745ea75ee609a6e4367afaf1ed1aa/record.json",
+        "sha256": "5e49ab218fd88d3a0c307101bd385a40067745ea75ee609a6e4367afaf1ed1aa",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-memory-20261210/record.json"
+      },
+      "scope": "Started during synthesis, after admission; samples are not a guaranteed whole-job peak. Read-only, no native control."
+    }
   },
   "scope_revision_record": {
     "path": "build/ecc/evidence/10d188c010ef9e71cc0acc082276296aeb21e09b724ef14a9e40b48044b2dd36/scope_revision_20261210.json",
@@ -3002,7 +3040,13 @@
     },
     "runtime_limit_seconds": 7200,
     "native_input_changes": false,
-    "no_retry": true
+    "no_retry": true,
+    "terminal_status": "STOPPED_EARLY_BY_FINITE_SCOPE_REVIEW",
+    "terminal_result": {
+      "path": "build/ecc/evidence/259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745/timer_partial_scope_stop_20261210.json",
+      "sha256": "259a4be4be1c79a3e445502526426920365c4db6f64957eb627cdea81be66745",
+      "observed_path": "backend/ecc/reports/timer_partial_scope_stop_20261210.json"
+    }
   },
   "evidence_enrichment": {
     "utc": "2026-12-10T07:53:32.152975+00:00",
