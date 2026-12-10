@@ -110,5 +110,47 @@
     "maximum_rss_kib": 23872
   },
   "acceptance": "Scheduling change only. No native task restarted or admitted during transition. No physical,timing or signoff result is inferred.",
-  "latest_capture_utc": "2026-12-10T07:15:53.878431+00:00"
+  "latest_capture_utc": "2026-12-10T07:15:53.878431+00:00",
+  "finite_scope_update": {
+    "status": "MONITOR_STOPPED_BY_SCOPE_REVISION",
+    "transition": {
+      "path": "build/ecc/evidence/6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a/transition.json",
+      "sha256": "6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a",
+      "observed_path": "build/ecc/experiments/bounded-goal-revision-20261210/transition.json"
+    },
+    "current_queue": {
+      "status_at_capture": "WAITING_CURRENT_TIMER",
+      "manifest": {
+        "path": "build/ecc/evidence/ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9/manifest.json",
+        "sha256": "ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/manifest.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2/launch.json",
+        "sha256": "507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/launch.json"
+      },
+      "execution": {
+        "path": "build/ecc/evidence/e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239/record.json",
+        "sha256": "e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239",
+        "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/record.json"
+      },
+      "driver": {
+        "path": "build/ecc/evidence/47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb/queue_finite_timer_density_20261210.py",
+        "sha256": "47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb",
+        "observed_path": "build/ecc/diagnostics/queue_finite_timer_density_20261210.py"
+      },
+      "case_driver": {
+        "path": "build/ecc/evidence/f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0/run_finite_timer_density32_20261210.py",
+        "sha256": "f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0",
+        "observed_path": "build/ecc/diagnostics/run_finite_timer_density32_20261210.py"
+      },
+      "attempt_limit": 1,
+      "runtime_limit_seconds": 7200,
+      "heavy_concurrency": 1,
+      "after_this_task": "Stop launching new configurations; collect terminal evidence and finalize matrix."
+    },
+    "active_timer_kept": true,
+    "pending_base_implementation_deferred": true
+  }
 }

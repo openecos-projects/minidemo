@@ -1,0 +1,975 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T07:43:53.135713+00:00",
+  "scope_revision": "finite-configurations-20261210",
+  "objective": "使用现有已锁定 ECC 和 ICS55 PDK main，对 base→I2C→PLIC→GPIO→Timer→PWM→WDG 七个增量整芯片版本各记录至少一组基本配置和两组优化配置的确定结果。优先复用已有证据，只补缺项；停止深入工具诊断和逐条 DRC 修补，不以可流片或 signoff 闭合为完成条件。按实际阶段记录通过、违例、明确停止或资源中断，保留源/工具/PDK/参数/命令/产物及资源证据，独立于旧流程；一个重任务、48 GiB 单任务/96 GiB 总上限，不自动重试；本地 Git 维护，不推送。",
+  "goal_complete": false,
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "tool_locks": [
+    {
+      "path": "build/ecc/evidence/35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e/toolchain.lock.json",
+      "sha256": "35e7515c29c3fc086f57263f6756268b1cda8f9d4c3fb8829920bf4f02c23e0e",
+      "observed_path": "backend/ecc/toolchain.lock.json"
+    },
+    {
+      "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+      "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+      "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "base-B",
+      "branch": "base",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "global_route_max_edge_overflow": 40.0,
+        "global_route_total_overflow": 2911.0
+      },
+      "summary": "全局布线终止：最大边溢出 40，要求 < 4；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_base_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "base-O1",
+      "branch": "base",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "role": "optimization_trial",
+      "configuration": "目标布局密度 0.40 → 0.25；其他输入固定",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "GLOBAL_ROUTE_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "global_route_max_edge_overflow": 40,
+        "global_route_total_overflow": 3022,
+        "routed_drc": null
+      },
+      "summary": "最大边溢出仍为 40，总溢出由 2911 增至 3022；未改善。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "base_density25_complete_constraint_terminal"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "base-O2",
+      "branch": "base",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让 + 已记录的局部放置调整，MET1–MET5",
+      "change_kind": "placement_adapter_and_native_route",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTED_UNFILLED_COMPONENT",
+      "tool_scope": "20261208",
+      "metrics": {
+        "routed_drc": 524,
+        "filled_drc": null
+      },
+      "summary": "未填充布线 DRC 524；不是填充后或完整时序结果。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8/tool_upgrade_20261208.json",
+            "sha256": "f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8",
+            "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+          },
+          "selector": "base_hard_pg_routing_terminals/met1"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "i2c-B",
+      "branch": "i2c",
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 12256
+      },
+      "summary": "详细布线第 7 轮提前停止：过程违例 12256 > 5000；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_i2c_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "i2c-O1",
+      "branch": "i2c",
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "role": "optimization_trial",
+      "configuration": "M2 电源条宽 0.4 µm、间距 24 µm；完整约束",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "DETAIL_ROUTE_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "detail_route_process_violations": 10018,
+        "detail_route_iteration": 7,
+        "routed_drc": null
+      },
+      "summary": "第 7 轮过程违例 10018，超过 5000 门限；供电能力未重新签核。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4/pg_legalization.json",
+            "sha256": "36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4",
+            "observed_path": "backend/ecc/reports/pg_legalization.json"
+          },
+          "selector": "pitch24_complete_constraint_experiment"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "i2c-O2",
+      "branch": "i2c",
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让、既有 G 单元替换/放置适配，MET1–MET5",
+      "change_kind": "placement_adapter_and_native_route",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTED_AND_FILLED_CHECKS",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": 19,
+        "filled_drc": 206304,
+        "lvs_short_groups": 1
+      },
+      "summary": "未填充 DRC 19；该次默认填充后 DRC 206304、LVS 1 组短路。不能只取前一数字称通过。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4/pg_legalization.json",
+            "sha256": "36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4",
+            "observed_path": "backend/ecc/reports/pg_legalization.json"
+          },
+          "selector": "no_g_native_bottom_m1_control"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "plic-B",
+      "branch": "plic",
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "global_route_max_edge_overflow": 5.0,
+        "global_route_total_overflow": 107.0
+      },
+      "summary": "全局布线终止：最大边溢出 5，要求 < 4；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_plic_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "plic-O1",
+      "branch": "plic",
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "role": "optimization_trial",
+      "configuration": "目标布局密度 0.40 → 0.32；原宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "GLOBAL_ROUTE_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "global_route_max_edge_overflow": 5,
+        "global_route_total_overflow": 102.5,
+        "routed_drc": null
+      },
+      "summary": "总溢出 107 → 102.5，最大边仍为 5，未达到 < 4。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "plic_density32_complete_constraint_terminal"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "plic-O2",
+      "branch": "plic",
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "change_kind": "placement_adapter_and_native_flow",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
+      "tool_scope": "20261207 frontend / 20261208 downstream",
+      "metrics": {
+        "filled_drc": 89,
+        "filled_instances": 210780,
+        "lvs_short_groups": 6,
+        "lec": "proven",
+        "sta_completed_corners": 17,
+        "setup_ns": -2.554633150864446,
+        "hold_ns": -1.107930744670519
+      },
+      "summary": "填充后 DRC 89，LVS 6 组短路，LEC proven。17 角 STA 已完成但不通过。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/90c56a40ead58d86ad83066dc92ddbf4415f284f6a361cee22511c596aeb5b7e/plic_routed_progress_20261209.json",
+            "sha256": "90c56a40ead58d86ad83066dc92ddbf4415f284f6a361cee22511c596aeb5b7e",
+            "observed_path": "backend/ecc/reports/plic_routed_progress_20261209.json"
+          },
+          "selector": ""
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "gpio-B",
+      "branch": "gpio",
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "global_route_max_edge_overflow": 5.0,
+        "global_route_total_overflow": 361.0
+      },
+      "summary": "全局布线终止：最大边溢出 5，要求 < 4；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_gpio_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "gpio-O1",
+      "branch": "gpio",
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "change_kind": "placement_adapter_and_native_flow",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
+      "tool_scope": "20261207 frontend / 20261208 downstream",
+      "metrics": {
+        "filled_drc": 94,
+        "filled_instances": 213355,
+        "lvs_short_groups": 6,
+        "lec": "proven",
+        "sta_completed_corners": 17,
+        "setup_ns": -2.584934220247654,
+        "hold_ns": -1.093736753558027
+      },
+      "summary": "填充后 DRC 94，LVS 6 组短路，LEC proven。17 角 STA 已完成但不通过。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/472b27ae9d17acfd941b73fd7a34367eecd63d539e4a33af24f38ae7c0f47c05/gpio_routed_progress_20261209.json",
+            "sha256": "472b27ae9d17acfd941b73fd7a34367eecd63d539e4a33af24f38ae7c0f47c05",
+            "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
+          },
+          "selector": ""
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "gpio-O2",
+      "branch": "gpio",
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "role": "optimization_trial",
+      "configuration": "两处已验证 PG 路径调整 + 36 个 VIA1 包围替换",
+      "change_kind": "external_def_eco_rechecked_by_ecc",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "FILLED_LAYOUT_COMPONENT_RECHECK",
+      "tool_scope": "20261207 + 20261208 checkers",
+      "metrics": {
+        "filled_drc": 56,
+        "lvs_short_groups": 4,
+        "lvs_opens": 0,
+        "sta_completed_corners": 0,
+        "setup_ns": null,
+        "hold_ns": null
+      },
+      "summary": "填充版图 DRC 56；LVS 4 组短路、0 开路。仅为既有外部 ECO 的物理复查，未继承父版图 STA。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/b7eb2009d77b8e34bbea5f46f73f2ef9187014770400dbc8f0f473216069f641/gpio_pg_via_component_result_20261210.json",
+            "sha256": "b7eb2009d77b8e34bbea5f46f73f2ef9187014770400dbc8f0f473216069f641",
+            "observed_path": "backend/ecc/reports/gpio_pg_via_component_result_20261210.json"
+          },
+          "selector": ""
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "candidate_sha256": "b8f8986015b134050038cd4ea833486e0c06b97798d88ba82273633f82838a74",
+      "existing_external_eco": true,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "timer-B",
+      "branch": "timer",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "global_route_max_edge_overflow": 13.0,
+        "global_route_total_overflow": 1889.5
+      },
+      "summary": "全局布线终止：最大边溢出 13，要求 < 4；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_timer_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "timer-O1",
+      "branch": "timer",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "change_kind": "placement_adapter_and_native_flow",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
+      "tool_scope": "20261207 frontend / 20261208 downstream",
+      "metrics": {
+        "filled_drc": 406,
+        "filled_instances": 217601,
+        "lvs_short_groups": 10,
+        "lec": "proven",
+        "sta_completed_corners": 0,
+        "setup_ns": null,
+        "hold_ns": null
+      },
+      "summary": "填充后 DRC 406，LVS 10 组短路，LEC proven。原时序尝试中断，不能报告完整 STA 数值。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959/timer_routed_progress_20261210.json",
+            "sha256": "63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959",
+            "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+          },
+          "selector": ""
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "timer-O2",
+      "branch": "timer",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "role": "optimization_trial",
+      "configuration": "目标布局密度 0.40 → 0.32；其余与完整约束基线相同",
+      "change_kind": "native_flow_configuration",
+      "status": "QUEUED_SINGLE_BOUNDED_RUN",
+      "stage": null,
+      "tool_scope": "20261207 (same installed version as density baseline)",
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.32,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "metrics": {},
+      "summary": "仅补这一组新配置；在当前 Timer 检查结束后串行执行一次，最多 2 小时，不自动重试。",
+      "evidence": [
+        {
+          "queue_manifest": {
+            "path": "build/ecc/evidence/ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9/manifest.json",
+            "sha256": "ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9",
+            "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/manifest.json"
+          },
+          "case_driver": {
+            "path": "build/ecc/evidence/f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0/run_finite_timer_density32_20261210.py",
+            "sha256": "f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0",
+            "observed_path": "build/ecc/diagnostics/run_finite_timer_density32_20261210.py"
+          }
+        }
+      ],
+      "full_signoff": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "pwm-B",
+      "branch": "pwm",
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 15275
+      },
+      "summary": "详细布线第 7 轮提前停止：过程违例 15275 > 5000；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_pwm_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "pwm-O1",
+      "branch": "pwm",
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "change_kind": "placement_adapter_and_native_flow",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
+      "tool_scope": "20261207 frontend / 20261208 downstream",
+      "metrics": {
+        "filled_drc": 63,
+        "filled_instances": 219040,
+        "lvs_short_groups": 1,
+        "lec": "proven",
+        "sta_completed_corners": 0,
+        "setup_ns": null,
+        "hold_ns": null
+      },
+      "summary": "填充后 DRC 63，LVS 1 组短路，LEC proven。原时序尝试中断，不能报告完整 STA 数值。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/a0dc28148d5a5e7ca9a7dabc545df1e5d61f8181d53ea0d76792900e79dd6cce/pwm_routed_progress_20261210.json",
+            "sha256": "a0dc28148d5a5e7ca9a7dabc545df1e5d61f8181d53ea0d76792900e79dd6cce",
+            "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+          },
+          "selector": ""
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "pwm-O2",
+      "branch": "pwm",
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "role": "optimization_trial",
+      "configuration": "填充版图中 43 个 VIA1 包围替换",
+      "change_kind": "external_def_eco_rechecked_by_ecc",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "FILLED_LAYOUT_COMPONENT_RECHECK",
+      "tool_scope": "20261207 + 20261208 checkers",
+      "metrics": {
+        "filled_drc": 20,
+        "lvs_short_groups": 1,
+        "lvs_opens": 0,
+        "sta_completed_corners": 0,
+        "setup_ns": null,
+        "hold_ns": null
+      },
+      "summary": "填充版图 DRC 20；LVS 1 组短路、0 开路。仅为既有外部 ECO 的物理复查，未继承父版图 STA。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d/pwm_m1_via_component_result_20261210.json",
+            "sha256": "f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d",
+            "observed_path": "backend/ecc/reports/pwm_m1_via_component_result_20261210.json"
+          },
+          "selector": ""
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "candidate_sha256": "d324d77867d6006038b87825da5f1e73cd94d9d65f244de997c9f1dab03a1449",
+      "existing_external_eco": true,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "wdg-B",
+      "branch": "wdg",
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "role": "baseline",
+      "configuration": "100 MHz SYS / 50 MHz SPI，密度 0.40，原固定宏布局",
+      "change_kind": "native_flow_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTING_STOP",
+      "tool_scope": "20261207",
+      "metrics": {
+        "routed_drc": null,
+        "filled_drc": null,
+        "setup_ns": null,
+        "hold_ns": null,
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 15918
+      },
+      "summary": "详细布线第 7 轮提前停止：过程违例 15918 > 5000；无最终布线 DRC。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+            "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+            "observed_path": "backend/ecc/reports/physical_validation.json"
+          },
+          "selector": "corrected_sdc_wdg_terminal_routing"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "parameters": {
+        "frequency_mhz": 100,
+        "spi_frequency_mhz": 50,
+        "density": 0.4,
+        "utilization": 0.4,
+        "padding": 1
+      },
+      "baseline_recipe": {
+        "path": "build/ecc/evidence/6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46/recipe.json",
+        "sha256": "6f71c80130ab2ceffb478e02034ecfdf067461f9ddd8149e553d4600dc291e46",
+        "observed_path": "backend/ecc/recipes/bonded_100/recipe.json"
+      },
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "wdg-O1",
+      "branch": "wdg",
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让，MET2–MET5",
+      "change_kind": "native_placement_and_route_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTED_UNFILLED_COMPONENT",
+      "tool_scope": "20261208",
+      "metrics": {
+        "routed_drc": 231,
+        "filled_drc": null
+      },
+      "summary": "未填充布线 DRC 231；保持原芯片容量，未继承后续 ECO 或 STA 结果。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8/tool_upgrade_20261208.json",
+            "sha256": "f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8",
+            "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+          },
+          "selector": "wdg_hard_pg_routing_terminals/met2"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    },
+    {
+      "id": "wdg-O2",
+      "branch": "wdg",
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "role": "optimization_trial",
+      "configuration": "强制 PG 避让，MET1–MET5",
+      "change_kind": "native_placement_and_route_configuration",
+      "status": "RECORDED_TERMINAL_RESULT",
+      "stage": "ROUTED_UNFILLED_COMPONENT",
+      "tool_scope": "20261208",
+      "metrics": {
+        "routed_drc": 57,
+        "filled_drc": null
+      },
+      "summary": "未填充布线 DRC 57；保持原芯片容量，未继承后续 ECO 或 STA 结果。",
+      "evidence": [
+        {
+          "report": {
+            "path": "build/ecc/evidence/f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8/tool_upgrade_20261208.json",
+            "sha256": "f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8",
+            "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+          },
+          "selector": "wdg_hard_pg_routing_terminals/met1"
+        }
+      ],
+      "full_signoff": false,
+      "additional_result_inheritance": false,
+      "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
+      "runtime_seconds": null,
+      "peak_memory_bytes": null
+    }
+  ],
+  "recorded_primary_results": 20,
+  "pending_primary_cases": [
+    "timer-O2"
+  ],
+  "baseline_design_size": [
+    {
+      "id": "base",
+      "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+      "synthesis_cells_including_sram_io": 31370,
+      "synthesis_instance_area_um2": 630184.3728
+    },
+    {
+      "id": "i2c",
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "synthesis_cells_including_sram_io": 31762,
+      "synthesis_instance_area_um2": 640092.1728
+    },
+    {
+      "id": "plic",
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "synthesis_cells_including_sram_io": 33772,
+      "synthesis_instance_area_um2": 648650.8128
+    },
+    {
+      "id": "gpio",
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "synthesis_cells_including_sram_io": 34663,
+      "synthesis_instance_area_um2": 679434.2928
+    },
+    {
+      "id": "timer",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "synthesis_cells_including_sram_io": 36674,
+      "synthesis_instance_area_um2": 686533.8528
+    },
+    {
+      "id": "pwm",
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "synthesis_cells_including_sram_io": 37466,
+      "synthesis_instance_area_um2": 688359.0528
+    },
+    {
+      "id": "wdg",
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "synthesis_cells_including_sram_io": 38616,
+      "synthesis_instance_area_um2": 692760.4128
+    }
+  ],
+  "baseline_size_evidence": {
+    "path": "build/ecc/evidence/17caf6660053c530702bbd2e33daf622ec70fc0996ad6fc4784f046f38898155/branch_results.json",
+    "sha256": "17caf6660053c530702bbd2e33daf622ec70fc0996ad6fc4784f046f38898155",
+    "observed_path": "backend/ecc/reports/branch_results.json"
+  },
+  "scope_change_execution": {
+    "path": "build/ecc/evidence/6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a/transition.json",
+    "sha256": "6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a",
+    "observed_path": "build/ecc/experiments/bounded-goal-revision-20261210/transition.json"
+  },
+  "supplementary_existing_results": [
+    {
+      "path": "build/ecc/evidence/bbb349ee850fb5fbb82cc6307d03eec839c28945eb2494968bc40d63bc374caa/i2c_clean_timing_progress_20261209.json",
+      "sha256": "bbb349ee850fb5fbb82cc6307d03eec839c28945eb2494968bc40d63bc374caa",
+      "observed_path": "backend/ecc/reports/i2c_clean_timing_progress_20261209.json"
+    },
+    {
+      "path": "build/ecc/evidence/e3381363a09529be76f8b63367274b260e1920e4712d5219979a14c8b867d36b/wdg_clean_timing_progress_20261209.json",
+      "sha256": "e3381363a09529be76f8b63367274b260e1920e4712d5219979a14c8b867d36b",
+      "observed_path": "backend/ecc/reports/wdg_clean_timing_progress_20261209.json"
+    },
+    {
+      "path": "build/ecc/evidence/fe1116505ec97725f5aba865725d1aa94f951cce06211e15f49650b7e26327fa/pwm_via20_clearance_result_20261210.json",
+      "sha256": "fe1116505ec97725f5aba865725d1aa94f951cce06211e15f49650b7e26327fa",
+      "observed_path": "backend/ecc/reports/pwm_via20_clearance_result_20261210.json"
+    },
+    {
+      "path": "build/ecc/evidence/d9abe531717bdf3bc259daf7ce1b205b3395247e1d1051ee29762c65e25d7f8b/pwm_access_pg_result_20261210.json",
+      "sha256": "d9abe531717bdf3bc259daf7ce1b205b3395247e1d1051ee29762c65e25d7f8b",
+      "observed_path": "backend/ecc/reports/pwm_access_pg_result_20261210.json"
+    },
+    {
+      "path": "build/ecc/evidence/f48292d0023a54e8d17d201a1a43dcfa0f902e02a9ca98364406491995b9b2af/gpio_b_hard_pg_interruption_20261210.json",
+      "sha256": "f48292d0023a54e8d17d201a1a43dcfa0f902e02a9ca98364406491995b9b2af",
+      "observed_path": "backend/ecc/reports/gpio_b_hard_pg_interruption_20261210.json"
+    },
+    {
+      "path": "build/ecc/evidence/fe43987378789227cabb1af89f3c92e5aaedc408bd956d8416747cbe22563656/plic_channel_placement_checkpoint_20261210.json",
+      "sha256": "fe43987378789227cabb1af89f3c92e5aaedc408bd956d8416747cbe22563656",
+      "observed_path": "backend/ecc/reports/plic_channel_placement_checkpoint_20261210.json"
+    }
+  ],
+  "interpretation": [
+    "A recorded result is not necessarily a successful implementation.",
+    "Pre-route, unfilled routing, filled layout, route-process counts and STA have distinct scopes.",
+    "Missing numeric metrics are null, not zero.",
+    "External ECO is explicitly identified and not automatic native convergence.",
+    "Native timing has previously recorded model/RC limitations; no qualified Fmax or tapeout claim.",
+    "Counts of synthesis instances/area include SRAM and signal IO; not standard-cell-only area.",
+    "No baseline timing is inherited by a changed physical candidate."
+  ],
+  "collector": {
+    "path": "build/ecc/evidence/b19a05955bea0031db3a0b108e0e5120bc1301d65002ba98cda85fb72b316e0b/record_finite_evaluation_plan_20261210.py",
+    "sha256": "b19a05955bea0031db3a0b108e0e5120bc1301d65002ba98cda85fb72b316e0b",
+    "observed_path": "build/ecc/diagnostics/record_finite_evaluation_plan_20261210.py"
+  },
+  "finite_queue": {
+    "status_at_capture": "WAITING_CURRENT_TIMER",
+    "manifest": {
+      "path": "build/ecc/evidence/ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9/manifest.json",
+      "sha256": "ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9",
+      "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/manifest.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2/launch.json",
+      "sha256": "507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2",
+      "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239/record.json",
+      "sha256": "e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239",
+      "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb/queue_finite_timer_density_20261210.py",
+      "sha256": "47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb",
+      "observed_path": "build/ecc/diagnostics/queue_finite_timer_density_20261210.py"
+    },
+    "case_driver": {
+      "path": "build/ecc/evidence/f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0/run_finite_timer_density32_20261210.py",
+      "sha256": "f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0",
+      "observed_path": "build/ecc/diagnostics/run_finite_timer_density32_20261210.py"
+    },
+    "attempt_limit": 1,
+    "runtime_limit_seconds": 7200,
+    "heavy_concurrency": 1,
+    "after_this_task": "Stop launching new configurations; collect terminal evidence and finalize matrix."
+  },
+  "scope_revision_record": {
+    "path": "build/ecc/evidence/10d188c010ef9e71cc0acc082276296aeb21e09b724ef14a9e40b48044b2dd36/scope_revision_20261210.json",
+    "sha256": "10d188c010ef9e71cc0acc082276296aeb21e09b724ef14a9e40b48044b2dd36",
+    "observed_path": "backend/ecc/reports/scope_revision_20261210.json"
+  }
+}

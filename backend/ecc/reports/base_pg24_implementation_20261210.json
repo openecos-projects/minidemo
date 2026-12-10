@@ -416,5 +416,14 @@
     },
     "hard_limit_mib": 64,
     "maximum_rss_kib": 28344
+  },
+  "finite_scope_update": {
+    "status": "DEFERRED_BEFORE_NATIVE_ADMISSION",
+    "reason": "Base already has three recorded configurations; extra PG24 exploration removed under user scope revision.",
+    "transition": {
+      "path": "build/ecc/evidence/6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a/transition.json",
+      "sha256": "6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a",
+      "observed_path": "build/ecc/experiments/bounded-goal-revision-20261210/transition.json"
+    }
   }
 }

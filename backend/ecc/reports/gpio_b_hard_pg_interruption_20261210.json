@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T07:32:39.676411+00:00",
+  "status": "HOST_OOMD_INTERRUPTION_NO_CANDIDATE_OR_DRC_RESULT",
+  "scope": "Verify two completed PWM controls and record the interrupted GPIO control.",
+  "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/43d230541e79eede4091a334af7ba944fb50ee2edaf1142de508e02932456284/capture_short_control_terminals_20261210.py",
+    "sha256": "43d230541e79eede4091a334af7ba944fb50ee2edaf1142de508e02932456284",
+    "observed_path": "build/ecc/diagnostics/capture_short_control_terminals_20261210.py"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/48440ef876b9b33f4a822fdea2c24d56f0dab503983f22c03ee98159f38d9742/gpio-b-channel-hard-pg-preflight-20261210.json",
+    "sha256": "48440ef876b9b33f4a822fdea2c24d56f0dab503983f22c03ee98159f38d9742",
+    "observed_path": "build/ecc/diagnostics/gpio-b-channel-hard-pg-preflight-20261210.json"
+  },
+  "frozen_inputs_verified": 1196,
+  "execution": {
+    "path": "build/ecc/evidence/4951ef1d0b2acef8492cd2b96c5072866fee993b2912c3990fbec591d698d98d/record.json",
+    "sha256": "4951ef1d0b2acef8492cd2b96c5072866fee993b2912c3990fbec591d698d98d",
+    "observed_path": "build/ecc/experiments/gpio-b-channel-hard-pg-20261210/record.json"
+  },
+  "native_proposal_record": {
+    "path": "build/ecc/evidence/08c82e3612f4a353e6ac11c66e8098af1a48ecd443fee23d13379000a3ad17ac/record.json",
+    "sha256": "08c82e3612f4a353e6ac11c66e8098af1a48ecd443fee23d13379000a3ad17ac",
+    "observed_path": "build/ecc/experiments/gpio-b-channel-hard-pg-20261210/proposal/record.json"
+  },
+  "launch": {
+    "path": "build/ecc/evidence/58f0d1f9a9dfde8dc8d9c0ca80ab30aa12da058337b2b4584c5d9a2b9db9518a/launch.json",
+    "sha256": "58f0d1f9a9dfde8dc8d9c0ca80ab30aa12da058337b2b4584c5d9a2b9db9518a",
+    "observed_path": "build/ecc/experiments/limited-gpio-b-channel-hard-pg-20261210/launch.json"
+  },
+  "terminal_service": {
+    "classification": "TERMINAL_RETAINED_SERVICE",
+    "properties": {
+      "MainPID": "0",
+      "Result": "signal",
+      "ExecMainStatus": "9",
+      "LoadState": "loaded",
+      "ActiveState": "failed",
+      "SubState": "failed"
+    }
+  },
+  "host_journal": {
+    "path": "build/ecc/evidence/5ff3a97a4947d130efd4deeb7ebb015b4d10815c2484981186543fd00f6b52c6/terminal_journal.txt",
+    "sha256": "5ff3a97a4947d130efd4deeb7ebb015b4d10815c2484981186543fd00f6b52c6",
+    "observed_path": "build/ecc/experiments/gpio-b-channel-hard-pg-20261210/terminal_journal.txt"
+  },
+  "native_log": {
+    "path": "build/ecc/evidence/fc009d282097e9117c2d74af1ad073bceb7db9b9b53dbe24d87c624e24ccced0/native_placement.log",
+    "sha256": "fc009d282097e9117c2d74af1ad073bceb7db9b9b53dbe24d87c624e24ccced0",
+    "observed_path": "build/ecc/experiments/gpio-b-channel-hard-pg-20261210/native_placement.log"
+  },
+  "observer": {
+    "path": "build/ecc/evidence/e2ddb72f8d645df29fc2d4e8560fb54b50782c04dfcf2150f83ad2a34dcd6aab/record.json",
+    "sha256": "e2ddb72f8d645df29fc2d4e8560fb54b50782c04dfcf2150f83ad2a34dcd6aab",
+    "observed_path": "build/ecc/experiments/gpio-b-hard-pg-memory-observation-20261210/record.json"
+  },
+  "observer_samples": {
+    "path": "build/ecc/evidence/e406dec9f9f1f88b496491d748124cb53195e9782a6c35a2ccd45c1bbfd2a17b/samples.jsonl",
+    "sha256": "e406dec9f9f1f88b496491d748124cb53195e9782a6c35a2ccd45c1bbfd2a17b",
+    "observed_path": "build/ecc/experiments/gpio-b-hard-pg-memory-observation-20261210/samples.jsonl"
+  },
+  "memory": {
+    "sample_count": 55,
+    "failed_samples": 0,
+    "sampled_peak_bytes": 1767092224,
+    "sampled_anon_peak_bytes": 1720160256,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "last_sample": {
+      "utc": "2026-12-10T07:22:08.626428+00:00",
+      "memory_current": 1767092224,
+      "anon": 1720160256,
+      "file": 40947712
+    },
+    "limit": "Observer started after job admission and samples every10s. It can miss spikes; sampled1.65GiB and zero counters do not prove the terminal peak or allocation cause. Host-wide oomd rationale was not accessible to this user."
+  },
+  "geometry_progress": {
+    "unavoidable_cells_logged": 48,
+    "reservation_records": 48,
+    "candidate_def_written": false,
+    "original_drc_reached": false,
+    "lvs_reached": false
+  },
+  "resource_limits": {
+    "job_gib": 48,
+    "high_gib": 40,
+    "aggregate_gib": 96,
+    "observer_mib": 32
+  },
+  "acceptance": "Resource interruption,not a measured DRC or placement failure. No accepted candidate,automatic retry or cap increase. Original92prerouteDRC checkpoint remains unchanged."
+}

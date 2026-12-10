@@ -517,5 +517,13 @@
       "observed_path": "build/ecc/experiments/gpio-b-channel-hard-pg-20261210/record.json"
     },
     "scope": "Component execution in progress; no result accepted."
+  },
+  "finite_scope_update": {
+    "terminal_result": {
+      "path": "build/ecc/evidence/f48292d0023a54e8d17d201a1a43dcfa0f902e02a9ca98364406491995b9b2af/gpio_b_hard_pg_interruption_20261210.json",
+      "sha256": "f48292d0023a54e8d17d201a1a43dcfa0f902e02a9ca98364406491995b9b2af",
+      "observed_path": "backend/ecc/reports/gpio_b_hard_pg_interruption_20261210.json"
+    },
+    "followup": "Archived; no further local optimization or resource retry under revised scope."
   }
 }

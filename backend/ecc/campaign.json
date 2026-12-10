@@ -161,5 +161,24 @@
   "legacy_artifacts": "build/physical",
   "ecc_artifacts": "build/ecc",
   "git_policy": "local only; no push; original snapshots immutable",
-  "scope_revision": "Updated goal includes all development branches; master included."
+  "scope_revision": "Updated goal includes all development branches; master included.",
+  "evaluation_policy": {
+    "revision": "finite-configurations-20261210",
+    "objective": "使用现有已锁定 ECC 和 ICS55 PDK main，对 base→I2C→PLIC→GPIO→Timer→PWM→WDG 七个增量整芯片版本各记录至少一组基本配置和两组优化配置的确定结果。优先复用已有证据，只补缺项；停止深入工具诊断和逐条 DRC 修补，不以可流片或 signoff 闭合为完成条件。按实际阶段记录通过、违例、明确停止或资源中断，保留源/工具/PDK/参数/命令/产物及资源证据，独立于旧流程；一个重任务、48 GiB 单任务/96 GiB 总上限，不自动重试；本地 Git 维护，不推送。",
+    "governing_plan": "backend/ecc/EVALUATION_PLAN.md",
+    "minimum_cases_per_branch": 3,
+    "baseline_cases_per_branch": 1,
+    "optimization_cases_per_branch": 2,
+    "signoff_closure_required": false,
+    "tool_root_cause_investigation": false,
+    "reuse_existing_evidence": true,
+    "single_attempt_timeout_seconds": 7200,
+    "heavy_parallel_jobs": 1,
+    "per_job_memory_gib": 48,
+    "aggregate_memory_gib": 96,
+    "results": "backend/ecc/reports/evaluation_matrix.json",
+    "remaining_primary_cases": [
+      "timer-O2"
+    ]
+  }
 }

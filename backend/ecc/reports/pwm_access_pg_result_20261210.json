@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T07:32:39.676411+00:00",
+  "status": "NATIVE_COMPONENT_EXECUTED_PHYSICAL_ACCEPTANCE_FAILED",
+  "scope": "Verify two completed PWM controls and record the interrupted GPIO control.",
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/43d230541e79eede4091a334af7ba944fb50ee2edaf1142de508e02932456284/capture_short_control_terminals_20261210.py",
+    "sha256": "43d230541e79eede4091a334af7ba944fb50ee2edaf1142de508e02932456284",
+    "observed_path": "build/ecc/diagnostics/capture_short_control_terminals_20261210.py"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/f65abe70d8b81ed745f89e9d17d92e7056787ca3fd4c75d779ba2bb490ec1d5b/record.json",
+    "sha256": "f65abe70d8b81ed745f89e9d17d92e7056787ca3fd4c75d779ba2bb490ec1d5b",
+    "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/record.json"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/a050928aca2af3708451d09d5e5719ae049edfc52a06a7c8174c506078c6a71c/pwm-access-pg-preflight-20261210.json",
+    "sha256": "a050928aca2af3708451d09d5e5719ae049edfc52a06a7c8174c506078c6a71c",
+    "observed_path": "build/ecc/diagnostics/pwm-access-pg-preflight-20261210.json"
+  },
+  "launch": {
+    "path": "build/ecc/evidence/27c49db43923da3d653c3713a24cfbb333d269f6908218580cf7a0bb5ea857fc/launch.json",
+    "sha256": "27c49db43923da3d653c3713a24cfbb333d269f6908218580cf7a0bb5ea857fc",
+    "observed_path": "build/ecc/experiments/limited-pwm-access-pg-20261210/launch.json"
+  },
+  "terminal_service": {
+    "classification": "TERMINAL_MISSING_UNIT_AND_CGROUP",
+    "properties": {
+      "MainPID": "0",
+      "Result": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+      "ExecMainStatus": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+      "LoadState": "not-found",
+      "ActiveState": "inactive",
+      "SubState": "dead"
+    }
+  },
+  "frozen_inputs_verified": 160,
+  "candidate": {
+    "path": "build/ecc/evidence/2d4494487b0d803a031d42db4bff4ce95f0ef893d081558a00c52100ed5d51ee/candidate.def.gz",
+    "sha256": "2d4494487b0d803a031d42db4bff4ce95f0ef893d081558a00c52100ed5d51ee",
+    "observed_path": "build/ecc/experiments/pwm-access-pg-proposal-20261210/candidate.def.gz"
+  },
+  "independent_reference_netlist": {
+    "path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz",
+    "sha256": "287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131",
+    "observed_path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz"
+  },
+  "baseline_markers": {
+    "path": "build/ecc/evidence/ff64a07be042fa5e86800c67d952a8913d923c9b9e5a778a37a393d4a12143ce/violation_map.json",
+    "sha256": "ff64a07be042fa5e86800c67d952a8913d923c9b9e5a778a37a393d4a12143ce",
+    "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/original-drc-20261208/drc/violation_map.json"
+  },
+  "native_original_drc": {
+    "20261207": {
+      "result": {
+        "path": "build/ecc/evidence/e5775d5131ddcdc59c5f179b0464444efbb0c7d9bebc86a8f3b9223e6b5efa2d/result.json",
+        "sha256": "e5775d5131ddcdc59c5f179b0464444efbb0c7d9bebc86a8f3b9223e6b5efa2d",
+        "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/original-drc-20261207/result.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/6a0eeea0c20e71b471dbf27a25587d527c9ea153e4f832c31a617bbb5dee449e/violation_map.json",
+        "sha256": "6a0eeea0c20e71b471dbf27a25587d527c9ea153e4f832c31a617bbb5dee449e",
+        "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/original-drc-20261207/drc/violation_map.json"
+      },
+      "count": 14,
+      "distribution": {
+        "metal_short": 6,
+        "parallel_run_length_spacing": 8
+      },
+      "native_binary_sha256": "a5b99c45e088c1de58fcdd51102a2c914d1d66cdc85cbc3f36e80075ee41f1f6"
+    },
+    "20261208": {
+      "result": {
+        "path": "build/ecc/evidence/052f97ff45139bcbef6b182190f97bdfb13d3956c4fe4941ddd61d1040b34fd7/result.json",
+        "sha256": "052f97ff45139bcbef6b182190f97bdfb13d3956c4fe4941ddd61d1040b34fd7",
+        "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/original-drc-20261208/result.json"
+      },
+      "markers": {
+        "path": "build/ecc/evidence/6a0eeea0c20e71b471dbf27a25587d527c9ea153e4f832c31a617bbb5dee449e/violation_map.json",
+        "sha256": "6a0eeea0c20e71b471dbf27a25587d527c9ea153e4f832c31a617bbb5dee449e",
+        "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/original-drc-20261208/drc/violation_map.json"
+      },
+      "count": 14,
+      "distribution": {
+        "metal_short": 6,
+        "parallel_run_length_spacing": 8
+      },
+      "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+    }
+  },
+  "exact_dual_version_marker_parity": true,
+  "marker_delta": {
+    "before": 20,
+    "after": 14,
+    "removed": 10,
+    "added": 4,
+    "removed_markers": [
+      {
+        "is_routing": true,
+        "net": [
+          "obs",
+          "u_soc.cpu.x_r2_11__reg_p_D_BUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_A1_AOI22X0P5_9TSVT_Y_B1_OAI31X0P5_9TSVT_Y_B0_NAND4X0P5_9TSVT_Y_D_MAOI22X0P5_9TSVT_Y_A0"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          629110,
+          706440,
+          629150,
+          706585,
+          "MET1"
+        ],
+        "type": "metal_short"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "net865__buffer",
+          "VSS"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          1213615,
+          1303650,
+          1213800,
+          1303750,
+          "MET2"
+        ],
+        "type": "metal_short"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.muldiv_unit.multiplier.level2_365__BUFX6_9TLVT_Y_A_XNOR3X1_9TSVT_Y_C_XNOR3X1_9TSVT_Y_C",
+          "u_soc.cpu.muldiv_unit.multiplier.multiplicand_28__BUFX1_9TLVT_A_Y_BUFX1_9TLVT_A_Y_BUFX1_9TLVT_A_Y"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          288650,
+          250770,
+          288750,
+          250835,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[1].ram.memory.bank_q_110_",
+          "u_soc.targets[1].ram.memory.bank_q_225_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          315050,
+          1057945,
+          315150,
+          1058015,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[1].ram.memory.bank_q_201_",
+          "u_soc.targets[1].ram.memory.bank_q_94_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          323745,
+          1059050,
+          323815,
+          1059145,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[1].ram.memory.bank_q_106_",
+          "u_soc.targets[1].ram.memory.bank_q_107_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          330050,
+          1060145,
+          330150,
+          1060215,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[1].ram.memory.bank_q_485__MX4X0P5_9TSVT_A_Y__buffer",
+          "u_soc.targets[1].ram.memory.bank_q_90_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          331850,
+          1061545,
+          331950,
+          1061615,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.regfile.regs[13]_10_",
+          "u_soc.cpu.x_r2_10__reg_p_D_BUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_A1_AOI22X0P5_9TSVT_Y_B1_OAI31X0P5_9TSVT_Y_B0_OAI211X0P5_9TSVT_Y_C0_OAI211X0P5_9TSVT_Y_A1"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          658450,
+          625485,
+          658550,
+          625540,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "net215"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          1151250,
+          1307185,
+          1151255,
+          1307255,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[2].apb.peripherals.gptimer.high_value_23__reg_p_D_BUFX5_9TLVT_Y_A_OAI21X1_9TSVT_Y_A1_XOR2X1_9TLVT_Y_A_NAND4X0P5_9TSVT_C_Y_AO21X0P5_9TSVT_B0_Y",
+          "u_soc.targets[2].apb.peripherals.gptimer.high_value_9__reg_p_D_BUFX5_9TLVT_Y_A_OAI21X1_9TSVT_Y_A1_XNOR2X1_9TSVT_Y_A_CLKAND2X0P5_9TSVT_Y_B_NAND4X0P5_9TLVT_D_Y_AND4X0P5_9TSVT_C_Y"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          1430450,
+          1348850,
+          1430550,
+          1348905,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      }
+    ],
+    "added_markers": [
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.muldiv_unit.multiplier.level2_365__BUFX6_9TLVT_Y_A_XNOR3X1_9TSVT_Y_C_XNOR3X1_9TSVT_Y_C",
+          "u_soc.cpu.muldiv_unit.multiplier.multiplicand_28__BUFX1_9TLVT_A_Y_BUFX1_9TLVT_A_Y_BUFX1_9TLVT_A_Y"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          288785,
+          250870,
+          288850,
+          250970,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[1].ram.memory.bank_q_201_",
+          "u_soc.targets[1].ram.memory.bank_q_94_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          323850,
+          1058945,
+          323950,
+          1059015,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.targets[1].ram.memory.bank_q_83_",
+          "u_soc.targets[1].ram.memory.bank_q_94_"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          323850,
+          1059185,
+          323950,
+          1059255,
+          "MET1"
+        ],
+        "type": "parallel_run_length_spacing"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.x_r2_11__reg_p_D_BUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_A1_AOI22X0P5_9TSVT_Y_B1_OAI31X0P5_9TSVT_Y_B0_NAND4X0P5_9TSVT_Y_D_MAOI22X0P5_9TSVT_Y_A0"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          629020,
+          706550,
+          629050,
+          706585,
+          "MET2"
+        ],
+        "type": "parallel_run_length_spacing"
+      }
+    ]
+  },
+  "lvs": {
+    "result": {
+      "path": "build/ecc/evidence/d30f7d838310369d6c42a8dd709a15724e073e7e4445307665a76d7b47a98efc/result.json",
+      "sha256": "d30f7d838310369d6c42a8dd709a15724e073e7e4445307665a76d7b47a98efc",
+      "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/original-lvs-20261208/result.json"
+    },
+    "native_report": {
+      "path": "build/ecc/evidence/6591d09d4a6d75ce7c2db3652af0c7101a825acc9f7b114058e064e63f50f7e5/ilvs.json",
+      "sha256": "6591d09d4a6d75ce7c2db3652af0c7101a825acc9f7b114058e064e63f50f7e5",
+      "observed_path": "build/ecc/experiments/pwm-access-pg-native-controls-20261210/original-lvs-20261208/lvs/lvs_reporter/ilvs.json"
+    },
+    "entity_match": true,
+    "connectivity_clean": false,
+    "routing_short_groups": 1,
+    "routing_open": 0,
+    "short_group_members": [
+      {
+        "component": 3,
+        "nets": [
+          "VSS",
+          "net866__buffer",
+          "u_soc.cpu.aligner.inst_expanded_22__BUFX6_9TLVT_Y_A",
+          "u_soc.cpu.regfile.regs[19]_25_"
+        ]
+      }
+    ],
+    "signal_metal_short_markers_associated": 3,
+    "reader": {
+      "path": "build/ecc/evidence/c24cbfe885b93e0ae33de9782f6390222c30de7b13ee80ca315da382786ba67d/pwm_lvs_group_reader_20261210.py",
+      "sha256": "c24cbfe885b93e0ae33de9782f6390222c30de7b13ee80ca315da382786ba67d",
+      "observed_path": "build/ecc/diagnostics/pwm_lvs_group_reader_20261210.py"
+    }
+  },
+  "acceptance": "Physical acceptance failed. Candidate not imported. New spacing violations require review; zero routing opens does not establish supply/PDN acceptance. Full downstream gates remain pending.",
+  "relative_to_parent8": {
+    "before": 15,
+    "after": 14,
+    "removed": 2,
+    "added": 1,
+    "removed_markers": [
+      {
+        "is_routing": true,
+        "net": [
+          "obs",
+          "u_soc.cpu.x_r2_11__reg_p_D_BUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_A1_AOI22X0P5_9TSVT_Y_B1_OAI31X0P5_9TSVT_Y_B0_NAND4X0P5_9TSVT_Y_D_MAOI22X0P5_9TSVT_Y_A0"
+        ],
+        "original_layer": "MET1",
+        "shape": [
+          629110,
+          706440,
+          629150,
+          706585,
+          "MET1"
+        ],
+        "type": "metal_short"
+      },
+      {
+        "is_routing": true,
+        "net": [
+          "net865__buffer",
+          "VSS"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          1213615,
+          1303650,
+          1213800,
+          1303750,
+          "MET2"
+        ],
+        "type": "metal_short"
+      }
+    ],
+    "added_markers": [
+      {
+        "is_routing": true,
+        "net": [
+          "u_soc.cpu.x_r2_11__reg_p_D_BUFX8_9TLVT_Y_A_AOI21X1_9TLVT_Y_A1_AOI22X0P5_9TSVT_Y_B1_OAI31X0P5_9TSVT_Y_B0_NAND4X0P5_9TSVT_Y_D_MAOI22X0P5_9TSVT_Y_A0"
+        ],
+        "original_layer": "MET2",
+        "shape": [
+          629020,
+          706550,
+          629050,
+          706585,
+          "MET2"
+        ],
+        "type": "parallel_run_length_spacing"
+      }
+    ],
+    "short_member_removed": "net865__buffer",
+    "other_short_members_unchanged": true,
+    "interpretation": "MAOI obstruction short and net865/VSS short removed. A new same-net MET2 notch-spacing marker remains at the moved via access. Three spacing regressions from the8-via parent also remain."
+  }
+}

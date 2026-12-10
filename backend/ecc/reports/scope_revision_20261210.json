@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T07:46:22.823505+00:00",
+  "status": "FINITE_EVALUATION_ACTIVE_20_RECORDED_1_PENDING",
+  "governing_plan": "backend/ecc/EVALUATION_PLAN.md",
+  "campaign_policy": {
+    "revision": "finite-configurations-20261210",
+    "objective": "使用现有已锁定 ECC 和 ICS55 PDK main，对 base→I2C→PLIC→GPIO→Timer→PWM→WDG 七个增量整芯片版本各记录至少一组基本配置和两组优化配置的确定结果。优先复用已有证据，只补缺项；停止深入工具诊断和逐条 DRC 修补，不以可流片或 signoff 闭合为完成条件。按实际阶段记录通过、违例、明确停止或资源中断，保留源/工具/PDK/参数/命令/产物及资源证据，独立于旧流程；一个重任务、48 GiB 单任务/96 GiB 总上限，不自动重试；本地 Git 维护，不推送。",
+    "governing_plan": "backend/ecc/EVALUATION_PLAN.md",
+    "minimum_cases_per_branch": 3,
+    "baseline_cases_per_branch": 1,
+    "optimization_cases_per_branch": 2,
+    "signoff_closure_required": false,
+    "tool_root_cause_investigation": false,
+    "reuse_existing_evidence": true,
+    "single_attempt_timeout_seconds": 7200,
+    "heavy_parallel_jobs": 1,
+    "per_job_memory_gib": 48,
+    "aggregate_memory_gib": 96,
+    "results": "backend/ecc/reports/evaluation_matrix.json",
+    "remaining_primary_cases": [
+      "timer-O2"
+    ]
+  },
+  "matrix": "backend/ecc/reports/evaluation_matrix.json",
+  "original_queue_transition": {
+    "path": "build/ecc/evidence/6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a/transition.json",
+    "sha256": "6f3268b698c67cbc83acf04bfd54cfe2d668a0b88d97d2903c1990d750afb18a",
+    "observed_path": "build/ecc/experiments/bounded-goal-revision-20261210/transition.json"
+  },
+  "finite_queue": {
+    "status_at_capture": "WAITING_CURRENT_TIMER",
+    "manifest": {
+      "path": "build/ecc/evidence/ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9/manifest.json",
+      "sha256": "ffee9fb3da0f2ec5d2e1ae67598c20b1e827ef0cf146eeca513d7a4f3c9619d9",
+      "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/manifest.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2/launch.json",
+      "sha256": "507c44ce76d7ffa27ad6b0401bcf5e9e3b4a07ad1265e5c4148fe3a5ee9e51c2",
+      "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239/record.json",
+      "sha256": "e9cc9b41d9facbfe366ce71fb2cc18a1b79dfd72aecd17d88000dff63bebb239",
+      "observed_path": "build/ecc/experiments/finite-timer-density32-queue-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb/queue_finite_timer_density_20261210.py",
+      "sha256": "47c23d862a422a4b7b11309c63892ecbee2423381cdc9170159e5a1a242ad9bb",
+      "observed_path": "build/ecc/diagnostics/queue_finite_timer_density_20261210.py"
+    },
+    "case_driver": {
+      "path": "build/ecc/evidence/f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0/run_finite_timer_density32_20261210.py",
+      "sha256": "f2411c697b96e7640b9cb8201369b3a24209c83d500aac4523eef7f9d1a29ef0",
+      "observed_path": "build/ecc/diagnostics/run_finite_timer_density32_20261210.py"
+    },
+    "attempt_limit": 1,
+    "runtime_limit_seconds": 7200,
+    "heavy_concurrency": 1,
+    "after_this_task": "Stop launching new configurations; collect terminal evidence and finalize matrix."
+  },
+  "no_new_tool_diagnostics": true,
+  "no_additional_local_eco_iteration": true,
+  "resource_policy": {
+    "heavy_parallel_jobs": 1,
+    "per_job_memory_gib": 48,
+    "aggregate_memory_gib": 96,
+    "automatic_retries": 0
+  },
+  "newly_archived_terminal_reports": {
+    "pwm_via20_clearance_result_20261210.json": {
+      "path": "build/ecc/evidence/fe1116505ec97725f5aba865725d1aa94f951cce06211e15f49650b7e26327fa/pwm_via20_clearance_result_20261210.json",
+      "sha256": "fe1116505ec97725f5aba865725d1aa94f951cce06211e15f49650b7e26327fa",
+      "observed_path": "backend/ecc/reports/pwm_via20_clearance_result_20261210.json"
+    },
+    "pwm_access_pg_result_20261210.json": {
+      "path": "build/ecc/evidence/d9abe531717bdf3bc259daf7ce1b205b3395247e1d1051ee29762c65e25d7f8b/pwm_access_pg_result_20261210.json",
+      "sha256": "d9abe531717bdf3bc259daf7ce1b205b3395247e1d1051ee29762c65e25d7f8b",
+      "observed_path": "backend/ecc/reports/pwm_access_pg_result_20261210.json"
+    },
+    "gpio_b_hard_pg_interruption_20261210.json": {
+      "path": "build/ecc/evidence/f48292d0023a54e8d17d201a1a43dcfa0f902e02a9ca98364406491995b9b2af/gpio_b_hard_pg_interruption_20261210.json",
+      "sha256": "f48292d0023a54e8d17d201a1a43dcfa0f902e02a9ca98364406491995b9b2af",
+      "observed_path": "backend/ecc/reports/gpio_b_hard_pg_interruption_20261210.json"
+    }
+  },
+  "completed_results_are_not_tapeout_acceptance": true,
+  "collector": {
+    "path": "build/ecc/evidence/51c19e4e3455b99317099f15b51d67a9f279d3f3d252a2655a30cf0e4425b643/finalize_finite_scope_revision_20261210.py",
+    "sha256": "51c19e4e3455b99317099f15b51d67a9f279d3f3d252a2655a30cf0e4425b643",
+    "observed_path": "build/ecc/diagnostics/finalize_finite_scope_revision_20261210.py"
+  }
+}

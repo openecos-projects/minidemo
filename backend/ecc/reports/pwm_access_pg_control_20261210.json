@@ -250,5 +250,13 @@
       ],
       "scope": "Other two local candidates rejected by actual power-stripe clearance; no edits included for them."
     }
+  },
+  "finite_scope_update": {
+    "terminal_result": {
+      "path": "build/ecc/evidence/d9abe531717bdf3bc259daf7ce1b205b3395247e1d1051ee29762c65e25d7f8b/pwm_access_pg_result_20261210.json",
+      "sha256": "d9abe531717bdf3bc259daf7ce1b205b3395247e1d1051ee29762c65e25d7f8b",
+      "observed_path": "backend/ecc/reports/pwm_access_pg_result_20261210.json"
+    },
+    "followup": "Archived; no further local optimization or resource retry under revised scope."
   }
 }

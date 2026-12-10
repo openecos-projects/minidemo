@@ -5,7 +5,7 @@
 提供 Verilator/Icarus 仿真、Spike/Sail 对照、分层形式验证和 ECC 实现评估流程。
 
 当前后端采用固定版本的 ECC、ICS55 PDK main 的 9T 标准单元和 CDG IO。
-七个增量分支的实现、参数探索与检查证据见 [ECC 评估](backend/ecc/README.md)，尚未完成流片签核。
+七个增量分支按每分支一组基本配置、两组优化配置进行有限评估，见 [ECC 配置矩阵](backend/ecc/reports/evaluation_matrix.md)。结果不表示流片签核通过。
 原 Yosys/OpenSTA/OpenROAD 结果单独保留用于历史对照；验证边界见 [验证说明](docs/VERIFICATION.md)。
 
 ## 快速开始

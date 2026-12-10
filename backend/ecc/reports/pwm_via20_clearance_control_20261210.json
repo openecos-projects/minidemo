@@ -223,5 +223,13 @@
       "hard_limit_mib": 64,
       "maximum_rss_kib": 24072
     }
+  },
+  "finite_scope_update": {
+    "terminal_result": {
+      "path": "build/ecc/evidence/fe1116505ec97725f5aba865725d1aa94f951cce06211e15f49650b7e26327fa/pwm_via20_clearance_result_20261210.json",
+      "sha256": "fe1116505ec97725f5aba865725d1aa94f951cce06211e15f49650b7e26327fa",
+      "observed_path": "backend/ecc/reports/pwm_via20_clearance_result_20261210.json"
+    },
+    "followup": "Archived; no further local optimization or resource retry under revised scope."
   }
 }
