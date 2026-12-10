@@ -1858,8 +1858,13 @@
     "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
   },
   "timer_routing_checkpoint_20261210": {
-    "path": "build/ecc/evidence/85a638fd5c29a30f7b3d67c608dd71d72f07f116567c735a403aa796f8277a67/timer_routed_progress_20261210.json",
-    "sha256": "85a638fd5c29a30f7b3d67c608dd71d72f07f116567c735a403aa796f8277a67",
+    "path": "build/ecc/evidence/9265627384fac58a458a11c8aabadacd4646a05626a88c184334e48add806177/timer_routed_progress_20261210.json",
+    "sha256": "9265627384fac58a458a11c8aabadacd4646a05626a88c184334e48add806177",
     "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+  },
+  "native_sta_threads_control": {
+    "path": "build/ecc/evidence/90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92/sta_native_thread_budget.json",
+    "sha256": "90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92",
+    "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
   }
 }

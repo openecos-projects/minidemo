@@ -2578,5 +2578,16 @@
       "gate_sha256": "104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2",
       "limit": "Logic equivalence does not model physical routing shorts."
     }
+  },
+  "queued_resource_recovery": {
+    "status": "WAITING_PREDECESSOR_QUEUE_NO_NATIVE_RESULT",
+    "report": {
+      "path": "build/ecc/evidence/90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92/sta_native_thread_budget.json",
+      "sha256": "90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92",
+      "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
+    },
+    "native_threads": 8,
+    "expected_corners": 17,
+    "physical_failures_unchanged": true
   }
 }

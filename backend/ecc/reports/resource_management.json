@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T03:18:36.697603+00:00",
+  "captured_utc": "2026-12-10T03:33:16.256717+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T03:18:36.697603+00:00",
+  "latest_capture_utc": "2026-12-10T03:33:16.256717+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -479,20 +479,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5/timer-interruption-resource-observation-20261210.json",
-    "sha256": "46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5",
-    "observed_path": "build/ecc/diagnostics/timer-interruption-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202/timer-threads8-queue-resource-observation-20261210.json",
+    "sha256": "fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202",
+    "observed_path": "build/ecc/diagnostics/timer-threads8-queue-resource-observation-20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 37246062592,
-    "aggregate_anon_bytes": 1062023168,
-    "aggregate_file_bytes": 35946434560,
+    "aggregate_current_bytes": 39385337856,
+    "aggregate_anon_bytes": 6064447488,
+    "aggregate_file_bytes": 33067098112,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1086509\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1086613\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5/timer-interruption-resource-observation-20261210.json",
-      "sha256": "46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5",
-      "observed_path": "build/ecc/diagnostics/timer-interruption-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202/timer-threads8-queue-resource-observation-20261210.json",
+      "sha256": "fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202",
+      "observed_path": "build/ecc/diagnostics/timer-threads8-queue-resource-observation-20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -2129,5 +2129,46 @@
       "observed_path": "backend/ecc/reports/evidence_bounded_writeback.json"
     },
     "use": "Opt-in for new completed-artifact collectors; frozen queues and existing ref function are unchanged."
+  },
+  "timer_threads8_followup_queue": {
+    "report": {
+      "path": "build/ecc/evidence/90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92/sta_native_thread_budget.json",
+      "sha256": "90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92",
+      "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
+    },
+    "manifest": {
+      "path": "build/ecc/evidence/e97c0ba1772e006bb6682a1fef9b29a00398a2e69943e62bd54e5c66e7a92ae4/manifest.json",
+      "sha256": "e97c0ba1772e006bb6682a1fef9b29a00398a2e69943e62bd54e5c66e7a92ae4",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-followup-20261210/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/2712e62c4795c0baa76a745cc5b90c0d73ce122648e12d21c88fb95a6de96944/record.json",
+      "sha256": "2712e62c4795c0baa76a745cc5b90c0d73ce122648e12d21c88fb95a6de96944",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-followup-20261210/record.json"
+    },
+    "status_at_capture": "WAITING_INHERITED_SERIAL_TASK",
+    "inputs_verified": 173,
+    "launch": {
+      "path": "build/ecc/evidence/e609edd4cfa3a630f27d7ce193bed84df27cdb3c4d01d3513128f3611a7b4617/launch.json",
+      "sha256": "e609edd4cfa3a630f27d7ce193bed84df27cdb3c4d01d3513128f3611a7b4617",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-followup-20261210/launch.json"
+    },
+    "service": {
+      "MainPID": "1556345",
+      "ControlGroup": "/user.slice/user-417800021.slice/user@417800021.service/minidemo_ecc.slice/minidemo-ecc-followup-timer-threads8-20261210.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "kernel": {
+        "memory.current": "7749632",
+        "memory.high": "100663296",
+        "memory.max": "134217728",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+      },
+      "anon_bytes": 7589888,
+      "file_bytes": 4096
+    },
+    "max_active_heavy": 1,
+    "no_automatic_retry": true
   }
 }

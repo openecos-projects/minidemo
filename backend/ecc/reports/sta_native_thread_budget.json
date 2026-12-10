@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T03:28:40.686490+00:00",
+  "scope": "Audit installed STA forwarding and native defaults; do not execute native STA.",
+  "status": "AUDITED_THREADS8_RECOVERY_WAITING_CURRENT_SERIAL_QUEUES",
+  "collector": {
+    "path": "build/ecc/evidence/9b80da675a5bb8b9a197b4ec90a939f3e7d15d7cc8a2fdc71f8f06f5df10828e/audit_sta_native_threads_20261210.py",
+    "sha256": "9b80da675a5bb8b9a197b4ec90a939f3e7d15d7cc8a2fdc71f8f06f5df10828e",
+    "observed_path": "build/ecc/diagnostics/audit_sta_native_threads_20261210.py"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "native_source_commit": "fda11a98afec5ebf68131e5b35f3fa848b3a0d28",
+  "native_sources": {
+    "src/interface/python/py_ista/py_ista_utils.cpp": {
+      "git_blob": "91201c928927d0988ac5bff62d6132d2f0d32b1a",
+      "evidence": {
+        "path": "build/ecc/evidence/a150fcf3917334560ae476a4b9087da5807650b7a837083498b736ac7882cad9/py_ista_utils.cpp",
+        "sha256": "a150fcf3917334560ae476a4b9087da5807650b7a837083498b736ac7882cad9",
+        "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/py_ista_utils.cpp"
+      }
+    },
+    "src/operation/iSTA/source/data_manager/DataManager.cpp": {
+      "git_blob": "04d19426a13a9a0cd442e9479874ddce7cd0dd7a",
+      "evidence": {
+        "path": "build/ecc/evidence/d5d9762b58402f3b17104ecae0837efd3cda0834ce995656330eaa63d342c791/DataManager.cpp",
+        "sha256": "d5d9762b58402f3b17104ecae0837efd3cda0834ce995656330eaa63d342c791",
+        "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/DataManager.cpp"
+      }
+    }
+  },
+  "installed_ecc_sha256": "03eb59b3224776417bbdd146718ce40b45d2db17407902f28f5dcd24b2ea144f",
+  "installed_run_timing_bytecode_sha256": "a765ef09de32a9956b815c8c200cfa4221bfd7ddf54488beae7114c75417f462",
+  "installed_run_timing_disassembly": {
+    "path": "build/ecc/evidence/ffa824c53dc3fda6e602a97dc69ed5c413ddc14cfbed03a9ffb8fc07d1fbaa7e/installed_run_timing.dis",
+    "sha256": "ffa824c53dc3fda6e602a97dc69ed5c413ddc14cfbed03a9ffb8fc07d1fbaa7e",
+    "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/installed_run_timing.dis"
+  },
+  "forwarding_probe": {
+    "path": "build/ecc/evidence/d079572db06eacf02b53aade9a4a8009ea359bd01736c34f2ffaee4996b067cf/forwarding_probe.json",
+    "sha256": "d079572db06eacf02b53aade9a4a8009ea359bd01736c34f2ffaee4996b067cf",
+    "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/forwarding_probe.json"
+  },
+  "forwarding_spy_calls": {
+    "path": "build/ecc/evidence/4360fee78b857ce02e16f58fa141faf0e7447c5867ada05f02817a51542334d5/forwarding_calls.json",
+    "sha256": "4360fee78b857ce02e16f58fa141faf0e7447c5867ada05f02817a51542334d5",
+    "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/forwarding_calls.json"
+  },
+  "forwarding_scope": "Original installed Python method executed against a call-recording stub; no native design database or STA run.",
+  "implementation": {
+    "path": "build/ecc/evidence/30650c2a263fabd4903af7909c8b2a7d1c5e6c23228dea3cdd6da01f68f76efa/sta_thread_budget.py",
+    "sha256": "30650c2a263fabd4903af7909c8b2a7d1c5e6c23228dea3cdd6da01f68f76efa",
+    "observed_path": "backend/ecc/sta_thread_budget.py"
+  },
+  "tests": {
+    "path": "build/ecc/evidence/a385bd722ee08675ca8f4a9650cba132b358c9db7f06f80c4e3fa604bf292c53/test_sta_thread_budget.py",
+    "sha256": "a385bd722ee08675ca8f4a9650cba132b358c9db7f06f80c4e3fa604bf292c53",
+    "observed_path": "backend/ecc/test_sta_thread_budget.py"
+  },
+  "test_count": 5,
+  "baseline_observed_threads": [
+    128
+  ],
+  "baseline_log": {
+    "path": "build/ecc/evidence/8b9344a5e176b4b63e2b0936195623c355a85641afb2cd29a85cbe225126ae47/sta.log",
+    "sha256": "8b9344a5e176b4b63e2b0936195623c355a85641afb2cd29a85cbe225126ae47",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
+  },
+  "baseline_config": {
+    "path": "build/ecc/evidence/11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c/sta_ecc.json",
+    "sha256": "11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+  },
+  "proposed_config": {
+    "path": "build/ecc/evidence/38e090683f43a8fd3259cab38227bf1cfd3648ac784de597e7dc61d8a566a96c/proposed_sta_ecc.json",
+    "sha256": "38e090683f43a8fd3259cab38227bf1cfd3648ac784de597e7dc61d8a566a96c",
+    "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/proposed_sta_ecc.json"
+  },
+  "unchanged": "All libraries,17corner selection, SDC/SPEF,report budgets, RC approximations and quality thresholds.",
+  "limitation": "128-thread configuration and host pressure kill are observed; causation and memory improvement are unproven. Proposed8-thread native acceptance must be checked in an isolated queued recovery, not inferred from this stub test.",
+  "audit": {
+    "path": "build/ecc/evidence/46c93531cdc5241d727f630ed952427dd205b3ac5d9b37797379344dd85fb491/record.json",
+    "sha256": "46c93531cdc5241d727f630ed952427dd205b3ac5d9b37797379344dd85fb491",
+    "observed_path": "build/ecc/experiments/sta-native-thread-audit-20261210/record.json"
+  },
+  "baseline_source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "recovery": {
+    "preflight": {
+      "path": "build/ecc/evidence/6a09612b2eb901235a1fbca826c7ace8996f7d0bccfabddd408e48629a9181ee/timer-sta-threads8-preflight-20261210.json",
+      "sha256": "6a09612b2eb901235a1fbca826c7ace8996f7d0bccfabddd408e48629a9181ee",
+      "observed_path": "build/ecc/diagnostics/timer-sta-threads8-preflight-20261210.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/516c927625de15441244540e5dd8c82367cdd997f031cfb2d1853bf99e76df15/run_timer_sta_threads8_20261210.py",
+      "sha256": "516c927625de15441244540e5dd8c82367cdd997f031cfb2d1853bf99e76df15",
+      "observed_path": "build/ecc/diagnostics/run_timer_sta_threads8_20261210.py"
+    },
+    "input_count": 169,
+    "preserved_artifacts": 13,
+    "native_threads": 8,
+    "parallel_corners": 1,
+    "expected_corners": 17,
+    "target_workspace": "bonded-sta-threads8-20261210",
+    "limits": "Memory improvement unproven. DRC406/LVS10 remain. A failed or interrupted recovery is not retried automatically."
+  },
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/e97c0ba1772e006bb6682a1fef9b29a00398a2e69943e62bd54e5c66e7a92ae4/manifest.json",
+      "sha256": "e97c0ba1772e006bb6682a1fef9b29a00398a2e69943e62bd54e5c66e7a92ae4",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-followup-20261210/manifest.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/8c8ed63cac40b5fa67791746c62fafb1521c99293bfc6811965c66ef6aae211d/run_timer_threads8_serial_followup_20261210.py",
+      "sha256": "8c8ed63cac40b5fa67791746c62fafb1521c99293bfc6811965c66ef6aae211d",
+      "observed_path": "build/ecc/diagnostics/run_timer_threads8_serial_followup_20261210.py"
+    },
+    "input_count": 173,
+    "wait_for": "minidemo-ecc-followup-gpio-via-20261210.service",
+    "max_active_heavy": 1,
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "launch": {
+      "path": "build/ecc/evidence/e609edd4cfa3a630f27d7ce193bed84df27cdb3c4d01d3513128f3611a7b4617/launch.json",
+      "sha256": "e609edd4cfa3a630f27d7ce193bed84df27cdb3c4d01d3513128f3611a7b4617",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/2712e62c4795c0baa76a745cc5b90c0d73ce122648e12d21c88fb95a6de96944/record.json",
+      "sha256": "2712e62c4795c0baa76a745cc5b90c0d73ce122648e12d21c88fb95a6de96944",
+      "observed_path": "build/ecc/experiments/bounded-timer-threads8-followup-20261210/record.json"
+    },
+    "live_observation": {
+      "path": "build/ecc/evidence/fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202/timer-threads8-queue-resource-observation-20261210.json",
+      "sha256": "fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202",
+      "observed_path": "build/ecc/diagnostics/timer-threads8-queue-resource-observation-20261210.json"
+    }
+  },
+  "audit_resource": {
+    "log": {
+      "path": "build/ecc/evidence/a17f1419a88165aaf37de9c4c4d704b300277a1c2f954803ccfb8d2161e5ab35/sta-native-thread-audit-20261210.log",
+      "sha256": "a17f1419a88165aaf37de9c4c4d704b300277a1c2f954803ccfb8d2161e5ab35",
+      "observed_path": "build/ecc/diagnostics/sta-native-thread-audit-20261210.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/6cf6ab662e2ff157d3ce123e3d6daf47ed5fe32dcf121e0f380b62b74284c442/sta-native-thread-audit-20261210-launch.json",
+      "sha256": "6cf6ab662e2ff157d3ce123e3d6daf47ed5fe32dcf121e0f380b62b74284c442",
+      "observed_path": "build/ecc/diagnostics/sta-native-thread-audit-20261210-launch.json"
+    },
+    "max_rss_kib": 29624,
+    "hard_limit_mib": 64
+  },
+  "latest_capture_utc": "2026-12-10T03:33:16.256717+00:00",
+  "freeze_resource": {
+    "log": {
+      "path": "build/ecc/evidence/e9f813011531bdc30de9cc2329cc0673dc364d915e40c7ec30b26bb2815b9495/timer-threads8-freeze-20261210.log",
+      "sha256": "e9f813011531bdc30de9cc2329cc0673dc364d915e40c7ec30b26bb2815b9495",
+      "observed_path": "build/ecc/diagnostics/timer-threads8-freeze-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 23100
+  }
+}

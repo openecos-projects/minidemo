@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T03:19:54.999062+00:00",
+  "captured_utc": "2026-12-10T03:33:17.240478+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/56c094714c40237347639704a065375f431220eae81c29d63ac87475b2282a1c/resource_management.json",
-    "sha256": "56c094714c40237347639704a065375f431220eae81c29d63ac87475b2282a1c",
+    "path": "build/ecc/evidence/ea6bd434cb6dc8a036c5b1fc126ef17caadf2fd10e8bf088f427306b7d06d002/resource_management.json",
+    "sha256": "ea6bd434cb6dc8a036c5b1fc126ef17caadf2fd10e8bf088f427306b7d06d002",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {
@@ -1473,8 +1473,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/471bd442d98a25e5d723e70c851ebe78c1418e7eac956050ac46172743c23813/tool_upgrade_20261208.json",
-        "sha256": "471bd442d98a25e5d723e70c851ebe78c1418e7eac956050ac46172743c23813",
+        "path": "build/ecc/evidence/424d85d52babf182003bde901cd865aec27b7ec1af3e95fa54b98d1f7bbbebcc/tool_upgrade_20261208.json",
+        "sha256": "424d85d52babf182003bde901cd865aec27b7ec1af3e95fa54b98d1f7bbbebcc",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
@@ -1641,8 +1641,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/471bd442d98a25e5d723e70c851ebe78c1418e7eac956050ac46172743c23813/tool_upgrade_20261208.json",
-        "sha256": "471bd442d98a25e5d723e70c851ebe78c1418e7eac956050ac46172743c23813",
+        "path": "build/ecc/evidence/424d85d52babf182003bde901cd865aec27b7ec1af3e95fa54b98d1f7bbbebcc/tool_upgrade_20261208.json",
+        "sha256": "424d85d52babf182003bde901cd865aec27b7ec1af3e95fa54b98d1f7bbbebcc",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
