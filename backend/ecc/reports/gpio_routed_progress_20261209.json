@@ -207,7 +207,7 @@
     806552
   ],
   "acceptance": "NOT_SIGNOFF: native/original-view DRC94 and six native LVS short components remain. All17STA execution does not remove physical failures or RC solver limitations; reliability and manufacturing coverage remain unqualified. No timing result is transferred to an isolated ECO.",
-  "latest_capture_utc": "2026-12-10T02:29:15.604208+00:00",
+  "latest_capture_utc": "2026-12-10T02:40:28.153408+00:00",
   "previous_progress": {
     "path": "build/ecc/evidence/c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129/gpio_routed_progress_20261209.json",
     "sha256": "c4ee704efade1c26ae62e8492937a7b2e80db023058f1f7f8f8707bbadea4129",
@@ -1937,6 +1937,112 @@
           ],
           "entity_match": true
         }
+      },
+      "m1_via_followup": {
+        "status": "FROZEN_NATIVE_CHECKS_WAITING_CURRENT_SERIAL_QUEUE",
+        "proposal": {
+          "path": "build/ecc/evidence/95e1d89be3140441220b84caa662ec3ef3bfae5ee4e91156709c26a059edcb3f/record.json",
+          "sha256": "95e1d89be3140441220b84caa662ec3ef3bfae5ee4e91156709c26a059edcb3f",
+          "observed_path": "build/ecc/experiments/gpio-pg-m1-via-proposal-20261210/record.json"
+        },
+        "preflight": {
+          "path": "build/ecc/evidence/9832c8eef861d7cf02fa33daa1118caa8635c1163c080443c6d6c3dc862b6606/gpio-pg-via-preflight-20261210.json",
+          "sha256": "9832c8eef861d7cf02fa33daa1118caa8635c1163c080443c6d6c3dc862b6606",
+          "observed_path": "build/ecc/diagnostics/gpio-pg-via-preflight-20261210.json"
+        },
+        "driver": {
+          "path": "build/ecc/evidence/3380be2b869921ddaf5da32e4f4a4c6d091f99475cc24c22084eb455fec3138b/run_gpio_pg_via_control_20261210.py",
+          "sha256": "3380be2b869921ddaf5da32e4f4a4c6d091f99475cc24c22084eb455fec3138b",
+          "observed_path": "build/ecc/diagnostics/run_gpio_pg_via_control_20261210.py"
+        },
+        "localization": {
+          "path": "build/ecc/evidence/7af94042434530fe1e77c0fd8f41c2934f761e683c38d9c37d47c2410997752c/record.json",
+          "sha256": "7af94042434530fe1e77c0fd8f41c2934f761e683c38d9c37d47c2410997752c",
+          "observed_path": "build/ecc/experiments/gpio-pg-via-marker-localization-20261210/record.json"
+        },
+        "input_count": 159,
+        "parameters": {
+          "selected_vias": 36,
+          "old": "MET2_MET1_VIA1_0",
+          "new": "MET2_MET1_VIA1_2",
+          "native_checks": [
+            "original_DRC_20261207",
+            "original_DRC_20261208",
+            "original_LVS_20261208"
+          ],
+          "max_active_heavy": 1,
+          "job_limit_gib": 48,
+          "aggregate_limit_gib": 96
+        },
+        "preserved": "All decompressed DEF bytes except selected existing signal via tokens; components, endpoints, specialnets, placements, net routes/coordinates and via definitions unchanged.",
+        "negative_pin_controls": 36,
+        "acceptance": "M1 X extent grows35nm on each side. Pin-center witnesses do not prove full routed connectivity. Native DRC/LVS, equivalence, RCX, timing and signoff remain required.",
+        "queue": {
+          "manifest": {
+            "path": "build/ecc/evidence/8671112c651ff81f416ce25bf3b649fbacb2d925c33e972a932b27158491ccd3/manifest.json",
+            "sha256": "8671112c651ff81f416ce25bf3b649fbacb2d925c33e972a932b27158491ccd3",
+            "observed_path": "build/ecc/experiments/bounded-gpio-via-followup-20261210/manifest.json"
+          },
+          "execution": {
+            "path": "build/ecc/evidence/d18aadb9201c0d23f37e18ea6968b67f10878eb2c353e9cc4d7a6143af4d3738/record.json",
+            "sha256": "d18aadb9201c0d23f37e18ea6968b67f10878eb2c353e9cc4d7a6143af4d3738",
+            "observed_path": "build/ecc/experiments/bounded-gpio-via-followup-20261210/record.json"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/3f48cb462a9f28ac85ac70f03d8f71f39cca347bbc7b7e5de68734b60180639f/launch.json",
+            "sha256": "3f48cb462a9f28ac85ac70f03d8f71f39cca347bbc7b7e5de68734b60180639f",
+            "observed_path": "build/ecc/experiments/bounded-gpio-via-followup-20261210/launch.json"
+          },
+          "status_at_capture": "WAITING_INHERITED_SERIAL_TASK",
+          "input_count": 165,
+          "waiting_for": [
+            "minidemo-ecc-followup-single-heavy-cache-queue-20261210.service"
+          ],
+          "order": [
+            "gpio-pg-via-controls-20261210"
+          ],
+          "single_heavy_policy": true,
+          "no_automatic_retry": true
+        },
+        "resources": {
+          "localization": {
+            "log": {
+              "path": "build/ecc/evidence/775088a316e65840e6fbdd9574474c55dc1d317bba8933843b89538c5a8f0139/gpio-pg-via-localization-20261210.log",
+              "sha256": "775088a316e65840e6fbdd9574474c55dc1d317bba8933843b89538c5a8f0139",
+              "observed_path": "build/ecc/diagnostics/gpio-pg-via-localization-20261210.log"
+            },
+            "cap_mib": 128,
+            "rss_kib": 56852
+          },
+          "proposal": {
+            "log": {
+              "path": "build/ecc/evidence/6c7c777548e6e984d6757000d0206f28744d82dafaa1867774f2884324bf1b58/gpio-pg-via-prepare-20261210.log",
+              "sha256": "6c7c777548e6e984d6757000d0206f28744d82dafaa1867774f2884324bf1b58",
+              "observed_path": "build/ecc/diagnostics/gpio-pg-via-prepare-20261210.log"
+            },
+            "cap_mib": 64,
+            "rss_kib": 21936
+          },
+          "freeze": {
+            "log": {
+              "path": "build/ecc/evidence/a2ceb08a5d6bd8700d2e3276dc993637279fe5180b8e75be7eee60045a7e1589/gpio-pg-via-freeze-20261210.log",
+              "sha256": "a2ceb08a5d6bd8700d2e3276dc993637279fe5180b8e75be7eee60045a7e1589",
+              "observed_path": "build/ecc/diagnostics/gpio-pg-via-freeze-20261210.log"
+            },
+            "cap_mib": 64,
+            "rss_kib": 22404
+          },
+          "queue_prepare": {
+            "log": {
+              "path": "build/ecc/evidence/f822d892dc82840e2a7a1ad6f38c917165d47c6db0df640cda3b9f9482b5225b/gpio-via-followup-prepare-20261210.log",
+              "sha256": "f822d892dc82840e2a7a1ad6f38c917165d47c6db0df640cda3b9f9482b5225b",
+              "observed_path": "build/ecc/diagnostics/gpio-via-followup-prepare-20261210.log"
+            },
+            "cap_mib": 64,
+            "rss_kib": 22304
+          }
+        },
+        "limitation": "The candidate starts from the failed92DRC/4short PG control. It changes only36via names; wider M1 X enclosure may create new spacing/short failures. Native dual-version DRC and independent-netlist LVS are pending, then any accepted candidate needs full downstream flow."
       }
     }
   },

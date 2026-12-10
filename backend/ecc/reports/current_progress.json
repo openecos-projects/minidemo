@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T02:30:09.514032+00:00",
+  "captured_utc": "2026-12-10T02:40:29.340483+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/41303ef80feb6db9d9a75d36a17d37c7af870267039823b4c12a3f40c527101b/resource_management.json",
-    "sha256": "41303ef80feb6db9d9a75d36a17d37c7af870267039823b4c12a3f40c527101b",
+    "path": "build/ecc/evidence/e783642fd399a0bb15bc122a0d281faa2ca9cf71d7c26eb1319d8080f1dc0c69/resource_management.json",
+    "sha256": "e783642fd399a0bb15bc122a0d281faa2ca9cf71d7c26eb1319d8080f1dc0c69",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {
@@ -122,8 +122,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/ae25a21ee5d9941abfc9676730d6300340f3a911c07cdb9a0efec4439aff649c/macro_channels.json",
-        "sha256": "ae25a21ee5d9941abfc9676730d6300340f3a911c07cdb9a0efec4439aff649c",
+        "path": "build/ecc/evidence/f4e56d960b3fda8c0a46ff938971699e199e37a1e83523064de895799ebc7d6a/macro_channels.json",
+        "sha256": "f4e56d960b3fda8c0a46ff938971699e199e37a1e83523064de895799ebc7d6a",
         "observed_path": "backend/ecc/reports/macro_channels.json"
       },
       "config_evidence": [
@@ -1259,8 +1259,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/dda2a913923773bc9853d7249eebb95d9b518f9faa8f40cb0ee47d603ce4e417/gpio_routed_progress_20261209.json",
-        "sha256": "dda2a913923773bc9853d7249eebb95d9b518f9faa8f40cb0ee47d603ce4e417",
+        "path": "build/ecc/evidence/21b7257a0b602a9b23f2a590a4cdba5869b451b4b194f62c2ec317b78a120660/gpio_routed_progress_20261209.json",
+        "sha256": "21b7257a0b602a9b23f2a590a4cdba5869b451b4b194f62c2ec317b78a120660",
         "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
       },
       "config_evidence": [
@@ -1350,8 +1350,8 @@
     {
       "id": "timer",
       "project": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100",
-      "workspace": "bonded",
-      "preferred_workspace_pending": true,
+      "workspace": "bonded-hard-m1-serial-20261209",
+      "preferred_workspace_pending": false,
       "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
       "pdk": {
         "repository": "https://github.com/openecos-projects/icsprout55-pdk",
@@ -1366,16 +1366,21 @@
         "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
       },
       "flow": {
-        "path": "build/ecc/evidence/d84848da7460e58ca14570950b14a49753c8100e21ff22c56b1650d1754bc5a4/flow.json",
-        "sha256": "d84848da7460e58ca14570950b14a49753c8100e21ff22c56b1650d1754bc5a4",
-        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/home/flow.json"
+        "path": "build/ecc/evidence/c8dec982d738c2a940198c730b584cb50d9ec18b35d8ec51234541ee7b386561/flow.json",
+        "sha256": "c8dec982d738c2a940198c730b584cb50d9ec18b35d8ec51234541ee7b386561",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
       },
-      "execution": "INCOMPLETE",
-      "active": [],
-      "failed": [
+      "execution": "RUNNING_PROCESS_OBSERVED",
+      "active": [
         "routing"
       ],
-      "observed_processes": [],
+      "failed": [],
+      "observed_processes": [
+        {
+          "pid": 3311339,
+          "start_ticks": 380421049
+        }
+      ],
       "native_states": {
         "synthesis": "Success",
         "pre_floorplan": "Success",
@@ -1388,7 +1393,7 @@
         "cts": "Success",
         "legalization": "Success",
         "timing_optimization": "Success",
-        "routing": "Incomplete",
+        "routing": "Ongoing",
         "filler": "Unstart",
         "lvs": "Unstart",
         "drc": "Unstart",
@@ -1418,89 +1423,89 @@
         {
           "path": "build/ecc/evidence/7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211/synthesis_stat.json",
           "sha256": "7d11c8e491493873fa2e2c21ce9373366261b7a709ca4d42960f9766a2a62211",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/feature/synthesis_stat.json"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/01_synthesis_yosys/feature/synthesis_stat.json"
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/8ba9814d9b4dbfe8844537b7685a31f70ab5c0ee683df9908eb8d0cf0694d1c8/tool_upgrade_20261208.json",
-        "sha256": "8ba9814d9b4dbfe8844537b7685a31f70ab5c0ee683df9908eb8d0cf0694d1c8",
+        "path": "build/ecc/evidence/e54720ed478ea1fd96192c656f34b14e1981e36221ab7367f09b0774d675f26d/tool_upgrade_20261208.json",
+        "sha256": "e54720ed478ea1fd96192c656f34b14e1981e36221ab7367f09b0774d675f26d",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
         {
           "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
           "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/cts_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/0b9ef23283d1b4830bd176e622f988c1af0702c184bb0a35ea661d6707460aaa/db_ecc.json",
-          "sha256": "0b9ef23283d1b4830bd176e622f988c1af0702c184bb0a35ea661d6707460aaa",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+          "path": "build/ecc/evidence/c4ac16bd92abf4576cc5d964c0d0a38d608eaf57eb186f796f3e3dfd826f7809/db_ecc.json",
+          "sha256": "c4ac16bd92abf4576cc5d964c0d0a38d608eaf57eb186f796f3e3dfd826f7809",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/db_ecc.json"
         },
         {
           "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
           "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/drc_ecc.json"
         },
         {
           "path": "build/ecc/evidence/1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1/dreamplace_ecc.json",
           "sha256": "1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/dreamplace_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/d5f1f3e3f34c350b9af7fa6b1c45539e1271c9b6061beb64621bb12e7c58c426/emir_ecc.json",
-          "sha256": "d5f1f3e3f34c350b9af7fa6b1c45539e1271c9b6061beb64621bb12e7c58c426",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+          "path": "build/ecc/evidence/1ec674640f1de75c9cfb8a24c48a2e6d0134fad633b3c825c52899c09b30b4ea/emir_ecc.json",
+          "sha256": "1ec674640f1de75c9cfb8a24c48a2e6d0134fad633b3c825c52899c09b30b4ea",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/emir_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
-          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+          "path": "build/ecc/evidence/8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2/filler_ecc.json",
+          "sha256": "8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/filler_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/f18bd16cfbd423c3e3d58061db8011d5f8d0eaaafe56f6ceffe439f51192caa8/floorplan_ecc.json",
-          "sha256": "f18bd16cfbd423c3e3d58061db8011d5f8d0eaaafe56f6ceffe439f51192caa8",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+          "path": "build/ecc/evidence/6953e64158d273241afe064ca532dcbedf6d0c6f3ae3d7da4be6e2bd202b6f49/floorplan_ecc.json",
+          "sha256": "6953e64158d273241afe064ca532dcbedf6d0c6f3ae3d7da4be6e2bd202b6f49",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/522fa1e46c6272bcd432cc02052bb4f7933d4976850f2d3449af81e73a36a10f/floorplan_ecc_simple.json",
-          "sha256": "522fa1e46c6272bcd432cc02052bb4f7933d4976850f2d3449af81e73a36a10f",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+          "path": "build/ecc/evidence/35b81ad6930acb6fde6b03f8a2a7e6db4f1c8d8ecf2b99e8044b7ac8b3ba80e2/floorplan_ecc_simple.json",
+          "sha256": "35b81ad6930acb6fde6b03f8a2a7e6db4f1c8d8ecf2b99e8044b7ac8b3ba80e2",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc_simple.json"
         },
         {
           "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
           "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/ics55_synthetic.tech"
         },
         {
           "path": "build/ecc/evidence/10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261/macro_location.tcl",
           "sha256": "10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/macro_location.tcl"
         },
         {
-          "path": "build/ecc/evidence/a261d42ae761a89de75608c55086558ed91878d9d4f66a5c8786902fb46c2072/rcx_ecc.json",
-          "sha256": "a261d42ae761a89de75608c55086558ed91878d9d4f66a5c8786902fb46c2072",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+          "path": "build/ecc/evidence/3eff17100a0e3981b9ea5cc54ae8316b6d3b09e66d73ac861f172f25080d9cee/rcx_ecc.json",
+          "sha256": "3eff17100a0e3981b9ea5cc54ae8316b6d3b09e66d73ac861f172f25080d9cee",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_ecc.json"
         },
         {
           "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
           "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_layers.map"
         },
         {
-          "path": "build/ecc/evidence/3a2415a1a93fbf73d37ddfc2043aedc143b4c6d978303b1f4d101975338ed219/routing_ecc.json",
-          "sha256": "3a2415a1a93fbf73d37ddfc2043aedc143b4c6d978303b1f4d101975338ed219",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+          "path": "build/ecc/evidence/87a072f8cfcf221b762913df2adaa29b46d97ca8beea31ef42cc85c224b58f23/routing_ecc.json",
+          "sha256": "87a072f8cfcf221b762913df2adaa29b46d97ca8beea31ef42cc85c224b58f23",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/routing_ecc.json"
         },
         {
           "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
           "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sizer_ecc.json"
         },
         {
-          "path": "build/ecc/evidence/15e9280d451fa3f981ecb7211bfb310ced45531af372b72773ac27f0cb9a65cb/sta_ecc.json",
-          "sha256": "15e9280d451fa3f981ecb7211bfb310ced45531af372b72773ac27f0cb9a65cb",
-          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+          "path": "build/ecc/evidence/11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c/sta_ecc.json",
+          "sha256": "11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
         }
       ],
       "project_configuration": {
@@ -1585,8 +1590,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/8ba9814d9b4dbfe8844537b7685a31f70ab5c0ee683df9908eb8d0cf0694d1c8/tool_upgrade_20261208.json",
-        "sha256": "8ba9814d9b4dbfe8844537b7685a31f70ab5c0ee683df9908eb8d0cf0694d1c8",
+        "path": "build/ecc/evidence/e54720ed478ea1fd96192c656f34b14e1981e36221ab7367f09b0774d675f26d/tool_upgrade_20261208.json",
+        "sha256": "e54720ed478ea1fd96192c656f34b14e1981e36221ab7367f09b0774d675f26d",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
