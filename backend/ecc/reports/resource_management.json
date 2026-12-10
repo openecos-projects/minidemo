@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
+  "latest_capture_utc": "2026-12-10T06:42:03.709178+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -488,61 +488,61 @@
     }
   },
   "latest_live_observation": {
-    "captured_utc": "2026-12-10T06:23:19.171998+00:00",
+    "captured_utc": "2026-12-10T06:42:03.709178+00:00",
     "active_heavy_units": [
       "minidemo-ecc-limited-plic-channel-implementation-20261210.service"
     ],
     "aggregate": {
-      "memory.current": "51590270976",
+      "memory.current": "48959913984",
       "memory.high": "85899345920",
       "memory.max": "103079215104",
       "memory.swap.current": "442368",
       "memory.swap.max": "4294967296",
       "memory.events": "low 0\nhigh 1171576\nmax 0\noom 0\noom_kill 0",
-      "memory.pressure": "some avg10=0.08 avg60=0.11 avg300=0.18 total=963631343\nfull avg10=0.08 avg60=0.11 avg300=0.18 total=961684453",
+      "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=963660512\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=961713622",
       "memory.stat": {
-        "anon": 10605998080,
-        "file": 40547930112,
-        "kernel_stack": 327680,
-        "pagetables": 28835840,
-        "percpu": 54435840,
+        "anon": 4336693248,
+        "file": 44300926976,
+        "kernel_stack": 1277952,
+        "pagetables": 10752000,
+        "percpu": 46270464,
         "sock": 0,
         "shmem": 57344,
-        "file_mapped": 166850560,
-        "file_dirty": 0,
+        "file_mapped": 184659968,
+        "file_dirty": 4096,
         "file_writeback": 0,
-        "swapcached": 45056,
-        "anon_thp": 174063616,
+        "swapcached": 8192,
+        "anon_thp": 0,
         "file_thp": 0,
         "shmem_thp": 0,
-        "inactive_anon": 10705461248,
-        "active_anon": 53248,
-        "inactive_file": 30536949760,
-        "active_file": 10010923008,
+        "inactive_anon": 4336701440,
+        "active_anon": 57344,
+        "inactive_file": 34134335488,
+        "active_file": 10166534144,
         "unevictable": 0,
-        "slab_reclaimable": 251362608,
-        "slab_unreclaimable": 1190288,
-        "slab": 252552896,
+        "slab_reclaimable": 261309304,
+        "slab_unreclaimable": 1736488,
+        "slab": 263045792,
         "workingset_refault_anon": 5130204,
-        "workingset_refault_file": 33246900,
+        "workingset_refault_file": 33247257,
         "workingset_activate_anon": 1044320,
-        "workingset_activate_file": 7900444,
+        "workingset_activate_file": 7900800,
         "workingset_restore_anon": 393742,
-        "workingset_restore_file": 3445695,
-        "workingset_nodereclaim": 940553,
-        "pgfault": 1366950869,
-        "pgmajfault": 2767243,
-        "pgrefill": 42167425,
-        "pgscan": 263365055,
-        "pgsteal": 127374859,
-        "pgactivate": 55770705,
-        "pgdeactivate": 40767821,
+        "workingset_restore_file": 3445877,
+        "workingset_nodereclaim": 940937,
+        "pgfault": 1391098952,
+        "pgmajfault": 2767835,
+        "pgrefill": 42174685,
+        "pgscan": 263390369,
+        "pgsteal": 127397380,
+        "pgactivate": 56098538,
+        "pgdeactivate": 40775087,
         "pglazyfree": 0,
         "pglazyfreed": 0,
-        "thp_fault_alloc": 6900380,
-        "thp_collapse_alloc": 586
+        "thp_fault_alloc": 6900498,
+        "thp_collapse_alloc": 598
       },
-      "cpu.stat": "usage_usec 191278895754\nuser_usec 181510726621\nsystem_usec 9768169133",
+      "cpu.stat": "usage_usec 192776628447\nuser_usec 182835681115\nsystem_usec 9940947332",
       "optional_unavailable": {
         "io.stat": {
           "error": "FileNotFoundError",
@@ -550,7 +550,7 @@
         }
       }
     },
-    "scope": "Native state unchanged; no globalcache operation."
+    "scope": "PWM component control queued after Timer cache control. One heavy task remains active; no frozen input or active workspace is changed."
   },
   "memory_observation": {
     "aggregate_current_bytes": 44630319104,
@@ -3077,6 +3077,39 @@
     "status": "WAITING_INHERITED_SERIAL_TASK",
     "wait_for": [
       "minidemo-ecc-followup-base-pg24-implementation-20261210.service"
+    ],
+    "policy": {
+      "max_active_heavy": 1,
+      "per_job_gib": 48,
+      "aggregate_gib": 96,
+      "no_automatic_retry": true
+    }
+  },
+  "pwm_via20_clearance_followup_queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c/manifest.json",
+      "sha256": "a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/manifest.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6/launch.json",
+      "sha256": "586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626/record.json",
+      "sha256": "02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/record.json"
+    },
+    "report": {
+      "path": "build/ecc/evidence/4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5/pwm_via20_clearance_control_20261210.json",
+      "sha256": "4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5",
+      "observed_path": "backend/ecc/reports/pwm_via20_clearance_control_20261210.json"
+    },
+    "input_count": 151,
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "wait_for": [
+      "minidemo-ecc-followup-timer-threads8-cache-20261210.service"
     ],
     "policy": {
       "max_active_heavy": 1,

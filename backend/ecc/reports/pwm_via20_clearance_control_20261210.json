@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T06:40:16.827145+00:00",
+  "status": "PROPOSAL_NATIVE_CHECKS_QUEUED_RESULTS_PENDING",
+  "scope": "Freeze an eight-via PWM component control after the admitted serial queue.\n\nPositive contact is established by actual pin or wire metal, not pin-center\ncontainment. Gap screening does not check all neighbors. Original-view native\nDRC and LVS determine actual results; no automatic full-flow acceptance.\n",
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/aa5aaf0d554bb3b6bf63293886b8912d544f51b170d57f17bd404ce044fa2318/freeze_pwm_via20_clearance_20261210.py",
+    "sha256": "aa5aaf0d554bb3b6bf63293886b8912d544f51b170d57f17bd404ce044fa2318",
+    "observed_path": "build/ecc/diagnostics/freeze_pwm_via20_clearance_20261210.py"
+  },
+  "previous_component_result": {
+    "path": "build/ecc/evidence/f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d/pwm_m1_via_component_result_20261210.json",
+    "sha256": "f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d",
+    "observed_path": "backend/ecc/reports/pwm_m1_via_component_result_20261210.json"
+  },
+  "baseline_marker_count": 20,
+  "proposal": {
+    "path": "build/ecc/evidence/04337df507c38656f3c354bcf03ee3d01db6f4ffe1ecebb6f0effef05437644f/record.json",
+    "sha256": "04337df507c38656f3c354bcf03ee3d01db6f4ffe1ecebb6f0effef05437644f",
+    "observed_path": "build/ecc/experiments/pwm-via20-clearance-proposal-20261210/record.json"
+  },
+  "localization": {
+    "path": "build/ecc/evidence/96d3c1c5b663c2d4dc98ce1f5a2bef655d57fad58188f8bb53eaeef4248c0a62/record.json",
+    "sha256": "96d3c1c5b663c2d4dc98ce1f5a2bef655d57fad58188f8bb53eaeef4248c0a62",
+    "observed_path": "build/ecc/experiments/pwm-via20-marker-localization-20261210/record.json"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/f2d3ab329fd0636f70647a6cbfafd4b3ee77bc59c42ce9c0c86a6049fb0d9eda/pwm-via20-clearance-preflight-20261210.json",
+    "sha256": "f2d3ab329fd0636f70647a6cbfafd4b3ee77bc59c42ce9c0c86a6049fb0d9eda",
+    "observed_path": "build/ecc/diagnostics/pwm-via20-clearance-preflight-20261210.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/5818023e8ef70127e670b3f6aaf625e9190df683eb0f63f4bdbee86334b04de8/run_pwm_via20_clearance_control_20261210.py",
+    "sha256": "5818023e8ef70127e670b3f6aaf625e9190df683eb0f63f4bdbee86334b04de8",
+    "observed_path": "build/ecc/diagnostics/run_pwm_via20_clearance_control_20261210.py"
+  },
+  "candidate": {
+    "path": "build/ecc/evidence/5f965cffbb19372ef281ddfe7cdb0f3391fb6994d08314d093d414745e0d0820/candidate.def.gz",
+    "sha256": "5f965cffbb19372ef281ddfe7cdb0f3391fb6994d08314d093d414745e0d0820",
+    "observed_path": "build/ecc/experiments/pwm-via20-clearance-proposal-20261210/candidate.def.gz"
+  },
+  "input_count": 147,
+  "parameters": {
+    "selected_vias": 8,
+    "prior43_via_changes_locked": true,
+    "screened_m1_min_gap_nm": 90,
+    "native_checks": [
+      "original_DRC_20261207",
+      "original_DRC_20261208",
+      "original_LVS_20261208"
+    ],
+    "max_active_heavy": 1,
+    "job_limit_gib": 48,
+    "aggregate_limit_gib": 96
+  },
+  "acceptance": "Unaccepted component proposal. All other DEF bytes roundtrip exactly to the previously checked20marker candidate. Wider orthogonal metal can introduce new violations. Existing shorts remain. Full routing/connectivity/timing/antenna/power/signoff gates remain mandatory.",
+  "screening": {
+    "selected_count": 8,
+    "markers": [
+      [
+        8
+      ],
+      [
+        9
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        14
+      ],
+      [
+        17
+      ],
+      [
+        19
+      ]
+    ],
+    "positive_contact_witnesses": [
+      "original LEF pin metal",
+      "fully parsed Manhattan M1 route metal"
+    ],
+    "negative_contact_controls": 8,
+    "source_roundtrip_exact": true,
+    "prior43_vias_locked": true,
+    "gap_prediction_nm": [
+      100,
+      105,
+      105,
+      105,
+      105,
+      90,
+      105,
+      90
+    ],
+    "limits": "Gap prediction ignores other neighboring metal. A positive contact witness is not whole-net connectivity. Native original-view DRC/LVS must validate all new/removed markers and opens; no signoff acceptance."
+  },
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c/manifest.json",
+      "sha256": "a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/manifest.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/e7d70694e8315afa99c91276f9a60e3656f7e471ca683d31b0cb6ba72f5aee99/run_pwm_via20_clearance_serial_followup_20261210.py",
+      "sha256": "e7d70694e8315afa99c91276f9a60e3656f7e471ca683d31b0cb6ba72f5aee99",
+      "observed_path": "build/ecc/diagnostics/run_pwm_via20_clearance_serial_followup_20261210.py"
+    },
+    "input_count": 151,
+    "wait_for": "minidemo-ecc-followup-timer-threads8-cache-20261210.service",
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "launch": {
+      "path": "build/ecc/evidence/586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6/launch.json",
+      "sha256": "586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626/record.json",
+      "sha256": "02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626",
+      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/record.json"
+    }
+  },
+  "latest_capture_utc": "2026-12-10T06:42:03.709178+00:00",
+  "preparation_resources": {
+    "localization": {
+      "launch": {
+        "path": "build/ecc/evidence/2441effd01458d6859ef45f717d1358ca3eb76f4d28a8712d155ac00c919983b/pwm-via20-localization-20261210-launch.json",
+        "sha256": "2441effd01458d6859ef45f717d1358ca3eb76f4d28a8712d155ac00c919983b",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-localization-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/377a8fbb967c962e7b4391bbe1e012c2f9156ca8087bd53a604a4fe7660ae68b/pwm-via20-localization-20261210.log",
+        "sha256": "377a8fbb967c962e7b4391bbe1e012c2f9156ca8087bd53a604a4fe7660ae68b",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-localization-20261210.log"
+      },
+      "hard_limit_mib": 128,
+      "maximum_rss_kib": 57420
+    },
+    "proposal": {
+      "launch": {
+        "path": "build/ecc/evidence/632053d2c331e3a47fc0cc33eb1a0b8835f054d202071ed3c3558ecaf85e37f0/pwm-via20-clearance-prepare-20261210-launch.json",
+        "sha256": "632053d2c331e3a47fc0cc33eb1a0b8835f054d202071ed3c3558ecaf85e37f0",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-clearance-prepare-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/3f016554abd7ab33e2b5804a4ee96a96ab296f91750fca28e8b8a404eb9e52db/pwm-via20-clearance-prepare-20261210.log",
+        "sha256": "3f016554abd7ab33e2b5804a4ee96a96ab296f91750fca28e8b8a404eb9e52db",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-clearance-prepare-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 22188
+    },
+    "freezing": {
+      "launch": {
+        "path": "build/ecc/evidence/e0f4d380a76218e1cdbad0237ecfe98b2201ce8c7c936471a526d0b266281316/pwm-via20-clearance-freeze-20261210-launch.json",
+        "sha256": "e0f4d380a76218e1cdbad0237ecfe98b2201ce8c7c936471a526d0b266281316",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-clearance-freeze-20261210-launch.json"
+      },
+      "log": {
+        "path": "build/ecc/evidence/343a7b41c51a4f02a1c8858633fbec36ec6fe6907f609f99bd5b4b8836e0d0c4/pwm-via20-clearance-freeze-20261210.log",
+        "sha256": "343a7b41c51a4f02a1c8858633fbec36ec6fe6907f609f99bd5b4b8836e0d0c4",
+        "observed_path": "build/ecc/diagnostics/pwm-via20-clearance-freeze-20261210.log"
+      },
+      "hard_limit_mib": 64,
+      "maximum_rss_kib": 24072
+    }
+  }
+}

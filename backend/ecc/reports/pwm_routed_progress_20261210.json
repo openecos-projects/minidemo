@@ -210,7 +210,7 @@
     ]
   },
   "acceptance": "NOT_SIGNOFF: native/original DRC63 and LVS1short fail. Original-golden LEC,antenna0 and9RCX completed. Host systemd-oomd interrupted STA with0completedcornerreports;power/EMIR/harden/export not reached. No automatic restart or cap increase.",
-  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
+  "latest_capture_utc": "2026-12-10T06:42:03.709178+00:00",
   "prior_routing_checkpoint": {
     "path": "build/ecc/evidence/27456d11eb97e78b0334d287246cbbdd43996c11cc2fa96f7db2037291c138e4/pwm_routed_progress_20261210.json",
     "sha256": "27456d11eb97e78b0334d287246cbbdd43996c11cc2fa96f7db2037291c138e4",
@@ -1112,5 +1112,10 @@
     "path": "build/ecc/evidence/f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d/pwm_m1_via_component_result_20261210.json",
     "sha256": "f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d",
     "observed_path": "backend/ecc/reports/pwm_m1_via_component_result_20261210.json"
+  },
+  "further_via_clearance_control": {
+    "path": "build/ecc/evidence/4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5/pwm_via20_clearance_control_20261210.json",
+    "sha256": "4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5",
+    "observed_path": "backend/ecc/reports/pwm_via20_clearance_control_20261210.json"
   }
 }
