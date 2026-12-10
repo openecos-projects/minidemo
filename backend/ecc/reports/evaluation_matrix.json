@@ -69,7 +69,124 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8/inputs.json",
+          "sha256": "6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "232418f4d48aa834902a0e3b05ad3e6eddfc6bb1228a5156307320dc7ae6dd47",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "f030875c3d1572149e1381faa5ca4b9e5d56d9486c9ec3caeed9b81f440d42b3",
+        "baseline_parameters": {
+          "branch": "base",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/base",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/base/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/6e545cd69184fd59d1fca5b5938261c576213378ead6e7b6d92bd354c6e9ed54/db_ecc.json",
+          "sha256": "6e545cd69184fd59d1fca5b5938261c576213378ead6e7b6d92bd354c6e9ed54",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/797c7b7e001f3929bf706a2475d1ee29684d682a25abe86d8bf40067bf5dd500/dreamplace_ecc.json",
+          "sha256": "797c7b7e001f3929bf706a2475d1ee29684d682a25abe86d8bf40067bf5dd500",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/6acfba411a0ccee6107da84514b3f3b18d821274dbc6dc297122304686d95b44/emir_ecc.json",
+          "sha256": "6acfba411a0ccee6107da84514b3f3b18d821274dbc6dc297122304686d95b44",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/49a2bc838f25ca0c7b724436e3dc28d504a8acddd12df5dd6f434dd2242f657f/floorplan_ecc.json",
+          "sha256": "49a2bc838f25ca0c7b724436e3dc28d504a8acddd12df5dd6f434dd2242f657f",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/1caffc90624aba4f6d5fa9820336fa27cb3c04e04473e79e6e9629fe583395f4/floorplan_ecc_simple.json",
+          "sha256": "1caffc90624aba4f6d5fa9820336fa27cb3c04e04473e79e6e9629fe583395f4",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/13900cf93bc61f45217b4f346988df83f99450a85e9f12273d747a8a6d23bf43/macro_location.tcl",
+          "sha256": "13900cf93bc61f45217b4f346988df83f99450a85e9f12273d747a8a6d23bf43",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/38d6d6edf9ea751bd461cf117bc042857562c4cd7666feb97545cc079690ae2c/rcx_ecc.json",
+          "sha256": "38d6d6edf9ea751bd461cf117bc042857562c4cd7666feb97545cc079690ae2c",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/bae8b3564b69f2981283cbd9e659478e25889f6155af06960a95a0f9defaf6cf/routing_ecc.json",
+          "sha256": "bae8b3564b69f2981283cbd9e659478e25889f6155af06960a95a0f9defaf6cf",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/8a1c9b7af601c4c93f505277d377b740aa0c28836be02b321f9536d585076065/sta_ecc.json",
+          "sha256": "8a1c9b7af601c4c93f505277d377b740aa0c28836be02b321f9536d585076065",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/fdd60910348bdec38be6d5b34a9fd0d50e1cded5129f86fca91858bf9489e54d/record.json",
+          "sha256": "fdd60910348bdec38be6d5b34a9fd0d50e1cded5129f86fca91858bf9489e54d",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "base-O1",
@@ -101,7 +218,66 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8/inputs.json",
+          "sha256": "6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "232418f4d48aa834902a0e3b05ad3e6eddfc6bb1228a5156307320dc7ae6dd47",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "f030875c3d1572149e1381faa5ca4b9e5d56d9486c9ec3caeed9b81f440d42b3",
+        "baseline_parameters": {
+          "branch": "base",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/base",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/base/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "actual_parameter_manifest": {
+        "path": "build/ecc/evidence/78789bc2a6f3f3e8072994e35484c2f0e6788d068c61dfb86fc4a7f8050223a6/inputs.json",
+        "sha256": "78789bc2a6f3f3e8072994e35484c2f0e6788d068c61dfb86fc4a7f8050223a6",
+        "observed_path": "build/ecc/projects/base/chip-bonded-density25-sdc-pattern-100/inputs.json"
+      },
+      "actual_parameters": {
+        "branch": "base",
+        "case": "chip-bonded-density25-sdc-pattern-100",
+        "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+        "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/base",
+        "boundary": "chip",
+        "frequency": 100.0,
+        "utilization": 0.4,
+        "density": 0.25,
+        "padding": 1,
+        "frozen_sdc": true,
+        "sizer_conservative_slew": true,
+        "native_pattern_slew": true,
+        "static_io_cases": false,
+        "generated_clock_in_io": false,
+        "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+        "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/base/placements.json",
+        "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+        "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+        "m2_rail_legalization": true
+      }
     },
     {
       "id": "base-O2",
@@ -132,7 +308,88 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8/inputs.json",
+          "sha256": "6d2760f865ded94cf7e31906c3cb4dc95650f2b0beb13ea104c01501713cb5e8",
+          "observed_path": "build/ecc/projects/base/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "232418f4d48aa834902a0e3b05ad3e6eddfc6bb1228a5156307320dc7ae6dd47",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "f030875c3d1572149e1381faa5ca4b9e5d56d9486c9ec3caeed9b81f440d42b3",
+        "baseline_parameters": {
+          "branch": "base",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/base",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/base/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_component_record": {
+        "path": "build/ecc/evidence/8a48b6a85d0bcba1bf8d97235ef3fe6c052e136122af4da61b6c8ce2752e4d3c/record.json",
+        "sha256": "8a48b6a85d0bcba1bf8d97235ef3fe6c052e136122af4da61b6c8ce2752e4d3c",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-met1/record.json"
+      },
+      "actual_routing_parameters": {
+        "RT": {
+          "-temp_directory_path": "${REPO_ROOT}/build/ecc/diagnostics/ecc20261208-base-hard-met1/rt",
+          "-bottom_routing_layer": "MET1",
+          "-top_routing_layer": "MET5",
+          "-thread_number": "50",
+          "-enable_timing": "0",
+          "-output_csv": "0",
+          "-output_inter_result": "0"
+        }
+      },
+      "native_command": [
+        "${REPO_ROOT}/backend/ecc/diagnostics/probe_routing_layers.py",
+        "--workspace",
+        "${REPO_ROOT}/build/ecc/experiments/ecc20261208-base-hard-routing/component_project/hard-pg-local-eco",
+        "--tool-internal",
+        "${REPO_ROOT}/.local/ecc_campaign/nightly_20261208/toolchain/nightly/v0.1.0-nightly.20261208/ecc/_internal",
+        "--output",
+        "${REPO_ROOT}/build/ecc/diagnostics/ecc20261208-base-hard-met1",
+        "--bottom",
+        "MET1",
+        "--top",
+        "MET5"
+      ],
+      "candidate_sha256": "10b1cc5d0ba91466648f50815860b711f075e13c6863c26a03fa4d27bb651e72",
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5/driver_snapshot.py",
+          "sha256": "aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-base-hard-met1/driver_snapshot.py"
+        },
+        {
+          "path": "build/ecc/evidence/6e545cd69184fd59d1fca5b5938261c576213378ead6e7b6d92bd354c6e9ed54/db_ecc.json",
+          "sha256": "6e545cd69184fd59d1fca5b5938261c576213378ead6e7b6d92bd354c6e9ed54",
+          "observed_path": "build/ecc/experiments/ecc20261208-base-hard-routing/component_project/hard-pg-local-eco/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/bae8b3564b69f2981283cbd9e659478e25889f6155af06960a95a0f9defaf6cf/routing_ecc.json",
+          "sha256": "bae8b3564b69f2981283cbd9e659478e25889f6155af06960a95a0f9defaf6cf",
+          "observed_path": "build/ecc/experiments/ecc20261208-base-hard-routing/component_project/hard-pg-local-eco/config/routing_ecc.json"
+        }
+      ],
+      "existing_external_placement_adapter": true
     },
     {
       "id": "i2c-B",
@@ -179,7 +436,124 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+          "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "4bedcbe2edae29ec86e7116276012d40a1d6228309f5ebaa22d815080f4c32ba",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "7f60e11d20de53d2c3958a2e433b0bf8c6815fc1bb2fcb7c9413a3c99a24f246",
+        "baseline_parameters": {
+          "branch": "i2c",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/i2c",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/i2c/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/efb78dd0fb4bf7a78d51fa750a9911150a09c62b8ee06f9678b101b0fbd84352/db_ecc.json",
+          "sha256": "efb78dd0fb4bf7a78d51fa750a9911150a09c62b8ee06f9678b101b0fbd84352",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/2dc312964a1ce6e710f9dcb7e980028881e831654a8a6f7dad46ed34f1ab1fa3/dreamplace_ecc.json",
+          "sha256": "2dc312964a1ce6e710f9dcb7e980028881e831654a8a6f7dad46ed34f1ab1fa3",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/e74c3b14092fc9d06fdad464e1161bc1fc3f6f45828dd53ed755266f9c9872e3/emir_ecc.json",
+          "sha256": "e74c3b14092fc9d06fdad464e1161bc1fc3f6f45828dd53ed755266f9c9872e3",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/a6449eb5207f03d23ade39a052818646023af7803a72f015b4efc73bff6717cb/floorplan_ecc.json",
+          "sha256": "a6449eb5207f03d23ade39a052818646023af7803a72f015b4efc73bff6717cb",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/92d0cee94602e66c59c9bf70dcbcc7472e21a178bc9d61d8d9ff276585455cc5/floorplan_ecc_simple.json",
+          "sha256": "92d0cee94602e66c59c9bf70dcbcc7472e21a178bc9d61d8d9ff276585455cc5",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/9cec15b4839f87105b9de3c1bf929d1cb71628d8b692bcbe658b7aa93c518d6f/macro_location.tcl",
+          "sha256": "9cec15b4839f87105b9de3c1bf929d1cb71628d8b692bcbe658b7aa93c518d6f",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/27c67480a7300725160794673ca112951397ddaad97b36253eb2f679935249f1/rcx_ecc.json",
+          "sha256": "27c67480a7300725160794673ca112951397ddaad97b36253eb2f679935249f1",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/6f3b8c36d586012df8546fff7b4a2454240509305ad2d45c0a7260fd790e8aa8/routing_ecc.json",
+          "sha256": "6f3b8c36d586012df8546fff7b4a2454240509305ad2d45c0a7260fd790e8aa8",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/6b0f1c3c253e1769e7cc7547ebef5f7815fe4d16ff67319db9607a3bb690b81a/sta_ecc.json",
+          "sha256": "6b0f1c3c253e1769e7cc7547ebef5f7815fe4d16ff67319db9607a3bb690b81a",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/2ba46aa41f094d72426acfd77dc78994dbffa4e8df1919e4d3bbc107f88b3d7a/record.json",
+          "sha256": "2ba46aa41f094d72426acfd77dc78994dbffa4e8df1919e4d3bbc107f88b3d7a",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "i2c-O1",
@@ -211,7 +585,66 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+          "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "4bedcbe2edae29ec86e7116276012d40a1d6228309f5ebaa22d815080f4c32ba",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "7f60e11d20de53d2c3958a2e433b0bf8c6815fc1bb2fcb7c9413a3c99a24f246",
+        "baseline_parameters": {
+          "branch": "i2c",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/i2c",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/i2c/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "actual_parameter_manifest": {
+        "path": "build/ecc/evidence/064ae7409e7f7762a54608828a4c92dc249181fbc1df4783c6afeb95069b8d59/inputs.json",
+        "sha256": "064ae7409e7f7762a54608828a4c92dc249181fbc1df4783c6afeb95069b8d59",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-pitch24-sdc-pattern-100/inputs.json"
+      },
+      "actual_parameters": {
+        "branch": "i2c",
+        "case": "chip-bonded-pitch24-sdc-pattern-100",
+        "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+        "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/i2c",
+        "boundary": "chip",
+        "frequency": 100.0,
+        "utilization": 0.4,
+        "density": 0.4,
+        "padding": 1,
+        "frozen_sdc": true,
+        "sizer_conservative_slew": true,
+        "native_pattern_slew": true,
+        "static_io_cases": false,
+        "generated_clock_in_io": false,
+        "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+        "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/i2c/placements.json",
+        "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+        "io_core_pdn": "${REPO_ROOT}/build/ecc/experiments/i2c-m2-pitch24/pdn.json",
+        "m2_rail_legalization": true
+      }
     },
     {
       "id": "i2c-O2",
@@ -243,7 +676,78 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+          "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+          "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "4bedcbe2edae29ec86e7116276012d40a1d6228309f5ebaa22d815080f4c32ba",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "7f60e11d20de53d2c3958a2e433b0bf8c6815fc1bb2fcb7c9413a3c99a24f246",
+        "baseline_parameters": {
+          "branch": "i2c",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/i2c",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/i2c/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/07f8bd5e92f75476d088e4b69f6538ae4dadc2f98dcb625666add0ffc16a9cf4/routing.json",
+          "sha256": "07f8bd5e92f75476d088e4b69f6538ae4dadc2f98dcb625666add0ffc16a9cf4",
+          "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/routing.json"
+        }
+      ],
+      "native_component_record": {
+        "path": "build/ecc/evidence/305aac19982d73517246ccda3610b8824485b58df7b5954fd361663094ffaedf/record.json",
+        "sha256": "305aac19982d73517246ccda3610b8824485b58df7b5954fd361663094ffaedf",
+        "observed_path": "build/ecc/diagnostics/i2c-no-g-route-bottom-m1/record.json"
+      },
+      "actual_routing_parameters": {
+        "RT": {
+          "-temp_directory_path": "${REPO_ROOT}/build/ecc/diagnostics/i2c-no-g-route-bottom-m1/rt",
+          "-bottom_routing_layer": "MET1",
+          "-top_routing_layer": "MET5",
+          "-thread_number": "50",
+          "-enable_timing": "0",
+          "-output_csv": "0",
+          "-output_inter_result": "0"
+        }
+      },
+      "native_command": [
+        "${REPO_ROOT}/backend/ecc/diagnostics/probe_routing_layers.py",
+        "--workspace",
+        "${REPO_ROOT}/build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g",
+        "--tool-internal",
+        "${REPO_ROOT}/.local/ecc_campaign/toolchain/nightly/v0.1.0-nightly.20261207/ecc/_internal",
+        "--output",
+        "${REPO_ROOT}/build/ecc/diagnostics/i2c-no-g-route-bottom-m1",
+        "--bottom",
+        "MET1",
+        "--top",
+        "MET5"
+      ],
+      "candidate_sha256": null,
+      "candidate_hash_scope": "See original-macro DRC and geometry review evidence when absent from component record."
     },
     {
       "id": "plic-B",
@@ -290,7 +794,124 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+          "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "6d4f58f60f0ceac97436ebb5968da6e1d835f74813606abe6da4b259b0914259",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "6c2f6e07d57b41161193a2f526cd79f7dfb64724e53df4adf4db7bed3fb125e3",
+        "baseline_parameters": {
+          "branch": "plic",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/plic",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/plic/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/bcc9ab9dca67fac852e56493d82f2265190b7510b1080393c8a3372b31b91c13/db_ecc.json",
+          "sha256": "bcc9ab9dca67fac852e56493d82f2265190b7510b1080393c8a3372b31b91c13",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/df9bcab15c90c3a2975032ad5a65f1aaabb944dc7c96342e321d906c153e751d/dreamplace_ecc.json",
+          "sha256": "df9bcab15c90c3a2975032ad5a65f1aaabb944dc7c96342e321d906c153e751d",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/66d0b4736d82efdff35be082f50b6e1b1d2f98d76593a7a3b9367109ed0f2a3c/emir_ecc.json",
+          "sha256": "66d0b4736d82efdff35be082f50b6e1b1d2f98d76593a7a3b9367109ed0f2a3c",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/c1d126a3fda23659e1ea557f50e9d84abd96a57cc15e44746e2cad4b6714f1ea/floorplan_ecc.json",
+          "sha256": "c1d126a3fda23659e1ea557f50e9d84abd96a57cc15e44746e2cad4b6714f1ea",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/53d27acd64d94e8e355022bfdc5079e3dd6373562779d427ed143cacda581624/floorplan_ecc_simple.json",
+          "sha256": "53d27acd64d94e8e355022bfdc5079e3dd6373562779d427ed143cacda581624",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/3ee900619b5232716cfefd5e8098a787a7dbdaafb96511874d5a3338db9ddaa1/macro_location.tcl",
+          "sha256": "3ee900619b5232716cfefd5e8098a787a7dbdaafb96511874d5a3338db9ddaa1",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/1b84cf95c9b076668363dad19bb5849d47264279740537b094f615a02e0ae8c3/rcx_ecc.json",
+          "sha256": "1b84cf95c9b076668363dad19bb5849d47264279740537b094f615a02e0ae8c3",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/9fc893af60bc50917ca3f76ec96a46da5478a7cb4c530a75dd5774b33ca3111e/routing_ecc.json",
+          "sha256": "9fc893af60bc50917ca3f76ec96a46da5478a7cb4c530a75dd5774b33ca3111e",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/396d26101e8569ca34ee53267c1c746a8567caaa38fe4ab77f2ab733a7c3d4e7/sta_ecc.json",
+          "sha256": "396d26101e8569ca34ee53267c1c746a8567caaa38fe4ab77f2ab733a7c3d4e7",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/a3223d1eb14683fc40aa212bf44511f588ece5c9e62cbf839254481c75dfbc94/record.json",
+          "sha256": "a3223d1eb14683fc40aa212bf44511f588ece5c9e62cbf839254481c75dfbc94",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "plic-O1",
@@ -322,14 +943,73 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+          "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "6d4f58f60f0ceac97436ebb5968da6e1d835f74813606abe6da4b259b0914259",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "6c2f6e07d57b41161193a2f526cd79f7dfb64724e53df4adf4db7bed3fb125e3",
+        "baseline_parameters": {
+          "branch": "plic",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/plic",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/plic/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "actual_parameter_manifest": {
+        "path": "build/ecc/evidence/31ea70dd9340c4ae06dfe0fdcd5e569939a56fea4582318712aac90bd1d5c2f7/inputs.json",
+        "sha256": "31ea70dd9340c4ae06dfe0fdcd5e569939a56fea4582318712aac90bd1d5c2f7",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-density32-sdc-pattern-100/inputs.json"
+      },
+      "actual_parameters": {
+        "branch": "plic",
+        "case": "chip-bonded-density32-sdc-pattern-100",
+        "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+        "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/plic",
+        "boundary": "chip",
+        "frequency": 100.0,
+        "utilization": 0.4,
+        "density": 0.32,
+        "padding": 1,
+        "frozen_sdc": true,
+        "sizer_conservative_slew": true,
+        "native_pattern_slew": true,
+        "static_io_cases": false,
+        "generated_clock_in_io": false,
+        "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+        "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/plic/placements.json",
+        "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+        "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+        "m2_rail_legalization": true
+      }
     },
     {
       "id": "plic-O2",
       "branch": "plic",
       "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
       "role": "optimization_trial",
-      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "configuration": "强制 PG 避让 + 已记录局部放置调整，MET1–MET5、普通 FILL",
       "change_kind": "placement_adapter_and_native_flow",
       "status": "RECORDED_TERMINAL_RESULT",
       "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
@@ -358,7 +1038,132 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+          "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "6d4f58f60f0ceac97436ebb5968da6e1d835f74813606abe6da4b259b0914259",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "6c2f6e07d57b41161193a2f526cd79f7dfb64724e53df4adf4db7bed3fb125e3",
+        "baseline_parameters": {
+          "branch": "plic",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/plic",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/plic/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/0d27ffe4fb23298eb172696e9dcbc3144e0a7643b0d0ae79a02b9b3b4cabcb86/db_ecc.json",
+          "sha256": "0d27ffe4fb23298eb172696e9dcbc3144e0a7643b0d0ae79a02b9b3b4cabcb86",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/df9bcab15c90c3a2975032ad5a65f1aaabb944dc7c96342e321d906c153e751d/dreamplace_ecc.json",
+          "sha256": "df9bcab15c90c3a2975032ad5a65f1aaabb944dc7c96342e321d906c153e751d",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/3e1d74ae8f49c73bf6314d81ceb52fb0ee8b66a145d01f1599cc117fc41833cf/emir_ecc.json",
+          "sha256": "3e1d74ae8f49c73bf6314d81ceb52fb0ee8b66a145d01f1599cc117fc41833cf",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2/filler_ecc.json",
+          "sha256": "8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/9115f191cb78c9a340201ba5005a98e61b982cc877141993f240688e5858840a/floorplan_ecc.json",
+          "sha256": "9115f191cb78c9a340201ba5005a98e61b982cc877141993f240688e5858840a",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/d11d16376807d4cce3cbb2608b6516b67b17bea9ae2c437b682360b9528f26f8/floorplan_ecc_simple.json",
+          "sha256": "d11d16376807d4cce3cbb2608b6516b67b17bea9ae2c437b682360b9528f26f8",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/3ee900619b5232716cfefd5e8098a787a7dbdaafb96511874d5a3338db9ddaa1/macro_location.tcl",
+          "sha256": "3ee900619b5232716cfefd5e8098a787a7dbdaafb96511874d5a3338db9ddaa1",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/73848ecec5554b42fb09f7817b45b243d695d0c965f5e032e34592d9e51d23e7/rcx_ecc.json",
+          "sha256": "73848ecec5554b42fb09f7817b45b243d695d0c965f5e032e34592d9e51d23e7",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/a5309d183cca22c5821bbc0a83bdd079006488febaea8f501f45171c7e795f69/routing_ecc.json",
+          "sha256": "a5309d183cca22c5821bbc0a83bdd079006488febaea8f501f45171c7e795f69",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/fe5fa20794bd0218ff16d1baba7cdeca5915c52f2e69fdde960c16f77f67e1b1/sta_ecc.json",
+          "sha256": "fe5fa20794bd0218ff16d1baba7cdeca5915c52f2e69fdde960c16f77f67e1b1",
+          "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+        }
+      ],
+      "actual_parameters": {
+        "bottom": "MET1",
+        "top": "MET5",
+        "router_threads": 16,
+        "sta_parallel_corners": 1,
+        "fillers": [
+          "FILL32_9TSVT",
+          "FILL16_9TSVT",
+          "FILL8_9TSVT",
+          "FILL4_9TSVT",
+          "FILL2_9TSVT",
+          "FILL1_9TSVT"
+        ],
+        "thresholds_unchanged": true
+      }
     },
     {
       "id": "gpio-B",
@@ -405,14 +1210,131 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366/inputs.json",
+          "sha256": "dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "0e91005073c867132711f20220dcd7b5e97d0e67ab827eded879facea5af6578",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "0bceab4d843c26e9296576a2f98c937ef4a2d716fa7ac056765bdd580cf05de6",
+        "baseline_parameters": {
+          "branch": "gpio",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/gpio",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/gpio/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/716894237c7797eb97220610786febd47b83c3bb87de61afa7b88ba313089776/db_ecc.json",
+          "sha256": "716894237c7797eb97220610786febd47b83c3bb87de61afa7b88ba313089776",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/73e56142045b8a759c03bc874920420a2591561dce542c97414e25573bc89dbf/dreamplace_ecc.json",
+          "sha256": "73e56142045b8a759c03bc874920420a2591561dce542c97414e25573bc89dbf",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/beb18b4e640de5434fbed30e4d542290b5f49d4de22c6dd858c8a251ab609dfb/emir_ecc.json",
+          "sha256": "beb18b4e640de5434fbed30e4d542290b5f49d4de22c6dd858c8a251ab609dfb",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/19ff989da2396c7019194f19c794f028c7d30af27f10dd5434760294c9ec594e/floorplan_ecc.json",
+          "sha256": "19ff989da2396c7019194f19c794f028c7d30af27f10dd5434760294c9ec594e",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/778490388c9f1e12c4aa11956f8ccc24aa34622a8251d932a9d291c9a54b2908/floorplan_ecc_simple.json",
+          "sha256": "778490388c9f1e12c4aa11956f8ccc24aa34622a8251d932a9d291c9a54b2908",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/6f1646deb8f372dceea9c940bbbc4168d92c816f10a1583b2a4fd2021b30c277/macro_location.tcl",
+          "sha256": "6f1646deb8f372dceea9c940bbbc4168d92c816f10a1583b2a4fd2021b30c277",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/98defb18a57e9e8bb2e369871e080f62d000fb736e77eb0685d943b0f458d5ff/rcx_ecc.json",
+          "sha256": "98defb18a57e9e8bb2e369871e080f62d000fb736e77eb0685d943b0f458d5ff",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/9c7320298df5634612da54953946c7b05d29c9e1d930fb72f0ca953d55881834/routing_ecc.json",
+          "sha256": "9c7320298df5634612da54953946c7b05d29c9e1d930fb72f0ca953d55881834",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/7347c76765745785355d1702163e6504aa079e1c7fba4bbef8074af1b8b1b38c/sta_ecc.json",
+          "sha256": "7347c76765745785355d1702163e6504aa079e1c7fba4bbef8074af1b8b1b38c",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/9d30348d6831dcb4b3c46c51e5aca0c947c58f5f216ec7ccc4c98ab005adce9a/record.json",
+          "sha256": "9d30348d6831dcb4b3c46c51e5aca0c947c58f5f216ec7ccc4c98ab005adce9a",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "gpio-O1",
       "branch": "gpio",
       "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
       "role": "optimization_trial",
-      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "configuration": "强制 PG 避让 + 已记录局部放置调整，MET1–MET5、普通 FILL",
       "change_kind": "placement_adapter_and_native_flow",
       "status": "RECORDED_TERMINAL_RESULT",
       "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
@@ -441,7 +1363,136 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366/inputs.json",
+          "sha256": "dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "0e91005073c867132711f20220dcd7b5e97d0e67ab827eded879facea5af6578",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "0bceab4d843c26e9296576a2f98c937ef4a2d716fa7ac056765bdd580cf05de6",
+        "baseline_parameters": {
+          "branch": "gpio",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/gpio",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/gpio/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/5e4f711e0fb82154e9cdf19ecf1a1b5ca6c44d2fc38925bf177c473d1ec6d5c9/db_ecc.json",
+          "sha256": "5e4f711e0fb82154e9cdf19ecf1a1b5ca6c44d2fc38925bf177c473d1ec6d5c9",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/73e56142045b8a759c03bc874920420a2591561dce542c97414e25573bc89dbf/dreamplace_ecc.json",
+          "sha256": "73e56142045b8a759c03bc874920420a2591561dce542c97414e25573bc89dbf",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/2de5ccb36aa8dc45eb40cb7002e972866c7072ded1d59f38d6715b92839f5d3e/emir_ecc.json",
+          "sha256": "2de5ccb36aa8dc45eb40cb7002e972866c7072ded1d59f38d6715b92839f5d3e",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2/filler_ecc.json",
+          "sha256": "8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/e538081045e89f69c0fe3d9f03f5a00aa7e448a757ae69be2b1b571d821b33b6/floorplan_ecc.json",
+          "sha256": "e538081045e89f69c0fe3d9f03f5a00aa7e448a757ae69be2b1b571d821b33b6",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/5137f5de67d87ecfa1769d5c649c1da8a3f6b0c694bcda32847779cecf5e205e/floorplan_ecc_simple.json",
+          "sha256": "5137f5de67d87ecfa1769d5c649c1da8a3f6b0c694bcda32847779cecf5e205e",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/6f1646deb8f372dceea9c940bbbc4168d92c816f10a1583b2a4fd2021b30c277/macro_location.tcl",
+          "sha256": "6f1646deb8f372dceea9c940bbbc4168d92c816f10a1583b2a4fd2021b30c277",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/9716d2dd68e1a5fac0ff567f3389f0c8c01e2769ab51d36edf25feb593e07a27/rcx_ecc.json",
+          "sha256": "9716d2dd68e1a5fac0ff567f3389f0c8c01e2769ab51d36edf25feb593e07a27",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/5c9018f38bf155aed5381f6e6eacb85b50db565259df89cd63e6f6d97e2fd5af/routing_ecc.json",
+          "sha256": "5c9018f38bf155aed5381f6e6eacb85b50db565259df89cd63e6f6d97e2fd5af",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/17e6a834197a82bc421fe54b647656ddc6f5edbdec270ae1197d2440bbd7ae80/sta_ecc.json",
+          "sha256": "17e6a834197a82bc421fe54b647656ddc6f5edbdec270ae1197d2440bbd7ae80",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+        }
+      ],
+      "actual_parameters": {
+        "bottom": "MET1",
+        "top": "MET5",
+        "router_threads": 16,
+        "sta_parallel_corners": 1,
+        "fillers": [
+          "FILL32_9TSVT",
+          "FILL16_9TSVT",
+          "FILL8_9TSVT",
+          "FILL4_9TSVT",
+          "FILL2_9TSVT",
+          "FILL1_9TSVT"
+        ],
+        "emir_return_mapping": {
+          "VDD": "VSS",
+          "VDDD": "VSSD"
+        },
+        "thresholds_unchanged": true
+      }
     },
     {
       "id": "gpio-O2",
@@ -478,7 +1529,60 @@
       "existing_external_eco": true,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366/inputs.json",
+          "sha256": "dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366",
+          "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "0e91005073c867132711f20220dcd7b5e97d0e67ab827eded879facea5af6578",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "0bceab4d843c26e9296576a2f98c937ef4a2d716fa7ac056765bdd580cf05de6",
+        "baseline_parameters": {
+          "branch": "gpio",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/gpio",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/gpio/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/b8f8986015b134050038cd4ea833486e0c06b97798d88ba82273633f82838a74/candidate.def.gz",
+        "sha256": "b8f8986015b134050038cd4ea833486e0c06b97798d88ba82273633f82838a74",
+        "observed_path": "build/ecc/experiments/gpio-pg-m1-via-proposal-20261210/candidate.def.gz"
+      },
+      "reference_netlist": {
+        "path": "build/ecc/evidence/4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070/minidemo_gpio_filler.v.gz",
+        "sha256": "4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070",
+        "observed_path": "build/ecc/evidence/4bfdfb0c39436b9fc5144c8a5ca0de19f908713bac85c7c45633720c9b531070/minidemo_gpio_filler.v.gz"
+      },
+      "control_execution": {
+        "path": "build/ecc/evidence/eaf2be5b60c38b4a51d90b9e61c7a898cfbdcb2de8474f6553d3bcf76d0ae32d/record.json",
+        "sha256": "eaf2be5b60c38b4a51d90b9e61c7a898cfbdcb2de8474f6553d3bcf76d0ae32d",
+        "observed_path": "build/ecc/experiments/gpio-pg-via-native-controls-20261210/record.json"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/9832c8eef861d7cf02fa33daa1118caa8635c1163c080443c6d6c3dc862b6606/gpio-pg-via-preflight-20261210.json",
+        "sha256": "9832c8eef861d7cf02fa33daa1118caa8635c1163c080443c6d6c3dc862b6606",
+        "observed_path": "build/ecc/diagnostics/gpio-pg-via-preflight-20261210.json"
+      }
     },
     {
       "id": "timer-B",
@@ -525,14 +1629,131 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+          "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "3affaf691a4c3f5d87b5f4fb8727628953f49321d74088c9259fc648dbffd75d",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "3d7fd82c2160a7cf64362af2f94c7d53e5f1f350522491cb9394d70a71f1cf7e",
+        "baseline_parameters": {
+          "branch": "timer",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/timer",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/timer-bonded-both-edge24/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/0b9ef23283d1b4830bd176e622f988c1af0702c184bb0a35ea661d6707460aaa/db_ecc.json",
+          "sha256": "0b9ef23283d1b4830bd176e622f988c1af0702c184bb0a35ea661d6707460aaa",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1/dreamplace_ecc.json",
+          "sha256": "1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/d5f1f3e3f34c350b9af7fa6b1c45539e1271c9b6061beb64621bb12e7c58c426/emir_ecc.json",
+          "sha256": "d5f1f3e3f34c350b9af7fa6b1c45539e1271c9b6061beb64621bb12e7c58c426",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/f18bd16cfbd423c3e3d58061db8011d5f8d0eaaafe56f6ceffe439f51192caa8/floorplan_ecc.json",
+          "sha256": "f18bd16cfbd423c3e3d58061db8011d5f8d0eaaafe56f6ceffe439f51192caa8",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/522fa1e46c6272bcd432cc02052bb4f7933d4976850f2d3449af81e73a36a10f/floorplan_ecc_simple.json",
+          "sha256": "522fa1e46c6272bcd432cc02052bb4f7933d4976850f2d3449af81e73a36a10f",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261/macro_location.tcl",
+          "sha256": "10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/a261d42ae761a89de75608c55086558ed91878d9d4f66a5c8786902fb46c2072/rcx_ecc.json",
+          "sha256": "a261d42ae761a89de75608c55086558ed91878d9d4f66a5c8786902fb46c2072",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/3a2415a1a93fbf73d37ddfc2043aedc143b4c6d978303b1f4d101975338ed219/routing_ecc.json",
+          "sha256": "3a2415a1a93fbf73d37ddfc2043aedc143b4c6d978303b1f4d101975338ed219",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/15e9280d451fa3f981ecb7211bfb310ced45531af372b72773ac27f0cb9a65cb/sta_ecc.json",
+          "sha256": "15e9280d451fa3f981ecb7211bfb310ced45531af372b72773ac27f0cb9a65cb",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/df03a25c3e83e0cf90e3d6d29011cdd80f423d5b73d21390326d04b8e73cf56e/record.json",
+          "sha256": "df03a25c3e83e0cf90e3d6d29011cdd80f423d5b73d21390326d04b8e73cf56e",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "timer-O1",
       "branch": "timer",
       "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
       "role": "optimization_trial",
-      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "configuration": "强制 PG 避让，MET1–MET5、普通 FILL",
       "change_kind": "placement_adapter_and_native_flow",
       "status": "RECORDED_TERMINAL_RESULT",
       "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
@@ -561,7 +1782,159 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+          "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "3affaf691a4c3f5d87b5f4fb8727628953f49321d74088c9259fc648dbffd75d",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "3d7fd82c2160a7cf64362af2f94c7d53e5f1f350522491cb9394d70a71f1cf7e",
+        "baseline_parameters": {
+          "branch": "timer",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/timer",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/timer-bonded-both-edge24/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/0536b0a171c5c2616982bfb3c3043500d2bb618c740b685360e54f285cb7c502/db_ecc.json",
+          "sha256": "0536b0a171c5c2616982bfb3c3043500d2bb618c740b685360e54f285cb7c502",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1/dreamplace_ecc.json",
+          "sha256": "1fcd2bc75774bbbf0b07b84b917c05750adc83b973659d9c6847e2fb468a3ea1",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/1ec674640f1de75c9cfb8a24c48a2e6d0134fad633b3c825c52899c09b30b4ea/emir_ecc.json",
+          "sha256": "1ec674640f1de75c9cfb8a24c48a2e6d0134fad633b3c825c52899c09b30b4ea",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2/filler_ecc.json",
+          "sha256": "8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/6953e64158d273241afe064ca532dcbedf6d0c6f3ae3d7da4be6e2bd202b6f49/floorplan_ecc.json",
+          "sha256": "6953e64158d273241afe064ca532dcbedf6d0c6f3ae3d7da4be6e2bd202b6f49",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/35b81ad6930acb6fde6b03f8a2a7e6db4f1c8d8ecf2b99e8044b7ac8b3ba80e2/floorplan_ecc_simple.json",
+          "sha256": "35b81ad6930acb6fde6b03f8a2a7e6db4f1c8d8ecf2b99e8044b7ac8b3ba80e2",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261/macro_location.tcl",
+          "sha256": "10cbc93e737c4edf3ec6d0d41749abd408bc557cf9872bd0b2cdd27bb4a4e261",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/3eff17100a0e3981b9ea5cc54ae8316b6d3b09e66d73ac861f172f25080d9cee/rcx_ecc.json",
+          "sha256": "3eff17100a0e3981b9ea5cc54ae8316b6d3b09e66d73ac861f172f25080d9cee",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/87a072f8cfcf221b762913df2adaa29b46d97ca8beea31ef42cc85c224b58f23/routing_ecc.json",
+          "sha256": "87a072f8cfcf221b762913df2adaa29b46d97ca8beea31ef42cc85c224b58f23",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c/sta_ecc.json",
+          "sha256": "11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+        }
+      ],
+      "actual_parameters": {
+        "bottom": "MET1",
+        "top": "MET5",
+        "router_threads": 16,
+        "sta_parallel_corners": 1,
+        "fillers": [
+          "FILL32_9TSVT",
+          "FILL16_9TSVT",
+          "FILL8_9TSVT",
+          "FILL4_9TSVT",
+          "FILL2_9TSVT",
+          "FILL1_9TSVT"
+        ],
+        "emir_return_mapping": {
+          "VDD": "VSS",
+          "VDDD": "VSSD"
+        },
+        "thresholds_unchanged": true
+      },
+      "resource_observations": [
+        {
+          "stage": "routing",
+          "elapsed_seconds": 1351.7022283519618,
+          "sampled_peak_rss_bytes": 9936859136,
+          "scope": "isolated_worker_process_tree",
+          "method": "linux_proc_stat_rss_sum",
+          "sample_interval_seconds": 0.2,
+          "limitations": [
+            "Sampled RSS may miss short peaks and double-count shared pages",
+            "Elapsed time covers the tool and observation, excluding the rest of the flow",
+            "Shared process measurements cannot be attributed to one step"
+          ],
+          "evidence": {
+            "report": {
+              "path": "build/ecc/evidence/63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959/timer_routed_progress_20261210.json",
+              "sha256": "63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959",
+              "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+            },
+            "selector": ""
+          }
+        }
+      ]
     },
     {
       "id": "timer-O2",
@@ -599,7 +1972,40 @@
       "full_signoff": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+          "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+          "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "3affaf691a4c3f5d87b5f4fb8727628953f49321d74088c9259fc648dbffd75d",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "3d7fd82c2160a7cf64362af2f94c7d53e5f1f350522491cb9394d70a71f1cf7e",
+        "baseline_parameters": {
+          "branch": "timer",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/timer",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/timer-bonded-both-edge24/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      }
     },
     {
       "id": "pwm-B",
@@ -646,14 +2052,131 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+          "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "a408f6eea6fe97cea96c4f51c5c53514dc162e35fd146cb0acf510d5d6dbb340",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "91eff10eb89c9d74336d6bb22f3d7ed8bbcba752b4192581f31f1a7e93819904",
+        "baseline_parameters": {
+          "branch": "pwm",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/pwm",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/pwm/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/812900d98fa55fbc70be3c7685dbefdea28f7b7f98590453b63f66e51feae992/db_ecc.json",
+          "sha256": "812900d98fa55fbc70be3c7685dbefdea28f7b7f98590453b63f66e51feae992",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/223f575f53812d868b520690bd100aef2839be218aa2ea845ccb4c2e2c292d43/dreamplace_ecc.json",
+          "sha256": "223f575f53812d868b520690bd100aef2839be218aa2ea845ccb4c2e2c292d43",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/65df1867fcf9d39b9876c08ed4b05440daf8c2deade11f05b402b2cf4566df00/emir_ecc.json",
+          "sha256": "65df1867fcf9d39b9876c08ed4b05440daf8c2deade11f05b402b2cf4566df00",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/bb6c08c2a1ebccf2da4a63f3e098073ab5093838795fe67f5d9c72cd667d6058/floorplan_ecc.json",
+          "sha256": "bb6c08c2a1ebccf2da4a63f3e098073ab5093838795fe67f5d9c72cd667d6058",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/b8a3c210d4d91990331e7d069653f40942e91f1ee8e2b85979f775d46a4efa57/floorplan_ecc_simple.json",
+          "sha256": "b8a3c210d4d91990331e7d069653f40942e91f1ee8e2b85979f775d46a4efa57",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/84199a14dce31b288d8e328774368cd58c9e883c104c55bde240e156a2e3f5a6/macro_location.tcl",
+          "sha256": "84199a14dce31b288d8e328774368cd58c9e883c104c55bde240e156a2e3f5a6",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/9fe99e14ccc905bc784569397f323fd6bbe5e39f8ff712657217c89ae776a326/rcx_ecc.json",
+          "sha256": "9fe99e14ccc905bc784569397f323fd6bbe5e39f8ff712657217c89ae776a326",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/c85fb4ed96537aba04142f104dec77b38c7e4886f99b2d8aa380c6f7da9bc829/routing_ecc.json",
+          "sha256": "c85fb4ed96537aba04142f104dec77b38c7e4886f99b2d8aa380c6f7da9bc829",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/4bd706905d13fc17e54458263019554f54b6af5860b6422e9005522e8d2b9bc5/sta_ecc.json",
+          "sha256": "4bd706905d13fc17e54458263019554f54b6af5860b6422e9005522e8d2b9bc5",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/a91aa25434ec6e373bef61058df2c151256622b51cb3fb4a5e23e044ddeb1876/record.json",
+          "sha256": "a91aa25434ec6e373bef61058df2c151256622b51cb3fb4a5e23e044ddeb1876",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "pwm-O1",
       "branch": "pwm",
       "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
       "role": "optimization_trial",
-      "configuration": "强制 PG 避让 + 既有放置调整（Timer 无局部调整），MET1–MET5、普通 FILL",
+      "configuration": "强制 PG 避让 + 已记录局部放置调整，MET1–MET5、普通 FILL",
       "change_kind": "placement_adapter_and_native_flow",
       "status": "RECORDED_TERMINAL_RESULT",
       "stage": "FILLED_PHYSICAL_CHECKS_AND_STA_ATTEMPT",
@@ -682,7 +2205,159 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+          "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "a408f6eea6fe97cea96c4f51c5c53514dc162e35fd146cb0acf510d5d6dbb340",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "91eff10eb89c9d74336d6bb22f3d7ed8bbcba752b4192581f31f1a7e93819904",
+        "baseline_parameters": {
+          "branch": "pwm",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/pwm",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/pwm/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/98d79eb43d2ea7b69146e2c1f8da2d6200bf35bcfb6b4afdd631082bf2ddb42b/db_ecc.json",
+          "sha256": "98d79eb43d2ea7b69146e2c1f8da2d6200bf35bcfb6b4afdd631082bf2ddb42b",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/223f575f53812d868b520690bd100aef2839be218aa2ea845ccb4c2e2c292d43/dreamplace_ecc.json",
+          "sha256": "223f575f53812d868b520690bd100aef2839be218aa2ea845ccb4c2e2c292d43",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/4bc36aa0f3ae701eefc58de227bcb7e3c62ab275d1cc2c79788eff99cf86d2a7/emir_ecc.json",
+          "sha256": "4bc36aa0f3ae701eefc58de227bcb7e3c62ab275d1cc2c79788eff99cf86d2a7",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2/filler_ecc.json",
+          "sha256": "8b4e7f31911917ae4408f65fe15383792f5075c25fd447ff0f123ba461bf59e2",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/55cff1162c06d80db2e600e1a0d7b0ffa51c0e1882c9f903d3a03f21a957704a/floorplan_ecc.json",
+          "sha256": "55cff1162c06d80db2e600e1a0d7b0ffa51c0e1882c9f903d3a03f21a957704a",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/c8ab415120faa2f3b1698e157f03f02ab0c21ad91873ac109407ba337e1e6e27/floorplan_ecc_simple.json",
+          "sha256": "c8ab415120faa2f3b1698e157f03f02ab0c21ad91873ac109407ba337e1e6e27",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/84199a14dce31b288d8e328774368cd58c9e883c104c55bde240e156a2e3f5a6/macro_location.tcl",
+          "sha256": "84199a14dce31b288d8e328774368cd58c9e883c104c55bde240e156a2e3f5a6",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/32c118b4032c61ac734ad2927264c941f193127ac95be561efb9fc0857a60af1/rcx_ecc.json",
+          "sha256": "32c118b4032c61ac734ad2927264c941f193127ac95be561efb9fc0857a60af1",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/31b3eb3b177b9a1863f26964ee3fb20dea7674f54b928128da9c1a93f5086818/routing_ecc.json",
+          "sha256": "31b3eb3b177b9a1863f26964ee3fb20dea7674f54b928128da9c1a93f5086818",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/c3922342fbb2e46015c1d8bc57e67a3f22949f9f30b690def89b508fddd18b1f/sta_ecc.json",
+          "sha256": "c3922342fbb2e46015c1d8bc57e67a3f22949f9f30b690def89b508fddd18b1f",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+        }
+      ],
+      "actual_parameters": {
+        "bottom": "MET1",
+        "top": "MET5",
+        "router_threads": 16,
+        "sta_parallel_corners": 1,
+        "fillers": [
+          "FILL32_9TSVT",
+          "FILL16_9TSVT",
+          "FILL8_9TSVT",
+          "FILL4_9TSVT",
+          "FILL2_9TSVT",
+          "FILL1_9TSVT"
+        ],
+        "emir_return_mapping": {
+          "VDD": "VSS",
+          "VDDD": "VSSD"
+        },
+        "thresholds_unchanged": true
+      },
+      "resource_observations": [
+        {
+          "stage": "routing",
+          "elapsed_seconds": 1028.4688993012533,
+          "sampled_peak_rss_bytes": 9362141184,
+          "scope": "isolated_worker_process_tree",
+          "method": "linux_proc_stat_rss_sum",
+          "sample_interval_seconds": 0.2,
+          "limitations": [
+            "Sampled RSS may miss short peaks and double-count shared pages",
+            "Elapsed time covers the tool and observation, excluding the rest of the flow",
+            "Shared process measurements cannot be attributed to one step"
+          ],
+          "evidence": {
+            "report": {
+              "path": "build/ecc/evidence/a0dc28148d5a5e7ca9a7dabc545df1e5d61f8181d53ea0d76792900e79dd6cce/pwm_routed_progress_20261210.json",
+              "sha256": "a0dc28148d5a5e7ca9a7dabc545df1e5d61f8181d53ea0d76792900e79dd6cce",
+              "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+            },
+            "selector": ""
+          }
+        }
+      ]
     },
     {
       "id": "pwm-O2",
@@ -719,7 +2394,60 @@
       "existing_external_eco": true,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+          "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+          "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "a408f6eea6fe97cea96c4f51c5c53514dc162e35fd146cb0acf510d5d6dbb340",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "91eff10eb89c9d74336d6bb22f3d7ed8bbcba752b4192581f31f1a7e93819904",
+        "baseline_parameters": {
+          "branch": "pwm",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/pwm",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/pwm/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "candidate": {
+        "path": "build/ecc/evidence/d324d77867d6006038b87825da5f1e73cd94d9d65f244de997c9f1dab03a1449/candidate.def.gz",
+        "sha256": "d324d77867d6006038b87825da5f1e73cd94d9d65f244de997c9f1dab03a1449",
+        "observed_path": "build/ecc/experiments/pwm-m1-via-proposal-20261210/candidate.def.gz"
+      },
+      "reference_netlist": {
+        "path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz",
+        "sha256": "287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131",
+        "observed_path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz"
+      },
+      "control_execution": {
+        "path": "build/ecc/evidence/71d31552acfcf6e2d50a3a54dbe772c4ff68bd5c48d1583e35c0f0af3d8813ec/record.json",
+        "sha256": "71d31552acfcf6e2d50a3a54dbe772c4ff68bd5c48d1583e35c0f0af3d8813ec",
+        "observed_path": "build/ecc/experiments/pwm-m1-via-native-controls-20261210/record.json"
+      },
+      "preflight": {
+        "path": "build/ecc/evidence/2becf7b6325ea85a8aa1b072cc6b6b4216bdee85ebc461895a6d12e2365815f1/pwm-m1-via-preflight-20261210.json",
+        "sha256": "2becf7b6325ea85a8aa1b072cc6b6b4216bdee85ebc461895a6d12e2365815f1",
+        "observed_path": "build/ecc/diagnostics/pwm-m1-via-preflight-20261210.json"
+      }
     },
     {
       "id": "wdg-B",
@@ -766,14 +2494,131 @@
       },
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+          "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "dcefc194bbb7ed493b7e078b8f46efbee2115425e3aebc51429bdccf8f65621b",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "377a034c61be7a2f5a5c15a2e49396fa211ed40713d3e73451484244340d53d7",
+        "baseline_parameters": {
+          "branch": "wdg",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/wdg",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/wdg/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f/cts_ecc.json",
+          "sha256": "770664cd998e5647d4f8cfd743034a02157ea07a4f214044638983673ac2d47f",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/cts_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/62ebe44a9ff49a76ffe5838fc37d898509b6141dc9ab6fff273890bc41b0b052/db_ecc.json",
+          "sha256": "62ebe44a9ff49a76ffe5838fc37d898509b6141dc9ab6fff273890bc41b0b052",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a/drc_ecc.json",
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/drc_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/b7764fc4cbe57f3109f5854dcebd5b702c99d37003ed91e43874275c0711fbb7/dreamplace_ecc.json",
+          "sha256": "b7764fc4cbe57f3109f5854dcebd5b702c99d37003ed91e43874275c0711fbb7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/dreamplace_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/6d96035f64d8c5778d29d5401e96019766f3cee1706a4c4f4b4136ccdb8c0d5e/emir_ecc.json",
+          "sha256": "6d96035f64d8c5778d29d5401e96019766f3cee1706a4c4f4b4136ccdb8c0d5e",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/emir_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c/filler_ecc.json",
+          "sha256": "83d4b17647ef6e7cbf5eb9f977d7ac1057d0ba51ccb7bfac8b63987a8bd4004c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/filler_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/0e3faf0b90fe6bb1ab0cae56684fe0fffe063c08ed676984544fbb093279af94/floorplan_ecc.json",
+          "sha256": "0e3faf0b90fe6bb1ab0cae56684fe0fffe063c08ed676984544fbb093279af94",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/c18cf290231cdd152e5c164818979737e9854963b7db2ac7e1a4a7ced88d637c/floorplan_ecc_simple.json",
+          "sha256": "c18cf290231cdd152e5c164818979737e9854963b7db2ac7e1a4a7ced88d637c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/floorplan_ecc_simple.json"
+        },
+        {
+          "path": "build/ecc/evidence/3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7/ics55_synthetic.tech",
+          "sha256": "3b0051f60d8770a204b8b144291b8b74c63e41336959e430adb2ebc6f24c10e7",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/ics55_synthetic.tech"
+        },
+        {
+          "path": "build/ecc/evidence/557c6e19417587d9264dfd08f0cc3822c6c5fd938051db99f1eaf7b223f73960/macro_location.tcl",
+          "sha256": "557c6e19417587d9264dfd08f0cc3822c6c5fd938051db99f1eaf7b223f73960",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/macro_location.tcl"
+        },
+        {
+          "path": "build/ecc/evidence/9a5e422b95b56b4f9c6f203503fc1db3b45739ce0e7115074c37eb55242281fe/rcx_ecc.json",
+          "sha256": "9a5e422b95b56b4f9c6f203503fc1db3b45739ce0e7115074c37eb55242281fe",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/rcx_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50/rcx_layers.map",
+          "sha256": "89921785addce5c7010d1866d921f930fb1bd6359a56856663fefcec7f6a6a50",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/rcx_layers.map"
+        },
+        {
+          "path": "build/ecc/evidence/2cb2e0baade34b424889cd958c7bd4104acb766f762efd8bf9b0976db6a93c89/routing_ecc.json",
+          "sha256": "2cb2e0baade34b424889cd958c7bd4104acb766f762efd8bf9b0976db6a93c89",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/routing_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+          "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/sizer_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/845130cdd135b37ab4624537d7fbe0d4b458dc86669d4148bb0147c4fe50a41c/sta_ecc.json",
+          "sha256": "845130cdd135b37ab4624537d7fbe0d4b458dc86669d4148bb0147c4fe50a41c",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded/config/sta_ecc.json"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "path": "build/ecc/evidence/b9ec85e240ae47a4800c2d416264789b0c2546bcdde68a11773e7a9ced51edc5/record.json",
+          "sha256": "b9ec85e240ae47a4800c2d416264789b0c2546bcdde68a11773e7a9ced51edc5",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded_flow/record.json"
+        }
+      ]
     },
     {
       "id": "wdg-O1",
       "branch": "wdg",
       "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
       "role": "optimization_trial",
-      "configuration": "强制 PG 避让，MET2–MET5",
+      "configuration": "强制 PG 避让 + 已记录局部放置调整，MET2–MET5",
       "change_kind": "native_placement_and_route_configuration",
       "status": "RECORDED_TERMINAL_RESULT",
       "stage": "ROUTED_UNFILLED_COMPONENT",
@@ -797,14 +2642,95 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+          "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "dcefc194bbb7ed493b7e078b8f46efbee2115425e3aebc51429bdccf8f65621b",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "377a034c61be7a2f5a5c15a2e49396fa211ed40713d3e73451484244340d53d7",
+        "baseline_parameters": {
+          "branch": "wdg",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/wdg",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/wdg/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_component_record": {
+        "path": "build/ecc/evidence/df6263be2c06a7299d120b78d61f4e1e8fcdcc053cb6a273ae4f4d6df23471db/record.json",
+        "sha256": "df6263be2c06a7299d120b78d61f4e1e8fcdcc053cb6a273ae4f4d6df23471db",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met2/record.json"
+      },
+      "actual_routing_parameters": {
+        "RT": {
+          "-temp_directory_path": "${REPO_ROOT}/build/ecc/diagnostics/ecc20261208-wdg-hard-met2/rt",
+          "-bottom_routing_layer": "MET2",
+          "-top_routing_layer": "MET5",
+          "-thread_number": "50",
+          "-enable_timing": "0",
+          "-output_csv": "0",
+          "-output_inter_result": "0"
+        }
+      },
+      "native_command": [
+        "${REPO_ROOT}/backend/ecc/diagnostics/probe_routing_layers.py",
+        "--workspace",
+        "${REPO_ROOT}/build/ecc/experiments/ecc20261208-wdg-hard-routing/component_project/hard-pg-local-eco",
+        "--tool-internal",
+        "${REPO_ROOT}/.local/ecc_campaign/nightly_20261208/toolchain/nightly/v0.1.0-nightly.20261208/ecc/_internal",
+        "--output",
+        "${REPO_ROOT}/build/ecc/diagnostics/ecc20261208-wdg-hard-met2",
+        "--bottom",
+        "MET2",
+        "--top",
+        "MET5"
+      ],
+      "candidate_sha256": "225d7a27b84f86f25cfabc5147fbd0d379b35ec3e38a9d71390c2445445e65b7",
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5/driver_snapshot.py",
+          "sha256": "aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met2/driver_snapshot.py"
+        },
+        {
+          "path": "build/ecc/evidence/62ebe44a9ff49a76ffe5838fc37d898509b6141dc9ab6fff273890bc41b0b052/db_ecc.json",
+          "sha256": "62ebe44a9ff49a76ffe5838fc37d898509b6141dc9ab6fff273890bc41b0b052",
+          "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-routing/component_project/hard-pg-local-eco/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/2cb2e0baade34b424889cd958c7bd4104acb766f762efd8bf9b0976db6a93c89/routing_ecc.json",
+          "sha256": "2cb2e0baade34b424889cd958c7bd4104acb766f762efd8bf9b0976db6a93c89",
+          "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-routing/component_project/hard-pg-local-eco/config/routing_ecc.json"
+        }
+      ],
+      "existing_external_placement_adapter": true
     },
     {
       "id": "wdg-O2",
       "branch": "wdg",
       "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
       "role": "optimization_trial",
-      "configuration": "强制 PG 避让，MET1–MET5",
+      "configuration": "强制 PG 避让 + 已记录局部放置调整，MET1–MET5",
       "change_kind": "native_placement_and_route_configuration",
       "status": "RECORDED_TERMINAL_RESULT",
       "stage": "ROUTED_UNFILLED_COMPONENT",
@@ -828,7 +2754,88 @@
       "additional_result_inheritance": false,
       "metric_availability": "Only reported metrics are populated; unmeasured timing, resource or later-stage values are unavailable, not inherited or assumed zero.",
       "runtime_seconds": null,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "design_identity": {
+        "source_manifest": {
+          "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+          "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+          "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+        },
+        "boundary": "Full SoC with 32 SRAM macros and bonded CDG padframe",
+        "macro_count": 32,
+        "sram_capacity_bytes": 65536,
+        "baseline_constraint_sha256": "dcefc194bbb7ed493b7e078b8f46efbee2115425e3aebc51429bdccf8f65621b",
+        "baseline_io_definition_sha256": "3aab988e648310c7966ade6dd6e0d02ce3a1fb3315f6c2aafb74d402dfaa7884",
+        "baseline_macro_placements_sha256": "377a034c61be7a2f5a5c15a2e49396fa211ed40713d3e73451484244340d53d7",
+        "baseline_parameters": {
+          "branch": "wdg",
+          "case": "chip-bonded-sdc-compatible-100",
+          "pdk": "${REPO_ROOT}/.local/ecc_campaign/pdk/ics55-main-runtime",
+          "source": "${REPO_ROOT}/.local/ecc_campaign/cdg_output_fix/wdg",
+          "boundary": "chip",
+          "frequency": 100.0,
+          "utilization": 0.4,
+          "density": 0.4,
+          "padding": 1,
+          "frozen_sdc": true,
+          "sizer_conservative_slew": true,
+          "static_io_cases": false,
+          "generated_clock_in_io": false,
+          "pg_access_lef": "build/ecc/derived_views/sram-pg-m4-blocked/ics55_ecos_sram_512x32_m4_vt2_ports.lef",
+          "macro_placements": "build/ecc/experiments/bonded-seven-branch-rail-suite/wdg/placements.json",
+          "dont_use_list": "build/ecc/experiments/wdg-no-auto-clock-gating/dont_use.json",
+          "io_core_pdn": "build/ecc/experiments/chip-pdn-m2-narrow/pdn.json",
+          "m2_rail_legalization": true
+        }
+      },
+      "native_component_record": {
+        "path": "build/ecc/evidence/161e2ab206c318efdb1a452e4d899096968be8e534a6e821f072837020edd49f/record.json",
+        "sha256": "161e2ab206c318efdb1a452e4d899096968be8e534a6e821f072837020edd49f",
+        "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met1/record.json"
+      },
+      "actual_routing_parameters": {
+        "RT": {
+          "-temp_directory_path": "${REPO_ROOT}/build/ecc/diagnostics/ecc20261208-wdg-hard-met1/rt",
+          "-bottom_routing_layer": "MET1",
+          "-top_routing_layer": "MET5",
+          "-thread_number": "50",
+          "-enable_timing": "0",
+          "-output_csv": "0",
+          "-output_inter_result": "0"
+        }
+      },
+      "native_command": [
+        "${REPO_ROOT}/backend/ecc/diagnostics/probe_routing_layers.py",
+        "--workspace",
+        "${REPO_ROOT}/build/ecc/experiments/ecc20261208-wdg-hard-routing/component_project/hard-pg-local-eco",
+        "--tool-internal",
+        "${REPO_ROOT}/.local/ecc_campaign/nightly_20261208/toolchain/nightly/v0.1.0-nightly.20261208/ecc/_internal",
+        "--output",
+        "${REPO_ROOT}/build/ecc/diagnostics/ecc20261208-wdg-hard-met1",
+        "--bottom",
+        "MET1",
+        "--top",
+        "MET5"
+      ],
+      "candidate_sha256": "9fbfddbe95746e523b2a2d1036a9e4682b1579ff0a70268317301fc0e9f112d1",
+      "native_configuration_evidence": [
+        {
+          "path": "build/ecc/evidence/aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5/driver_snapshot.py",
+          "sha256": "aaafaecc85a526b8f5745700c703fcb8fa0226841c97e54460922453be8857d5",
+          "observed_path": "build/ecc/diagnostics/ecc20261208-wdg-hard-met1/driver_snapshot.py"
+        },
+        {
+          "path": "build/ecc/evidence/62ebe44a9ff49a76ffe5838fc37d898509b6141dc9ab6fff273890bc41b0b052/db_ecc.json",
+          "sha256": "62ebe44a9ff49a76ffe5838fc37d898509b6141dc9ab6fff273890bc41b0b052",
+          "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-routing/component_project/hard-pg-local-eco/config/db_ecc.json"
+        },
+        {
+          "path": "build/ecc/evidence/2cb2e0baade34b424889cd958c7bd4104acb766f762efd8bf9b0976db6a93c89/routing_ecc.json",
+          "sha256": "2cb2e0baade34b424889cd958c7bd4104acb766f762efd8bf9b0976db6a93c89",
+          "observed_path": "build/ecc/experiments/ecc20261208-wdg-hard-routing/component_project/hard-pg-local-eco/config/routing_ecc.json"
+        }
+      ],
+      "existing_external_placement_adapter": true
     }
   ],
   "recorded_primary_results": 20,
@@ -971,5 +2978,182 @@
     "path": "build/ecc/evidence/10d188c010ef9e71cc0acc082276296aeb21e09b724ef14a9e40b48044b2dd36/scope_revision_20261210.json",
     "sha256": "10d188c010ef9e71cc0acc082276296aeb21e09b724ef14a9e40b48044b2dd36",
     "observed_path": "backend/ecc/reports/scope_revision_20261210.json"
+  },
+  "inherited_timer_time_bound": {
+    "launch": {
+      "path": "build/ecc/evidence/073efb24e40e5986b1a385698c75555a3c9b1b3c78196bb976928b83ea5cf2b9/launch.json",
+      "sha256": "073efb24e40e5986b1a385698c75555a3c9b1b3c78196bb976928b83ea5cf2b9",
+      "observed_path": "build/ecc/experiments/inherited-timer-deadline-20261210/launch.json"
+    },
+    "record_at_capture": {
+      "path": "build/ecc/evidence/3bd5ad4bd3a0612c8b64b26d81424c127e6e88167b0f3af8727ede0403d71584/record.json",
+      "sha256": "3bd5ad4bd3a0612c8b64b26d81424c127e6e88167b0f3af8727ede0403d71584",
+      "observed_path": "build/ecc/experiments/inherited-timer-deadline-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/d182d4c839ec259dac902d03d29721570125851e1b7d7d9c26f9744977caef9e/bound_inherited_timer_deadline_20261210.py",
+      "sha256": "d182d4c839ec259dac902d03d29721570125851e1b7d7d9c26f9744977caef9e",
+      "observed_path": "build/ecc/diagnostics/bound_inherited_timer_deadline_20261210.py"
+    },
+    "unsupported_live_property_attempt": {
+      "path": "build/ecc/evidence/93c3b3a3837953cb452960d7491c25e68746429552401b848c26491084c54092/running-timer-deadline.json",
+      "sha256": "93c3b3a3837953cb452960d7491c25e68746429552401b848c26491084c54092",
+      "observed_path": "build/ecc/experiments/bounded-goal-revision-20261210/running-timer-deadline.json"
+    },
+    "runtime_limit_seconds": 7200,
+    "native_input_changes": false,
+    "no_retry": true
+  },
+  "evidence_enrichment": {
+    "utc": "2026-12-10T07:53:32.152975+00:00",
+    "verified_direct_refs": 160,
+    "resource_scope": "Stage observations remain stage-specific; null whole-run peak/time means not established.",
+    "source_identity_checks": [
+      {
+        "case_id": "base-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "base-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "base-O2",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "i2c-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "i2c-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "i2c-O2",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "plic-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "plic-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "plic-O2",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "gpio-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "gpio-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "gpio-O2",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "timer-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "timer-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "pwm-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "pwm-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "pwm-O2",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "wdg-B",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "wdg-O1",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      },
+      {
+        "case_id": "wdg-O2",
+        "source_manifest_verified": true,
+        "source_matches": true,
+        "macros": 32,
+        "pdk_matches": true
+      }
+    ],
+    "collector": {
+      "path": "build/ecc/evidence/5f60169f242f18232383bb7a24846119d3d1cd9f5217dc95d9dadb566e778a3c/enrich_finite_matrix_evidence_20261210.py",
+      "sha256": "5f60169f242f18232383bb7a24846119d3d1cd9f5217dc95d9dadb566e778a3c",
+      "observed_path": "build/ecc/diagnostics/enrich_finite_matrix_evidence_20261210.py"
+    }
   }
 }

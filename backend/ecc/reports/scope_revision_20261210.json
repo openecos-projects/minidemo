@@ -90,5 +90,30 @@
     "path": "build/ecc/evidence/51c19e4e3455b99317099f15b51d67a9f279d3f3d252a2655a30cf0e4425b643/finalize_finite_scope_revision_20261210.py",
     "sha256": "51c19e4e3455b99317099f15b51d67a9f279d3f3d252a2655a30cf0e4425b643",
     "observed_path": "build/ecc/diagnostics/finalize_finite_scope_revision_20261210.py"
+  },
+  "inherited_timer_time_bound": {
+    "launch": {
+      "path": "build/ecc/evidence/073efb24e40e5986b1a385698c75555a3c9b1b3c78196bb976928b83ea5cf2b9/launch.json",
+      "sha256": "073efb24e40e5986b1a385698c75555a3c9b1b3c78196bb976928b83ea5cf2b9",
+      "observed_path": "build/ecc/experiments/inherited-timer-deadline-20261210/launch.json"
+    },
+    "record_at_capture": {
+      "path": "build/ecc/evidence/3bd5ad4bd3a0612c8b64b26d81424c127e6e88167b0f3af8727ede0403d71584/record.json",
+      "sha256": "3bd5ad4bd3a0612c8b64b26d81424c127e6e88167b0f3af8727ede0403d71584",
+      "observed_path": "build/ecc/experiments/inherited-timer-deadline-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/d182d4c839ec259dac902d03d29721570125851e1b7d7d9c26f9744977caef9e/bound_inherited_timer_deadline_20261210.py",
+      "sha256": "d182d4c839ec259dac902d03d29721570125851e1b7d7d9c26f9744977caef9e",
+      "observed_path": "build/ecc/diagnostics/bound_inherited_timer_deadline_20261210.py"
+    },
+    "unsupported_live_property_attempt": {
+      "path": "build/ecc/evidence/93c3b3a3837953cb452960d7491c25e68746429552401b848c26491084c54092/running-timer-deadline.json",
+      "sha256": "93c3b3a3837953cb452960d7491c25e68746429552401b848c26491084c54092",
+      "observed_path": "build/ecc/experiments/bounded-goal-revision-20261210/running-timer-deadline.json"
+    },
+    "runtime_limit_seconds": 7200,
+    "native_input_changes": false,
+    "no_retry": true
   }
 }
