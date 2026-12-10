@@ -2,7 +2,7 @@
   "schema": 1,
   "captured_utc": "2026-12-10T02:56:05.595016+00:00",
   "scope": "Capture completed Timer routing without equating stage success with DRC clean.",
-  "status": "FILLED_NATIVE_PHYSICAL_CHECKS_COMPLETED_FULL_FLOW_PENDING",
+  "status": "EXACT_PHYSICAL_CHECKS_COMPLETED_STA_INTERRUPTED_BY_HOST_OOMD",
   "collector": {
     "path": "build/ecc/evidence/00258bc4364928b912f79516b67b162efd311749da3dfcd71493911e70a3e798/capture_timer_routing_checkpoint_20261210.py",
     "sha256": "00258bc4364928b912f79516b67b162efd311749da3dfcd71493911e70a3e798",
@@ -22,8 +22,8 @@
     "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
   },
   "execution": {
-    "path": "build/ecc/evidence/0c3cb06c120710e1d630abe5b5ee10bac0c9418f2f24011429aa7da0b4a8b0d0/record.json",
-    "sha256": "0c3cb06c120710e1d630abe5b5ee10bac0c9418f2f24011429aa7da0b4a8b0d0",
+    "path": "build/ecc/evidence/a45b81390a3d3a8b75e10a13bc286b36d404461174a1a3e518c8ff18e9b29e85/record.json",
+    "sha256": "a45b81390a3d3a8b75e10a13bc286b36d404461174a1a3e518c8ff18e9b29e85",
     "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/record.json"
   },
   "flow_snapshot": {
@@ -205,8 +205,8 @@
       "Shared process measurements cannot be attributed to one step"
     ]
   },
-  "acceptance": "NOT_SIGNOFF: filled native DRC406 and10 LVS short components fail. Native stage Success is execution status, not physical acceptance. No layout, RTL, SDC, view or threshold changed. Original-macro check and remaining full-flow evidence are separate.",
-  "latest_capture_utc": "2026-12-10T03:06:11.003833+00:00",
+  "acceptance": "NOT_SIGNOFF: final native/original-view DRC406 and LVS10shorts fail. Antenna0, original-golden LEC and nine RCX outputs do not remove these failures;STA was interrupted with zero completed corner reports; power/EMIR/harden/export not reached. No automatic restart or cap increase.",
+  "latest_capture_utc": "2026-12-10T03:18:12.808649+00:00",
   "prior_routing_checkpoint": {
     "path": "build/ecc/evidence/b78d842d7983a3f04388e75e846560112198708f043ec0cf3b71b20dd344bf32/timer_routed_progress_20261210.json",
     "sha256": "b78d842d7983a3f04388e75e846560112198708f043ec0cf3b71b20dd344bf32",
@@ -2274,5 +2274,309 @@
     "path": "build/ecc/evidence/1aa2f64fbb0b765c3cdcd1a88a585153d3aa576c520a14037a6eb3ee455db376/flow.json",
     "sha256": "1aa2f64fbb0b765c3cdcd1a88a585153d3aa576c520a14037a6eb3ee455db376",
     "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/5a2b70e64c704983eca428125384f0782e42d7182860508d2f29e243b94eb4e8/flow.json",
+    "sha256": "5a2b70e64c704983eca428125384f0782e42d7182860508d2f29e243b94eb4e8",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Success",
+    "rcx": "Success",
+    "sta": "Ongoing",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "sta_prerequisites_review": {
+    "path": "build/ecc/evidence/e2825e0131a024eed2c38afc0ba58f1989cf2a81bce5575359523b6ffddb70cc/sta-interrupted-prerequisites-review.json",
+    "sha256": "e2825e0131a024eed2c38afc0ba58f1989cf2a81bce5575359523b6ffddb70cc",
+    "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/sta-interrupted-prerequisites-review.json"
+  },
+  "interruption": {
+    "classification": "HOST_SYSTEMD_OOMD_KILL_NOT_NATIVE_DESIGN_VERDICT",
+    "terminal_service": {
+      "MainPID": "0",
+      "Result": "signal",
+      "ExecMainStatus": "9",
+      "LoadState": "loaded",
+      "ActiveState": "failed"
+    },
+    "journal": {
+      "path": "build/ecc/evidence/75235c26fd02fe2328e5a19cb31793e368bba0836b0bec4df827f3c90a14ee09/sta-interruption.journal.txt",
+      "sha256": "75235c26fd02fe2328e5a19cb31793e368bba0836b0bec4df827f3c90a14ee09",
+      "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/sta-interruption.journal.txt"
+    },
+    "stale_execution_status": "RUNNING_NATIVE_STA",
+    "completed_sta_corner_reports": 0,
+    "full_sta_complete": false,
+    "actual_peak_memory": "UNAVAILABLE_AFTER_CGROUP_REMOVAL",
+    "policy": "No automatic retry or cap increase; current serialized PWM task is independent."
+  },
+  "original_macro_filled_drc": {
+    "status": "MATCHED_EXACT_FILLED_DEF",
+    "count": 406,
+    "evidence": {
+      "path": "build/ecc/evidence/239a3539b2ec90f47874145900b9f1b75e1b602a495ddc66fe6919908d999df9/result.json",
+      "sha256": "239a3539b2ec90f47874145900b9f1b75e1b602a495ddc66fe6919908d999df9",
+      "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/filled-original-drc/result.json"
+    },
+    "selected_filled_def_sha256": "ff7e28b371dadc637731413bcaacdb290918c67505d8b60d8695b81a0bb87bd4",
+    "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd",
+    "result": {
+      "path": "build/ecc/evidence/239a3539b2ec90f47874145900b9f1b75e1b602a495ddc66fe6919908d999df9/result.json",
+      "sha256": "239a3539b2ec90f47874145900b9f1b75e1b602a495ddc66fe6919908d999df9",
+      "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/filled-original-drc/result.json"
+    },
+    "markers": {
+      "path": "build/ecc/evidence/2a889965e197f30d05853f9230cd6900dab2de3bb2162d7d9c57ebb0f8829201/violation_map.json",
+      "sha256": "2a889965e197f30d05853f9230cd6900dab2de3bb2162d7d9c57ebb0f8829201",
+      "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/filled-original-drc/drc/violation_map.json"
+    },
+    "native_markers": {
+      "path": "build/ecc/evidence/3b68cd006e8917000ca7770caffe36b7732872f7333c1b70046d4bd8f120a2e5/violation_map.json",
+      "sha256": "3b68cd006e8917000ca7770caffe36b7732872f7333c1b70046d4bd8f120a2e5",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "exact_marker_parity": false,
+    "marker_comparison": {
+      "raw_exact_marker_parity": false,
+      "geometry_and_rule_parity": true,
+      "original_only": [
+        {
+          "is_routing": true,
+          "net": [
+            "net1402",
+            "u_soc.targets[1].ram.memory.bank_q_119_"
+          ],
+          "original_layer": "MET3",
+          "shape": [
+            1250215,
+            838050,
+            1258385,
+            838150,
+            "MET3"
+          ],
+          "type": "metal_short"
+        }
+      ],
+      "native_only": [
+        {
+          "is_routing": true,
+          "net": [
+            "net1402",
+            "net1407"
+          ],
+          "original_layer": "MET3",
+          "shape": [
+            1250215,
+            838050,
+            1258385,
+            838150,
+            "MET3"
+          ],
+          "type": "metal_short"
+        }
+      ],
+      "matching_native_lvs_components": [
+        [
+          1070
+        ]
+      ],
+      "scope": "One same-geometry marker reports a different pair within one larger LVS short component. Raw reports retained; no equivalence claim for the two net-pair reports and no causal inference about the macro views."
+    },
+    "distribution": {
+      "cut_short": 20,
+      "metal_short": 250,
+      "minimum_area": 5,
+      "parallel_run_length_spacing": 129,
+      "same_layer_cut_spacing": 2
+    }
+  },
+  "post_route_lec": {
+    "status": "proven",
+    "result": {
+      "path": "build/ecc/evidence/45ec063a2d37d8bf1bd350f852b30ce9baadf0690a6aed8345a7c1d4c7d2f660/minidemo_timer_post_route_lec_result.json",
+      "sha256": "45ec063a2d37d8bf1bd350f852b30ce9baadf0690a6aed8345a7c1d4c7d2f660",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/output/minidemo_timer_post_route_lec_result.json"
+    },
+    "golden_sha256": "94f1112d1bfc381a074f44f7e3d647cbfa8c26b09db3acdd1f007ba177f15ce5",
+    "gate_sha256": "104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2",
+    "limit": "Logic equivalence does not model physical routing shorts."
+  },
+  "rcx": {
+    "completed_corner_count": 9,
+    "feature": {
+      "path": "build/ecc/evidence/371a9a3f9a9217a3d58527965bbd56fed148a12807d1fa591ec37e15262e81ac/rcx.step.json",
+      "sha256": "371a9a3f9a9217a3d58527965bbd56fed148a12807d1fa591ec37e15262e81ac",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/feature/rcx.step.json"
+    },
+    "spefs": {
+      "rv32_asic_top_Cbest_125C.spef": {
+        "path": "build/ecc/evidence/6f97b95343df46671fec68c35a34a5363c05942d79c86be93c8c9f9a33230d87/rv32_asic_top_Cbest_125C.spef",
+        "sha256": "6f97b95343df46671fec68c35a34a5363c05942d79c86be93c8c9f9a33230d87",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cbest_125C.spef"
+      },
+      "rv32_asic_top_Cbest_m40C.spef": {
+        "path": "build/ecc/evidence/f6a361c55603e2268536c56cb0b2fc26bfbca4c7ce5f05386ad6a85e764f6cd1/rv32_asic_top_Cbest_m40C.spef",
+        "sha256": "f6a361c55603e2268536c56cb0b2fc26bfbca4c7ce5f05386ad6a85e764f6cd1",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cbest_m40C.spef"
+      },
+      "rv32_asic_top_Cworst_125C.spef": {
+        "path": "build/ecc/evidence/e7e1d4f01414fc7315a0fea3028c816d00b283c71eef2804602dc26e44f4c051/rv32_asic_top_Cworst_125C.spef",
+        "sha256": "e7e1d4f01414fc7315a0fea3028c816d00b283c71eef2804602dc26e44f4c051",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cworst_125C.spef"
+      },
+      "rv32_asic_top_Cworst_m40C.spef": {
+        "path": "build/ecc/evidence/d183d008b3fa28fd9d31685b38b78a857bebfe8503a0c6f168ee480f1084fed2/rv32_asic_top_Cworst_m40C.spef",
+        "sha256": "d183d008b3fa28fd9d31685b38b78a857bebfe8503a0c6f168ee480f1084fed2",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_Cworst_m40C.spef"
+      },
+      "rv32_asic_top_RCbest_125C.spef": {
+        "path": "build/ecc/evidence/84d405c7e4e9671dd93296906213d5677bca2cff0b1f762f388509499c22421e/rv32_asic_top_RCbest_125C.spef",
+        "sha256": "84d405c7e4e9671dd93296906213d5677bca2cff0b1f762f388509499c22421e",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCbest_125C.spef"
+      },
+      "rv32_asic_top_RCbest_m40C.spef": {
+        "path": "build/ecc/evidence/6c9c11920e283577e5025a575c25b7e4e4dada36a90c56cb3c0f951cc6fd8d7a/rv32_asic_top_RCbest_m40C.spef",
+        "sha256": "6c9c11920e283577e5025a575c25b7e4e4dada36a90c56cb3c0f951cc6fd8d7a",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCbest_m40C.spef"
+      },
+      "rv32_asic_top_RCworst_125C.spef": {
+        "path": "build/ecc/evidence/4b3674ef5a3d67f6aefb21e57dbb11cc8286b8de51aa437f2e6b5d688c560694/rv32_asic_top_RCworst_125C.spef",
+        "sha256": "4b3674ef5a3d67f6aefb21e57dbb11cc8286b8de51aa437f2e6b5d688c560694",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCworst_125C.spef"
+      },
+      "rv32_asic_top_RCworst_m40C.spef": {
+        "path": "build/ecc/evidence/1c4938a1dc5071fb4f72474c19e946c7faf7c82e435fc636436fd6e28cf5067a/rv32_asic_top_RCworst_m40C.spef",
+        "sha256": "1c4938a1dc5071fb4f72474c19e946c7faf7c82e435fc636436fd6e28cf5067a",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_RCworst_m40C.spef"
+      },
+      "rv32_asic_top_TYPICAL_25C.spef": {
+        "path": "build/ecc/evidence/f7125cccc999497a65105db86f0804290e0042c6fa790c13f5f6355797769dc6/rv32_asic_top_TYPICAL_25C.spef",
+        "sha256": "f7125cccc999497a65105db86f0804290e0042c6fa790c13f5f6355797769dc6",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/output/rv32_asic_top_TYPICAL_25C.spef"
+      }
+    },
+    "coverage": {
+      "status": "pass",
+      "expected_count": 9,
+      "available_count": 9,
+      "missing_count": 0,
+      "unparseable_count": 0,
+      "missing_corners": [],
+      "unparseable_corners": []
+    },
+    "scope": "Native extraction completed on the physically failing filled layout; not circuit correctness or qualified STA."
+  },
+  "sta_input": {
+    "config": {
+      "path": "build/ecc/evidence/11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c/sta_ecc.json",
+      "sha256": "11bfb663167109f88f4fada69409b4abbbe117d3194b195b0fd7ea2ff0c8b97c",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/config/sta_ecc.json"
+    },
+    "max_parallel_corners": 1,
+    "sdc": {
+      "path": "build/ecc/evidence/ba8125442b72acdc76b858401c2fa6fe43c087de751440e28ace389c17421f10/minidemo_contract.sdc",
+      "sha256": "ba8125442b72acdc76b858401c2fa6fe43c087de751440e28ace389c17421f10",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/origin/minidemo_contract.sdc"
+    },
+    "exact_slew_target_proof": {
+      "path": "build/ecc/evidence/3971a854a044f623878a084165a605391ee9db831e9d912cc7a8d917b23772e0/record.json",
+      "sha256": "3971a854a044f623878a084165a605391ee9db831e9d912cc7a8d917b23772e0",
+      "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/slew_pattern_proof/record.json"
+    },
+    "observed_process_pids": []
+  },
+  "completed_stage_checks": {
+    "lvs": {
+      "quality": "blocked",
+      "request": {
+        "path": "build/ecc/evidence/3d54e96dfc38bbd91c8695b58ca779023010e8b3a31e868260e98ef01554ba21/req.json",
+        "sha256": "3d54e96dfc38bbd91c8695b58ca779023010e8b3a31e868260e98ef01554ba21",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/req.json"
+      },
+      "response": {
+        "path": "build/ecc/evidence/95270a062261889a6b4896e064e3db4d245840d7ba17262d10e7a901a0aa149d/rsp.json",
+        "sha256": "95270a062261889a6b4896e064e3db4d245840d7ba17262d10e7a901a0aa149d",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/rsp.json"
+      },
+      "quality_summary": {
+        "path": "build/ecc/evidence/1c7dbdc58fe6f3b1c7243fc1d2295bc0742ef0e18cebfdee407319f06aaceaec/qor_summary.json",
+        "sha256": "1c7dbdc58fe6f3b1c7243fc1d2295bc0742ef0e18cebfdee407319f06aaceaec",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "lvs_count": 10
+      }
+    },
+    "drc": {
+      "quality": "blocked",
+      "request": {
+        "path": "build/ecc/evidence/280aa84ff58e1f19a76c79d7e76691a93fa703ca7e5de5c454d0cf9d65a25dbb/req.json",
+        "sha256": "280aa84ff58e1f19a76c79d7e76691a93fa703ca7e5de5c454d0cf9d65a25dbb",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/req.json"
+      },
+      "response": {
+        "path": "build/ecc/evidence/14284b932965cddd291591c7b969789099418a0efdccf8d235f8768be2698a92/rsp.json",
+        "sha256": "14284b932965cddd291591c7b969789099418a0efdccf8d235f8768be2698a92",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/rsp.json"
+      },
+      "quality_summary": {
+        "path": "build/ecc/evidence/0aa245440bd134508707e00283023188a907e7684798bfef60e3edd6bd1cc313/qor_summary.json",
+        "sha256": "0aa245440bd134508707e00283023188a907e7684798bfef60e3edd6bd1cc313",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "drc_count": 406
+      }
+    },
+    "original_macro_filled_drc": {
+      "status": "MATCHED_EXACT_FILLED_DEF",
+      "count": 406,
+      "evidence": {
+        "path": "build/ecc/evidence/239a3539b2ec90f47874145900b9f1b75e1b602a495ddc66fe6919908d999df9/result.json",
+        "sha256": "239a3539b2ec90f47874145900b9f1b75e1b602a495ddc66fe6919908d999df9",
+        "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/filled-original-drc/result.json"
+      },
+      "selected_filled_def_sha256": "ff7e28b371dadc637731413bcaacdb290918c67505d8b60d8695b81a0bb87bd4",
+      "native_binary_sha256": "52c7e548b37e1f32a91ffed546eefe4c4ad356cee3d56b760453f1ccd8320edd"
+    },
+    "antenna_check": {
+      "count": 0,
+      "feature": {
+        "path": "build/ecc/evidence/05a11820f7d5cc1d32892e5a1fdee905fd2497ee323554d35d5e619d4858c58c/antenna_check.step.json",
+        "sha256": "05a11820f7d5cc1d32892e5a1fdee905fd2497ee323554d35d5e619d4858c58c",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/16_antenna_check_ecc/feature/antenna_check.step.json"
+      },
+      "scope": "Native LEF antenna coverage only, not foundry GDS signoff."
+    },
+    "lec": {
+      "status": "proven",
+      "result": {
+        "path": "build/ecc/evidence/45ec063a2d37d8bf1bd350f852b30ce9baadf0690a6aed8345a7c1d4c7d2f660/minidemo_timer_post_route_lec_result.json",
+        "sha256": "45ec063a2d37d8bf1bd350f852b30ce9baadf0690a6aed8345a7c1d4c7d2f660",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/17_post_route_lec_kepler_formal/output/minidemo_timer_post_route_lec_result.json"
+      },
+      "golden_sha256": "94f1112d1bfc381a074f44f7e3d647cbfa8c26b09db3acdd1f007ba177f15ce5",
+      "gate_sha256": "104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2",
+      "limit": "Logic equivalence does not model physical routing shorts."
+    }
   }
 }

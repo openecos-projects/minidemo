@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T03:06:11.003833+00:00",
+  "captured_utc": "2026-12-10T03:18:36.697603+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -173,6 +173,69 @@
         "hard_limit_mib": 64,
         "max_rss_kib": 21768
       }
+    },
+    "timer_sta_host_oomd_20261210": {
+      "classification": "HOST_SYSTEMD_OOMD_KILL_NOT_NATIVE_DESIGN_VERDICT",
+      "terminal_service": {
+        "MainPID": "0",
+        "Result": "signal",
+        "ExecMainStatus": "9",
+        "LoadState": "loaded",
+        "ActiveState": "failed"
+      },
+      "journal": {
+        "path": "build/ecc/evidence/75235c26fd02fe2328e5a19cb31793e368bba0836b0bec4df827f3c90a14ee09/sta-interruption.journal.txt",
+        "sha256": "75235c26fd02fe2328e5a19cb31793e368bba0836b0bec4df827f3c90a14ee09",
+        "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/sta-interruption.journal.txt"
+      },
+      "stale_execution_status": "RUNNING_NATIVE_STA",
+      "completed_sta_corner_reports": 0,
+      "full_sta_complete": false,
+      "actual_peak_memory": "UNAVAILABLE_AFTER_CGROUP_REMOVAL",
+      "policy": "No automatic retry or cap increase; current serialized PWM task is independent.",
+      "report": {
+        "path": "build/ecc/evidence/85a638fd5c29a30f7b3d67c608dd71d72f07f116567c735a403aa796f8277a67/timer_routed_progress_20261210.json",
+        "sha256": "85a638fd5c29a30f7b3d67c608dd71d72f07f116567c735a403aa796f8277a67",
+        "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+      },
+      "scope": "Retained native physical/LEC/RCX results remain evidence for the exact filled layout; unfinished STA and signoff are not passed.",
+      "completed_collection": {
+        "completed_review": {
+          "path": "build/ecc/evidence/e2825e0131a024eed2c38afc0ba58f1989cf2a81bce5575359523b6ffddb70cc/sta-interrupted-prerequisites-review.json",
+          "sha256": "e2825e0131a024eed2c38afc0ba58f1989cf2a81bce5575359523b6ffddb70cc",
+          "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/sta-interrupted-prerequisites-review.json"
+        },
+        "log": {
+          "path": "build/ecc/evidence/4b91a89fd678f213cf72dcb3b2ee48418aadea38c1df797ac811b4a55ae3bf47/timer-sta-interruption-20261210.log",
+          "sha256": "4b91a89fd678f213cf72dcb3b2ee48418aadea38c1df797ac811b4a55ae3bf47",
+          "observed_path": "build/ecc/diagnostics/timer-sta-interruption-20261210.log"
+        },
+        "launch": {
+          "path": "build/ecc/evidence/187dbd870128477cdd049a0db11fb5e4c48e3c5a5f7b7aab995b445f7f8d4e28/timer-sta-interruption-20261210-launch.json",
+          "sha256": "187dbd870128477cdd049a0db11fb5e4c48e3c5a5f7b7aab995b445f7f8d4e28",
+          "observed_path": "build/ecc/diagnostics/timer-sta-interruption-20261210-launch.json"
+        },
+        "completed_spef_count": 9,
+        "kernel_limits_at_start": {
+          "memory.max": "67108864",
+          "memory.high": "50331648",
+          "memory.swap.max": "0",
+          "memory.current": "17444864",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+        },
+        "kernel_at_end": {
+          "memory.current": "22122496",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+        },
+        "maximum_rss_kib": 30240,
+        "following_full_reference_audit": {
+          "path": "build/ecc/evidence/8f7bad5ca755c40c4c6d7a9a020be55cef25faf54ad4eabb1443ea75ae5b900e/evidence-reference-audit-timer-prerequisites-20261210.json",
+          "sha256": "8f7bad5ca755c40c4c6d7a9a020be55cef25faf54ad4eabb1443ea75ae5b900e",
+          "observed_path": "build/ecc/diagnostics/evidence-reference-audit-timer-prerequisites-20261210.json"
+        },
+        "following_reference_count": 2452,
+        "scope": "Collector and metadata audit only. Native Timer STA was killed separately by host systemd-oomd; no native memory or signoff improvement claimed."
+      }
     }
   },
   "limits": {
@@ -325,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T03:06:11.003833+00:00",
+  "latest_capture_utc": "2026-12-10T03:18:36.697603+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -379,8 +442,8 @@
       "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/manifest.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/39521f3ea4cdc9e9467bec7ae5b7088409684f8bfbb85997de43798b4f0494fb/record.json",
-      "sha256": "39521f3ea4cdc9e9467bec7ae5b7088409684f8bfbb85997de43798b4f0494fb",
+      "path": "build/ecc/evidence/a3a017fedae9760b32b92f385455d142e01712d8cc7a2b0ac8b420fafb6486f9/record.json",
+      "sha256": "a3a017fedae9760b32b92f385455d142e01712d8cc7a2b0ac8b420fafb6486f9",
       "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/record.json"
     },
     "launch": {
@@ -416,20 +479,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2/timer-physical-resource-observation-20261210.json",
-    "sha256": "cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2",
-    "observed_path": "build/ecc/diagnostics/timer-physical-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5/timer-interruption-resource-observation-20261210.json",
+    "sha256": "46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5",
+    "observed_path": "build/ecc/diagnostics/timer-interruption-resource-observation-20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 31611355136,
-    "aggregate_anon_bytes": 5795758080,
-    "aggregate_file_bytes": 25593278464,
+    "aggregate_current_bytes": 37246062592,
+    "aggregate_anon_bytes": 1062023168,
+    "aggregate_file_bytes": 35946434560,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1068395\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1086509\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2/timer-physical-resource-observation-20261210.json",
-      "sha256": "cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2",
-      "observed_path": "build/ecc/diagnostics/timer-physical-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5/timer-interruption-resource-observation-20261210.json",
+      "sha256": "46a0d666afa440ef8236500a68934ab1a7e90a5f1669e55758a075991b77e8b5",
+      "observed_path": "build/ecc/diagnostics/timer-interruption-resource-observation-20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -2058,5 +2121,13 @@
     "single_heavy_policy": true,
     "no_automatic_retry": true
   },
-  "micro_probe_policy": "No further parallel native micro-probes after loader pressure events. A future revised diagnostic requires reviewed bounded inputs and a serial native slot; current native attempts are not retried."
+  "micro_probe_policy": "No further parallel native micro-probes after loader pressure events. A future revised diagnostic requires reviewed bounded inputs and a serial native slot; current native attempts are not retried.",
+  "bounded_artifact_snapshotter": {
+    "validation": {
+      "path": "build/ecc/evidence/9eb23cde8e8a57db96dd774303bcd64b8d71be7a4e3300d76c337bddb57fb8bf/evidence_bounded_writeback.json",
+      "sha256": "9eb23cde8e8a57db96dd774303bcd64b8d71be7a4e3300d76c337bddb57fb8bf",
+      "observed_path": "backend/ecc/reports/evidence_bounded_writeback.json"
+    },
+    "use": "Opt-in for new completed-artifact collectors; frozen queues and existing ref function are unchanged."
+  }
 }

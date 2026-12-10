@@ -259,6 +259,12 @@ STA 与功耗分析在一个任务中并行占用内存；原生失败门限仍�
 不一致的源文件原地改写会被拒绝，原子替换则通过同一打开的文件描述符保留一致版本。完整性、并发
 发布及 64 MiB 文件的内存回归可运行
 `python3 -m unittest discover -s backend/ecc -p test_evidence_snapshot.py`。
+新采集器归档较大的已完成产物时可调用
+`bounded_evidence.bounded_ref(path, root=repo_root)`：默认每 1 MiB 读取，
+临时文件累计待同步写入不超过 4 MiB，只同步自己的文件并对已处理范围给出缓存
+释放建议。这不保证整个任务只用 4 MiB，也不修改正在执行的冻结流程。
+完整性与同步边界检查可运行
+`python3 -m unittest discover -s backend/ecc -p test_bounded_evidence.py`。
 `diagnostics/import_route_geometry.py` 可将已审核的外部布线 ECO 导入独立填充版图，
 要求原实例、逻辑端点、原供电几何及过孔定义一致，保留全部 filler 和供电端点。
 导入成功仅表示几何转换通过，随后必须重跑物理、等价、RCX、时序及签核。

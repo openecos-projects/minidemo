@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T03:11:00.520078+00:00",
+  "scope": "Exercise bounded snapshot writeback under a 64 MiB process cgroup.",
+  "status": "INTEGRITY_TESTS_AND_STREAMING_FIXTURE_PASSED",
+  "collector": {
+    "path": "build/ecc/evidence/f83f8e4a1b3efe5dc706f53028e8467f3560c9e7d6209b4bb59fca98270b55a8/capture_bounded_evidence_validation_20261210.py",
+    "sha256": "f83f8e4a1b3efe5dc706f53028e8467f3560c9e7d6209b4bb59fca98270b55a8",
+    "observed_path": "build/ecc/diagnostics/capture_bounded_evidence_validation_20261210.py"
+  },
+  "implementation": {
+    "path": "build/ecc/evidence/6429431cc108ceb33f6ca80ac35f2454c281858181a5280921a3c0d76385f4ac/bounded_evidence.py",
+    "sha256": "6429431cc108ceb33f6ca80ac35f2454c281858181a5280921a3c0d76385f4ac",
+    "observed_path": "backend/ecc/bounded_evidence.py"
+  },
+  "tests": {
+    "path": "build/ecc/evidence/5e53a6984166200f3803fe093ecef74002f7fbac86cfda3dcaf972cc63648299/test_bounded_evidence.py",
+    "sha256": "5e53a6984166200f3803fe093ecef74002f7fbac86cfda3dcaf972cc63648299",
+    "observed_path": "backend/ecc/test_bounded_evidence.py"
+  },
+  "test_count": 11,
+  "fixture_bytes": 20971539,
+  "fixture_snapshot": {
+    "path": "build/ecc/evidence/289cd030f48246cbe68e5af3ae8885463435dfc063eaad5f91c28680708f7acb/streaming-fixture.bin",
+    "sha256": "289cd030f48246cbe68e5af3ae8885463435dfc063eaad5f91c28680708f7acb",
+    "observed_path": "build/ecc/experiments/bounded-evidence-writeback-20261210/streaming-fixture.bin"
+  },
+  "repeat_snapshot_unchanged": true,
+  "chunk_bytes": 1048576,
+  "dirty_write_budget_bytes": 4194304,
+  "limitations": "The 4 MiB bound applies to this collector temporary file between fdatasync calls, not total host cache or native worker memory. Linux file-range DONTNEED is advice, not guaranteed eviction. New collector only; frozen flow inputs untouched.",
+  "validation_record": {
+    "path": "build/ecc/evidence/40eb64b25adc816adc915d1f77f0c2dd5cff43a10d00ef9c8308679d6f72999d/record.json",
+    "sha256": "40eb64b25adc816adc915d1f77f0c2dd5cff43a10d00ef9c8308679d6f72999d",
+    "observed_path": "build/ecc/experiments/bounded-evidence-writeback-20261210/record.json"
+  },
+  "validation_collector": {
+    "path": "build/ecc/evidence/21e555de6a44157ec8422ae96cf5ac969e2c7bd0e0376b0d1c7bd89b02665292/check_bounded_evidence_20261210.py",
+    "sha256": "21e555de6a44157ec8422ae96cf5ac969e2c7bd0e0376b0d1c7bd89b02665292",
+    "observed_path": "build/ecc/diagnostics/check_bounded_evidence_20261210.py"
+  },
+  "resource": {
+    "log": {
+      "path": "build/ecc/evidence/14d526420ac1ebbc866631a91e94842aa6204008a36c0582235cbd6183de7531/bounded-evidence-tests-20261210.log",
+      "sha256": "14d526420ac1ebbc866631a91e94842aa6204008a36c0582235cbd6183de7531",
+      "observed_path": "build/ecc/diagnostics/bounded-evidence-tests-20261210.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/d5d519dc6724f87dfa062b41311bb78b80a71322baa5c56102617086f3349e44/bounded-evidence-tests-20261210-launch.json",
+      "sha256": "d5d519dc6724f87dfa062b41311bb78b80a71322baa5c56102617086f3349e44",
+      "observed_path": "build/ecc/diagnostics/bounded-evidence-tests-20261210-launch.json"
+    },
+    "requested_hard_limit_mib": 64,
+    "max_rss_kib": 29824,
+    "scope": "Light collector RSS and requested cgroup limit, not native implementation peak."
+  },
+  "actual_timer_spef_collection": {
+    "completed_review": {
+      "path": "build/ecc/evidence/e2825e0131a024eed2c38afc0ba58f1989cf2a81bce5575359523b6ffddb70cc/sta-interrupted-prerequisites-review.json",
+      "sha256": "e2825e0131a024eed2c38afc0ba58f1989cf2a81bce5575359523b6ffddb70cc",
+      "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/sta-interrupted-prerequisites-review.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/4b91a89fd678f213cf72dcb3b2ee48418aadea38c1df797ac811b4a55ae3bf47/timer-sta-interruption-20261210.log",
+      "sha256": "4b91a89fd678f213cf72dcb3b2ee48418aadea38c1df797ac811b4a55ae3bf47",
+      "observed_path": "build/ecc/diagnostics/timer-sta-interruption-20261210.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/187dbd870128477cdd049a0db11fb5e4c48e3c5a5f7b7aab995b445f7f8d4e28/timer-sta-interruption-20261210-launch.json",
+      "sha256": "187dbd870128477cdd049a0db11fb5e4c48e3c5a5f7b7aab995b445f7f8d4e28",
+      "observed_path": "build/ecc/diagnostics/timer-sta-interruption-20261210-launch.json"
+    },
+    "completed_spef_count": 9,
+    "kernel_limits_at_start": {
+      "memory.max": "67108864",
+      "memory.high": "50331648",
+      "memory.swap.max": "0",
+      "memory.current": "17444864",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+    },
+    "kernel_at_end": {
+      "memory.current": "22122496",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+    },
+    "maximum_rss_kib": 30240,
+    "following_full_reference_audit": {
+      "path": "build/ecc/evidence/8f7bad5ca755c40c4c6d7a9a020be55cef25faf54ad4eabb1443ea75ae5b900e/evidence-reference-audit-timer-prerequisites-20261210.json",
+      "sha256": "8f7bad5ca755c40c4c6d7a9a020be55cef25faf54ad4eabb1443ea75ae5b900e",
+      "observed_path": "build/ecc/diagnostics/evidence-reference-audit-timer-prerequisites-20261210.json"
+    },
+    "following_reference_count": 2452,
+    "scope": "Collector and metadata audit only. Native Timer STA was killed separately by host systemd-oomd; no native memory or signoff improvement claimed."
+  }
+}
