@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T04:49:24.580868+00:00",
+  "captured_utc": "2026-12-10T05:01:11.189511+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T04:49:24.580868+00:00",
+  "latest_capture_utc": "2026-12-10T05:01:11.189511+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -479,20 +479,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149/pwm-local-route-resource-observation-20261210.json",
-    "sha256": "f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149",
-    "observed_path": "build/ecc/diagnostics/pwm-local-route-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8/memory_observation_20261210.json",
+    "sha256": "bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8",
+    "observed_path": "backend/ecc/reports/memory_observation_20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 45255684096,
-    "aggregate_anon_bytes": 7131979776,
-    "aggregate_file_bytes": 37827776512,
+    "aggregate_current_bytes": 44630319104,
+    "aggregate_anon_bytes": 4788195328,
+    "aggregate_file_bytes": 39539916800,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1133447\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1133516\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149/pwm-local-route-resource-observation-20261210.json",
-      "sha256": "f2166d7cdb873d0de48f9338b04bdc56ea90c20d5965922f79ab2786587cc149",
-      "observed_path": "build/ecc/diagnostics/pwm-local-route-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8/memory_observation_20261210.json",
+      "sha256": "bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8",
+      "observed_path": "backend/ecc/reports/memory_observation_20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -1793,6 +1793,42 @@
         "hard_limit_mib": 64,
         "maximum_rss_kib": 28272
       }
+    },
+    "memory_optional_controller_check_20261210": {
+      "report": {
+        "path": "build/ecc/evidence/bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8/memory_observation_20261210.json",
+        "sha256": "bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8",
+        "observed_path": "backend/ecc/reports/memory_observation_20261210.json"
+      },
+      "tests": 8,
+      "resources": {
+        "log": {
+          "path": "build/ecc/evidence/b5dc725ef66d4fedff3d71dc3cceb408a7674f3987812794f09fac6044403dd6/memory-optional-controller-check-20261210.log",
+          "sha256": "b5dc725ef66d4fedff3d71dc3cceb408a7674f3987812794f09fac6044403dd6",
+          "observed_path": "build/ecc/diagnostics/memory-optional-controller-check-20261210.log"
+        },
+        "launch": {
+          "path": "build/ecc/evidence/baa1082cb1ff7b008132974e970ac2a119e6f3b462b1d40c67f6bc6097bcec9f/memory-optional-controller-check-launch-20261210.json",
+          "sha256": "baa1082cb1ff7b008132974e970ac2a119e6f3b462b1d40c67f6bc6097bcec9f",
+          "observed_path": "build/ecc/diagnostics/memory-optional-controller-check-launch-20261210.json"
+        },
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 21232
+      },
+      "finalizer_resources": {
+        "log": {
+          "path": "build/ecc/evidence/f8e8a23552889e884cdde2381269b9dd45eccf42cc6ea3f94369fa56bdc328c4/memory-optional-controller-finalize-20261210.log",
+          "sha256": "f8e8a23552889e884cdde2381269b9dd45eccf42cc6ea3f94369fa56bdc328c4",
+          "observed_path": "build/ecc/diagnostics/memory-optional-controller-finalize-20261210.log"
+        },
+        "launch": {
+          "path": "build/ecc/evidence/44796e62162117e2b771ce97ae666c749b6b6ca37000e01a6b408041a71d65c4/memory-optional-controller-finalize-launch-20261210.json",
+          "sha256": "44796e62162117e2b771ce97ae666c749b6b6ca37000e01a6b408041a71d65c4",
+          "observed_path": "build/ecc/diagnostics/memory-optional-controller-finalize-launch-20261210.json"
+        },
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 21844
+      }
     }
   },
   "terminal_collection_resource": {
@@ -2509,73 +2545,88 @@
     "no_automatic_retry": true
   },
   "sta_resource_comparison": {
-    "path": "build/ecc/evidence/ec4f7edfc683e8af45c271f966ef86d0ccd45995fe2085baea9fe7f471d5502f/sta_resource_comparison_20261210.json",
-    "sha256": "ec4f7edfc683e8af45c271f966ef86d0ccd45995fe2085baea9fe7f471d5502f",
+    "path": "build/ecc/evidence/52d10373f1565ed13cceaf1d35c4e6be7bfd5c881f6bd7b9a4c5ffcf9d25851b/sta_resource_comparison_20261210.json",
+    "sha256": "52d10373f1565ed13cceaf1d35c4e6be7bfd5c881f6bd7b9a4c5ffcf9d25851b",
     "observed_path": "backend/ecc/reports/sta_resource_comparison_20261210.json"
   },
   "timer_recovery_memory_observer": {
     "report": {
-      "path": "build/ecc/evidence/ec4f7edfc683e8af45c271f966ef86d0ccd45995fe2085baea9fe7f471d5502f/sta_resource_comparison_20261210.json",
-      "sha256": "ec4f7edfc683e8af45c271f966ef86d0ccd45995fe2085baea9fe7f471d5502f",
+      "path": "build/ecc/evidence/52d10373f1565ed13cceaf1d35c4e6be7bfd5c881f6bd7b9a4c5ffcf9d25851b/sta_resource_comparison_20261210.json",
+      "sha256": "52d10373f1565ed13cceaf1d35c4e6be7bfd5c881f6bd7b9a4c5ffcf9d25851b",
       "observed_path": "backend/ecc/reports/sta_resource_comparison_20261210.json"
     },
-    "service_at_capture": {
-      "MainPID": "3534635",
-      "ControlGroup": "/user.slice/user-417800021.slice/user@417800021.service/minidemo_ecc.slice/minidemo-ecc-observer-timer-recovery-v2-20261210.service",
+    "unit": "minidemo-ecc-observer-timer-recovery-v3-20261210.service",
+    "service": {
+      "MainPID": "665456",
+      "MemoryMax": "33554432",
+      "MemorySwapMax": "0",
       "LoadState": "loaded",
-      "ActiveState": "active",
-      "kernel": {
-        "memory.current": "8077312",
-        "memory.high": "25165824",
-        "memory.max": "33554432",
-        "memory.swap.max": "0",
-        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
-        "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0"
-      },
-      "memory_stat": {
-        "anon": 7917568,
-        "file": 8192,
-        "kernel_stack": 0,
-        "pagetables": 90112,
-        "percpu": 0,
-        "sock": 0,
-        "shmem": 0,
-        "file_mapped": 0,
-        "file_dirty": 0,
-        "file_writeback": 0,
-        "swapcached": 0,
-        "anon_thp": 0,
-        "file_thp": 0,
-        "shmem_thp": 0,
-        "inactive_anon": 7913472,
-        "active_anon": 4096,
-        "inactive_file": 8192,
-        "active_file": 0,
-        "unevictable": 0,
-        "slab_reclaimable": 7384,
-        "slab_unreclaimable": 35744,
-        "slab": 43128,
-        "workingset_refault_anon": 0,
-        "workingset_refault_file": 0,
-        "workingset_activate_anon": 0,
-        "workingset_activate_file": 0,
-        "workingset_restore_anon": 0,
-        "workingset_restore_file": 0,
-        "workingset_nodereclaim": 0,
-        "pgfault": 10920,
-        "pgmajfault": 0,
-        "pgrefill": 0,
-        "pgscan": 0,
-        "pgsteal": 0,
-        "pgactivate": 12,
-        "pgdeactivate": 0,
-        "pglazyfree": 0,
-        "pglazyfreed": 0,
-        "thp_fault_alloc": 0,
-        "thp_collapse_alloc": 0
-      }
+      "ActiveState": "active"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/f19663c2bcd90a8bf51fc1ceae07fb35cef05282d9007d360535c84f0383a4ae/record.json",
+      "sha256": "f19663c2bcd90a8bf51fc1ceae07fb35cef05282d9007d360535c84f0383a4ae",
+      "observed_path": "build/ecc/experiments/timer-recovery-memory-observation-v3-20261210/record.json"
+    },
+    "status_at_capture": "WAITING_VERIFIED_NATIVE_ADMISSION",
+    "samples_at_capture": 0,
+    "successful_memory_samples": 0,
+    "failed_memory_samples": 0,
+    "launch": {
+      "path": "build/ecc/evidence/edbafd6a9eaefb1a782deb6d8715cc9efa2d5c81d3772962ce4f322e72391565/timer-recovery-memory-observer-v3-20261210-launch.json",
+      "sha256": "edbafd6a9eaefb1a782deb6d8715cc9efa2d5c81d3772962ce4f322e72391565",
+      "observed_path": "build/ecc/diagnostics/timer-recovery-memory-observer-v3-20261210-launch.json"
     },
     "hard_limit_mib": 32,
+    "maximum_sampled_cgroup_bytes": 0,
+    "maximum_sampled_anon_bytes": 0,
+    "collector": {
+      "path": "build/ecc/evidence/84495a8a38d5d7a2225b148b97bd9dc5d4c04cdc982a8fa18f452d9bcca0010c/observe_timer_recovery_memory_v3_20261210.py",
+      "sha256": "84495a8a38d5d7a2225b148b97bd9dc5d4c04cdc982a8fa18f452d9bcca0010c",
+      "observed_path": "build/ecc/diagnostics/observe_timer_recovery_memory_v3_20261210.py"
+    },
     "native_jobs_admitted": 0
+  },
+  "memory_observation_optional_controller_fix": {
+    "path": "build/ecc/evidence/bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8/memory_observation_20261210.json",
+    "sha256": "bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8",
+    "observed_path": "backend/ecc/reports/memory_observation_20261210.json"
+  },
+  "gpio_channel_b_memory_observer": {
+    "unit": "minidemo-ecc-observer-gpio-channel-b-v2-20261210.service",
+    "service": {
+      "MainPID": "665448",
+      "MemoryMax": "33554432",
+      "MemorySwapMax": "0",
+      "LoadState": "loaded",
+      "ActiveState": "active"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/f17bedee354eaf81810b3a241d1130527adc4aff46a410808adab574c1f89033/record.json",
+      "sha256": "f17bedee354eaf81810b3a241d1130527adc4aff46a410808adab574c1f89033",
+      "observed_path": "build/ecc/experiments/gpio-channel-b-memory-observation-v2-20261210/record.json"
+    },
+    "status_at_capture": "OBSERVING_VERIFIED_RUNNING_IMPLEMENTATION",
+    "samples_at_capture": 14,
+    "successful_memory_samples": 14,
+    "failed_memory_samples": 0,
+    "launch": {
+      "path": "build/ecc/evidence/918080e1134849775dc16ae9e8382afba0d8cbbb06076b525a934f2b89016f7f/gpio-channel-b-memory-observer-v2-launch-20261210.json",
+      "sha256": "918080e1134849775dc16ae9e8382afba0d8cbbb06076b525a934f2b89016f7f",
+      "observed_path": "build/ecc/diagnostics/gpio-channel-b-memory-observer-v2-launch-20261210.json"
+    },
+    "hard_limit_mib": 32,
+    "maximum_sampled_cgroup_bytes": 13139308544,
+    "maximum_sampled_anon_bytes": 4723093504,
+    "collector": {
+      "path": "build/ecc/evidence/b72472e98917fba6bdbf9ff7c30644a942d8daa4ce615a44ce22b9c10cbf3c07/observe_gpio_channel_b_memory_v2_20261210.py",
+      "sha256": "b72472e98917fba6bdbf9ff7c30644a942d8daa4ce615a44ce22b9c10cbf3c07",
+      "observed_path": "build/ecc/diagnostics/observe_gpio_channel_b_memory_v2_20261210.py"
+    },
+    "representative_sample": {
+      "path": "build/ecc/evidence/05cdcfd05cfc8fd86099be0f9c97a9c8284858523ad162e83dba7c86cede07db/gpio-channel-b-valid-memory-sample-20261210.json",
+      "sha256": "05cdcfd05cfc8fd86099be0f9c97a9c8284858523ad162e83dba7c86cede07db",
+      "observed_path": "build/ecc/diagnostics/gpio-channel-b-valid-memory-sample-20261210.json"
+    }
   }
 }

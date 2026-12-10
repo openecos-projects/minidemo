@@ -703,6 +703,59 @@
   "recovery_observer": {
     "status": "WAITING_VERIFIED_NATIVE_ADMISSION",
     "execution_snapshot": {
+      "path": "build/ecc/evidence/f19663c2bcd90a8bf51fc1ceae07fb35cef05282d9007d360535c84f0383a4ae/record.json",
+      "sha256": "f19663c2bcd90a8bf51fc1ceae07fb35cef05282d9007d360535c84f0383a4ae",
+      "observed_path": "build/ecc/experiments/timer-recovery-memory-observation-v3-20261210/record.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/edbafd6a9eaefb1a782deb6d8715cc9efa2d5c81d3772962ce4f322e72391565/timer-recovery-memory-observer-v3-20261210-launch.json",
+      "sha256": "edbafd6a9eaefb1a782deb6d8715cc9efa2d5c81d3772962ce4f322e72391565",
+      "observed_path": "build/ecc/diagnostics/timer-recovery-memory-observer-v3-20261210-launch.json"
+    },
+    "hard_limit_mib": 32,
+    "replacement_review": {
+      "path": "build/ecc/evidence/850ed396d911d8d1f073868139017950accc3169cb4c36ddd80c0daca543a892/memory-optional-controller-observer-replacement-20261210.json",
+      "sha256": "850ed396d911d8d1f073868139017950accc3169cb4c36ddd80c0daca543a892",
+      "observed_path": "build/ecc/diagnostics/memory-optional-controller-observer-replacement-20261210.json"
+    },
+    "optional_controller_fix": {
+      "path": "build/ecc/evidence/bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8/memory_observation_20261210.json",
+      "sha256": "bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8",
+      "observed_path": "backend/ecc/reports/memory_observation_20261210.json"
+    },
+    "native_admissions": 0,
+    "service_at_capture": {
+      "MainPID": "665456",
+      "MemoryMax": "33554432",
+      "MemorySwapMax": "0",
+      "LoadState": "loaded",
+      "ActiveState": "active"
+    },
+    "additional_fields": [
+      "required full memory.stat",
+      "per-process RSS partitions and IO counters",
+      "optional CPU/IO accounting or explicit unavailability",
+      "aggregate memory counters"
+    ]
+  },
+  "limits": "Native completed phase RSS is sampled process-tree RSS;PWM memory.current includes charged file cache. These are not interchangeable peaks. No RC/SDC/library/path-coverage/report-threshold changes and no tool-correctness acceptance.",
+  "comparison_resources": {
+    "log": {
+      "path": "build/ecc/evidence/90dba25760107f375e2eb0ade0791b98b90f9c25c95a4731db48f7872c742dcf/sta-resource-comparison-20261210.log",
+      "sha256": "90dba25760107f375e2eb0ade0791b98b90f9c25c95a4731db48f7872c742dcf",
+      "observed_path": "build/ecc/diagnostics/sta-resource-comparison-20261210.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/b6215b085064c2c69c2d4623c626bbba47106ecbe069503422ac82db3fafe9b9/sta-resource-comparison-launch-20261210.json",
+      "sha256": "b6215b085064c2c69c2d4623c626bbba47106ecbe069503422ac82db3fafe9b9",
+      "observed_path": "build/ecc/diagnostics/sta-resource-comparison-launch-20261210.json"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 22612
+  },
+  "retired_observer_before_optional_controller_fix": {
+    "status": "WAITING_VERIFIED_NATIVE_ADMISSION",
+    "execution_snapshot": {
       "path": "build/ecc/evidence/a923f407ae84691f35308f08f9e3c94f3934fa4f65f446792ed25fa72eb0c367/record.json",
       "sha256": "a923f407ae84691f35308f08f9e3c94f3934fa4f65f446792ed25fa72eb0c367",
       "observed_path": "build/ecc/experiments/timer-recovery-memory-observation-v2-20261210/record.json"
@@ -782,19 +835,5 @@
       }
     }
   },
-  "limits": "Native completed phase RSS is sampled process-tree RSS;PWM memory.current includes charged file cache. These are not interchangeable peaks. No RC/SDC/library/path-coverage/report-threshold changes and no tool-correctness acceptance.",
-  "comparison_resources": {
-    "log": {
-      "path": "build/ecc/evidence/90dba25760107f375e2eb0ade0791b98b90f9c25c95a4731db48f7872c742dcf/sta-resource-comparison-20261210.log",
-      "sha256": "90dba25760107f375e2eb0ade0791b98b90f9c25c95a4731db48f7872c742dcf",
-      "observed_path": "build/ecc/diagnostics/sta-resource-comparison-20261210.log"
-    },
-    "launch": {
-      "path": "build/ecc/evidence/b6215b085064c2c69c2d4623c626bbba47106ecbe069503422ac82db3fafe9b9/sta-resource-comparison-launch-20261210.json",
-      "sha256": "b6215b085064c2c69c2d4623c626bbba47106ecbe069503422ac82db3fafe9b9",
-      "observed_path": "build/ecc/diagnostics/sta-resource-comparison-launch-20261210.json"
-    },
-    "hard_limit_mib": 64,
-    "maximum_rss_kib": 22612
-  }
+  "latest_capture_utc": "2026-12-10T05:01:11.189511+00:00"
 }

@@ -258,6 +258,11 @@ STA 与功耗分析在一个任务中并行占用内存；原生失败门限仍�
 服务被 systemd 回收后，仅在已核实启动且对应 cgroup 消失时判为终止；退出码
 记为不可取得，不能把 systemd 的默认零值当作成功。查询失败不会释放队列位置。
 这一判断的回归检查为 `python3 -m unittest discover -s backend/ecc -p test_queue_liveness.py`。
+内存监控由 `memory_observation.py` 区分必需的内存统计与可选的 CPU/IO 统计。
+主机未提供 `io.stat` 时，记录该项不可用并继续采集内存；必需字段缺失或无效时
+保留采样错误，不以零值替代。回归检查为
+`python3 -m unittest discover -s backend/ecc -p test_memory_observation.py`。
+实际主机验证及观察器替换见 [内存采样检查](reports/memory_observation_20261210.json)。
 队列中各项只执行一次；完成执行不等于设计验收通过，仍需审核各项实际产物。
 证据归档按 1 MiB 分块计算哈希和核对内容。已有快照经逐字节核对后直接复用，
 不重复写入大型临时副本；新快照在复制前后哈希一致时才原子发布。两次读取

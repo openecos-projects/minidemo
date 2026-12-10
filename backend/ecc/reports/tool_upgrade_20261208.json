@@ -1863,8 +1863,8 @@
     "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
   },
   "native_sta_threads_control": {
-    "path": "build/ecc/evidence/b99e00eb6f216d6dcd1cd74ea1349578abc7cc485b0f27cd4db404f81f63129c/sta_native_thread_budget.json",
-    "sha256": "b99e00eb6f216d6dcd1cd74ea1349578abc7cc485b0f27cd4db404f81f63129c",
+    "path": "build/ecc/evidence/5fee355bdce044306b89d1f542817761d60cfbea1e7453bb0de0da7d20ecf7c3/sta_native_thread_budget.json",
+    "sha256": "5fee355bdce044306b89d1f542817761d60cfbea1e7453bb0de0da7d20ecf7c3",
     "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
   },
   "pwm_routing_checkpoint_20261210": {
@@ -1878,13 +1878,18 @@
     "observed_path": "backend/ecc/reports/plic_local_channel_implementation_20261210.json"
   },
   "sta_resource_comparison": {
-    "path": "build/ecc/evidence/ec4f7edfc683e8af45c271f966ef86d0ccd45995fe2085baea9fe7f471d5502f/sta_resource_comparison_20261210.json",
-    "sha256": "ec4f7edfc683e8af45c271f966ef86d0ccd45995fe2085baea9fe7f471d5502f",
+    "path": "build/ecc/evidence/52d10373f1565ed13cceaf1d35c4e6be7bfd5c881f6bd7b9a4c5ffcf9d25851b/sta_resource_comparison_20261210.json",
+    "sha256": "52d10373f1565ed13cceaf1d35c4e6be7bfd5c881f6bd7b9a4c5ffcf9d25851b",
     "observed_path": "backend/ecc/reports/sta_resource_comparison_20261210.json"
   },
   "pwm_local_route_screen": {
     "path": "build/ecc/evidence/f673f1d4e50e0923455195bad518857ba51211d67a2f5e4817c6202597248ee7/pwm_local_route_screen_20261210.json",
     "sha256": "f673f1d4e50e0923455195bad518857ba51211d67a2f5e4817c6202597248ee7",
     "observed_path": "backend/ecc/reports/pwm_local_route_screen_20261210.json"
+  },
+  "memory_observation_optional_controller_fix": {
+    "path": "build/ecc/evidence/bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8/memory_observation_20261210.json",
+    "sha256": "bdea242bab21c5efedc8775c8c55dc3faa93e10c91b09b4843a648aefb608cb8",
+    "observed_path": "backend/ecc/reports/memory_observation_20261210.json"
   }
 }
