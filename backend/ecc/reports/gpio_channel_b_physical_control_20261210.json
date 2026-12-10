@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T05:51:32.795582+00:00",
+  "scope": "Freeze one geometry-only GPIO channel-B control after a verified native checkpoint.\n\nPreserve RTL, logical connectivity, fixed instances, macros, IO, physical PG,\nindependent golden and signoff requirements. Queue once after PLIC; no retry.\n",
+  "status": "CHECKPOINT_REVIEWED_HARD_PG_CONTROL_QUEUED",
+  "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/e846ad77aa412f9dcd4f773428407f1aaf71c074c16fcefb5584f3aeafcde1f9/inputs.json",
+    "sha256": "e846ad77aa412f9dcd4f773428407f1aaf71c074c16fcefb5584f3aeafcde1f9",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/inputs.json"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/55b2081b727f9672be77f33b7207c89ab9ddf8398eb9fe5a6bcb88b15b41a66f/freeze_gpio_b_hard_pg_v2_20261210.py",
+    "sha256": "55b2081b727f9672be77f33b7207c89ab9ddf8398eb9fe5a6bcb88b15b41a66f",
+    "observed_path": "build/ecc/diagnostics/freeze_gpio_b_hard_pg_v2_20261210.py"
+  },
+  "checkpoint": {
+    "path": "build/ecc/evidence/2a4bb63441194a0005738b9354389e4aa6b6148f7d6e74f26669c90139979351/terminal_review.json",
+    "sha256": "2a4bb63441194a0005738b9354389e4aa6b6148f7d6e74f26669c90139979351",
+    "observed_path": "build/ecc/experiments/gpio-local-channel-b_bank14_bank12-implementation-20261209/terminal_review.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/ce85036e40815a0b32f1970bef82a9f3394ddd8f70cbe71beb18712228e5d246/flow.json",
+    "sha256": "ce85036e40815a0b32f1970bef82a9f3394ddd8f70cbe71beb18712228e5d246",
+    "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/home/flow.json"
+  },
+  "component_counts": {
+    "frontend": 52862,
+    "checkpoint": 58459
+  },
+  "fixed_component_parity": {
+    "original_fixed": 18250,
+    "checkpoint_fixed": 18250,
+    "all_original_fixed_unchanged": true,
+    "macro_coordinates_match": 32
+  },
+  "preroute_drc": {
+    "result": {
+      "path": "build/ecc/evidence/e10ac92926759e45dff89e9e6962e5a78b22a629845805f9b7b21f925adea29e/result.json",
+      "sha256": "e10ac92926759e45dff89e9e6962e5a78b22a629845805f9b7b21f925adea29e",
+      "observed_path": "build/ecc/experiments/gpio-local-channel-b_bank14_bank12-implementation-20261209/original-preroute-drc/result.json"
+    },
+    "markers": {
+      "path": "build/ecc/evidence/95bb211597142d3fbee9e2ed45ffc2daf469d2d7cab072570b20b957b8ef5111/violation_map.json",
+      "sha256": "95bb211597142d3fbee9e2ed45ffc2daf469d2d7cab072570b20b957b8ef5111",
+      "observed_path": "build/ecc/experiments/gpio-local-channel-b_bank14_bank12-implementation-20261209/original-preroute-drc/drc/violation_map.json"
+    },
+    "count": 92,
+    "distribution": {
+      "metal_short": 80,
+      "parallel_run_length_spacing": 12
+    },
+    "raw_marker_keys": [
+      "is_routing",
+      "net",
+      "original_layer",
+      "shape",
+      "type"
+    ],
+    "comparison_limit": "This preroute checkpoint is not comparable to the old baseline94 filled-layout DRC.",
+    "layers": {
+      "MET2": 92
+    },
+    "net_pairs": [
+      {
+        "nets": [
+          "obs",
+          "VSS"
+        ],
+        "count": 55
+      },
+      {
+        "nets": [
+          "obs",
+          "VDD"
+        ],
+        "count": 33
+      },
+      {
+        "nets": [
+          "u_soc.cpu.muldiv_unit.multiplier.multiplicand_13__BUFX1_9TLVT_A_Y_BUFX1_9TLVT_A_Y",
+          "VSS"
+        ],
+        "count": 1
+      },
+      {
+        "nets": [
+          "net1001",
+          "VSS"
+        ],
+        "count": 1
+      },
+      {
+        "nets": [
+          "net1001",
+          "VDD"
+        ],
+        "count": 1
+      },
+      {
+        "nets": [
+          "u_soc.cpu.muldiv_unit.multiplier.operand_b_16_",
+          "VSS"
+        ],
+        "count": 1
+      }
+    ],
+    "obs_power_markers": 88,
+    "signal_power_markers": 4
+  },
+  "control": {
+    "preflight": {
+      "path": "build/ecc/evidence/48440ef876b9b33f4a822fdea2c24d56f0dab503983f22c03ee98159f38d9742/gpio-b-channel-hard-pg-preflight-20261210.json",
+      "sha256": "48440ef876b9b33f4a822fdea2c24d56f0dab503983f22c03ee98159f38d9742",
+      "observed_path": "build/ecc/diagnostics/gpio-b-channel-hard-pg-preflight-20261210.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/7484c71bc3a86a09e45fce2a0b3b67870dd5a0ae8e76b0fc9441a1b7685dfd87/run_gpio_b_channel_hard_pg_20261210.py",
+      "sha256": "7484c71bc3a86a09e45fce2a0b3b67870dd5a0ae8e76b0fc9441a1b7685dfd87",
+      "observed_path": "build/ecc/diagnostics/run_gpio_b_channel_hard_pg_20261210.py"
+    },
+    "placement_adapter": {
+      "path": "build/ecc/evidence/651b344a0f11c697ce9f44574e09753003c70e4ddb90f2df9c65388c8231f42c/probe_gpio_b_pg_bounded_20261210.py",
+      "sha256": "651b344a0f11c697ce9f44574e09753003c70e4ddb90f2df9c65388c8231f42c",
+      "observed_path": "build/ecc/diagnostics/probe_gpio_b_pg_bounded_20261210.py"
+    },
+    "original_drc_driver": {
+      "path": "build/ecc/evidence/d82b53014615848767b8c95a89d3c3da39584df2808e7bdcf52d04cbd6916263/native_gpio_b_drc_bounded_20261210.py",
+      "sha256": "d82b53014615848767b8c95a89d3c3da39584df2808e7bdcf52d04cbd6916263",
+      "observed_path": "build/ecc/diagnostics/native_gpio_b_drc_bounded_20261210.py"
+    },
+    "inputs": 1196,
+    "parameters": {
+      "mode": "hybrid_hard",
+      "skip_if_legal": 0,
+      "rail_margin_dbu": 0,
+      "placement_threads": 16,
+      "with_sta": 0,
+      "timing_optimization": false,
+      "native_hold_margin_ns_preserved": 0.1,
+      "one_heavy": true,
+      "job_limit_gib": 48,
+      "aggregate_limit_gib": 96,
+      "automatic_retry": false
+    },
+    "required_reviews": [
+      "all masters and nonposition attributes",
+      "all signal endpoints",
+      "all top pins",
+      "complete physical special nets",
+      "all18250fixed coordinates",
+      "original-macro preroute DRC",
+      "fresh complete flow before acceptance"
+    ]
+  },
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/f630512d59f0184e2c2c8888cce9ffb98149b494eb0e55f1fe0ec803681bdc67/manifest.json",
+      "sha256": "f630512d59f0184e2c2c8888cce9ffb98149b494eb0e55f1fe0ec803681bdc67",
+      "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/manifest.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/d44686eddbfdea8239c604109910cb36ef7c95796c6a531cc70c5f18c942ab5c/launch.json",
+      "sha256": "d44686eddbfdea8239c604109910cb36ef7c95796c6a531cc70c5f18c942ab5c",
+      "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/bf9fe66d4d543883e58d3c85a640fa4a117754624cd3c9894697417a2e91461b/record.json",
+      "sha256": "bf9fe66d4d543883e58d3c85a640fa4a117754624cd3c9894697417a2e91461b",
+      "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/record.json"
+    },
+    "input_count": 1198,
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "wait_for": [
+      "minidemo-ecc-followup-plic-implementation-20261210.service"
+    ],
+    "policy": {
+      "max_active_heavy": 1,
+      "per_job_gib": 48,
+      "aggregate_gib": 96,
+      "no_automatic_retry": true
+    }
+  },
+  "acceptance": "No hard-PG result yet. Geometry-only native component; original flow unchanged. A candidate must pass parity and original-view preroute DRC, then fresh routing/fill/LEC/RCX/all17STA/reliability/manufacturing gates before any acceptance.",
+  "latest_capture_utc": "2026-12-10T05:54:27.645708+00:00",
+  "checkpoint_memory_observation": {
+    "record": {
+      "path": "build/ecc/evidence/0213989ac7f9c40bd474165d52fcb64783f2f23e9938ab3e5898ccea5f976bf4/record.json",
+      "sha256": "0213989ac7f9c40bd474165d52fcb64783f2f23e9938ab3e5898ccea5f976bf4",
+      "observed_path": "build/ecc/experiments/gpio-channel-b-memory-observation-v2-20261210/record.json"
+    },
+    "samples": {
+      "path": "build/ecc/evidence/32d5fa352edc4159c5959eca7f1019ff9abc07efaaa5edec7058d299a7200b76/samples.jsonl",
+      "sha256": "32d5fa352edc4159c5959eca7f1019ff9abc07efaaa5edec7058d299a7200b76",
+      "observed_path": "build/ecc/experiments/gpio-channel-b-memory-observation-v2-20261210/samples.jsonl"
+    },
+    "status": "OBSERVED_IMPLEMENTATION_TERMINAL_REQUIRES_GATE_REVIEW",
+    "sample_count": 244,
+    "first_utc": "2026-12-10T04:58:57.809491+00:00",
+    "last_utc": "2026-12-10T05:39:35.527475+00:00",
+    "interval_seconds": 10,
+    "maximum_sampled_cgroup_bytes": 34207322112,
+    "maximum_sampled_anon_bytes": 27602010112,
+    "maximum_sampled_swap_bytes": 9965568,
+    "maximum_observed_memory_event_counters": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "optional_unavailable_sample_counts": {
+      "io.stat": 244
+    },
+    "hard_job_limit_gib": 48,
+    "scope_limit": "Sampling began mid timing optimization;10s samples may miss spikes. Not whole-job peak or allocator attribution.",
+    "terminal_service": {
+      "classification": "TERMINAL_MISSING_UNIT_AND_CGROUP",
+      "properties": {
+        "MainPID": "0",
+        "Result": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+        "ExecMainStatus": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead"
+      }
+    }
+  },
+  "hold_substage_review": {
+    "scope": "Completed internal Sizer hold-repair substage, not routed17corner STA or a signoff pass.",
+    "log": {
+      "path": "build/ecc/evidence/d33817ebbbfa6e012fcc6b9556d172c490a917e4bc171f15e0146550b1cd00c1/timing_optimization.log",
+      "sha256": "d33817ebbbfa6e012fcc6b9556d172c490a917e4bc171f15e0146550b1cd00c1",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/11_timing_optimization_sizer/log/timing_optimization.log"
+    },
+    "config": {
+      "path": "build/ecc/evidence/34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9/sizer_ecc.json",
+      "sha256": "34b3670697aa2d949a7d75a4a7a8f1e9ef330499f391e5caafa4b8bc38a5f0a9",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/config/sizer_ecc.json"
+    },
+    "command": {
+      "path": "build/ecc/evidence/1f955cb0c6e6ef204381022eb96de2e7e8985283ab22ad88445a016a372b3d92/hold.cmd_file",
+      "sha256": "1f955cb0c6e6ef204381022eb96de2e7e8985283ab22ad88445a016a372b3d92",
+      "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/11_timing_optimization_sizer/script/hold.cmd_file"
+    },
+    "source_manifest": {
+      "path": "build/ecc/evidence/73eddb6dfb09e52da556e3206164e381cf3cba474a6e327a1bbf0a1605267594/manifest.json",
+      "sha256": "73eddb6dfb09e52da556e3206164e381cf3cba474a6e327a1bbf0a1605267594",
+      "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/manifest.json"
+    },
+    "pinned_sources": [
+      {
+        "source": {
+          "path": "build/ecc/evidence/d71846aa6532fbe59232d994195abf7fc9b17ea8abed9bdfd7533c4dc1e143d4/ecc-builder.py",
+          "sha256": "d71846aa6532fbe59232d994195abf7fc9b17ea8abed9bdfd7533c4dc1e143d4",
+          "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/ecc-builder.py"
+        },
+        "url": "https://raw.githubusercontent.com/openecos-projects/ecc/f69d94b003bad25a5f0c5f0341495b327a85b31c/chipcompiler/tools/ecc_sizer/builder.py",
+        "repository": "https://github.com/openecos-projects/ecc",
+        "commit": "f69d94b003bad25a5f0c5f0341495b327a85b31c"
+      },
+      {
+        "source": {
+          "path": "build/ecc/evidence/237d54dc284c75084df7de4400b75fac3521efee6157303c9a8f3ce384d4ee21/ecc-sizer-parameters.py",
+          "sha256": "237d54dc284c75084df7de4400b75fac3521efee6157303c9a8f3ce384d4ee21",
+          "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/ecc-sizer-parameters.py"
+        },
+        "url": "https://raw.githubusercontent.com/openecos-projects/ecc/f69d94b003bad25a5f0c5f0341495b327a85b31c/chipcompiler/data/config_params/sizer.py",
+        "repository": "https://github.com/openecos-projects/ecc",
+        "commit": "f69d94b003bad25a5f0c5f0341495b327a85b31c"
+      },
+      {
+        "source": {
+          "path": "build/ecc/evidence/7e22e1bfc377aa7887578aec1d002165a0622e325149ea0ec8e683634794d6a0/ecc-sizer-defaults.json",
+          "sha256": "7e22e1bfc377aa7887578aec1d002165a0622e325149ea0ec8e683634794d6a0",
+          "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/ecc-sizer-defaults.json"
+        },
+        "url": "https://raw.githubusercontent.com/openecos-projects/ecc/f69d94b003bad25a5f0c5f0341495b327a85b31c/chipcompiler/tools/ecc_sizer/configs/defaults/sizer_ecc.json",
+        "repository": "https://github.com/openecos-projects/ecc",
+        "commit": "f69d94b003bad25a5f0c5f0341495b327a85b31c"
+      },
+      {
+        "source": {
+          "path": "build/ecc/evidence/9589fa2109deae9dfef2df60febd5c4cd05ce215de42e9c9f4c2e00e36675c59/RepairHold.cc",
+          "sha256": "9589fa2109deae9dfef2df60febd5c4cd05ce215de42e9c9f4c2e00e36675c59",
+          "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/RepairHold.cc"
+        },
+        "url": "https://raw.githubusercontent.com/zhaoxueyan1/OpenROAD/ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60/src/rsz/src/RepairHold.cc",
+        "repository": "https://github.com/zhaoxueyan1/OpenROAD",
+        "commit": "ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60"
+      },
+      {
+        "source": {
+          "path": "build/ecc/evidence/ff84ecd56ea409b1fd6477f144c0c9130c2f33a640b3612b53647f3a2f92a08f/RepairHold.hh",
+          "sha256": "ff84ecd56ea409b1fd6477f144c0c9130c2f33a640b3612b53647f3a2f92a08f",
+          "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/RepairHold.hh"
+        },
+        "url": "https://raw.githubusercontent.com/zhaoxueyan1/OpenROAD/ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60/src/rsz/src/RepairHold.hh",
+        "repository": "https://github.com/zhaoxueyan1/OpenROAD",
+        "commit": "ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60"
+      },
+      {
+        "source": {
+          "path": "build/ecc/evidence/bcf2e65a76452d1f89b7f3b879f256179d386eee84399981da7891c75496ff18/Resizer.tcl",
+          "sha256": "bcf2e65a76452d1f89b7f3b879f256179d386eee84399981da7891c75496ff18",
+          "observed_path": "build/ecc/diagnostics/hold-control-source-20261210/Resizer.tcl"
+        },
+        "url": "https://raw.githubusercontent.com/zhaoxueyan1/OpenROAD/ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60/src/rsz/src/Resizer.tcl",
+        "repository": "https://github.com/zhaoxueyan1/OpenROAD",
+        "commit": "ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60"
+      }
+    ],
+    "tool_lock": {
+      "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+      "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+      "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+    },
+    "sizer_commit": "0103e5a9bcdc9b2ecf0e5eb648d07dd1ae055729",
+    "openroad_gitlink": "160000 commit ab86ae2a0819a4de028cf4d01b09a8b9c8b2be60\tthirdparty/OpenROAD",
+    "sizer_source": {
+      "path": "build/ecc/evidence/c8c489e3d5a2f3ea52cde7e9f5a059096f5671657b9925c10c00c729c1fec45b/sizer.cpp",
+      "sha256": "c8c489e3d5a2f3ea52cde7e9f5a059096f5671657b9925c10c00c729c1fec45b",
+      "observed_path": ".local/ecc_campaign/vendor/ecc-sizer/src/sizer.cpp"
+    },
+    "hold_margin_ns": 0.1,
+    "inserted_buffers_per_pass": [
+      988,
+      7
+    ],
+    "inserted_buffers_total": 995,
+    "reported_dual_corner_slacks": [
+      {
+        "log_line": 16620,
+        "setup_ns": 0.887,
+        "hold_ns": -0.031
+      },
+      {
+        "log_line": 16782,
+        "setup_ns": 0.851,
+        "hold_ns": 0.1
+      },
+      {
+        "log_line": 16867,
+        "setup_ns": 0.848,
+        "hold_ns": 0.091
+      },
+      {
+        "log_line": 16898,
+        "setup_ns": 0.848,
+        "hold_ns": 0.1
+      },
+      {
+        "log_line": 16983,
+        "setup_ns": 0.839,
+        "hold_ns": 0.1
+      }
+    ],
+    "selected_log_lines": [
+      {
+        "line": 10560,
+        "text": "Hold-only clock mode: propagated"
+      },
+      {
+        "line": 16620,
+        "text": "dual_corner_slack typ_setup_wns=0.887 ns min_hold_wns=-0.031 ns"
+      },
+      {
+        "line": 16640,
+        "text": "[INFO RSZ-0046] Found 1262 endpoints with hold violations."
+      },
+      {
+        "line": 16777,
+        "text": "[INFO RSZ-0032] Inserted 988 hold buffers."
+      },
+      {
+        "line": 16782,
+        "text": "dual_corner_slack typ_setup_wns=0.851 ns min_hold_wns=0.100 ns"
+      },
+      {
+        "line": 16867,
+        "text": "dual_corner_slack typ_setup_wns=0.848 ns min_hold_wns=0.091 ns"
+      },
+      {
+        "line": 16887,
+        "text": "[INFO RSZ-0046] Found 7 endpoints with hold violations."
+      },
+      {
+        "line": 16893,
+        "text": "[INFO RSZ-0032] Inserted 7 hold buffers."
+      },
+      {
+        "line": 16898,
+        "text": "dual_corner_slack typ_setup_wns=0.848 ns min_hold_wns=0.100 ns"
+      },
+      {
+        "line": 16983,
+        "text": "dual_corner_slack typ_setup_wns=0.839 ns min_hold_wns=0.100 ns"
+      },
+      {
+        "line": 17839,
+        "text": "[INFO   ] Input placement is already legal under active cell widths; skipping redundant legalization"
+      }
+    ],
+    "source_findings": [
+      "ECC exposes hold_margin as additional repair slack; actual command uses0.1ns.",
+      "Sizer performs two hold-repair calls, each followed by legalization and refreshed RC.",
+      "OpenROAD defaults include20percent buffer budget and10000passes; loop also stops on no progress or area/buffer limits.",
+      "Setup guard comments in Sizer are followed by slack reports; they are not independent final signoff gates."
+    ],
+    "decision": "Keep0.1ns. Do not relax SDC uncertainty, alter signoff thresholds or treat transient slack plateaus as a proven infinite loop."
+  },
+  "preparation_resources": {
+    "launch": {
+      "path": "build/ecc/evidence/7e3a5ffa58d6b80dbe82f26416f3dd0df421ea93de0aa3b35ee84e70b97e5499/gpio-b-hard-pg-freeze-v2-20261210-launch.json",
+      "sha256": "7e3a5ffa58d6b80dbe82f26416f3dd0df421ea93de0aa3b35ee84e70b97e5499",
+      "observed_path": "build/ecc/diagnostics/gpio-b-hard-pg-freeze-v2-20261210-launch.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/eb84cf93db44ce2d4a03807e69cfa0a64dba82ae72559a8bd4b0ed81e8b6e463/gpio-b-hard-pg-freeze-v2-20261210.log",
+      "sha256": "eb84cf93db44ce2d4a03807e69cfa0a64dba82ae72559a8bd4b0ed81e8b6e463",
+      "observed_path": "build/ecc/diagnostics/gpio-b-hard-pg-freeze-v2-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 26304,
+    "previous_interruption": {
+      "path": "build/ecc/evidence/5e1f9ee899cb9953a5b0cf53618d6e036bb2d18939ee4c82e3e83996957d5454/gpio-b-hard-pg-freeze-interruption-20261210.json",
+      "sha256": "5e1f9ee899cb9953a5b0cf53618d6e036bb2d18939ee4c82e3e83996957d5454",
+      "observed_path": "build/ecc/diagnostics/gpio-b-hard-pg-freeze-interruption-20261210.json"
+    },
+    "previous_launch": {
+      "path": "build/ecc/evidence/c896da373f2e776a1e7b4025b5f38b563d596bf0ccaf33f83d543b7eefb6681b/gpio-b-hard-pg-freeze-20261210-launch.json",
+      "sha256": "c896da373f2e776a1e7b4025b5f38b563d596bf0ccaf33f83d543b7eefb6681b",
+      "observed_path": "build/ecc/diagnostics/gpio-b-hard-pg-freeze-20261210-launch.json"
+    },
+    "change": "Vendor files hashed in chunks without syntax parsing. New local scripts parsed. Same64MiB limit."
+  }
+}

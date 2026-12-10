@@ -272,5 +272,49 @@
     "emir": "Unstart",
     "harden": "Unstart"
   },
-  "acceptance": "Instrumentation only. No native job restarted, no limits changed, no RTL/layout mutation. GPIO observation begins during TO, not from job start. Timer native recovery has not begun; no recovery memory benefit or thread-count causality claim."
+  "acceptance": "Instrumentation only. No native job restarted, no limits changed, no RTL/layout mutation. GPIO observation begins during TO, not from job start. Timer native recovery has not begun; no recovery memory benefit or thread-count causality claim.",
+  "latest_capture_utc": "2026-12-10T05:54:27.645708+00:00",
+  "gpio_terminal_observation": {
+    "record": {
+      "path": "build/ecc/evidence/0213989ac7f9c40bd474165d52fcb64783f2f23e9938ab3e5898ccea5f976bf4/record.json",
+      "sha256": "0213989ac7f9c40bd474165d52fcb64783f2f23e9938ab3e5898ccea5f976bf4",
+      "observed_path": "build/ecc/experiments/gpio-channel-b-memory-observation-v2-20261210/record.json"
+    },
+    "samples": {
+      "path": "build/ecc/evidence/32d5fa352edc4159c5959eca7f1019ff9abc07efaaa5edec7058d299a7200b76/samples.jsonl",
+      "sha256": "32d5fa352edc4159c5959eca7f1019ff9abc07efaaa5edec7058d299a7200b76",
+      "observed_path": "build/ecc/experiments/gpio-channel-b-memory-observation-v2-20261210/samples.jsonl"
+    },
+    "status": "OBSERVED_IMPLEMENTATION_TERMINAL_REQUIRES_GATE_REVIEW",
+    "sample_count": 244,
+    "first_utc": "2026-12-10T04:58:57.809491+00:00",
+    "last_utc": "2026-12-10T05:39:35.527475+00:00",
+    "interval_seconds": 10,
+    "maximum_sampled_cgroup_bytes": 34207322112,
+    "maximum_sampled_anon_bytes": 27602010112,
+    "maximum_sampled_swap_bytes": 9965568,
+    "maximum_observed_memory_event_counters": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0
+    },
+    "optional_unavailable_sample_counts": {
+      "io.stat": 244
+    },
+    "hard_job_limit_gib": 48,
+    "scope_limit": "Sampling began mid timing optimization;10s samples may miss spikes. Not whole-job peak or allocator attribution.",
+    "terminal_service": {
+      "classification": "TERMINAL_MISSING_UNIT_AND_CGROUP",
+      "properties": {
+        "MainPID": "0",
+        "Result": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+        "ExecMainStatus": "UNAVAILABLE_UNIT_GARBAGE_COLLECTED",
+        "LoadState": "not-found",
+        "ActiveState": "inactive",
+        "SubState": "dead"
+      }
+    }
+  }
 }
