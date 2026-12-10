@@ -228,7 +228,8 @@ power 及后续阶段，保留原实现和 STA 结论。PLIC/WDG 的该正式功
 恢复前检查 `/proc` 与工作区锁，不重复启动存活任务。当前作业记录见
 [执行记录](reports/durable_execution.json)，服务状态不代表设计质量通过。
 
-后续重任务统一通过 `run_limited.py` 启动：最多两个任务，总内存硬上限 96 GiB，
+后续重任务统一通过 `run_limited.py` 启动。当前队列一次只运行一个重任务；
+启动器的全局保护上限仍为两个任务，总内存硬上限 96 GiB，
 单任务 48 GiB，分别在 80/40 GiB 开始回收节流；交换空间总计最多 4 GiB、
 单任务 2 GiB。每个任务及子进程绑定至最多 16 个 CPU，STA 每次只运行一个角。
 主机没有向用户服务委托 CPU quota 控制器，因此只声称实际核对过的 CPU 亲和性，
@@ -249,6 +250,9 @@ python3 backend/ecc/run_limited.py --name case-01 --cpus 0-15 \
 WDG 使用原生 `ecc run --only` 依次执行 STA、功耗、EMIR 和 harden，避免
 STA 与功耗分析在一个任务中并行占用内存；原生失败门限仍有效。
 轻量调度进程另限 128 MiB，并计入同一总内存上限。
+服务被 systemd 回收后，仅在已核实启动且对应 cgroup 消失时判为终止；退出码
+记为不可取得，不能把 systemd 的默认零值当作成功。查询失败不会释放队列位置。
+这一判断的回归检查为 `python3 -m unittest discover -s backend/ecc -p test_queue_liveness.py`。
 队列中各项只执行一次；完成执行不等于设计验收通过，仍需审核各项实际产物。
 证据归档按 1 MiB 分块计算哈希和核对内容。已有快照经逐字节核对后直接复用，
 不重复写入大型临时副本；新快照在复制前后哈希一致时才原子发布。两次读取

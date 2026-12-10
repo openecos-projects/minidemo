@@ -771,5 +771,10 @@
       "observed_path": "build/ecc/experiments/base-channel-hard-pg-20261209/terminal_review.json"
     },
     "next_action": "Review memory and placement approach before any retry. No cap increase or automatic retry."
+  },
+  "base_channel_pg24_control": {
+    "path": "build/ecc/evidence/8ddc3c2c98a12eb4626f3fd68bf047f6d6a5b63c06abc6796e20ede88417ae13/base_pg24_control_20261209.json",
+    "sha256": "8ddc3c2c98a12eb4626f3fd68bf047f6d6a5b63c06abc6796e20ede88417ae13",
+    "observed_path": "backend/ecc/reports/base_pg24_control_20261209.json"
   }
 }

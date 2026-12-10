@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-09T11:59:40.868180+00:00",
+  "status": "FRONTEND_FROZEN_TRANSFERRED_TO_SINGLE_HEAVY_QUEUE",
+  "source_sha": "9c57bc792727940f1c596984d334035323b81971",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "project": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100",
+  "preparation": {
+    "path": "build/ecc/evidence/ac219d7d89d42d5eae9335192f45dc405d17172fba961163c77fd778e926ba0a/record.json",
+    "sha256": "ac219d7d89d42d5eae9335192f45dc405d17172fba961163c77fd778e926ba0a",
+    "observed_path": "build/ecc/experiments/base-channel-pg24-env-preparation-20261209/record.json"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/9f0a0e7a1dc28a26558df4acc3ae6a7eac466a593b6def18a3802f3e62f7399b/inputs.json",
+    "sha256": "9f0a0e7a1dc28a26558df4acc3ae6a7eac466a593b6def18a3802f3e62f7399b",
+    "observed_path": "build/ecc/projects/base/chip-bonded-macro-channel12-top24-pg24-100/inputs.json"
+  },
+  "driver": {
+    "path": "build/ecc/evidence/fe239d6f6b21b47a8c72103e08e46a0808e348b192be00acbd8433da37e95d4e/run_base_pg24_frontend_20261209.py",
+    "sha256": "fe239d6f6b21b47a8c72103e08e46a0808e348b192be00acbd8433da37e95d4e",
+    "observed_path": "build/ecc/diagnostics/run_base_pg24_frontend_20261209.py"
+  },
+  "preflight": {
+    "path": "build/ecc/evidence/a877dbdf342c7b208b477a0481b9aac52eb0fa4e6924ef62d3df6e4d3d154acd/base-pg24-front-end-preflight-20261209.json",
+    "sha256": "a877dbdf342c7b208b477a0481b9aac52eb0fa4e6924ef62d3df6e4d3d154acd",
+    "observed_path": "build/ecc/diagnostics/base-pg24-front-end-preflight-20261209.json"
+  },
+  "input_count": 122,
+  "wide_cell_audit": {
+    "count": 8,
+    "nominal_spacing": {
+      "original_alternating_rail_center_spacing_um": 9.0,
+      "new_alternating_rail_center_spacing_um": 12.0,
+      "stripe_width_um": 0.3,
+      "original_nominal_clear_gap_um": 8.7,
+      "new_nominal_clear_gap_um": 11.7,
+      "widest_observed_physical_cell_um": 9.8,
+      "widest_observed_native_placement_width_um": 9.8,
+      "scope": "Nominal arithmetic only; fixed obstacles, site alignment, pin access and real generated PG must be re-evaluated."
+    }
+  },
+  "parameters": {
+    "changed": "M2 supply pitch 18 to 24 um, width unchanged 0.3 um",
+    "unchanged": "Source, 32 SRAM/64 KiB, macro positions, die, IO, clock and timing constraints"
+  },
+  "expected_bonding_pads": 45,
+  "expected_connected_ports": 18,
+  "limits": "At most two heavy jobs, 48 GiB each, 96 GiB aggregate; no automatic retries or cap increase.",
+  "acceptance": "NOT_ACCEPTED. No retry of the interrupted input. Independent pitch parameter control; changes PG density, not logic/capacity. Requires new floorplan/IO connection audit, complete native implementation and physical/functional/timing gates. Real IR/EM remains unavailable; no supply-integrity verdict.",
+  "environment_failure": {
+    "classification": "ORCHESTRATOR_ENVIRONMENT_FAILURE_NO_NATIVE_ECC_EXECUTION",
+    "log": {
+      "path": "build/ecc/evidence/82c9055e25ef573ad68bccd4085d2e29ac70b35822c27184ca37abbb7995664e/prepare.log",
+      "sha256": "82c9055e25ef573ad68bccd4085d2e29ac70b35822c27184ca37abbb7995664e",
+      "observed_path": "build/ecc/experiments/base-channel-pg24-preparation-20261209/prepare.log"
+    },
+    "resource_log": {
+      "path": "build/ecc/evidence/043f9b9fb1cf731b6fd00a21ccb1ad944bb53e1247d6c39c7bf018cef9d699ea/base-channel-pg24-prepare-20261209.log",
+      "sha256": "043f9b9fb1cf731b6fd00a21ccb1ad944bb53e1247d6c39c7bf018cef9d699ea",
+      "observed_path": "build/ecc/diagnostics/base-channel-pg24-prepare-20261209.log"
+    }
+  },
+  "environment_correction": "Remove inherited PYTHONHOME and PYTHONEXECUTABLE only; standalone Python and all RTL/PDK/placement/clock/PG inputs unchanged.",
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/4b7366990137aa7e8c825076559f04972f6d1ad48a342555a27214051ab11fef/manifest.json",
+      "sha256": "4b7366990137aa7e8c825076559f04972f6d1ad48a342555a27214051ab11fef",
+      "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/manifest.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/39521f3ea4cdc9e9467bec7ae5b7088409684f8bfbb85997de43798b4f0494fb/record.json",
+      "sha256": "39521f3ea4cdc9e9467bec7ae5b7088409684f8bfbb85997de43798b4f0494fb",
+      "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/record.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/d1bcd2f71bcdb2deb493fb265bcc68e23ad13c327c6029e10aa9c448c20489eb/launch.json",
+      "sha256": "d1bcd2f71bcdb2deb493fb265bcc68e23ad13c327c6029e10aa9c448c20489eb",
+      "observed_path": "build/ecc/experiments/bounded-single-heavy-cache-queue-20261210/launch.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/e28f7082876abab226ba5b1df049041afe4c9d620c48d96995a2d14fc4792d2e/run_bounded_single_heavy_cache_queue_20261210.py",
+      "sha256": "e28f7082876abab226ba5b1df049041afe4c9d620c48d96995a2d14fc4792d2e",
+      "observed_path": "build/ecc/diagnostics/run_bounded_single_heavy_cache_queue_20261210.py"
+    },
+    "input_count": 467,
+    "status_at_capture": "SERIAL_TASK_ACTIVE",
+    "order": [
+      "timer-hard-m1-flow-20261209",
+      "pwm-hard-m1-flow-20261209",
+      "plic-local-channel-floorplan-20261209",
+      "gpio-local-channel-b-implementation-20261209",
+      "base-pg24-floorplan-20261209"
+    ],
+    "one_heavy_job_at_a_time": true,
+    "no_automatic_native_retry": true,
+    "preparation_resource": {
+      "log": {
+        "path": "build/ecc/evidence/2f572b339623bdf3f3a7ef4a8f3bbe65f34f3170a6fdee72513c07043b540a0e/serial-cache-prepare-20261210.log",
+        "sha256": "2f572b339623bdf3f3a7ef4a8f3bbe65f34f3170a6fdee72513c07043b540a0e",
+        "observed_path": "build/ecc/diagnostics/serial-cache-prepare-20261210.log"
+      },
+      "max_rss_kib": 22196,
+      "hard_limit_mib": 64,
+      "scope": "Isolated collector RSS, not native tool memory."
+    }
+  },
+  "preparation_resource": {
+    "log": {
+      "path": "build/ecc/evidence/9ccbcd00cfaeed8e9c67845e6e01d2c098295252638f64d856b90f3873c31799/base-pg24-front-end-freeze-20261209.log",
+      "sha256": "9ccbcd00cfaeed8e9c67845e6e01d2c098295252638f64d856b90f3873c31799",
+      "observed_path": "build/ecc/diagnostics/base-pg24-front-end-freeze-20261209.log"
+    },
+    "max_rss_kib": 22664,
+    "hard_limit_mib": 64,
+    "scope": "Isolated collector RSS, not native tool memory."
+  }
+}
