@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T05:02:17.228792+00:00",
+  "captured_utc": "2026-12-10T05:28:40.995907+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/2a34ef24494d132173291411993c574e5e7094cc90f7bd88b556c61de6efe04c/resource_management.json",
-    "sha256": "2a34ef24494d132173291411993c574e5e7094cc90f7bd88b556c61de6efe04c",
+    "path": "build/ecc/evidence/d6d2ac9df246d35e0090047270d1d5f49dc0d2e2c1001d290fe98ea774f4ca2c/resource_management.json",
+    "sha256": "d6d2ac9df246d35e0090047270d1d5f49dc0d2e2c1001d290fe98ea774f4ca2c",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {
@@ -1259,8 +1259,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/de5376b520a12dc0b5686c61e38cee57af98c3c351ce0796b47cebc41de78b86/gpio_routed_progress_20261209.json",
-        "sha256": "de5376b520a12dc0b5686c61e38cee57af98c3c351ce0796b47cebc41de78b86",
+        "path": "build/ecc/evidence/434b692aecdc66a7fc750eeca4f0bc284b1bd9bd79e338ade713e7f9575ea39f/gpio_routed_progress_20261209.json",
+        "sha256": "434b692aecdc66a7fc750eeca4f0bc284b1bd9bd79e338ade713e7f9575ea39f",
         "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
       },
       "config_evidence": [

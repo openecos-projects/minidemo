@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T05:01:11.189511+00:00",
+  "latest_capture_utc": "2026-12-10T05:28:39.595404+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -2159,7 +2159,73 @@
     "maximum_rss_kib": 21352,
     "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
   },
-  "active_component_controls": {},
+  "active_component_controls": {
+    "gpio_channel_b_setup_handoff_20261210": {
+      "report": {
+        "path": "build/ecc/evidence/434b692aecdc66a7fc750eeca4f0bc284b1bd9bd79e338ade713e7f9575ea39f/gpio_routed_progress_20261209.json",
+        "sha256": "434b692aecdc66a7fc750eeca4f0bc284b1bd9bd79e338ade713e7f9575ea39f",
+        "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
+      },
+      "status": "SETUP_SUBSTAGE_ARTIFACTS_ARCHIVED_FULL_TO_AND_DRC_NOT_ACCEPTED",
+      "result": {
+        "path": "build/ecc/evidence/8b53e672de285a577528fe21ac326b3752d97787605da157f7b812d748ea4314/record.json",
+        "sha256": "8b53e672de285a577528fe21ac326b3752d97787605da157f7b812d748ea4314",
+        "observed_path": "build/ecc/experiments/gpio-channel-b-setup-handoff-20261210/record.json"
+      },
+      "counts": {
+        "frontend_components": 52862,
+        "setup_components": 57464,
+        "original_fixed": 18250,
+        "setup_fixed": 18250,
+        "unchanged_original_fixed": 18250,
+        "macros_checked": 32
+      },
+      "resources": {
+        "log": {
+          "path": "build/ecc/evidence/b5192f55df566ff783d13755299620b472f43999682c9bcf95f441322f7342fb/gpio-b-setup-handoff-20261210.log",
+          "sha256": "b5192f55df566ff783d13755299620b472f43999682c9bcf95f441322f7342fb",
+          "observed_path": "build/ecc/diagnostics/gpio-b-setup-handoff-20261210.log"
+        },
+        "launch": {
+          "path": "build/ecc/evidence/c0420ecb5c4580a1ba4f348ce30e178f41a96ace8c825abe4c621baa1655e584/gpio-b-setup-handoff-launch-20261210.json",
+          "sha256": "c0420ecb5c4580a1ba4f348ce30e178f41a96ace8c825abe4c621baa1655e584",
+          "observed_path": "build/ecc/diagnostics/gpio-b-setup-handoff-launch-20261210.json"
+        },
+        "hard_limit_mib": 64,
+        "maximum_rss_kib": 40204
+      },
+      "layout": {
+        "path": "build/ecc/evidence/3c9191ff6559bf4194fe1ac5f131b307c0b4590e0bf16ea90ccedfbfb15b24d6/sizer_setup.def.gz",
+        "sha256": "3c9191ff6559bf4194fe1ac5f131b307c0b4590e0bf16ea90ccedfbfb15b24d6",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/11_timing_optimization_sizer/data/to/sizer_setup.def.gz"
+      },
+      "netlist": {
+        "path": "build/ecc/evidence/20522a84da23f53c4843b614962ebfd99842b929bc4d0cd8978be8202361e826/sizer_setup.v.gz",
+        "sha256": "20522a84da23f53c4843b614962ebfd99842b929bc4d0cd8978be8202361e826",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/11_timing_optimization_sizer/data/to/sizer_setup.v.gz"
+      },
+      "golden": {
+        "path": "build/ecc/evidence/c64b344a6369504c194fb3078fd3a32c5cf2e6ac9981953003a408a06c738521/minidemo_gpio_synthesis.v.gz",
+        "sha256": "c64b344a6369504c194fb3078fd3a32c5cf2e6ac9981953003a408a06c738521",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-local-channel-b-bank14-bank12-100/bonded-impl20261208-m1-serial-20261209/01_synthesis_yosys/output/minidemo_gpio_synthesis.v.gz"
+      },
+      "log_prefix": {
+        "path": "build/ecc/evidence/c78f231992d2ebda8c696c5c0ecd2f6ac3d9fd4df30e9299d2112bc11a11c13e/timing_optimization.setup-prefix.log",
+        "sha256": "c78f231992d2ebda8c696c5c0ecd2f6ac3d9fd4df30e9299d2112bc11a11c13e",
+        "observed_path": "build/ecc/experiments/gpio-channel-b-setup-handoff-20261210/timing_optimization.setup-prefix.log"
+      },
+      "completed_native_sta_lines": [
+        "[STA 20261210 13:20:00 O5yaYHKD TimingAnalyzer.cpp:173 \u001b[1;34mInfo\u001b[0m analyze] Completed (elapsed = 00:10:14, cpu = 00:10:10, mem = 13862.59MB) ",
+        "[STA 20261210 13:20:05 O5yaYHKD STAInterface.cpp:269 \u001b[1;34mInfo\u001b[0m runSTA] Completed (elapsed = 00:10:18, cpu = 00:10:14, mem = 13862.80MB) "
+      ],
+      "limit": "Setup substage only. Native full timing-optimization ledger may remain Ongoing. No original-macro preroute DRC or routed physical,LEC,RCX,17-corner timing or signoff acceptance is inferred. No reuse/import performed. Peak samples exclude earlier phases.",
+      "cpu_profile_capability_probe": {
+        "path": "build/ecc/evidence/3c9d36f224573d3d8c37acba4ae04628966149fc5658e8b4aff42ce7027673c7/gpio-to-perf-review-20261210.json",
+        "sha256": "3c9d36f224573d3d8c37acba4ae04628966149fc5658e8b4aff42ce7027673c7",
+        "observed_path": "build/ecc/diagnostics/gpio-to-perf-review-20261210.json"
+      }
+    }
+  },
   "completed_plic_signoff_attempt": {
     "status": "ALL17_NATIVE_STA_COMPLETED_PHYSICAL_GATES_FAIL_EXPORT_REJECTED",
     "result": {
