@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T02:51:30.072017+00:00",
+  "scope": "Archive inconclusive bounded micro diagnostics without inventing STA results.",
+  "status": "INCONCLUSIVE_RESOURCE_INTERRUPTION_NO_NEW_STA_EVIDENCE",
+  "collector": {
+    "path": "build/ecc/evidence/e6bf5eb298d6e5ef6cf877b639f951b47911014917d5bc5cfc4bd64663331716/capture_generated_reference_interruptions_20261210.py",
+    "sha256": "e6bf5eb298d6e5ef6cf877b639f951b47911014917d5bc5cfc4bd64663331716",
+    "observed_path": "build/ecc/diagnostics/capture_generated_reference_interruptions_20261210.py"
+  },
+  "cases": {
+    "generated-reference-sink-20261210": {
+      "classification": "OPERATOR_STOPPED_DURING_UNUSED_VIEW_LOADING",
+      "execution": {
+        "path": "build/ecc/evidence/8494a35ee676d4469be1de6e015bb5558827e3a721e8f9e35429dd0f7b14f102/record.json",
+        "sha256": "8494a35ee676d4469be1de6e015bb5558827e3a721e8f9e35429dd0f7b14f102",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-20261210/record.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/e2ef65537c950c19bf6dbe45e4a273e2a527d73dc3665347504a4d405870bddd/generated-reference-sink-launch-20261210.json",
+        "sha256": "e2ef65537c950c19bf6dbe45e4a273e2a527d73dc3665347504a4d405870bddd",
+        "observed_path": "build/ecc/diagnostics/generated-reference-sink-launch-20261210.json"
+      },
+      "journal": {
+        "path": "build/ecc/evidence/709f9159cca44fc20ca6bf9771a0d3b9824c0b8a9011e2eb14574d80e1d60e8a/generated-reference-sink-20261210.journal.txt",
+        "sha256": "709f9159cca44fc20ca6bf9771a0d3b9824c0b8a9011e2eb14574d80e1d60e8a",
+        "observed_path": "build/ecc/experiments/generated-reference-resource-review-20261210/generated-reference-sink-20261210.journal.txt"
+      },
+      "terminal_service": {
+        "MainPID": "0",
+        "LoadState": "not-found",
+        "ActiveState": "inactive"
+      },
+      "native_log": {
+        "path": "build/ecc/evidence/8324f82c4c88cf610050f369450743e906eadc16792650e33534fde5c5284a3e/execution.log",
+        "sha256": "8324f82c4c88cf610050f369450743e906eadc16792650e33534fde5c5284a3e",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-20261210/original/ideal-20261207/execution.log"
+      },
+      "config": {
+        "path": "build/ecc/evidence/2b3e9ca7037a15739863dc5d8a377f093bd05741f3cb9383ebf2c72bb88ac37c/db.json",
+        "sha256": "2b3e9ca7037a15739863dc5d8a377f093bd05741f3cb9383ebf2c72bb88ac37c",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-20261210/original/ideal-20261207/db.json"
+      },
+      "probe_netlist": {
+        "path": "build/ecc/evidence/64b16dc3f6a9ed9567ff1c92b82a6059ac823964880f539b4374fe4a0a5690ed/probe.v",
+        "sha256": "64b16dc3f6a9ed9567ff1c92b82a6059ac823964880f539b4374fe4a0a5690ed",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-20261210/original/probe.v"
+      },
+      "constraints": {
+        "path": "build/ecc/evidence/dd979c81afbf2636d6d4865f8ca44087101848d7fbb094ece592e939b34e2415/constraints.sdc",
+        "sha256": "dd979c81afbf2636d6d4865f8ca44087101848d7fbb094ece592e939b34e2415",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-20261210/original/ideal-20261207/constraints.sdc"
+      },
+      "declared_limit_bytes": 1073741824,
+      "completed_cases": 0,
+      "completed_sta_results": 0,
+      "selected_lef_count": 6,
+      "selected_liberty_count": 5,
+      "peak_rss_bytes": null,
+      "claim_limit": "No terminal sampled peak captured. Neither stopped attempt diagnoses a timing or design failure. Stale raw RUNNING status is not liveness."
+    },
+    "generated-reference-sink-svt-20261210": {
+      "classification": "HOST_SYSTEMD_OOMD_BEFORE_NATIVE_STA",
+      "execution": {
+        "path": "build/ecc/evidence/65e0891150c57bcd243e488d21d2a3ec62328ad6cf6297d9e9867633a891acd2/record.json",
+        "sha256": "65e0891150c57bcd243e488d21d2a3ec62328ad6cf6297d9e9867633a891acd2",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-svt-20261210/record.json"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/f0522073e068f07d5dba4d775e5431caf6d55d05d408f2cd6059ef4165c8be95/generated-reference-sink-svt-launch-20261210.json",
+        "sha256": "f0522073e068f07d5dba4d775e5431caf6d55d05d408f2cd6059ef4165c8be95",
+        "observed_path": "build/ecc/diagnostics/generated-reference-sink-svt-launch-20261210.json"
+      },
+      "journal": {
+        "path": "build/ecc/evidence/ec0a75bf0132229f588cf8489671d2462e2cbe5283d5a72fda314fea572eea60/generated-reference-sink-svt-20261210.journal.txt",
+        "sha256": "ec0a75bf0132229f588cf8489671d2462e2cbe5283d5a72fda314fea572eea60",
+        "observed_path": "build/ecc/experiments/generated-reference-resource-review-20261210/generated-reference-sink-svt-20261210.journal.txt"
+      },
+      "terminal_service": {
+        "MainPID": "0",
+        "LoadState": "not-found",
+        "ActiveState": "inactive"
+      },
+      "native_log": {
+        "path": "build/ecc/evidence/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/execution.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-svt-20261210/original/ideal-20261207/execution.log"
+      },
+      "config": {
+        "path": "build/ecc/evidence/8497271de6eab1cb537b771261772239ae0d79c1986af0521a6feff670afd58b/db.json",
+        "sha256": "8497271de6eab1cb537b771261772239ae0d79c1986af0521a6feff670afd58b",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-svt-20261210/original/ideal-20261207/db.json"
+      },
+      "probe_netlist": {
+        "path": "build/ecc/evidence/64b16dc3f6a9ed9567ff1c92b82a6059ac823964880f539b4374fe4a0a5690ed/probe.v",
+        "sha256": "64b16dc3f6a9ed9567ff1c92b82a6059ac823964880f539b4374fe4a0a5690ed",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-svt-20261210/original/probe.v"
+      },
+      "constraints": {
+        "path": "build/ecc/evidence/dd979c81afbf2636d6d4865f8ca44087101848d7fbb094ece592e939b34e2415/constraints.sdc",
+        "sha256": "dd979c81afbf2636d6d4865f8ca44087101848d7fbb094ece592e939b34e2415",
+        "observed_path": "build/ecc/experiments/generated-reference-sink-svt-20261210/original/ideal-20261207/constraints.sdc"
+      },
+      "declared_limit_bytes": 1073741824,
+      "completed_cases": 0,
+      "completed_sta_results": 0,
+      "selected_lef_count": 1,
+      "selected_liberty_count": 1,
+      "peak_rss_bytes": null,
+      "claim_limit": "No terminal sampled peak captured. Neither stopped attempt diagnoses a timing or design failure. Stale raw RUNNING status is not liveness."
+    }
+  },
+  "tested_hypothesis": "A separate downstream clock sink might change generated-clock reference-pin membership; no tested case reached STA, so this hypothesis remains untested.",
+  "effect_on_prior_findings": "No change to existing generated-input/output latency findings or SoC constraints; no accepted workaround.",
+  "next_action": "No cap increase or automatic retry. Continue the existing serial SoC queue and retain the micro input for future separately budgeted diagnostics."
+}

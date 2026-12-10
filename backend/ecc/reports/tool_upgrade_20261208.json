@@ -1856,5 +1856,10 @@
     "path": "build/ecc/evidence/5c02631be8f3eca46f77d8c59163f8c3063d321e5be918c8af7f7dd9728b6a2e/wdg_emir_return_metadata.json",
     "sha256": "5c02631be8f3eca46f77d8c59163f8c3063d321e5be918c8af7f7dd9728b6a2e",
     "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
+  },
+  "timer_routing_checkpoint_20261210": {
+    "path": "build/ecc/evidence/c3d293693c282f0a7aec205c3d9e635d4db9440cb99ae2bcb285139e364685b9/timer_routed_progress_20261210.json",
+    "sha256": "c3d293693c282f0a7aec205c3d9e635d4db9440cb99ae2bcb285139e364685b9",
+    "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
   }
 }

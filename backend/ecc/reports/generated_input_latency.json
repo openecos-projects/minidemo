@@ -129,5 +129,14 @@
   "current_reproducer_execution": {
     "path": "build/ecc/diagnostics/generated-input-recorded-propagation/result.json",
     "sha256": "113996cf67a8d0c25a3feab4e34816c56d14ed75fd152f6359a14b2df86d0460"
+  },
+  "later_reference_membership_diagnostic": {
+    "status": "INCONCLUSIVE_RESOURCE_INTERRUPTION_NO_NEW_STA_EVIDENCE",
+    "review": {
+      "path": "build/ecc/evidence/3fadfa728536a04250f73b4514a712101ade6313c0c988802cd88145db8e6bb3/generated_reference_resource_review_20261210.json",
+      "sha256": "3fadfa728536a04250f73b4514a712101ade6313c0c988802cd88145db8e6bb3",
+      "observed_path": "backend/ecc/reports/generated_reference_resource_review_20261210.json"
+    },
+    "limit": "No later native STA result; prior semantic conclusions retain their original tool/input binding."
   }
 }

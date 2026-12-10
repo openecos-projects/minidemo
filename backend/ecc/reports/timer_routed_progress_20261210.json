@@ -1,0 +1,2278 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T02:56:05.595016+00:00",
+  "scope": "Capture completed Timer routing without equating stage success with DRC clean.",
+  "status": "FILLED_NATIVE_PHYSICAL_CHECKS_COMPLETED_FULL_FLOW_PENDING",
+  "collector": {
+    "path": "build/ecc/evidence/00258bc4364928b912f79516b67b162efd311749da3dfcd71493911e70a3e798/capture_timer_routing_checkpoint_20261210.py",
+    "sha256": "00258bc4364928b912f79516b67b162efd311749da3dfcd71493911e70a3e798",
+    "observed_path": "build/ecc/diagnostics/capture_timer_routing_checkpoint_20261210.py"
+  },
+  "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+    "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/0c3cb06c120710e1d630abe5b5ee10bac0c9418f2f24011429aa7da0b4a8b0d0/record.json",
+    "sha256": "0c3cb06c120710e1d630abe5b5ee10bac0c9418f2f24011429aa7da0b4a8b0d0",
+    "observed_path": "build/ecc/experiments/timer-hard-m1-serial-20261209/record.json"
+  },
+  "flow_snapshot": {
+    "path": "build/ecc/evidence/b03b53ac9a2516367974abae3da4f6157419becb9892e2fa6e26a65184db9e24/flow.json",
+    "sha256": "b03b53ac9a2516367974abae3da4f6157419becb9892e2fa6e26a65184db9e24",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "stage_states_at_capture": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Ongoing",
+    "lvs": "Unstart",
+    "drc": "Unstart",
+    "antenna_check": "Unstart",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "parameters": {
+    "bottom": "MET1",
+    "top": "MET5",
+    "router_threads": 16,
+    "sta_parallel_corners": 1,
+    "fillers": [
+      "FILL32_9TSVT",
+      "FILL16_9TSVT",
+      "FILL8_9TSVT",
+      "FILL4_9TSVT",
+      "FILL2_9TSVT",
+      "FILL1_9TSVT"
+    ],
+    "emir_return_mapping": {
+      "VDD": "VSS",
+      "VDDD": "VSSD"
+    },
+    "thresholds_unchanged": true
+  },
+  "layout": {
+    "path": "build/ecc/evidence/8a8137d0f74fa59c8ad192fd9528527ac93ae5b2c3d3585ce139e3d84a19ea21/minidemo_timer_routing.def.gz",
+    "sha256": "8a8137d0f74fa59c8ad192fd9528527ac93ae5b2c3d3585ce139e3d84a19ea21",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/output/minidemo_timer_routing.def.gz"
+  },
+  "netlist": {
+    "path": "build/ecc/evidence/5d3de5bfc18b93f45a3fe4df48f0eb8afd34eb046e8a4c9ccb9f737c19c624e9/minidemo_timer_routing.v.gz",
+    "sha256": "5d3de5bfc18b93f45a3fe4df48f0eb8afd34eb046e8a4c9ccb9f737c19c624e9",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/output/minidemo_timer_routing.v.gz"
+  },
+  "original_synthesis_golden": {
+    "path": "build/ecc/evidence/94f1112d1bfc381a074f44f7e3d647cbfa8c26b09db3acdd1f007ba177f15ce5/minidemo_timer_synthesis.v.gz",
+    "sha256": "94f1112d1bfc381a074f44f7e3d647cbfa8c26b09db3acdd1f007ba177f15ce5",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/01_synthesis_yosys/output/minidemo_timer_synthesis.v.gz"
+  },
+  "routing_feature": {
+    "path": "build/ecc/evidence/e0c3ac47e5c40f12e0af246541c0f5bf01a06d6ac8406285525163fc455dbd3d/routing.step.json",
+    "sha256": "e0c3ac47e5c40f12e0af246541c0f5bf01a06d6ac8406285525163fc455dbd3d",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/feature/routing.step.json"
+  },
+  "routing_quality": {
+    "path": "build/ecc/evidence/90158e873f80bdde26647aadd9dd94e5955a49d269e12b934ba96a2482b626d2/qor_summary.json",
+    "sha256": "90158e873f80bdde26647aadd9dd94e5955a49d269e12b934ba96a2482b626d2",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/analysis/qor_summary.json"
+  },
+  "routing_quality_status": "pass",
+  "routing_quality_gate_count": 0,
+  "router_reported_counts": {
+    "among_net_total_violation_num": 397,
+    "within_net_total_violation_num": 10,
+    "total_via_num": 298907,
+    "total_patch_num": 34728,
+    "total_wire_length": 2537282.2679998763
+  },
+  "detailed_iterations": [
+    {
+      "iteration": 1,
+      "internal_violation_count": 7332
+    },
+    {
+      "iteration": 2,
+      "internal_violation_count": 1751
+    },
+    {
+      "iteration": 3,
+      "internal_violation_count": 1650
+    },
+    {
+      "iteration": 4,
+      "internal_violation_count": 1592
+    },
+    {
+      "iteration": 5,
+      "internal_violation_count": 1541
+    },
+    {
+      "iteration": 6,
+      "internal_violation_count": 1541
+    },
+    {
+      "iteration": 8,
+      "internal_violation_count": 1463
+    },
+    {
+      "iteration": 9,
+      "internal_violation_count": 1415
+    },
+    {
+      "iteration": 11,
+      "internal_violation_count": 1415
+    },
+    {
+      "iteration": 13,
+      "internal_violation_count": 1184
+    },
+    {
+      "iteration": 14,
+      "internal_violation_count": 1160
+    },
+    {
+      "iteration": 17,
+      "internal_violation_count": 1160
+    },
+    {
+      "iteration": 18,
+      "internal_violation_count": 1076
+    },
+    {
+      "iteration": 19,
+      "internal_violation_count": 1076
+    }
+  ],
+  "preroute_original_macro_drc": {
+    "path": "build/ecc/evidence/cfc6d76813259f47aff5f7fd14bf79f56fc9696bd7fc01febac00594ccef4c09/result.json",
+    "sha256": "cfc6d76813259f47aff5f7fd14bf79f56fc9696bd7fc01febac00594ccef4c09",
+    "observed_path": "build/ecc/diagnostics/ecc20261208-timer-hard-pg-recovery/original-drc/result.json"
+  },
+  "routing_resource_observation": {
+    "schema_version": 1,
+    "kind": "ecc-step-resource-observation",
+    "attempt_id": "step-attempt-87b0840070c046b4ab4f78c5cb7e6592",
+    "step": "routing",
+    "tool": "ecc",
+    "started_at": "2026-12-10T02:30:48.855005+00:00",
+    "finished_at": "2026-12-10T02:53:20.557205+00:00",
+    "elapsed_seconds": 1351.7022283519618,
+    "root_pid": 3312762,
+    "process_start_id": "380421311",
+    "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+    "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+    "logical_cpu_count": 384,
+    "peak_rss_bytes": 9936859136,
+    "sample_count": 6712,
+    "sample_interval_seconds": 0.2,
+    "missed_processes": 0,
+    "method": "linux_proc_stat_rss_sum",
+    "scope": "isolated_worker_process_tree",
+    "frozen": true,
+    "status": "available",
+    "reason": null,
+    "limitations": [
+      "Sampled RSS may miss short peaks and double-count shared pages",
+      "Elapsed time covers the tool and observation, excluding the rest of the flow",
+      "Shared process measurements cannot be attributed to one step"
+    ]
+  },
+  "acceptance": "NOT_SIGNOFF: filled native DRC406 and10 LVS short components fail. Native stage Success is execution status, not physical acceptance. No layout, RTL, SDC, view or threshold changed. Original-macro check and remaining full-flow evidence are separate.",
+  "latest_capture_utc": "2026-12-10T03:06:11.003833+00:00",
+  "prior_routing_checkpoint": {
+    "path": "build/ecc/evidence/b78d842d7983a3f04388e75e846560112198708f043ec0cf3b71b20dd344bf32/timer_routed_progress_20261210.json",
+    "sha256": "b78d842d7983a3f04388e75e846560112198708f043ec0cf3b71b20dd344bf32",
+    "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+  },
+  "filled_layout": {
+    "path": "build/ecc/evidence/ff7e28b371dadc637731413bcaacdb290918c67505d8b60d8695b81a0bb87bd4/minidemo_timer_filler.def.gz",
+    "sha256": "ff7e28b371dadc637731413bcaacdb290918c67505d8b60d8695b81a0bb87bd4",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_timer_filler.def.gz"
+  },
+  "filled_netlist": {
+    "path": "build/ecc/evidence/104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2/minidemo_timer_filler.v.gz",
+    "sha256": "104b07d491327fd2c577e9012cd8846183b21674a808adb90a72af18758473e2",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_timer_filler.v.gz"
+  },
+  "filler_database": {
+    "path": "build/ecc/evidence/6ed09d159e063b0078dda3b9b660451c3c28c3033a103d52b6583d160f8a0930/filler.db.json",
+    "sha256": "6ed09d159e063b0078dda3b9b660451c3c28c3033a103d52b6583d160f8a0930",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/feature/filler.db.json"
+  },
+  "filled_counts": {
+    "num_instances": 217601,
+    "num_iopins": 23,
+    "num_layers": 24,
+    "num_layers_cut": 7,
+    "num_layers_routing": 7,
+    "num_nets": 43737,
+    "num_pdn": 5
+  },
+  "native_physical_checks": {
+    "lvs": {
+      "quality": "blocked",
+      "request": {
+        "path": "build/ecc/evidence/3d54e96dfc38bbd91c8695b58ca779023010e8b3a31e868260e98ef01554ba21/req.json",
+        "sha256": "3d54e96dfc38bbd91c8695b58ca779023010e8b3a31e868260e98ef01554ba21",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/req.json"
+      },
+      "response": {
+        "path": "build/ecc/evidence/95270a062261889a6b4896e064e3db4d245840d7ba17262d10e7a901a0aa149d/rsp.json",
+        "sha256": "95270a062261889a6b4896e064e3db4d245840d7ba17262d10e7a901a0aa149d",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/rsp.json"
+      },
+      "quality_summary": {
+        "path": "build/ecc/evidence/1c7dbdc58fe6f3b1c7243fc1d2295bc0742ef0e18cebfdee407319f06aaceaec/qor_summary.json",
+        "sha256": "1c7dbdc58fe6f3b1c7243fc1d2295bc0742ef0e18cebfdee407319f06aaceaec",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "lvs_count": 10
+      }
+    },
+    "drc": {
+      "quality": "blocked",
+      "request": {
+        "path": "build/ecc/evidence/280aa84ff58e1f19a76c79d7e76691a93fa703ca7e5de5c454d0cf9d65a25dbb/req.json",
+        "sha256": "280aa84ff58e1f19a76c79d7e76691a93fa703ca7e5de5c454d0cf9d65a25dbb",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/req.json"
+      },
+      "response": {
+        "path": "build/ecc/evidence/14284b932965cddd291591c7b969789099418a0efdccf8d235f8768be2698a92/rsp.json",
+        "sha256": "14284b932965cddd291591c7b969789099418a0efdccf8d235f8768be2698a92",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/rsp.json"
+      },
+      "quality_summary": {
+        "path": "build/ecc/evidence/0aa245440bd134508707e00283023188a907e7684798bfef60e3edd6bd1cc313/qor_summary.json",
+        "sha256": "0aa245440bd134508707e00283023188a907e7684798bfef60e3edd6bd1cc313",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "drc_count": 406
+      }
+    }
+  },
+  "physical_detail": {
+    "drc_markers": {
+      "path": "build/ecc/evidence/3b68cd006e8917000ca7770caffe36b7732872f7333c1b70046d4bd8f120a2e5/violation_map.json",
+      "sha256": "3b68cd006e8917000ca7770caffe36b7732872f7333c1b70046d4bd8f120a2e5",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "drc_by_type": {
+      "cut_short": 20,
+      "metal_short": 250,
+      "minimum_area": 5,
+      "parallel_run_length_spacing": 129,
+      "same_layer_cut_spacing": 2
+    },
+    "drc_by_layer": {
+      "MET4": 39,
+      "MET2": 66,
+      "MET1": 127,
+      "MET3": 119,
+      "MET5": 55
+    },
+    "lvs_text": {
+      "path": "build/ecc/evidence/14267a430452f47021c27f43b85a64cac4413d4546d747a5ed3ab0adbbb11965/lvs.rpt",
+      "sha256": "14267a430452f47021c27f43b85a64cac4413d4546d747a5ed3ab0adbbb11965",
+      "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/report/lvs.rpt"
+    },
+    "lvs_routing_connectivity": {
+      "opens": 0,
+      "shorts": 10,
+      "connected": 43727
+    },
+    "short_components": [
+      {
+        "net_count": 4,
+        "components": [
+          1
+        ],
+        "nets": [
+          "VDD",
+          "u_soc.cpu.x_r1_23__OAI211X2_9TLVT_C0_Y_NAND2X1_9TLVT_A_Y_AO22X1_9TSVT_A0_Y",
+          "u_soc.targets[2].apb.peripherals.gptimer.irq_pending_reg_p_D_BUFX5_9TLVT_Y_A_OAI21X1_9TSVT_Y_B0_OAI221X0P5_9TSVT_Y_A0_CLKNAND2X0P5_9TSVT_Y_B_CLKNAND2X0P5_9TSVT_B_Y_NOR2X0P5_9TLVT_A_Y",
+          "u_soc.targets[2].apb.peripherals.rsp_rdata_2__reg_p_D_BUFX10_9TLVT_Y_A_AOI31X2_9TLVT_Y_A0_OR4X0P5_9TLVT_Y_B_NAND3X0P5_9TSVT_Y_C_CLKNAND2X0P5_9TSVT_B_Y_NOR2X0P5_9TLVT_B_Y"
+        ]
+      },
+      {
+        "net_count": 3,
+        "components": [
+          3
+        ],
+        "nets": [
+          "VSS",
+          "core_gpio_o_5_",
+          "core_gpio_oe_5_"
+        ]
+      },
+      {
+        "net_count": 2,
+        "components": [
+          1066
+        ],
+        "nets": [
+          "net1380",
+          "u_soc.targets[1].ram.memory.bank_q_122_"
+        ]
+      },
+      {
+        "net_count": 17,
+        "components": [
+          1070
+        ],
+        "nets": [
+          "net1383",
+          "net1385",
+          "net1386",
+          "net1388",
+          "net1390",
+          "net1402",
+          "net1406",
+          "net1407",
+          "net208",
+          "net220",
+          "u_soc.targets[1].ram.memory.bank_q_116_",
+          "u_soc.targets[1].ram.memory.bank_q_117_",
+          "u_soc.targets[1].ram.memory.bank_q_118_",
+          "u_soc.targets[1].ram.memory.bank_q_119_",
+          "u_soc.targets[1].ram.memory.bank_q_120_",
+          "u_soc.targets[1].ram.memory.bank_q_125_",
+          "u_soc.targets[1].ram.memory.bank_q_126_"
+        ]
+      },
+      {
+        "net_count": 2,
+        "components": [
+          1087
+        ],
+        "nets": [
+          "net1400",
+          "u_soc.targets[1].ram.memory.bank_q_127_"
+        ]
+      },
+      {
+        "net_count": 2,
+        "components": [
+          30548
+        ],
+        "nets": [
+          "net271",
+          "u_soc.targets[0].arbiter.req_wdata_22___buffer1"
+        ]
+      },
+      {
+        "net_count": 20,
+        "components": [
+          30574
+        ],
+        "nets": [
+          "net259",
+          "u_soc.targets[0].arbiter.req_wdata_23___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_24___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_25___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_26___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_27___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_28___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_29___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_30___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_31___buffer1",
+          "u_soc.targets[0].ram.memory.bank_q_502_",
+          "u_soc.targets[0].ram.memory.bank_q_503_",
+          "u_soc.targets[0].ram.memory.bank_q_504_",
+          "u_soc.targets[0].ram.memory.bank_q_505_",
+          "u_soc.targets[0].ram.memory.bank_q_506_",
+          "u_soc.targets[0].ram.memory.bank_q_507_",
+          "u_soc.targets[0].ram.memory.bank_q_508_",
+          "u_soc.targets[0].ram.memory.bank_q_509_",
+          "u_soc.targets[0].ram.memory.bank_q_510_",
+          "u_soc.targets[0].ram.memory.bank_q_511_"
+        ]
+      },
+      {
+        "net_count": 48,
+        "components": [
+          30630
+        ],
+        "nets": [
+          "cts_flow_clk_0_SYS_regular_pad_0_unified_net_199",
+          "net282__buffer",
+          "net294__buffer",
+          "net299__buffer2",
+          "u_soc.targets[0].address_10___buffer1",
+          "u_soc.targets[0].address_3___buffer1",
+          "u_soc.targets[0].address_6___buffer1",
+          "u_soc.targets[0].address_7___buffer1",
+          "u_soc.targets[0].address_8___buffer1",
+          "u_soc.targets[0].address_9___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_0___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_10___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_11___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_12___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_13___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_14___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_15___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_1___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_2___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_3___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_4___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_5___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_6___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_7___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_8___buffer1",
+          "u_soc.targets[0].arbiter.req_wdata_9___buffer1",
+          "u_soc.targets[0].ram.memory.bank_q_352_",
+          "u_soc.targets[0].ram.memory.bank_q_353_",
+          "u_soc.targets[0].ram.memory.bank_q_354_",
+          "u_soc.targets[0].ram.memory.bank_q_355_",
+          "u_soc.targets[0].ram.memory.bank_q_356_",
+          "u_soc.targets[0].ram.memory.bank_q_357_",
+          "u_soc.targets[0].ram.memory.bank_q_358_",
+          "u_soc.targets[0].ram.memory.bank_q_359_",
+          "u_soc.targets[0].ram.memory.bank_q_360_",
+          "u_soc.targets[0].ram.memory.bank_q_361_",
+          "u_soc.targets[0].ram.memory.bank_q_362_",
+          "u_soc.targets[0].ram.memory.bank_q_363_",
+          "u_soc.targets[0].ram.memory.bank_q_364_",
+          "u_soc.targets[0].ram.memory.bank_q_365_",
+          "u_soc.targets[0].ram.memory.bank_q_366_",
+          "u_soc.targets[0].ram.memory.bank_q_367_",
+          "u_soc.targets[0].ram.memory.banks[4].ceb",
+          "u_soc.targets[0].ram.memory.banks[4].macro512.memory_MAR",
+          "u_soc.targets[0].ram.memory.banks[4].macro512.memory_MARE",
+          "u_soc.targets[0].ram.memory.banks[4].macro512.memory_MAR_1",
+          "u_soc.targets[0].ram.memory.banks[4].macro512.memory_MAR_2",
+          "u_soc.targets[0].ram.memory.banks[4].macro512.memory_MAR_3"
+        ]
+      },
+      {
+        "net_count": 47,
+        "components": [
+          31800
+        ],
+        "nets": [
+          "cts_flow_clk_0_SYS_regular_pad_0_unified_net_2221",
+          "net227__buffer",
+          "net239__buffer",
+          "u_soc.targets[1].address_10___buffer1",
+          "u_soc.targets[1].address_6___buffer6",
+          "u_soc.targets[1].address_7___buffer6",
+          "u_soc.targets[1].address_8___buffer1",
+          "u_soc.targets[1].address_9___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_0___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_10___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_11___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_12___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_13___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_14___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_15___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_1___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_2___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_3___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_4___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_5___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_6___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_7___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_8___buffer1",
+          "u_soc.targets[1].arbiter.req_wdata_9___buffer1",
+          "u_soc.targets[1].arbiter.req_write_$_NOT__A_Y__buffer1",
+          "u_soc.targets[1].ram.memory.bank_q_448_",
+          "u_soc.targets[1].ram.memory.bank_q_449_",
+          "u_soc.targets[1].ram.memory.bank_q_450_",
+          "u_soc.targets[1].ram.memory.bank_q_451_",
+          "u_soc.targets[1].ram.memory.bank_q_452_",
+          "u_soc.targets[1].ram.memory.bank_q_453_",
+          "u_soc.targets[1].ram.memory.bank_q_454_",
+          "u_soc.targets[1].ram.memory.bank_q_455_",
+          "u_soc.targets[1].ram.memory.bank_q_456_",
+          "u_soc.targets[1].ram.memory.bank_q_457_",
+          "u_soc.targets[1].ram.memory.bank_q_458_",
+          "u_soc.targets[1].ram.memory.bank_q_459_",
+          "u_soc.targets[1].ram.memory.bank_q_460_",
+          "u_soc.targets[1].ram.memory.bank_q_461_",
+          "u_soc.targets[1].ram.memory.bank_q_462_",
+          "u_soc.targets[1].ram.memory.bank_q_463_",
+          "u_soc.targets[1].ram.memory.banks[1].ceb",
+          "u_soc.targets[1].ram.memory.banks[1].macro512.memory_MAR",
+          "u_soc.targets[1].ram.memory.banks[1].macro512.memory_MARE",
+          "u_soc.targets[1].ram.memory.banks[1].macro512.memory_MAR_1",
+          "u_soc.targets[1].ram.memory.banks[1].macro512.memory_MAR_2",
+          "u_soc.targets[1].ram.memory.banks[1].macro512.memory_MAR_3"
+        ]
+      },
+      {
+        "net_count": 3,
+        "components": [
+          32039
+        ],
+        "nets": [
+          "u_soc.targets[1].ram.memory.bank_q_121_",
+          "u_soc.targets[1].ram.memory.bank_q_123_",
+          "u_soc.targets[1].ram.memory.bank_q_124_"
+        ]
+      }
+    ],
+    "conductor_short_marker_links": [
+      {
+        "index": 20,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 21,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 22,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 23,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 24,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 25,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 26,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 27,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 28,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 29,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 30,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 31,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 32,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 33,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 34,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 35,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 36,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 37,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 38,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 39,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 40,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 41,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 42,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 43,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 44,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 45,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 46,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 47,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 48,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 49,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 50,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 51,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 52,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 53,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 54,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 55,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 56,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 57,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 58,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 59,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 60,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 61,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 62,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 63,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 64,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 65,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 66,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 67,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 68,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 69,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 70,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 71,
+        "components": [
+          30548
+        ]
+      },
+      {
+        "index": 72,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 73,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 74,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 75,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 76,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 77,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 78,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 79,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 80,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 81,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 82,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 83,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 84,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 85,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 86,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 87,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 88,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 89,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 90,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 91,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 92,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 93,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 94,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 95,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 96,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 97,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 98,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 99,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 100,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 101,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 102,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 103,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 104,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 105,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 106,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 107,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 108,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 109,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 110,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 111,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 112,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 113,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 114,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 115,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 116,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 117,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 118,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 119,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 120,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 121,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 122,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 123,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 124,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 125,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 126,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 127,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 128,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 129,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 130,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 131,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 132,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 133,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 134,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 135,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 136,
+        "components": [
+          30574
+        ]
+      },
+      {
+        "index": 137,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 138,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 139,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 140,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 141,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 142,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 143,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 144,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 145,
+        "components": [
+          30630
+        ]
+      },
+      {
+        "index": 146,
+        "components": [
+          1
+        ]
+      },
+      {
+        "index": 147,
+        "components": [
+          1
+        ]
+      },
+      {
+        "index": 150,
+        "components": [
+          1
+        ]
+      },
+      {
+        "index": 151,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 152,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 153,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 154,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 155,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 156,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 157,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 158,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 159,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 160,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 161,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 162,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 163,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 164,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 165,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 166,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 167,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 168,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 169,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 170,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 171,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 172,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 173,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 174,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 175,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 176,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 177,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 178,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 179,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 180,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 181,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 182,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 183,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 184,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 185,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 186,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 187,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 188,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 189,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 190,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 191,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 192,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 193,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 194,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 195,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 196,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 197,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 198,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 199,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 200,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 201,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 202,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 203,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 204,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 205,
+        "components": [
+          32039
+        ]
+      },
+      {
+        "index": 206,
+        "components": [
+          32039
+        ]
+      },
+      {
+        "index": 207,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 208,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 209,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 210,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 211,
+        "components": [
+          1066
+        ]
+      },
+      {
+        "index": 212,
+        "components": [
+          1066
+        ]
+      },
+      {
+        "index": 213,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 214,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 215,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 216,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 217,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 218,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 219,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 220,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 221,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 222,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 223,
+        "components": [
+          1070
+        ]
+      },
+      {
+        "index": 224,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 225,
+        "components": [
+          1087
+        ]
+      },
+      {
+        "index": 226,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 227,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 228,
+        "components": [
+          32039
+        ]
+      },
+      {
+        "index": 229,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 230,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 231,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 232,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 233,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 234,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 235,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 236,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 237,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 238,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 239,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 240,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 241,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 242,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 243,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 244,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 245,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 246,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 247,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 248,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 249,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 250,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 251,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 252,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 253,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 254,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 255,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 256,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 257,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 258,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 259,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 260,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 261,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 262,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 263,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 264,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 265,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 266,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 267,
+        "components": [
+          31800
+        ]
+      },
+      {
+        "index": 268,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 269,
+        "components": [
+          3
+        ]
+      }
+    ],
+    "unassociated_conductor_short_markers": [],
+    "limit": "Native LVS counts connected short components; DRC counts geometric markers. Power summary zeros do not exclude a supply-to-signal short listed in RoutingShort. This association does not recompute connectivity or establish a root cause."
+  },
+  "physical_flow_snapshot": {
+    "path": "build/ecc/evidence/ee8a8fe819ae99e9be281739991c8ce23bd1ff09bf2a87d907525b3fe609bc95/flow.json",
+    "sha256": "ee8a8fe819ae99e9be281739991c8ce23bd1ff09bf2a87d907525b3fe609bc95",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "physical_stage_states_at_capture": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Ongoing",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "physical_collector": {
+    "path": "build/ecc/evidence/1892e1113bac336050157e31529edaac4775e59f269f87050b9306d754d3e4a7/capture_timer_filled_physical_20261210.py",
+    "sha256": "1892e1113bac336050157e31529edaac4775e59f269f87050b9306d754d3e4a7",
+    "observed_path": "build/ecc/diagnostics/capture_timer_filled_physical_20261210.py"
+  },
+  "physical_scope": "Native implementation views only; independent original-macro recheck and downstream golden LEC/RCX/STA/reliability remain separate. Counts bind this filled layout, not router VR/internal iterations.",
+  "prior_physical_checkpoint": {
+    "path": "build/ecc/evidence/87bae64dd9d2e9101eff07f4e8dc2fa89974a20c4cbf7a5ba78ef46f22e4371c/timer_routed_progress_20261210.json",
+    "sha256": "87bae64dd9d2e9101eff07f4e8dc2fa89974a20c4cbf7a5ba78ef46f22e4371c",
+    "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+  },
+  "physical_review_collector": {
+    "path": "build/ecc/evidence/50d1edaed1bc82ef52957bac447d9e081cf634042c0b2a71405f6e2df5580c97/finalize_timer_physical_review_20261210.py",
+    "sha256": "50d1edaed1bc82ef52957bac447d9e081cf634042c0b2a71405f6e2df5580c97",
+    "observed_path": "build/ecc/diagnostics/finalize_timer_physical_review_20261210.py"
+  },
+  "macro_marker_localization": {
+    "result": {
+      "path": "build/ecc/evidence/11d6a86b8479833e13d1de65a0a0ed467063e6e0cbd323232e916365e6b5a168/record.json",
+      "sha256": "11d6a86b8479833e13d1de65a0a0ed467063e6e0cbd323232e916365e6b5a168",
+      "observed_path": "build/ecc/experiments/timer-filled-marker-localization-20261210/record.json"
+    },
+    "marker_count": 406,
+    "within500nm_of_macro": 354,
+    "near_macro_by_type": {
+      "cut_short": 20,
+      "metal_short": 241,
+      "minimum_area": 5,
+      "parallel_run_length_spacing": 87,
+      "same_layer_cut_spacing": 1
+    },
+    "macro_counts_nonexclusive": {
+      "u_soc.targets[0].ram.memory.banks[0].macro512.memory": 181,
+      "u_soc.targets[0].ram.memory.banks[4].macro512.memory": 136,
+      "u_soc.targets[0].ram.memory.banks[13].macro512.memory": 47,
+      "u_soc.targets[1].ram.memory.banks[1].macro512.memory": 131,
+      "u_soc.targets[1].ram.memory.banks[5].macro512.memory": 127,
+      "u_soc.targets[1].ram.memory.banks[12].macro512.memory": 33,
+      "u_soc.targets[1].ram.memory.banks[13].macro512.memory": 33
+    },
+    "facing_macro_pairs_below6um": [
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[0].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[13].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          184120,
+          1240000,
+          349150,
+          1331055
+        ],
+        "b_box": [
+          307320,
+          1148200,
+          472350,
+          1239255
+        ]
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[0].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[4].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          184120,
+          1240000,
+          349150,
+          1331055
+        ],
+        "b_box": [
+          261120,
+          1331800,
+          426150,
+          1422855
+        ]
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[12].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[13].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          468320,
+          1056400,
+          633350,
+          1147455
+        ],
+        "b_box": [
+          307320,
+          1148200,
+          472350,
+          1239255
+        ]
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[12].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[13].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          1137320,
+          838600,
+          1302350,
+          929655
+        ],
+        "b_box": [
+          1250920,
+          746800,
+          1415950,
+          837855
+        ]
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[14].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[6].macro512.memory",
+        "dx_dbu": 570,
+        "dy_dbu": 0,
+        "a_box": [
+          987120,
+          1142800,
+          1152150,
+          1233855
+        ],
+        "b_box": [
+          1152720,
+          1191400,
+          1317750,
+          1282455
+        ]
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[1].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[5].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          1250920,
+          282400,
+          1415950,
+          373455
+        ],
+        "b_box": [
+          1168920,
+          190600,
+          1333950,
+          281655
+        ]
+      }
+    ],
+    "scope": "Original macro LEF for localization; marker source is native implementation-view DRC, independent original-view DRC still pending.",
+    "source_inputs_verified": 12,
+    "interpretation": "Proximity supports controlled macro-channel experiments, not a causal conclusion. No new native task admitted; await existing serialized PLIC/GPIO controls before choosing further layout changes."
+  },
+  "readonly_collection_resources": {
+    "timer-filled-physical-20261210": {
+      "log": {
+        "path": "build/ecc/evidence/840d8f09aa5195bd8ccc4d4df6634bc13a8f2aa1ecda6dc808ea410640e8eb64/timer-filled-physical-20261210.log",
+        "sha256": "840d8f09aa5195bd8ccc4d4df6634bc13a8f2aa1ecda6dc808ea410640e8eb64",
+        "observed_path": "build/ecc/diagnostics/timer-filled-physical-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/1e5f97708036bd4306c282c1384fb0abb41917f282c8251b3b769fa8850565eb/timer-filled-physical-20261210-launch.json",
+        "sha256": "1e5f97708036bd4306c282c1384fb0abb41917f282c8251b3b769fa8850565eb",
+        "observed_path": "build/ecc/diagnostics/timer-filled-physical-20261210-launch.json"
+      },
+      "hard_limit_mib": 64,
+      "max_rss_kib": 23048
+    },
+    "timer-filled-localization-20261210": {
+      "log": {
+        "path": "build/ecc/evidence/a0924e8ac6ee6e16e0bca773b4a9f2ece6faf1c4beb035fa802ac92be94bcb9b/timer-filled-localization-20261210.log",
+        "sha256": "a0924e8ac6ee6e16e0bca773b4a9f2ece6faf1c4beb035fa802ac92be94bcb9b",
+        "observed_path": "build/ecc/diagnostics/timer-filled-localization-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/12b15345db495c0f78d8540e03c4ba721ab17d9db370a69c30e4570b7c9c0521/timer-filled-localization-20261210-launch.json",
+        "sha256": "12b15345db495c0f78d8540e03c4ba721ab17d9db370a69c30e4570b7c9c0521",
+        "observed_path": "build/ecc/diagnostics/timer-filled-localization-20261210-launch.json"
+      },
+      "hard_limit_mib": 128,
+      "max_rss_kib": 57788
+    }
+  },
+  "latest_stage_states_at_capture": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Ongoing",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "latest_flow_snapshot": {
+    "path": "build/ecc/evidence/1aa2f64fbb0b765c3cdcd1a88a585153d3aa576c520a14037a6eb3ee455db376/flow.json",
+    "sha256": "1aa2f64fbb0b765c3cdcd1a88a585153d3aa576c520a14037a6eb3ee455db376",
+    "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  }
+}

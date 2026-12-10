@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T02:40:28.195691+00:00",
+  "captured_utc": "2026-12-10T03:06:11.003833+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -156,6 +156,23 @@
         "sha256": "f70d74dceda5969f88dc4bb1870cb45b35cabeb289a12e7142df2bc193e9b8eb",
         "observed_path": "build/ecc/experiments/resource-policy-transition-20261210/scheduler.journal.txt"
       }
+    },
+    "generated_reference_micro_20261210": {
+      "classification": "INCONCLUSIVE_RESOURCE_INTERRUPTION_NO_NEW_STA_EVIDENCE",
+      "review": {
+        "path": "build/ecc/evidence/3fadfa728536a04250f73b4514a712101ade6313c0c988802cd88145db8e6bb3/generated_reference_resource_review_20261210.json",
+        "sha256": "3fadfa728536a04250f73b4514a712101ade6313c0c988802cd88145db8e6bb3",
+        "observed_path": "backend/ecc/reports/generated_reference_resource_review_20261210.json"
+      },
+      "collection": {
+        "log": {
+          "path": "build/ecc/evidence/060ecb391c7b4dd0c07da9615bdd2fec18d174482d95278905acd5314e98df08/generated-reference-resource-review-20261210.log",
+          "sha256": "060ecb391c7b4dd0c07da9615bdd2fec18d174482d95278905acd5314e98df08",
+          "observed_path": "build/ecc/diagnostics/generated-reference-resource-review-20261210.log"
+        },
+        "hard_limit_mib": 64,
+        "max_rss_kib": 21768
+      }
     }
   },
   "limits": {
@@ -308,7 +325,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T02:40:28.195691+00:00",
+  "latest_capture_utc": "2026-12-10T03:06:11.003833+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -399,20 +416,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/d335801933fb004d9db1cb27c2db9ec532c9638535a1e40317cc1b7297857ab8/gpio-via-followup-resource-observation-20261210.json",
-    "sha256": "d335801933fb004d9db1cb27c2db9ec532c9638535a1e40317cc1b7297857ab8",
-    "observed_path": "build/ecc/diagnostics/gpio-via-followup-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2/timer-physical-resource-observation-20261210.json",
+    "sha256": "cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2",
+    "observed_path": "build/ecc/diagnostics/timer-physical-resource-observation-20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 26290917376,
-    "aggregate_anon_bytes": 4155572224,
-    "aggregate_file_bytes": 21939720192,
+    "aggregate_current_bytes": 31611355136,
+    "aggregate_anon_bytes": 5795758080,
+    "aggregate_file_bytes": 25593278464,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1057807\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1068395\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/d335801933fb004d9db1cb27c2db9ec532c9638535a1e40317cc1b7297857ab8/gpio-via-followup-resource-observation-20261210.json",
-      "sha256": "d335801933fb004d9db1cb27c2db9ec532c9638535a1e40317cc1b7297857ab8",
-      "observed_path": "build/ecc/diagnostics/gpio-via-followup-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2/timer-physical-resource-observation-20261210.json",
+      "sha256": "cd7288515ec16bb9010bf2d96e875b6d599f42bee46cd2e53c1fc5b2942a6cc2",
+      "observed_path": "build/ecc/diagnostics/timer-physical-resource-observation-20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -1496,6 +1513,44 @@
         "sha256": "bd3d0a5dae457c803e272f98ac6e10e331064c3ba2d4b59d39dad8a563d0f2fd",
         "observed_path": "build/ecc/experiments/gpio-pg-gap-native-controls-20261209/terminal_review.json"
       }
+    },
+    "timer_filled_readonly_20261210": {
+      "report": {
+        "path": "build/ecc/evidence/c3d293693c282f0a7aec205c3d9e635d4db9440cb99ae2bcb285139e364685b9/timer_routed_progress_20261210.json",
+        "sha256": "c3d293693c282f0a7aec205c3d9e635d4db9440cb99ae2bcb285139e364685b9",
+        "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+      },
+      "resources": {
+        "timer-filled-physical-20261210": {
+          "log": {
+            "path": "build/ecc/evidence/840d8f09aa5195bd8ccc4d4df6634bc13a8f2aa1ecda6dc808ea410640e8eb64/timer-filled-physical-20261210.log",
+            "sha256": "840d8f09aa5195bd8ccc4d4df6634bc13a8f2aa1ecda6dc808ea410640e8eb64",
+            "observed_path": "build/ecc/diagnostics/timer-filled-physical-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/1e5f97708036bd4306c282c1384fb0abb41917f282c8251b3b769fa8850565eb/timer-filled-physical-20261210-launch.json",
+            "sha256": "1e5f97708036bd4306c282c1384fb0abb41917f282c8251b3b769fa8850565eb",
+            "observed_path": "build/ecc/diagnostics/timer-filled-physical-20261210-launch.json"
+          },
+          "hard_limit_mib": 64,
+          "max_rss_kib": 23048
+        },
+        "timer-filled-localization-20261210": {
+          "log": {
+            "path": "build/ecc/evidence/a0924e8ac6ee6e16e0bca773b4a9f2ece6faf1c4beb035fa802ac92be94bcb9b/timer-filled-localization-20261210.log",
+            "sha256": "a0924e8ac6ee6e16e0bca773b4a9f2ece6faf1c4beb035fa802ac92be94bcb9b",
+            "observed_path": "build/ecc/diagnostics/timer-filled-localization-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/12b15345db495c0f78d8540e03c4ba721ab17d9db370a69c30e4570b7c9c0521/timer-filled-localization-20261210-launch.json",
+            "sha256": "12b15345db495c0f78d8540e03c4ba721ab17d9db370a69c30e4570b7c9c0521",
+            "observed_path": "build/ecc/diagnostics/timer-filled-localization-20261210-launch.json"
+          },
+          "hard_limit_mib": 128,
+          "max_rss_kib": 57788
+        }
+      },
+      "native_jobs_added": 0
     }
   },
   "terminal_collection_resource": {
@@ -1757,6 +1812,15 @@
         "sha256": "902f1bd357ded8b3138883b0e8a31f4dc177d0555b348edf13ecea15e2e5d242",
         "observed_path": "build/ecc/experiments/gpio-local-channel-a_bank14-implementation-20261209/terminal_review.json"
       }
+    },
+    "generated_reference_sink_micro": {
+      "status": "INCONCLUSIVE_RESOURCE_INTERRUPTION_NO_NEW_STA_EVIDENCE",
+      "review": {
+        "path": "build/ecc/evidence/3fadfa728536a04250f73b4514a712101ade6313c0c988802cd88145db8e6bb3/generated_reference_resource_review_20261210.json",
+        "sha256": "3fadfa728536a04250f73b4514a712101ade6313c0c988802cd88145db8e6bb3",
+        "observed_path": "backend/ecc/reports/generated_reference_resource_review_20261210.json"
+      },
+      "native_results": 0
     }
   },
   "previous_serial_followup_queue_v9": {
@@ -1993,5 +2057,6 @@
     ],
     "single_heavy_policy": true,
     "no_automatic_retry": true
-  }
+  },
+  "micro_probe_policy": "No further parallel native micro-probes after loader pressure events. A future revised diagnostic requires reviewed bounded inputs and a serial native slot; current native attempts are not retried."
 }
