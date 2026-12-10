@@ -3199,5 +3199,10 @@
       "sha256": "5f60169f242f18232383bb7a24846119d3d1cd9f5217dc95d9dadb566e778a3c",
       "observed_path": "build/ecc/diagnostics/enrich_finite_matrix_evidence_20261210.py"
     }
+  },
+  "recorded_metric_audit": {
+    "path": "build/ecc/evidence/8fb278765ae4c8518b9e06440e085e740f06615053314d8ceb28375b70a8c9ee/finite_matrix_metric_audit_20261210.json",
+    "sha256": "8fb278765ae4c8518b9e06440e085e740f06615053314d8ceb28375b70a8c9ee",
+    "observed_path": "backend/ecc/reports/finite_matrix_metric_audit_20261210.json"
   }
 }

@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T08:04:26.180929+00:00",
+  "status": "TWENTY_RECORDED_CASE_METRICS_VERIFIED_ONE_ACTIVE",
+  "scope": "Metric values and stage classifications checked against selected immutable source reports; native DRC result counts cross-checked where available. This does not repeat native tools or grant signoff.",
+  "matrix_at_audit": {
+    "path": "build/ecc/evidence/66bc0c7ee2ab11881019820bfcbb5dc159e39709f785cb2a5502e15a8b2bb522/evaluation_matrix.json",
+    "sha256": "66bc0c7ee2ab11881019820bfcbb5dc159e39709f785cb2a5502e15a8b2bb522",
+    "observed_path": "backend/ecc/reports/evaluation_matrix.json"
+  },
+  "cases": [
+    {
+      "case_id": "base-B",
+      "verified_metrics": {
+        "global_route_max_edge_overflow": 40.0,
+        "global_route_total_overflow": 2911.0
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_base_terminal_routing"
+      }
+    },
+    {
+      "case_id": "base-O1",
+      "verified_metrics": {
+        "global_route_max_edge_overflow": 40,
+        "global_route_total_overflow": 3022
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "base_density25_complete_constraint_terminal"
+      }
+    },
+    {
+      "case_id": "base-O2",
+      "verified_metrics": {
+        "routed_drc": 524
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8/tool_upgrade_20261208.json",
+          "sha256": "f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8",
+          "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+        },
+        "selector": "base_hard_pg_routing_terminals/met1"
+      }
+    },
+    {
+      "case_id": "i2c-B",
+      "verified_metrics": {
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 12256
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_i2c_terminal_routing"
+      }
+    },
+    {
+      "case_id": "i2c-O1",
+      "verified_metrics": {
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 10018
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4/pg_legalization.json",
+          "sha256": "36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4",
+          "observed_path": "backend/ecc/reports/pg_legalization.json"
+        },
+        "selector": "pitch24_complete_constraint_experiment"
+      }
+    },
+    {
+      "case_id": "i2c-O2",
+      "verified_metrics": {
+        "routed_drc": 19,
+        "filled_drc": 206304,
+        "lvs_short_groups": 1
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4/pg_legalization.json",
+          "sha256": "36532ab4f94768539d2e156d3f3128f55f1ca43c5a1cdbaf871ba1fb8087d2c4",
+          "observed_path": "backend/ecc/reports/pg_legalization.json"
+        },
+        "selector": "no_g_native_bottom_m1_control"
+      }
+    },
+    {
+      "case_id": "plic-B",
+      "verified_metrics": {
+        "global_route_max_edge_overflow": 5.0,
+        "global_route_total_overflow": 107.0
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_plic_terminal_routing"
+      }
+    },
+    {
+      "case_id": "plic-O1",
+      "verified_metrics": {
+        "global_route_max_edge_overflow": 5,
+        "global_route_total_overflow": 102.5
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "plic_density32_complete_constraint_terminal"
+      }
+    },
+    {
+      "case_id": "plic-O2",
+      "verified_metrics": {
+        "filled_drc": 89,
+        "lvs_short_groups": 6,
+        "setup_ns": -2.554633150864446,
+        "hold_ns": -1.107930744670519,
+        "sta_completed_corners": 17
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/90c56a40ead58d86ad83066dc92ddbf4415f284f6a361cee22511c596aeb5b7e/plic_routed_progress_20261209.json",
+          "sha256": "90c56a40ead58d86ad83066dc92ddbf4415f284f6a361cee22511c596aeb5b7e",
+          "observed_path": "backend/ecc/reports/plic_routed_progress_20261209.json"
+        },
+        "selector": ""
+      }
+    },
+    {
+      "case_id": "gpio-B",
+      "verified_metrics": {
+        "global_route_max_edge_overflow": 5.0,
+        "global_route_total_overflow": 361.0
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_gpio_terminal_routing"
+      }
+    },
+    {
+      "case_id": "gpio-O1",
+      "verified_metrics": {
+        "filled_drc": 94,
+        "lvs_short_groups": 6,
+        "setup_ns": -2.584934220247654,
+        "hold_ns": -1.093736753558027,
+        "sta_completed_corners": 17
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/472b27ae9d17acfd941b73fd7a34367eecd63d539e4a33af24f38ae7c0f47c05/gpio_routed_progress_20261209.json",
+          "sha256": "472b27ae9d17acfd941b73fd7a34367eecd63d539e4a33af24f38ae7c0f47c05",
+          "observed_path": "backend/ecc/reports/gpio_routed_progress_20261209.json"
+        },
+        "selector": ""
+      }
+    },
+    {
+      "case_id": "gpio-O2",
+      "verified_metrics": {
+        "filled_drc": 56,
+        "lvs_short_groups": 4,
+        "lvs_opens": 0
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/b7eb2009d77b8e34bbea5f46f73f2ef9187014770400dbc8f0f473216069f641/gpio_pg_via_component_result_20261210.json",
+          "sha256": "b7eb2009d77b8e34bbea5f46f73f2ef9187014770400dbc8f0f473216069f641",
+          "observed_path": "backend/ecc/reports/gpio_pg_via_component_result_20261210.json"
+        },
+        "selector": ""
+      }
+    },
+    {
+      "case_id": "timer-B",
+      "verified_metrics": {
+        "global_route_max_edge_overflow": 13.0,
+        "global_route_total_overflow": 1889.5
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_timer_terminal_routing"
+      }
+    },
+    {
+      "case_id": "timer-O1",
+      "verified_metrics": {
+        "filled_drc": 406,
+        "lvs_short_groups": 10
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959/timer_routed_progress_20261210.json",
+          "sha256": "63d88bb40fc3405b6a0dd46cfd6ecdba9993ecb05edb3a74bd28093d25dc1959",
+          "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+        },
+        "selector": ""
+      }
+    },
+    {
+      "case_id": "pwm-B",
+      "verified_metrics": {
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 15275
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_pwm_terminal_routing"
+      }
+    },
+    {
+      "case_id": "pwm-O1",
+      "verified_metrics": {
+        "filled_drc": 63,
+        "lvs_short_groups": 1
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/a0dc28148d5a5e7ca9a7dabc545df1e5d61f8181d53ea0d76792900e79dd6cce/pwm_routed_progress_20261210.json",
+          "sha256": "a0dc28148d5a5e7ca9a7dabc545df1e5d61f8181d53ea0d76792900e79dd6cce",
+          "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+        },
+        "selector": ""
+      }
+    },
+    {
+      "case_id": "pwm-O2",
+      "verified_metrics": {
+        "filled_drc": 20,
+        "lvs_short_groups": 1,
+        "lvs_opens": 0
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d/pwm_m1_via_component_result_20261210.json",
+          "sha256": "f954cb5a19e117c680d5ee0d9ce287d82bcb25c7464d5e129e0db9d55531160d",
+          "observed_path": "backend/ecc/reports/pwm_m1_via_component_result_20261210.json"
+        },
+        "selector": ""
+      }
+    },
+    {
+      "case_id": "wdg-B",
+      "verified_metrics": {
+        "detail_route_iteration": 7,
+        "detail_route_process_violations": 15918
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d/physical_validation.json",
+          "sha256": "127c81531b3947e2c930a0991569f27c971697a70cb083e31a72c6c674a8de4d",
+          "observed_path": "backend/ecc/reports/physical_validation.json"
+        },
+        "selector": "corrected_sdc_wdg_terminal_routing"
+      }
+    },
+    {
+      "case_id": "wdg-O1",
+      "verified_metrics": {
+        "routed_drc": 231
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8/tool_upgrade_20261208.json",
+          "sha256": "f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8",
+          "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+        },
+        "selector": "wdg_hard_pg_routing_terminals/met2"
+      }
+    },
+    {
+      "case_id": "wdg-O2",
+      "verified_metrics": {
+        "routed_drc": 57
+      },
+      "source_report": {
+        "report": {
+          "path": "build/ecc/evidence/f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8/tool_upgrade_20261208.json",
+          "sha256": "f86d4750d98a64703ea4319b3b52be26bb807c2faa1f004f31047b40be5dcee8",
+          "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
+        },
+        "selector": "wdg_hard_pg_routing_terminals/met1"
+      }
+    }
+  ],
+  "uncompleted_cases": [
+    "timer-O2"
+  ],
+  "errors": [],
+  "collector": {
+    "path": "build/ecc/evidence/0f399ae6d114afba483a55dc75a96ddd442e170398dfd9bb1d3f4282ade49fcf/audit_finite_matrix_metrics_20261210.py",
+    "sha256": "0f399ae6d114afba483a55dc75a96ddd442e170398dfd9bb1d3f4282ade49fcf",
+    "observed_path": "build/ecc/diagnostics/audit_finite_matrix_metrics_20261210.py"
+  }
+}
