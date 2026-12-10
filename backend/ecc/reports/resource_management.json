@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T03:33:16.256717+00:00",
+  "captured_utc": "2026-12-10T03:46:54.001892+00:00",
   "scope": "Host resource interruptions and explicitly bounded recoveries. Does not change source, design quality gates, PDK rules or missing manufacturing inputs.",
   "status": "SINGLE_HEAVY_QUEUE_IN_PROGRESS",
   "interruptions": {
@@ -388,7 +388,7 @@
     "observed_path": "build/ecc/diagnostics/record_limited_recovery_20261209.py"
   },
   "queue_update_utc": "2026-12-09T02:42:25.454330+00:00",
-  "latest_capture_utc": "2026-12-10T03:33:16.256717+00:00",
+  "latest_capture_utc": "2026-12-10T03:46:54.001892+00:00",
   "previous_serial_followup_queue": {
     "status_at_capture": "LIVE_WAITING_FOR_BOUNDED_SLOT",
     "manifest": {
@@ -479,20 +479,20 @@
     }
   },
   "latest_live_observation": {
-    "path": "build/ecc/evidence/fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202/timer-threads8-queue-resource-observation-20261210.json",
-    "sha256": "fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202",
-    "observed_path": "build/ecc/diagnostics/timer-threads8-queue-resource-observation-20261210.json"
+    "path": "build/ecc/evidence/270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e/pwm-physical-resource-observation-20261210.json",
+    "sha256": "270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e",
+    "observed_path": "build/ecc/diagnostics/pwm-physical-resource-observation-20261210.json"
   },
   "memory_observation": {
-    "aggregate_current_bytes": 39385337856,
-    "aggregate_anon_bytes": 6064447488,
-    "aggregate_file_bytes": 33067098112,
+    "aggregate_current_bytes": 39259123712,
+    "aggregate_anon_bytes": 261160960,
+    "aggregate_file_bytes": 38733557760,
     "aggregate_hard_limit_bytes": 103079215104,
-    "memory_events": "low 0\nhigh 1086613\nmax 0\noom 0\noom_kill 0",
+    "memory_events": "low 0\nhigh 1086689\nmax 0\noom 0\noom_kill 0",
     "source": {
-      "path": "build/ecc/evidence/fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202/timer-threads8-queue-resource-observation-20261210.json",
-      "sha256": "fd4db660dc4d39453899bac98288e7d7df67a7d887421a08dfc3b498fbeea202",
-      "observed_path": "build/ecc/diagnostics/timer-threads8-queue-resource-observation-20261210.json"
+      "path": "build/ecc/evidence/270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e/pwm-physical-resource-observation-20261210.json",
+      "sha256": "270c2b80a8e60502213963a2abb179bd50cb9d22c7477f8f627eaf86e855a75e",
+      "observed_path": "build/ecc/diagnostics/pwm-physical-resource-observation-20261210.json"
     }
   },
   "previous_serial_followup_queue_v2": {
@@ -1614,6 +1614,44 @@
         }
       },
       "native_jobs_added": 0
+    },
+    "pwm_filled_readonly_20261210": {
+      "report": {
+        "path": "build/ecc/evidence/40acdac6793e5c1f748406596525f19a072e5ce04c586d90324d764363551fd6/pwm_routed_progress_20261210.json",
+        "sha256": "40acdac6793e5c1f748406596525f19a072e5ce04c586d90324d764363551fd6",
+        "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+      },
+      "resources": {
+        "pwm-filled-physical-20261210": {
+          "log": {
+            "path": "build/ecc/evidence/d8daf52290faccd97dd03be58604ae0884eecadbf4144ef482481ad6104aa275/pwm-filled-physical-20261210.log",
+            "sha256": "d8daf52290faccd97dd03be58604ae0884eecadbf4144ef482481ad6104aa275",
+            "observed_path": "build/ecc/diagnostics/pwm-filled-physical-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/e68961abbfa7c23902672ddb66961201e71d5c788b87e6750a51492057ca04c9/pwm-filled-physical-20261210-launch.json",
+            "sha256": "e68961abbfa7c23902672ddb66961201e71d5c788b87e6750a51492057ca04c9",
+            "observed_path": "build/ecc/diagnostics/pwm-filled-physical-20261210-launch.json"
+          },
+          "hard_limit_mib": 64,
+          "max_rss_kib": 22800
+        },
+        "pwm-filled-localization-v2-20261210": {
+          "log": {
+            "path": "build/ecc/evidence/3259e6e2e98eb7512bc72f16968b7cd791062d29d47abf748ee034c5ae57fcbc/pwm-filled-localization-v2-20261210.log",
+            "sha256": "3259e6e2e98eb7512bc72f16968b7cd791062d29d47abf748ee034c5ae57fcbc",
+            "observed_path": "build/ecc/diagnostics/pwm-filled-localization-v2-20261210.log"
+          },
+          "launch": {
+            "path": "build/ecc/evidence/2a817ef0fa7d511ac4a1ba515e9559e71002f70bed248e0b8df4ee17a4a61a3d/pwm-filled-localization-v2-20261210-launch.json",
+            "sha256": "2a817ef0fa7d511ac4a1ba515e9559e71002f70bed248e0b8df4ee17a4a61a3d",
+            "observed_path": "build/ecc/diagnostics/pwm-filled-localization-v2-20261210-launch.json"
+          },
+          "hard_limit_mib": 128,
+          "max_rss_kib": 57820
+        }
+      },
+      "native_jobs_added": 0
     }
   },
   "terminal_collection_resource": {
@@ -2132,8 +2170,8 @@
   },
   "timer_threads8_followup_queue": {
     "report": {
-      "path": "build/ecc/evidence/90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92/sta_native_thread_budget.json",
-      "sha256": "90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92",
+      "path": "build/ecc/evidence/2e437498c13f6015555d5b71770d09ab638279e112563d186789a246b83b1b84/sta_native_thread_budget.json",
+      "sha256": "2e437498c13f6015555d5b71770d09ab638279e112563d186789a246b83b1b84",
       "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
     },
     "manifest": {
@@ -2170,5 +2208,35 @@
     },
     "max_active_heavy": 1,
     "no_automatic_retry": true
+  },
+  "pwm_live_resource_observer": {
+    "execution_snapshot": {
+      "path": "build/ecc/evidence/a71e75b04c560e9821a714a20719791fab1d0d2d903f8ec160cf518ead94ea63/record.json",
+      "sha256": "a71e75b04c560e9821a714a20719791fab1d0d2d903f8ec160cf518ead94ea63",
+      "observed_path": "build/ecc/experiments/pwm-live-resource-observation-20261210/record.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/0d86b7cf31b5db66f95b9eab9d343f66c2f49be63046941620587896b536c86f/pwm-resource-observer-20261210-launch.json",
+      "sha256": "0d86b7cf31b5db66f95b9eab9d343f66c2f49be63046941620587896b536c86f",
+      "observed_path": "build/ecc/diagnostics/pwm-resource-observer-20261210-launch.json"
+    },
+    "service_at_capture": {
+      "MainPID": "1847716",
+      "ControlGroup": "/user.slice/user-417800021.slice/user@417800021.service/minidemo_ecc.slice/minidemo-ecc-observer-pwm-20261210.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "kernel": {
+        "memory.current": "8155136",
+        "memory.high": "25165824",
+        "memory.max": "33554432",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0"
+      },
+      "anon_bytes": 7946240,
+      "file_bytes": 53248
+    },
+    "interval_seconds": 10,
+    "hard_limit_mib": 32,
+    "scope": "Read-only samples start after routing/filler; no earlier whole-run peak or native outcome inferred."
   }
 }

@@ -1858,13 +1858,18 @@
     "observed_path": "backend/ecc/reports/wdg_emir_return_metadata.json"
   },
   "timer_routing_checkpoint_20261210": {
-    "path": "build/ecc/evidence/9265627384fac58a458a11c8aabadacd4646a05626a88c184334e48add806177/timer_routed_progress_20261210.json",
-    "sha256": "9265627384fac58a458a11c8aabadacd4646a05626a88c184334e48add806177",
+    "path": "build/ecc/evidence/f45fcd9e7ea8fc469cd9e11f20e4866036ffcb937c9c87c3ac0c8c7655718b31/timer_routed_progress_20261210.json",
+    "sha256": "f45fcd9e7ea8fc469cd9e11f20e4866036ffcb937c9c87c3ac0c8c7655718b31",
     "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
   },
   "native_sta_threads_control": {
-    "path": "build/ecc/evidence/90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92/sta_native_thread_budget.json",
-    "sha256": "90d66d588d7de867595ff4c656d0eae28daa7e402412805fc74e0826bbf87c92",
+    "path": "build/ecc/evidence/2e437498c13f6015555d5b71770d09ab638279e112563d186789a246b83b1b84/sta_native_thread_budget.json",
+    "sha256": "2e437498c13f6015555d5b71770d09ab638279e112563d186789a246b83b1b84",
     "observed_path": "backend/ecc/reports/sta_native_thread_budget.json"
+  },
+  "pwm_routing_checkpoint_20261210": {
+    "path": "build/ecc/evidence/40acdac6793e5c1f748406596525f19a072e5ce04c586d90324d764363551fd6/pwm_routed_progress_20261210.json",
+    "sha256": "40acdac6793e5c1f748406596525f19a072e5ce04c586d90324d764363551fd6",
+    "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
   }
 }

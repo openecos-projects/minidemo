@@ -167,5 +167,20 @@
     },
     "hard_limit_mib": 64,
     "maximum_rss_kib": 23100
+  },
+  "completed_reference_comparison": {
+    "record": {
+      "path": "build/ecc/evidence/92c5b9378126fd9193c895436f7cb28b9eb0a370cbe73fb0738ae82901615e49/record.json",
+      "sha256": "92c5b9378126fd9193c895436f7cb28b9eb0a370cbe73fb0738ae82901615e49",
+      "observed_path": "build/ecc/experiments/sta-native-thread-completed-comparison-20261210/record.json"
+    },
+    "cases": [
+      "plic",
+      "gpio",
+      "wdg"
+    ],
+    "observed_threads": 128,
+    "corners_each": 17,
+    "interpretation": "PLIC, GPIO and WDG completed all17nativeSTA corners with the same128-thread default. The default alone does not establish why Timer was killed. The queued8-thread recovery tests a resource hypothesis, with physical/timing failures and native solver limitations retained."
   }
 }

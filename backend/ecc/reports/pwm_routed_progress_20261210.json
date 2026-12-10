@@ -1,0 +1,606 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T03:35:32.074405+00:00",
+  "scope": "Capture completed PWM routing without equating stage success with DRC clean.",
+  "status": "FILLED_NATIVE_PHYSICAL_CHECKS_COMPLETED_FULL_FLOW_PENDING",
+  "collector": {
+    "path": "build/ecc/evidence/74c19b1df17a51f2711812d04f0ba94df7f9b649d6798b5d7a9a938bb43ce9f0/capture_pwm_routing_checkpoint_20261210.py",
+    "sha256": "74c19b1df17a51f2711812d04f0ba94df7f9b649d6798b5d7a9a938bb43ce9f0",
+    "observed_path": "build/ecc/diagnostics/capture_pwm_routing_checkpoint_20261210.py"
+  },
+  "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+    "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/d5871bcb31ba262476f988166756c81c66d061e1efe98169e58f3baa5296c5e3/record.json",
+    "sha256": "d5871bcb31ba262476f988166756c81c66d061e1efe98169e58f3baa5296c5e3",
+    "observed_path": "build/ecc/experiments/pwm-hard-m1-serial-20261209/record.json"
+  },
+  "flow_snapshot": {
+    "path": "build/ecc/evidence/c3513165383a85fcd6f430de0b66b8ce5c319b9f7a26c3eea6cda5b43ce02b5e/flow.json",
+    "sha256": "c3513165383a85fcd6f430de0b66b8ce5c319b9f7a26c3eea6cda5b43ce02b5e",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "stage_states_at_capture": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Ongoing",
+    "lvs": "Unstart",
+    "drc": "Unstart",
+    "antenna_check": "Unstart",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "tool_lock": {
+    "path": "build/ecc/evidence/13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af/toolchain.20261208.lock.json",
+    "sha256": "13e077451744a233c09683befa492f1672f479d4fc1c8f32372cb1f13c6d81af",
+    "observed_path": "backend/ecc/toolchain.20261208.lock.json"
+  },
+  "parameters": {
+    "bottom": "MET1",
+    "top": "MET5",
+    "router_threads": 16,
+    "sta_parallel_corners": 1,
+    "fillers": [
+      "FILL32_9TSVT",
+      "FILL16_9TSVT",
+      "FILL8_9TSVT",
+      "FILL4_9TSVT",
+      "FILL2_9TSVT",
+      "FILL1_9TSVT"
+    ],
+    "emir_return_mapping": {
+      "VDD": "VSS",
+      "VDDD": "VSSD"
+    },
+    "thresholds_unchanged": true
+  },
+  "layout": {
+    "path": "build/ecc/evidence/def0b7c242acf77bb4bfcce2f1f79f3f10a142d8492a26f3fec6c18a6f725aee/minidemo_pwm_routing.def.gz",
+    "sha256": "def0b7c242acf77bb4bfcce2f1f79f3f10a142d8492a26f3fec6c18a6f725aee",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/output/minidemo_pwm_routing.def.gz"
+  },
+  "netlist": {
+    "path": "build/ecc/evidence/54358605aa474c64dbac4906a7218215e8086dabe86278fdbf859365af0b92aa/minidemo_pwm_routing.v.gz",
+    "sha256": "54358605aa474c64dbac4906a7218215e8086dabe86278fdbf859365af0b92aa",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/output/minidemo_pwm_routing.v.gz"
+  },
+  "original_synthesis_golden": {
+    "path": "build/ecc/evidence/b2a4ce972b56816892fa301bcca1afdfe8f6a0f1619cbc114d1ec6e6c0394cdb/minidemo_pwm_synthesis.v.gz",
+    "sha256": "b2a4ce972b56816892fa301bcca1afdfe8f6a0f1619cbc114d1ec6e6c0394cdb",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/01_synthesis_yosys/output/minidemo_pwm_synthesis.v.gz"
+  },
+  "routing_feature": {
+    "path": "build/ecc/evidence/0441dea23917ccfadae56d6d4a0b95a15e2223ae92ceeca4a7ea7da91bd4defc/routing.step.json",
+    "sha256": "0441dea23917ccfadae56d6d4a0b95a15e2223ae92ceeca4a7ea7da91bd4defc",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/feature/routing.step.json"
+  },
+  "routing_quality": {
+    "path": "build/ecc/evidence/34077922be861f586bf8aa974d23d273a3cd42872de2e5125957f2848a8b6b5b/qor_summary.json",
+    "sha256": "34077922be861f586bf8aa974d23d273a3cd42872de2e5125957f2848a8b6b5b",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/12_routing_ecc/analysis/qor_summary.json"
+  },
+  "routing_quality_status": "pass",
+  "routing_quality_gate_count": 0,
+  "router_reported_counts": {
+    "among_net_total_violation_num": 61,
+    "within_net_total_violation_num": 2,
+    "total_via_num": 304637,
+    "total_patch_num": 35392,
+    "total_wire_length": 2775488.029006409
+  },
+  "detailed_iterations": [
+    {
+      "iteration": 1,
+      "internal_violation_count": 5406
+    },
+    {
+      "iteration": 2,
+      "internal_violation_count": 557
+    },
+    {
+      "iteration": 3,
+      "internal_violation_count": 409
+    },
+    {
+      "iteration": 4,
+      "internal_violation_count": 363
+    },
+    {
+      "iteration": 5,
+      "internal_violation_count": 325
+    },
+    {
+      "iteration": 6,
+      "internal_violation_count": 321
+    },
+    {
+      "iteration": 8,
+      "internal_violation_count": 241
+    },
+    {
+      "iteration": 9,
+      "internal_violation_count": 212
+    },
+    {
+      "iteration": 11,
+      "internal_violation_count": 208
+    },
+    {
+      "iteration": 12,
+      "internal_violation_count": 208
+    },
+    {
+      "iteration": 14,
+      "internal_violation_count": 150
+    },
+    {
+      "iteration": 15,
+      "internal_violation_count": 142
+    },
+    {
+      "iteration": 19,
+      "internal_violation_count": 142
+    },
+    {
+      "iteration": 20,
+      "internal_violation_count": 132
+    },
+    {
+      "iteration": 21,
+      "internal_violation_count": 132
+    }
+  ],
+  "preroute_original_macro_drc": {
+    "path": "build/ecc/evidence/eb21a0909ca2e6b0b341d76d107a2a604d03bead59078196c624e82f102757e2/result.json",
+    "sha256": "eb21a0909ca2e6b0b341d76d107a2a604d03bead59078196c624e82f102757e2",
+    "observed_path": "build/ecc/experiments/pwm-hard-m1-serial-20261209/preroute-drc/result.json"
+  },
+  "routing_resource_observation": {
+    "schema_version": 1,
+    "kind": "ecc-step-resource-observation",
+    "attempt_id": "step-attempt-1329f125cabe4d92a24f43abffed30f6",
+    "step": "routing",
+    "tool": "ecc",
+    "started_at": "2026-12-10T03:17:35.644901+00:00",
+    "finished_at": "2026-12-10T03:34:44.113779+00:00",
+    "elapsed_seconds": 1028.4688993012533,
+    "root_pid": 966666,
+    "process_start_id": "380701990",
+    "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+    "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+    "logical_cpu_count": 384,
+    "peak_rss_bytes": 9362141184,
+    "sample_count": 5113,
+    "sample_interval_seconds": 0.2,
+    "missed_processes": 0,
+    "method": "linux_proc_stat_rss_sum",
+    "scope": "isolated_worker_process_tree",
+    "frozen": true,
+    "status": "available",
+    "reason": null,
+    "limitations": [
+      "Sampled RSS may miss short peaks and double-count shared pages",
+      "Elapsed time covers the tool and observation, excluding the rest of the flow",
+      "Shared process measurements cannot be attributed to one step"
+    ]
+  },
+  "acceptance": "NOT_SIGNOFF: filled native DRC63 and1 LVS short component fail. Native stage Success is execution status, not physical acceptance. No layout, RTL, SDC, view or threshold changed. Original-macro check and remaining full-flow evidence are separate.",
+  "latest_capture_utc": "2026-12-10T03:46:54.001892+00:00",
+  "prior_routing_checkpoint": {
+    "path": "build/ecc/evidence/27456d11eb97e78b0334d287246cbbdd43996c11cc2fa96f7db2037291c138e4/pwm_routed_progress_20261210.json",
+    "sha256": "27456d11eb97e78b0334d287246cbbdd43996c11cc2fa96f7db2037291c138e4",
+    "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+  },
+  "filled_layout": {
+    "path": "build/ecc/evidence/8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255/minidemo_pwm_filler.def.gz",
+    "sha256": "8d9d6d2cb13b78459007499e317b94c6fc5b41f93a881558c969832c5328d255",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_pwm_filler.def.gz"
+  },
+  "filled_netlist": {
+    "path": "build/ecc/evidence/287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131/minidemo_pwm_filler.v.gz",
+    "sha256": "287631eed51b09cde06be15ac3da94e965d02b1b4408339db5c1ee7342a36131",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/output/minidemo_pwm_filler.v.gz"
+  },
+  "filler_database": {
+    "path": "build/ecc/evidence/bb95005f0f2a39f7f59f395f4d35e6e78e18246f6bcea62415ef9da814698605/filler.db.json",
+    "sha256": "bb95005f0f2a39f7f59f395f4d35e6e78e18246f6bcea62415ef9da814698605",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/13_filler_ecc/feature/filler.db.json"
+  },
+  "filled_counts": {
+    "num_instances": 219040,
+    "num_iopins": 23,
+    "num_layers": 24,
+    "num_layers_cut": 7,
+    "num_layers_routing": 7,
+    "num_nets": 44853,
+    "num_pdn": 5
+  },
+  "native_physical_checks": {
+    "lvs": {
+      "quality": "blocked",
+      "request": {
+        "path": "build/ecc/evidence/786a4616dec4a01a45ed8eceb3e766d43fa3a78df97bb9b7f9cf648351a317a8/req.json",
+        "sha256": "786a4616dec4a01a45ed8eceb3e766d43fa3a78df97bb9b7f9cf648351a317a8",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/req.json"
+      },
+      "response": {
+        "path": "build/ecc/evidence/1c9c05ececfa8253aae0dd76dbef5e4ed82347ba9592b20f773dc9b4100464ad/rsp.json",
+        "sha256": "1c9c05ececfa8253aae0dd76dbef5e4ed82347ba9592b20f773dc9b4100464ad",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/rsp.json"
+      },
+      "quality_summary": {
+        "path": "build/ecc/evidence/30c443dc4d0b79d12901fd47e4fcf8987c94431c957d813585ba98c62ad75522/qor_summary.json",
+        "sha256": "30c443dc4d0b79d12901fd47e4fcf8987c94431c957d813585ba98c62ad75522",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "lvs_count": 1
+      }
+    },
+    "drc": {
+      "quality": "blocked",
+      "request": {
+        "path": "build/ecc/evidence/92abb0a9f513665e5bf8ec067d7bf540bff24c73c9f94eb3d12b6e9bdac57136/req.json",
+        "sha256": "92abb0a9f513665e5bf8ec067d7bf540bff24c73c9f94eb3d12b6e9bdac57136",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/req.json"
+      },
+      "response": {
+        "path": "build/ecc/evidence/4db49cd3cb9d460982b0bcc7933500a97ff8089577e30edea9d327cd41f56654/rsp.json",
+        "sha256": "4db49cd3cb9d460982b0bcc7933500a97ff8089577e30edea9d327cd41f56654",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/rsp.json"
+      },
+      "quality_summary": {
+        "path": "build/ecc/evidence/e9b7c287b203f60d38e9d4b18043a3f7b3c020732754f8b0303edc9120ef163a/qor_summary.json",
+        "sha256": "e9b7c287b203f60d38e9d4b18043a3f7b3c020732754f8b0303edc9120ef163a",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/analysis/qor_summary.json"
+      },
+      "metrics": {
+        "drc_count": 63
+      }
+    }
+  },
+  "physical_detail": {
+    "drc_markers": {
+      "path": "build/ecc/evidence/8f68b11cd451ebf555b28d47f0db763ced0661deafd5c311e6529a0059cefbdd/violation_map.json",
+      "sha256": "8f68b11cd451ebf555b28d47f0db763ced0661deafd5c311e6529a0059cefbdd",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/15_drc_ecc/data/drc/violation_map.json"
+    },
+    "drc_by_type": {
+      "metal_short": 8,
+      "parallel_run_length_spacing": 55
+    },
+    "drc_by_layer": {
+      "MET3": 2,
+      "MET1": 57,
+      "MET2": 4
+    },
+    "lvs_text": {
+      "path": "build/ecc/evidence/27fd797562bfa9df61be6cfc52a364546a38e64108bdbbbb4fd55c1d0807d54d/lvs.rpt",
+      "sha256": "27fd797562bfa9df61be6cfc52a364546a38e64108bdbbbb4fd55c1d0807d54d",
+      "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/14_lvs_ecc/report/lvs.rpt"
+    },
+    "lvs_routing_connectivity": {
+      "opens": 0,
+      "shorts": 1,
+      "connected": 44852
+    },
+    "short_components": [
+      {
+        "net_count": 5,
+        "components": [
+          3
+        ],
+        "nets": [
+          "VSS",
+          "net865__buffer",
+          "net866__buffer",
+          "u_soc.cpu.aligner.inst_expanded_22__BUFX6_9TLVT_Y_A",
+          "u_soc.cpu.regfile.regs[19]_25_"
+        ]
+      }
+    ],
+    "conductor_short_marker_links": [
+      {
+        "index": 0,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 2,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 5,
+        "components": [
+          3
+        ]
+      },
+      {
+        "index": 7,
+        "components": [
+          3
+        ]
+      }
+    ],
+    "unassociated_conductor_short_markers": [],
+    "limit": "Native LVS counts connected short components; DRC counts geometric markers. Power summary zeros do not exclude a supply-to-signal short listed in RoutingShort. This association does not recompute connectivity or establish a root cause."
+  },
+  "physical_flow_snapshot": {
+    "path": "build/ecc/evidence/aaefa4e487dd7bb15448f11a23e339f1b8f6f87dedb6dce318781a624c50e61e/flow.json",
+    "sha256": "aaefa4e487dd7bb15448f11a23e339f1b8f6f87dedb6dce318781a624c50e61e",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  },
+  "physical_stage_states_at_capture": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Ongoing",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "physical_collector": {
+    "path": "build/ecc/evidence/2ec54f40fe1cb629f82fb41e89350124285fadfe024e0f8c9f93a82cad2dd4ef/capture_pwm_filled_physical_20261210.py",
+    "sha256": "2ec54f40fe1cb629f82fb41e89350124285fadfe024e0f8c9f93a82cad2dd4ef",
+    "observed_path": "build/ecc/diagnostics/capture_pwm_filled_physical_20261210.py"
+  },
+  "physical_scope": "Native implementation views only; independent original-macro recheck and downstream golden LEC/RCX/STA/reliability remain separate. Counts bind this filled layout, not router VR/internal iterations.",
+  "prior_physical_checkpoint": {
+    "path": "build/ecc/evidence/14cf9d24afebf897b1e4b469bcef6ada448d933cf34670ed78b480f0dc3ca9ce/pwm_routed_progress_20261210.json",
+    "sha256": "14cf9d24afebf897b1e4b469bcef6ada448d933cf34670ed78b480f0dc3ca9ce",
+    "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+  },
+  "physical_review_collector": {
+    "path": "build/ecc/evidence/86da5ff4b306dae90287f4c5eb28455ec7d3c3703b326c7d5be256b2be491ac5/finalize_pwm_physical_review_v2_20261210.py",
+    "sha256": "86da5ff4b306dae90287f4c5eb28455ec7d3c3703b326c7d5be256b2be491ac5",
+    "observed_path": "build/ecc/diagnostics/finalize_pwm_physical_review_v2_20261210.py"
+  },
+  "macro_marker_localization": {
+    "result": {
+      "path": "build/ecc/evidence/3c998d7bb556550c5d04538b8e07aea7144a20a6cb8f2cc20d1c57e8ecd645a9/record.json",
+      "sha256": "3c998d7bb556550c5d04538b8e07aea7144a20a6cb8f2cc20d1c57e8ecd645a9",
+      "observed_path": "build/ecc/experiments/pwm-filled-marker-localization-v2-20261210/record.json"
+    },
+    "marker_count": 63,
+    "within500nm_of_macro": 1,
+    "near_macro_by_type": {
+      "parallel_run_length_spacing": 1
+    },
+    "macro_counts_nonexclusive": {
+      "u_soc.targets[1].ram.memory.banks[12].macro512.memory": 1
+    },
+    "facing_macro_pairs_below6um": [
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[11].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[14].macro512.memory",
+        "dx_dbu": 570,
+        "dy_dbu": 0,
+        "a_box": [
+          1250920,
+          1268800,
+          1415950,
+          1359855
+        ],
+        "b_box": [
+          1085320,
+          1321000,
+          1250350,
+          1412055
+        ]
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[12].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[8].macro512.memory",
+        "dx_dbu": 570,
+        "dy_dbu": 0,
+        "a_box": [
+          1250920,
+          455200,
+          1415950,
+          546255
+        ],
+        "b_box": [
+          1085320,
+          417400,
+          1250350,
+          508455
+        ]
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[13].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[9].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 4345,
+        "a_box": [
+          1250920,
+          273400,
+          1415950,
+          364455
+        ],
+        "b_box": [
+          1181120,
+          178000,
+          1346150,
+          269055
+        ]
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[14].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[15].macro512.memory",
+        "dx_dbu": 3770,
+        "dy_dbu": 0,
+        "a_box": [
+          1085320,
+          1321000,
+          1250350,
+          1412055
+        ],
+        "b_box": [
+          916520,
+          1310200,
+          1081550,
+          1401255
+        ]
+      },
+      {
+        "a": "u_soc.targets[0].ram.memory.banks[2].macro512.memory",
+        "b": "u_soc.targets[0].ram.memory.banks[6].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 2545,
+        "a_box": [
+          1250920,
+          1103200,
+          1415950,
+          1194255
+        ],
+        "b_box": [
+          1132320,
+          1009600,
+          1297350,
+          1100655
+        ]
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[1].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[5].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          568720,
+          1330000,
+          733750,
+          1421055
+        ],
+        "b_box": [
+          419720,
+          1238200,
+          584750,
+          1329255
+        ]
+      },
+      {
+        "a": "u_soc.targets[1].ram.memory.banks[8].macro512.memory",
+        "b": "u_soc.targets[1].ram.memory.banks[9].macro512.memory",
+        "dx_dbu": 0,
+        "dy_dbu": 745,
+        "a_box": [
+          362520,
+          1112200,
+          527550,
+          1203255
+        ],
+        "b_box": [
+          516520,
+          1020400,
+          681550,
+          1111455
+        ]
+      }
+    ],
+    "scope": "Original macro LEF for localization; marker source is native implementation-view DRC, independent original-view DRC still pending.",
+    "source_inputs_verified": 12,
+    "interpretation": "Only1/63markers is within500nm of SRAM;53areMET1spacing. Four conductive shorts join VSS and four signals, four other metal-short markers involve obstructions. Prioritize exact local via/PG/pin geometry reconstruction before any route proposal. No new native job or route change."
+  },
+  "readonly_collection_resources": {
+    "pwm-filled-physical-20261210": {
+      "log": {
+        "path": "build/ecc/evidence/d8daf52290faccd97dd03be58604ae0884eecadbf4144ef482481ad6104aa275/pwm-filled-physical-20261210.log",
+        "sha256": "d8daf52290faccd97dd03be58604ae0884eecadbf4144ef482481ad6104aa275",
+        "observed_path": "build/ecc/diagnostics/pwm-filled-physical-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/e68961abbfa7c23902672ddb66961201e71d5c788b87e6750a51492057ca04c9/pwm-filled-physical-20261210-launch.json",
+        "sha256": "e68961abbfa7c23902672ddb66961201e71d5c788b87e6750a51492057ca04c9",
+        "observed_path": "build/ecc/diagnostics/pwm-filled-physical-20261210-launch.json"
+      },
+      "hard_limit_mib": 64,
+      "max_rss_kib": 22800
+    },
+    "pwm-filled-localization-v2-20261210": {
+      "log": {
+        "path": "build/ecc/evidence/3259e6e2e98eb7512bc72f16968b7cd791062d29d47abf748ee034c5ae57fcbc/pwm-filled-localization-v2-20261210.log",
+        "sha256": "3259e6e2e98eb7512bc72f16968b7cd791062d29d47abf748ee034c5ae57fcbc",
+        "observed_path": "build/ecc/diagnostics/pwm-filled-localization-v2-20261210.log"
+      },
+      "launch": {
+        "path": "build/ecc/evidence/2a817ef0fa7d511ac4a1ba515e9559e71002f70bed248e0b8df4ee17a4a61a3d/pwm-filled-localization-v2-20261210-launch.json",
+        "sha256": "2a817ef0fa7d511ac4a1ba515e9559e71002f70bed248e0b8df4ee17a4a61a3d",
+        "observed_path": "build/ecc/diagnostics/pwm-filled-localization-v2-20261210-launch.json"
+      },
+      "hard_limit_mib": 128,
+      "max_rss_kib": 57820
+    }
+  },
+  "latest_stage_states_at_capture": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Success",
+    "placement": "Success",
+    "diff_opt": "Success",
+    "diff_sizing": "Success",
+    "cts": "Success",
+    "legalization": "Success",
+    "timing_optimization": "Success",
+    "routing": "Success",
+    "filler": "Success",
+    "lvs": "Success",
+    "drc": "Success",
+    "antenna_check": "Success",
+    "post_route_lec": "Ongoing",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "latest_flow_snapshot": {
+    "path": "build/ecc/evidence/b25c158c2b808c72c723666c466b94aba6564b282f7be2bd4197095d0a673567/flow.json",
+    "sha256": "b25c158c2b808c72c723666c466b94aba6564b282f7be2bd4197095d0a673567",
+    "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+  }
+}
