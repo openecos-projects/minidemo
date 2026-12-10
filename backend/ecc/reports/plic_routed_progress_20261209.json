@@ -781,8 +781,8 @@
     }
   },
   "local_macro_channel_followup": {
-    "path": "build/ecc/evidence/9aff36b95e1d2e69483c1831762f96c18af9eb2fa7ea7c91504a7892ac89c67b/macro_channels.json",
-    "sha256": "9aff36b95e1d2e69483c1831762f96c18af9eb2fa7ea7c91504a7892ac89c67b",
+    "path": "build/ecc/evidence/2d3c805b98216d51384a4f7ee76b289a2944eaea52129c51dd3c0363c18f6b9e/macro_channels.json",
+    "sha256": "2d3c805b98216d51384a4f7ee76b289a2944eaea52129c51dd3c0363c18f6b9e",
     "observed_path": "backend/ecc/reports/macro_channels.json"
   },
   "terminal_signoff_review": {
@@ -810,5 +810,10 @@
     "hard_limit_mib": 64,
     "maximum_rss_kib": 29824,
     "scope": "Diagnostic/collection RSS; not the peak memory of native implementation."
+  },
+  "local_macro_channel_implementation": {
+    "path": "build/ecc/evidence/d43ab7a63280679d27145a32140a039baf02e50398ec80a25b8f29f5e77bdd89/plic_local_channel_implementation_20261210.json",
+    "sha256": "d43ab7a63280679d27145a32140a039baf02e50398ec80a25b8f29f5e77bdd89",
+    "observed_path": "backend/ecc/reports/plic_local_channel_implementation_20261210.json"
   }
 }

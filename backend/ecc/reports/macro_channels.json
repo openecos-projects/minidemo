@@ -582,10 +582,10 @@
     "sha256": "6d83e189cb634257156920f35096b7603f9b778d027c1189d8486cbcdd2c608d",
     "observed_path": "build/ecc/experiments/bounded-followup-queue-v2-20261209/manifest.json"
   },
-  "latest_capture_utc": "2026-12-09T08:18:54.252467+00:00",
+  "latest_capture_utc": "2026-12-10T04:27:50.808793+00:00",
   "plic_local_channel_control": {
     "captured_utc": "2026-12-09T07:02:41.835090+00:00",
-    "status": "GEOMETRY_AND_INPUT_PARITY_PASSED_FLOORPLAN_QUEUED",
+    "status": "FRONTEND_VERIFIED_IMPLEMENTATION_WAITING_PREDECESSOR_QUEUES",
     "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
     "pdk": {
       "repository": "https://github.com/openecos-projects/icsprout55-pdk",
@@ -703,7 +703,17 @@
       "input_count": 122,
       "status": "FROZEN_QUEUED_NOT_ADMITTED",
       "scope": "Use standalone Python for run_case orchestration; native ECC subprocesses must not inherit OSS Python executable/home overrides. OSS Python remains for ABI-matched ECC component APIs. No source/PDK/design/limits changes."
-    }
+    },
+    "latest_capture_utc": "2026-12-10T04:27:50.808793+00:00",
+    "verified_frontend_and_implementation_queue": {
+      "path": "build/ecc/evidence/d43ab7a63280679d27145a32140a039baf02e50398ec80a25b8f29f5e77bdd89/plic_local_channel_implementation_20261210.json",
+      "sha256": "d43ab7a63280679d27145a32140a039baf02e50398ec80a25b8f29f5e77bdd89",
+      "observed_path": "backend/ecc/reports/plic_local_channel_implementation_20261210.json"
+    },
+    "native_macro_position_parity": true,
+    "golden_exact_decompressed_parity": true,
+    "bonding_pad_count": 55,
+    "unresolved_core_power_ports": 0
   },
   "base_channel_pg_localization": {
     "status": "EXACT_GEOMETRY_LOCALIZATION_REQUIRES_NATIVE_RECHECK_AFTER_ANY_CHANGE",

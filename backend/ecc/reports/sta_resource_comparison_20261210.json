@@ -1,0 +1,800 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T04:25:24.599542+00:00",
+  "scope": "Compare exact RCX sizes and observed resource outcomes without inferring causation.\n\nCompleted native STA phases and interrupted samples have different measurement\nwindows. Source,layout and waveform failures remain bound to their own cases.\n",
+  "status": "OBSERVED_RESOURCE_COMPARISON_NO_SINGLE_CAUSE_ESTABLISHED",
+  "collector": {
+    "path": "build/ecc/evidence/67fe11b2eca9479c0f46e970cdf11b080e08d495f53b3d3640db305eb51cb66d/compare_sta_resource_evidence_20261210.py",
+    "sha256": "67fe11b2eca9479c0f46e970cdf11b080e08d495f53b3d3640db305eb51cb66d",
+    "observed_path": "build/ecc/diagnostics/compare_sta_resource_evidence_20261210.py"
+  },
+  "selection": {
+    "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
+    "sha256": "30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0",
+    "observed_path": "backend/ecc/current_report_cases.json"
+  },
+  "prior_progress": {
+    "path": "build/ecc/evidence/04bf5006212716185801eec13416288bbd8cb3903f732575bbafeb0f5c749aea/current_progress.json",
+    "sha256": "04bf5006212716185801eec13416288bbd8cb3903f732575bbafeb0f5c749aea",
+    "observed_path": "backend/ecc/reports/current_progress.json"
+  },
+  "cases": [
+    {
+      "id": "i2c",
+      "source_sha": "5bfc1f6efe2f856c4ecc514259541cacc4a6f68e",
+      "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "project": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100",
+      "workspace": "bonded-pg-hard-no-g-m1-clean-sta-recovery",
+      "manifest": {
+        "path": "build/ecc/evidence/843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c/inputs.json",
+        "sha256": "843bc9505adfe9108fc8d22858db0ac86887416ddf4ef2fe298ea6a704e2113c",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "flow": {
+        "path": "build/ecc/evidence/fab61a86f1b1824d082b16f8a12507a8a59411018e8eb0a5733e89c192a7234f/flow.json",
+        "sha256": "fab61a86f1b1824d082b16f8a12507a8a59411018e8eb0a5733e89c192a7234f",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/home/flow.json"
+      },
+      "rcx_feature": {
+        "path": "build/ecc/evidence/e6f7e9380412b04d7fe7a7835c0b268a05c1a8e84158aff7e7f94d697628762f/rcx.step.json",
+        "sha256": "e6f7e9380412b04d7fe7a7835c0b268a05c1a8e84158aff7e7f94d697628762f",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "comparison_corner": "Cbest_125C",
+      "counts": {
+        "net_count": 37774,
+        "ground_capacitance_count": 517085,
+        "coupling_capacitance_count": 933544,
+        "resistance_count": 581351
+      },
+      "filled_instances": 207627,
+      "native_thread_numbers": [
+        128
+      ],
+      "thread_reports": 17,
+      "native_log": {
+        "path": "build/ecc/evidence/c2b34accc587d88ab96ce0e37ffc5e028b921c4424430122b4e20aba10a09170/sta.log",
+        "sha256": "c2b34accc587d88ab96ce0e37ffc5e028b921c4424430122b4e20aba10a09170",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/log/sta.log"
+      },
+      "native_sta_stage_state": "Success",
+      "complete_corner_reports": 17,
+      "native_resource_observation": {
+        "schema_version": 1,
+        "kind": "ecc-step-resource-observation",
+        "attempt_id": "step-attempt-dc843564dc4e40728213e1952786d7d5",
+        "step": "sta",
+        "tool": "ecc",
+        "started_at": "2026-12-09T02:31:17.798295+00:00",
+        "finished_at": "2026-12-09T04:38:11.795157+00:00",
+        "elapsed_seconds": 7613.997463242151,
+        "root_pid": 820925,
+        "process_start_id": "371784205",
+        "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+        "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+        "logical_cpu_count": 384,
+        "peak_rss_bytes": 25830891520,
+        "sample_count": 37924,
+        "sample_interval_seconds": 0.2,
+        "missed_processes": 0,
+        "method": "linux_proc_stat_rss_sum",
+        "scope": "isolated_worker_process_tree",
+        "frozen": true,
+        "status": "available",
+        "reason": null,
+        "limitations": [
+          "Sampled RSS may miss short peaks and double-count shared pages",
+          "Elapsed time covers the tool and observation, excluding the rest of the flow",
+          "Shared process measurements cannot be attributed to one step"
+        ]
+      },
+      "timing_acceptance": "No signoff/Fmax claim. Physical failures and nonbounding RC fallback remain recorded separately.",
+      "sta_feature": {
+        "path": "build/ecc/evidence/dc4b7ea70622630f695ad6cff4cbef8ab01cf5be1c78eae99c29bf7c0a346d81/sta.step.json",
+        "sha256": "dc4b7ea70622630f695ad6cff4cbef8ab01cf5be1c78eae99c29bf7c0a346d81",
+        "observed_path": "build/ecc/projects/i2c/chip-bonded-sdc-compatible-100/bonded-pg-hard-no-g-m1-clean-sta-recovery/19_sta_ecc/feature/sta.step.json"
+      },
+      "execution_status": "COMPLETED17CORNERS_NOT_SIGNOFF"
+    },
+    {
+      "id": "plic",
+      "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+      "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "project": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100",
+      "workspace": "bonded-hard-m1-serial-20261209",
+      "manifest": {
+        "path": "build/ecc/evidence/62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8/inputs.json",
+        "sha256": "62bbb5146cf359812991a008ba91629aa873a8fa256a28c28b4728cabd31e1c8",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "flow": {
+        "path": "build/ecc/evidence/36378b1b07069ab166671f7c241e977b7b29b90f81b1e8e7c94efe1111bf650c/flow.json",
+        "sha256": "36378b1b07069ab166671f7c241e977b7b29b90f81b1e8e7c94efe1111bf650c",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+      },
+      "rcx_feature": {
+        "path": "build/ecc/evidence/4f1c185d7ddc62514b89156d49623583e5b49b94d8cb2b1c3a408d78a6cb9e02/rcx.step.json",
+        "sha256": "4f1c185d7ddc62514b89156d49623583e5b49b94d8cb2b1c3a408d78a6cb9e02",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "comparison_corner": "Cbest_125C",
+      "counts": {
+        "net_count": 40025,
+        "ground_capacitance_count": 912545,
+        "coupling_capacitance_count": 1698556,
+        "resistance_count": 983592
+      },
+      "filled_instances": 210780,
+      "native_thread_numbers": [
+        128
+      ],
+      "thread_reports": 17,
+      "native_log": {
+        "path": "build/ecc/evidence/0d74a6d16bb32299cd98d31d2bb4c3fa7172be2b941dcfef8ea017f10227506f/sta.log",
+        "sha256": "0d74a6d16bb32299cd98d31d2bb4c3fa7172be2b941dcfef8ea017f10227506f",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
+      },
+      "native_sta_stage_state": "Success",
+      "complete_corner_reports": 17,
+      "native_resource_observation": {
+        "schema_version": 1,
+        "kind": "ecc-step-resource-observation",
+        "attempt_id": "step-attempt-7311bb2ae8d64b278bef4a27fcb38770",
+        "step": "sta",
+        "tool": "ecc",
+        "started_at": "2026-12-09T06:41:14.574757+00:00",
+        "finished_at": "2026-12-09T09:49:46.321865+00:00",
+        "elapsed_seconds": 11311.74722391367,
+        "root_pid": 1906687,
+        "process_start_id": "373283882",
+        "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+        "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+        "logical_cpu_count": 384,
+        "peak_rss_bytes": 29611802624,
+        "sample_count": 56273,
+        "sample_interval_seconds": 0.2,
+        "missed_processes": 0,
+        "method": "linux_proc_stat_rss_sum",
+        "scope": "isolated_worker_process_tree",
+        "frozen": true,
+        "status": "available",
+        "reason": null,
+        "limitations": [
+          "Sampled RSS may miss short peaks and double-count shared pages",
+          "Elapsed time covers the tool and observation, excluding the rest of the flow",
+          "Shared process measurements cannot be attributed to one step"
+        ]
+      },
+      "timing_acceptance": "No signoff/Fmax claim. Physical failures and nonbounding RC fallback remain recorded separately.",
+      "sta_feature": {
+        "path": "build/ecc/evidence/f258cf29ff83c66873e0b685b60f61ab13e4fe8c4acbc9dcf7e6263f3cad2ce0/sta.step.json",
+        "sha256": "f258cf29ff83c66873e0b685b60f61ab13e4fe8c4acbc9dcf7e6263f3cad2ce0",
+        "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/feature/sta.step.json"
+      },
+      "execution_status": "COMPLETED17CORNERS_NOT_SIGNOFF"
+    },
+    {
+      "id": "gpio",
+      "source_sha": "7024b2540459deacda15b51659e07dd7507b1aae",
+      "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "project": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100",
+      "workspace": "bonded-hard-m1-serial-20261209",
+      "manifest": {
+        "path": "build/ecc/evidence/dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366/inputs.json",
+        "sha256": "dd4f2d39a3451fb7496d709731587a86f34dcbef0f2336cdcf55ad0ca231c366",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "flow": {
+        "path": "build/ecc/evidence/4df04d0ad7f3fe98584234e19c5250fd6b5b8f56c4dd62378e1429c8a5b12858/flow.json",
+        "sha256": "4df04d0ad7f3fe98584234e19c5250fd6b5b8f56c4dd62378e1429c8a5b12858",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+      },
+      "rcx_feature": {
+        "path": "build/ecc/evidence/2d5673e08516c6c3eae3f40300a58e91186fd0248beb6edf4edbcb22de4a9047/rcx.step.json",
+        "sha256": "2d5673e08516c6c3eae3f40300a58e91186fd0248beb6edf4edbcb22de4a9047",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "comparison_corner": "Cbest_125C",
+      "counts": {
+        "net_count": 40959,
+        "ground_capacitance_count": 931171,
+        "coupling_capacitance_count": 1736820,
+        "resistance_count": 1005161
+      },
+      "filled_instances": 213355,
+      "native_thread_numbers": [
+        128
+      ],
+      "thread_reports": 17,
+      "native_log": {
+        "path": "build/ecc/evidence/87cffcfe46f4e1afa57310cfecccd714ce9f6993c6e3f97b1d2e49d0c90d3d90/sta.log",
+        "sha256": "87cffcfe46f4e1afa57310cfecccd714ce9f6993c6e3f97b1d2e49d0c90d3d90",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
+      },
+      "native_sta_stage_state": "Success",
+      "complete_corner_reports": 17,
+      "native_resource_observation": {
+        "schema_version": 1,
+        "kind": "ecc-step-resource-observation",
+        "attempt_id": "step-attempt-25a9210792c24da7adb4283dc7db2a04",
+        "step": "sta",
+        "tool": "ecc",
+        "started_at": "2026-12-09T08:47:58.361620+00:00",
+        "finished_at": "2026-12-09T11:53:58.599233+00:00",
+        "elapsed_seconds": 11160.238986686338,
+        "root_pid": 1762041,
+        "process_start_id": "374044261",
+        "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+        "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+        "logical_cpu_count": 384,
+        "peak_rss_bytes": 30259273728,
+        "sample_count": 55501,
+        "sample_interval_seconds": 0.2,
+        "missed_processes": 0,
+        "method": "linux_proc_stat_rss_sum",
+        "scope": "isolated_worker_process_tree",
+        "frozen": true,
+        "status": "available",
+        "reason": null,
+        "limitations": [
+          "Sampled RSS may miss short peaks and double-count shared pages",
+          "Elapsed time covers the tool and observation, excluding the rest of the flow",
+          "Shared process measurements cannot be attributed to one step"
+        ]
+      },
+      "timing_acceptance": "No signoff/Fmax claim. Physical failures and nonbounding RC fallback remain recorded separately.",
+      "sta_feature": {
+        "path": "build/ecc/evidence/96e65204f1bd2e7a27e772ce1c6d2ab20d3413c70b6746b3742cb9d652925258/sta.step.json",
+        "sha256": "96e65204f1bd2e7a27e772ce1c6d2ab20d3413c70b6746b3742cb9d652925258",
+        "observed_path": "build/ecc/projects/gpio/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/feature/sta.step.json"
+      },
+      "execution_status": "COMPLETED17CORNERS_NOT_SIGNOFF"
+    },
+    {
+      "id": "timer",
+      "source_sha": "769e1afcb31f05cb2dceb201250c2197b086c4c1",
+      "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "project": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100",
+      "workspace": "bonded-hard-m1-serial-20261209",
+      "manifest": {
+        "path": "build/ecc/evidence/6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167/inputs.json",
+        "sha256": "6cb0df3e39daec6fbb67114e031490b521ab8ac2a931387842d6225da70a2167",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "flow": {
+        "path": "build/ecc/evidence/5a2b70e64c704983eca428125384f0782e42d7182860508d2f29e243b94eb4e8/flow.json",
+        "sha256": "5a2b70e64c704983eca428125384f0782e42d7182860508d2f29e243b94eb4e8",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+      },
+      "rcx_feature": {
+        "path": "build/ecc/evidence/371a9a3f9a9217a3d58527965bbd56fed148a12807d1fa591ec37e15262e81ac/rcx.step.json",
+        "sha256": "371a9a3f9a9217a3d58527965bbd56fed148a12807d1fa591ec37e15262e81ac",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "comparison_corner": "Cbest_125C",
+      "counts": {
+        "net_count": 43438,
+        "ground_capacitance_count": 535942,
+        "coupling_capacitance_count": 949816,
+        "resistance_count": 614154
+      },
+      "filled_instances": 217601,
+      "native_thread_numbers": [
+        128
+      ],
+      "thread_reports": 1,
+      "native_log": {
+        "path": "build/ecc/evidence/8b9344a5e176b4b63e2b0936195623c355a85641afb2cd29a85cbe225126ae47/sta.log",
+        "sha256": "8b9344a5e176b4b63e2b0936195623c355a85641afb2cd29a85cbe225126ae47",
+        "observed_path": "build/ecc/projects/timer/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
+      },
+      "native_sta_stage_state": "Ongoing",
+      "complete_corner_reports": 0,
+      "native_resource_observation": null,
+      "timing_acceptance": "No signoff/Fmax claim. Physical failures and nonbounding RC fallback remain recorded separately.",
+      "interruption_review": {
+        "path": "build/ecc/evidence/f45fcd9e7ea8fc469cd9e11f20e4866036ffcb937c9c87c3ac0c8c7655718b31/timer_routed_progress_20261210.json",
+        "sha256": "f45fcd9e7ea8fc469cd9e11f20e4866036ffcb937c9c87c3ac0c8c7655718b31",
+        "observed_path": "backend/ecc/reports/timer_routed_progress_20261210.json"
+      },
+      "execution_status": "HOST_PRESSURE_INTERRUPTED0COMPLETEDCORNERS"
+    },
+    {
+      "id": "pwm",
+      "source_sha": "8fd1643700fddd7ff8791449c603a5daab57fd4c",
+      "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "project": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100",
+      "workspace": "bonded-hard-m1-serial-20261209",
+      "manifest": {
+        "path": "build/ecc/evidence/47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933/inputs.json",
+        "sha256": "47b5979dc0c9a55ae591b1b56e621fc8344d2619ec20b1a5a23061e90bbb0933",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "flow": {
+        "path": "build/ecc/evidence/f66ea205a94a87592ff73bbf678d4c2bcfe078c4bb836478335945ec54f0ecd1/flow.json",
+        "sha256": "f66ea205a94a87592ff73bbf678d4c2bcfe078c4bb836478335945ec54f0ecd1",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/home/flow.json"
+      },
+      "rcx_feature": {
+        "path": "build/ecc/evidence/719c86f6f9d2bec57bfc1e72ba16df3d6143e89c20cf499e9dad0c69a8bf122f/rcx.step.json",
+        "sha256": "719c86f6f9d2bec57bfc1e72ba16df3d6143e89c20cf499e9dad0c69a8bf122f",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "comparison_corner": "Cbest_125C",
+      "counts": {
+        "net_count": 44543,
+        "ground_capacitance_count": 998635,
+        "coupling_capacitance_count": 1867020,
+        "resistance_count": 1077779
+      },
+      "filled_instances": 219040,
+      "native_thread_numbers": [
+        128
+      ],
+      "thread_reports": 1,
+      "native_log": {
+        "path": "build/ecc/evidence/9aedde0a6736497a5a72bd796d4e464841ea08e96f65ae177b65e6beec1977f0/sta.log",
+        "sha256": "9aedde0a6736497a5a72bd796d4e464841ea08e96f65ae177b65e6beec1977f0",
+        "observed_path": "build/ecc/projects/pwm/chip-bonded-sdc-compatible-100/bonded-hard-m1-serial-20261209/19_sta_ecc/log/sta.log"
+      },
+      "native_sta_stage_state": "Ongoing",
+      "complete_corner_reports": 0,
+      "native_resource_observation": null,
+      "timing_acceptance": "No signoff/Fmax claim. Physical failures and nonbounding RC fallback remain recorded separately.",
+      "interruption_review": {
+        "path": "build/ecc/evidence/785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc/pwm_routed_progress_20261210.json",
+        "sha256": "785fe72ccd604c5dfcfb1e53563d061b08bb738d100208e363f3734fe04c4dcc",
+        "observed_path": "backend/ecc/reports/pwm_routed_progress_20261210.json"
+      },
+      "execution_status": "HOST_PRESSURE_INTERRUPTED0COMPLETEDCORNERS"
+    },
+    {
+      "id": "wdg",
+      "source_sha": "b950e09010977fc8c7d3a8255f51b6faffdc0630",
+      "pdk_sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+      "project": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100",
+      "workspace": "bonded-new20261208-hard-m1-serial-tail",
+      "manifest": {
+        "path": "build/ecc/evidence/a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348/inputs.json",
+        "sha256": "a398078422a7a97b1b74d9e19d6e77ba3bd96dd12babea57cff2feb5da069348",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/inputs.json"
+      },
+      "flow": {
+        "path": "build/ecc/evidence/fb877e48bc6cbf5a60ab0bc4c41dc34722d1acdc881aa9b1b4a123acf39e8cde/flow.json",
+        "sha256": "fb877e48bc6cbf5a60ab0bc4c41dc34722d1acdc881aa9b1b4a123acf39e8cde",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/home/flow.json"
+      },
+      "rcx_feature": {
+        "path": "build/ecc/evidence/937c2d25d92a614f9e2a8a04871a509689d268e5a4e85d1bfe09b3fbc609cd1d/rcx.step.json",
+        "sha256": "937c2d25d92a614f9e2a8a04871a509689d268e5a4e85d1bfe09b3fbc609cd1d",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/18_rcx_ecc/feature/rcx.step.json"
+      },
+      "comparison_corner": "Cbest_125C",
+      "counts": {
+        "net_count": 45483,
+        "ground_capacitance_count": 1015396,
+        "coupling_capacitance_count": 1902978,
+        "resistance_count": 1096758
+      },
+      "filled_instances": 221138,
+      "native_thread_numbers": [
+        128
+      ],
+      "thread_reports": 17,
+      "native_log": {
+        "path": "build/ecc/evidence/4633ea1c83fc3e1c0c1cb4c279b827a98e87733a4d1c36b373b1a173d433c87d/sta.log",
+        "sha256": "4633ea1c83fc3e1c0c1cb4c279b827a98e87733a4d1c36b373b1a173d433c87d",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/log/sta.log"
+      },
+      "native_sta_stage_state": "Success",
+      "complete_corner_reports": 17,
+      "native_resource_observation": {
+        "schema_version": 1,
+        "kind": "ecc-step-resource-observation",
+        "attempt_id": "step-attempt-777ba897d25d49a899e74f1397aa132c",
+        "step": "sta",
+        "tool": "ecc",
+        "started_at": "2026-12-09T03:57:42.395752+00:00",
+        "finished_at": "2026-12-09T07:25:14.665918+00:00",
+        "elapsed_seconds": 12452.272604797967,
+        "root_pid": 2857467,
+        "process_start_id": "372302665",
+        "host_id": "a42c6455e70daddf1d9766bcc8278643db789bb5554d24c6cdca58f9af2c5bae",
+        "boot_id": "8e462c47-fe87-4f72-a460-0bec50cdb5f3",
+        "logical_cpu_count": 384,
+        "peak_rss_bytes": 32841072640,
+        "sample_count": 61907,
+        "sample_interval_seconds": 0.2,
+        "missed_processes": 0,
+        "method": "linux_proc_stat_rss_sum",
+        "scope": "isolated_worker_process_tree",
+        "frozen": true,
+        "status": "available",
+        "reason": null,
+        "limitations": [
+          "Sampled RSS may miss short peaks and double-count shared pages",
+          "Elapsed time covers the tool and observation, excluding the rest of the flow",
+          "Shared process measurements cannot be attributed to one step"
+        ]
+      },
+      "timing_acceptance": "No signoff/Fmax claim. Physical failures and nonbounding RC fallback remain recorded separately.",
+      "sta_feature": {
+        "path": "build/ecc/evidence/f738cbc42290b5230a959baffb68e2600f596943b557f70ff274ced0adc8a6e4/sta.step.json",
+        "sha256": "f738cbc42290b5230a959baffb68e2600f596943b557f70ff274ced0adc8a6e4",
+        "observed_path": "build/ecc/projects/wdg/chip-bonded-sdc-compatible-100/bonded-new20261208-hard-m1-serial-tail/19_sta_ecc/feature/sta.step.json"
+      },
+      "execution_status": "COMPLETED17CORNERS_NOT_SIGNOFF"
+    }
+  ],
+  "pwm_samples": {
+    "observer": {
+      "path": "build/ecc/evidence/a06cb7a4e33afbda81404d39776ba90b9bb13601adc7edef93f47cedc0f8f2c5/record.json",
+      "sha256": "a06cb7a4e33afbda81404d39776ba90b9bb13601adc7edef93f47cedc0f8f2c5",
+      "observed_path": "build/ecc/experiments/pwm-live-resource-observation-20261210/record.json"
+    },
+    "samples": {
+      "path": "build/ecc/evidence/b809d83268cb2e3fd1b0fc8caa90b2874d464d33d5b3b164eb8cfa97096f928a/samples.jsonl",
+      "sha256": "b809d83268cb2e3fd1b0fc8caa90b2874d464d33d5b3b164eb8cfa97096f928a",
+      "observed_path": "build/ecc/experiments/pwm-live-resource-observation-20261210/samples.jsonl"
+    },
+    "sta_sample_count": 19,
+    "dominant_process_pid": 2455592,
+    "dominant_process_thread_sample_counts": {
+      "1": 17,
+      "4": 1
+    },
+    "stage_samples": [
+      {
+        "utc": "2026-12-10T03:56:19.486903+00:00",
+        "cgroup_current_bytes": 24657829888,
+        "anon_bytes": 188235776,
+        "file_bytes": 24401670144,
+        "largest_observed_process": {
+          "pid": 930993,
+          "threads": 1,
+          "rss_kib": 89796
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.19 avg60=0.05 avg300=0.01 total=86903\nfull avg10=0.19 avg60=0.05 avg300=0.01 total=86903"
+      },
+      {
+        "utc": "2026-12-10T03:56:29.505961+00:00",
+        "cgroup_current_bytes": 28172267520,
+        "anon_bytes": 3697442816,
+        "file_bytes": 24401727488,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 4,
+          "rss_kib": 3500548
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.07 avg60=0.04 avg300=0.00 total=86934\nfull avg10=0.07 avg60=0.04 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:56:39.527254+00:00",
+        "cgroup_current_bytes": 28106043392,
+        "anon_bytes": 3626565632,
+        "file_bytes": 24401727488,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 3429064
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.02 avg60=0.04 avg300=0.00 total=86934\nfull avg10=0.02 avg60=0.04 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:56:49.541926+00:00",
+        "cgroup_current_bytes": 30121140224,
+        "anon_bytes": 5635604480,
+        "file_bytes": 24401747968,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 5394232
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.03 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.03 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:56:59.559927+00:00",
+        "cgroup_current_bytes": 31044997120,
+        "anon_bytes": 6557470720,
+        "file_bytes": 24401752064,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 6296288
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.02 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.02 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:57:09.586594+00:00",
+        "cgroup_current_bytes": 31044747264,
+        "anon_bytes": 6557470720,
+        "file_bytes": 24401752064,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 6296288
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.02 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.02 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:57:19.624543+00:00",
+        "cgroup_current_bytes": 31227822080,
+        "anon_bytes": 6740135936,
+        "file_bytes": 24401743872,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 6475416
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.01 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.01 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:57:29.640339+00:00",
+        "cgroup_current_bytes": 33084653568,
+        "anon_bytes": 8593678336,
+        "file_bytes": 24401743872,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 8287092
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.01 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.01 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:57:39.658266+00:00",
+        "cgroup_current_bytes": 35422289920,
+        "anon_bytes": 10926940160,
+        "file_bytes": 24401715200,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 10565676
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.01 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.01 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:57:49.674694+00:00",
+        "cgroup_current_bytes": 37364146176,
+        "anon_bytes": 12865220608,
+        "file_bytes": 24401715200,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 12458820
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:57:59.694048+00:00",
+        "cgroup_current_bytes": 38396915712,
+        "anon_bytes": 13895667712,
+        "file_bytes": 24401719296,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 13465404
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:58:09.712429+00:00",
+        "cgroup_current_bytes": 39432450048,
+        "anon_bytes": 14929084416,
+        "file_bytes": 24401768448,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 14474412
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:58:19.734267+00:00",
+        "cgroup_current_bytes": 40356081664,
+        "anon_bytes": 15850491904,
+        "file_bytes": 24401768448,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 15372012
+        },
+        "kernel_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=86934\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=86934"
+      },
+      {
+        "utc": "2026-12-10T03:58:29.760126+00:00",
+        "cgroup_current_bytes": 42949787648,
+        "anon_bytes": 18479017984,
+        "file_bytes": 24361897984,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 17938620
+        },
+        "kernel_events": "low 0\nhigh 295\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=1.26 avg60=0.22 avg300=0.04 total=431577\nfull avg10=1.26 avg60=0.22 avg300=0.04 total=431577"
+      },
+      {
+        "utc": "2026-12-10T03:58:39.773987+00:00",
+        "cgroup_current_bytes": 42949677056,
+        "anon_bytes": 19418370048,
+        "file_bytes": 23420727296,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 18856020
+        },
+        "kernel_events": "low 0\nhigh 7451\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=29.57 avg60=7.59 avg300=1.68 total=5342034\nfull avg10=29.57 avg60=7.59 avg300=1.68 total=5342034"
+      },
+      {
+        "utc": "2026-12-10T03:58:49.802188+00:00",
+        "cgroup_current_bytes": 42949779456,
+        "anon_bytes": 21309485056,
+        "file_bytes": 21528145920,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 20702856
+        },
+        "kernel_events": "low 0\nhigh 14352\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=42.60 avg60=14.19 avg300=3.34 total=10536736\nfull avg10=42.60 avg60=14.19 avg300=3.34 total=10536736"
+      },
+      {
+        "utc": "2026-12-10T03:58:59.823237+00:00",
+        "cgroup_current_bytes": 42949603328,
+        "anon_bytes": 23725633536,
+        "file_bytes": 19109826560,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 23062760
+        },
+        "kernel_events": "low 0\nhigh 22846\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=45.90 avg60=19.62 avg300=4.91 total=15598477\nfull avg10=45.90 avg60=19.62 avg300=4.91 total=15598477"
+      },
+      {
+        "utc": "2026-12-10T03:59:09.838263+00:00",
+        "cgroup_current_bytes": 42949656576,
+        "anon_bytes": 25181003776,
+        "file_bytes": 17651798016,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 24483964
+        },
+        "kernel_events": "low 0\nhigh 33860\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=54.91 avg60=25.66 avg300=6.73 total=21542737\nfull avg10=54.91 avg60=25.66 avg300=6.73 total=21542737"
+      },
+      {
+        "utc": "2026-12-10T03:59:19.857259+00:00",
+        "cgroup_current_bytes": 42949640192,
+        "anon_bytes": 26652692480,
+        "file_bytes": 16177369088,
+        "largest_observed_process": {
+          "pid": 2455592,
+          "threads": 1,
+          "rss_kib": 25921004
+        },
+        "kernel_events": "low 0\nhigh 45109\nmax 0\noom 0\noom_kill 0",
+        "kernel_pressure": "some avg10=61.31 avg60=31.58 avg300=8.67 total=28055770\nfull avg10=61.31 avg60=31.58 avg300=8.67 total=28055770"
+      }
+    ],
+    "interpretation": "Before a sizeable STA worker appears,the existing job already has22.7GiB file pages. Later anonymous memory grows while that worker has1thread in17of18samples. At40GiB soft limit,file pages decline and reclaim pressure rises. Ten-second samples cannot exclude short-lived parallel phases or identify allocation stacks."
+  },
+  "counterexamples": [
+    "WDG has more nets,resistors and both capacitance-entry categories than PWM in the same Cbest_125C extraction summary,yet completed17STA corners.",
+    "Timer has fewer extracted resistors than GPIO,yet was interrupted;GPIO completed17corners.",
+    "All six selected STA configurations reported128threads;completed and interrupted outcomes both occur. Configuration alone does not explain the observed memory growth."
+  ],
+  "next_action": "Keep fresh,isolated Timer8-thread recovery and all timing inputs unchanged. Measure cache/dirty/writeback and process memory from admission. Interpret results as combined phase-isolation/thread-setting evidence,not a controlled proof of thread causality. No cap increase or automatic PWM rerun.",
+  "recovery_observer": {
+    "status": "WAITING_VERIFIED_NATIVE_ADMISSION",
+    "execution_snapshot": {
+      "path": "build/ecc/evidence/a923f407ae84691f35308f08f9e3c94f3934fa4f65f446792ed25fa72eb0c367/record.json",
+      "sha256": "a923f407ae84691f35308f08f9e3c94f3934fa4f65f446792ed25fa72eb0c367",
+      "observed_path": "build/ecc/experiments/timer-recovery-memory-observation-v2-20261210/record.json"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/0874de68a7ccf7c471ca6e0dd41773224957945d0f778452c90675c382442d80/timer-recovery-memory-observer-v2-20261210-launch.json",
+      "sha256": "0874de68a7ccf7c471ca6e0dd41773224957945d0f778452c90675c382442d80",
+      "observed_path": "build/ecc/diagnostics/timer-recovery-memory-observer-v2-20261210-launch.json"
+    },
+    "hard_limit_mib": 32,
+    "replacement_review": {
+      "path": "build/ecc/evidence/bcdaa042d55dbb6015497a9f883ad7e1c194e6ba240b76c52b59e91bea0eee2f/timer-recovery-observer-replacement-20261210.json",
+      "sha256": "bcdaa042d55dbb6015497a9f883ad7e1c194e6ba240b76c52b59e91bea0eee2f",
+      "observed_path": "build/ecc/diagnostics/timer-recovery-observer-replacement-20261210.json"
+    },
+    "additional_fields": [
+      "full memory.stat including file_dirty,file_writeback,active_file,inactive_file,file_mapped",
+      "process RssAnon/RssFile/RssShmem",
+      "process IO counters",
+      "aggregate cgroup counters"
+    ],
+    "native_admissions": 0,
+    "service_at_capture": {
+      "MainPID": "3534635",
+      "ControlGroup": "/user.slice/user-417800021.slice/user@417800021.service/minidemo_ecc.slice/minidemo-ecc-observer-timer-recovery-v2-20261210.service",
+      "LoadState": "loaded",
+      "ActiveState": "active",
+      "kernel": {
+        "memory.current": "8077312",
+        "memory.high": "25165824",
+        "memory.max": "33554432",
+        "memory.swap.max": "0",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+        "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+      },
+      "memory_stat": {
+        "anon": 7917568,
+        "file": 8192,
+        "kernel_stack": 0,
+        "pagetables": 90112,
+        "percpu": 0,
+        "sock": 0,
+        "shmem": 0,
+        "file_mapped": 0,
+        "file_dirty": 0,
+        "file_writeback": 0,
+        "swapcached": 0,
+        "anon_thp": 0,
+        "file_thp": 0,
+        "shmem_thp": 0,
+        "inactive_anon": 7913472,
+        "active_anon": 4096,
+        "inactive_file": 8192,
+        "active_file": 0,
+        "unevictable": 0,
+        "slab_reclaimable": 7384,
+        "slab_unreclaimable": 35744,
+        "slab": 43128,
+        "workingset_refault_anon": 0,
+        "workingset_refault_file": 0,
+        "workingset_activate_anon": 0,
+        "workingset_activate_file": 0,
+        "workingset_restore_anon": 0,
+        "workingset_restore_file": 0,
+        "workingset_nodereclaim": 0,
+        "pgfault": 10920,
+        "pgmajfault": 0,
+        "pgrefill": 0,
+        "pgscan": 0,
+        "pgsteal": 0,
+        "pgactivate": 12,
+        "pgdeactivate": 0,
+        "pglazyfree": 0,
+        "pglazyfreed": 0,
+        "thp_fault_alloc": 0,
+        "thp_collapse_alloc": 0
+      }
+    }
+  },
+  "limits": "Native completed phase RSS is sampled process-tree RSS;PWM memory.current includes charged file cache. These are not interchangeable peaks. No RC/SDC/library/path-coverage/report-threshold changes and no tool-correctness acceptance.",
+  "comparison_resources": {
+    "log": {
+      "path": "build/ecc/evidence/90dba25760107f375e2eb0ade0791b98b90f9c25c95a4731db48f7872c742dcf/sta-resource-comparison-20261210.log",
+      "sha256": "90dba25760107f375e2eb0ade0791b98b90f9c25c95a4731db48f7872c742dcf",
+      "observed_path": "build/ecc/diagnostics/sta-resource-comparison-20261210.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/b6215b085064c2c69c2d4623c626bbba47106ecbe069503422ac82db3fafe9b9/sta-resource-comparison-launch-20261210.json",
+      "sha256": "b6215b085064c2c69c2d4623c626bbba47106ecbe069503422ac82db3fafe9b9",
+      "observed_path": "build/ecc/diagnostics/sta-resource-comparison-launch-20261210.json"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 22612
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T04:08:13.209896+00:00",
+  "captured_utc": "2026-12-10T04:27:52.284366+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/7719bf5e86d95f082f99989595b7a01620c1b21879f2c608f456eb0736883ba8/resource_management.json",
-    "sha256": "7719bf5e86d95f082f99989595b7a01620c1b21879f2c608f456eb0736883ba8",
+    "path": "build/ecc/evidence/a26edad8e63e338b460b8814aebd4e2c1e83b250a3129c6e69503c9367db764f/resource_management.json",
+    "sha256": "a26edad8e63e338b460b8814aebd4e2c1e83b250a3129c6e69503c9367db764f",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {
@@ -122,8 +122,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/f4e56d960b3fda8c0a46ff938971699e199e37a1e83523064de895799ebc7d6a/macro_channels.json",
-        "sha256": "f4e56d960b3fda8c0a46ff938971699e199e37a1e83523064de895799ebc7d6a",
+        "path": "build/ecc/evidence/2d3c805b98216d51384a4f7ee76b289a2944eaea52129c51dd3c0363c18f6b9e/macro_channels.json",
+        "sha256": "2d3c805b98216d51384a4f7ee76b289a2944eaea52129c51dd3c0363c18f6b9e",
         "observed_path": "backend/ecc/reports/macro_channels.json"
       },
       "config_evidence": [
@@ -880,8 +880,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/4fcef1f1ef01d247b7201b29da97c613147a558d5a07f797ba5bf78999aee265/plic_routed_progress_20261209.json",
-        "sha256": "4fcef1f1ef01d247b7201b29da97c613147a558d5a07f797ba5bf78999aee265",
+        "path": "build/ecc/evidence/90c56a40ead58d86ad83066dc92ddbf4415f284f6a361cee22511c596aeb5b7e/plic_routed_progress_20261209.json",
+        "sha256": "90c56a40ead58d86ad83066dc92ddbf4415f284f6a361cee22511c596aeb5b7e",
         "observed_path": "backend/ecc/reports/plic_routed_progress_20261209.json"
       },
       "config_evidence": [
@@ -1473,8 +1473,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245/tool_upgrade_20261208.json",
-        "sha256": "8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245",
+        "path": "build/ecc/evidence/2aee1b29400e3163dec24bc6d135201d18cc3a2668a7e1e82e146753f8a8f37c/tool_upgrade_20261208.json",
+        "sha256": "2aee1b29400e3163dec24bc6d135201d18cc3a2668a7e1e82e146753f8a8f37c",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [
@@ -1687,8 +1687,8 @@
         }
       ],
       "details": {
-        "path": "build/ecc/evidence/8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245/tool_upgrade_20261208.json",
-        "sha256": "8f2a540d4887fd2117f944fb37a8dd14320aed55aff3cb3228240e38ff195245",
+        "path": "build/ecc/evidence/2aee1b29400e3163dec24bc6d135201d18cc3a2668a7e1e82e146753f8a8f37c/tool_upgrade_20261208.json",
+        "sha256": "2aee1b29400e3163dec24bc6d135201d18cc3a2668a7e1e82e146753f8a8f37c",
         "observed_path": "backend/ecc/reports/tool_upgrade_20261208.json"
       },
       "config_evidence": [

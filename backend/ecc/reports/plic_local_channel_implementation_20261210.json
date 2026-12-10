@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T04:20:33.148864+00:00",
+  "scope": "Review the exact PLIC floorplan handoff and freeze its sequential ECC08 implementation.\n\nPreserve the original source,32SRAMs,64KiB capacity and logical netlist. Check\nthe recorded single-macro move in the native DEF. This is not routed signoff.\n",
+  "status": "FRONTEND_VERIFIED_IMPLEMENTATION_WAITING_PREDECESSOR_QUEUES",
+  "source_sha": "0adfb7c58d694ac4d395eec1cbaf7daebb26b767",
+  "pdk": {
+    "repository": "https://github.com/openecos-projects/icsprout55-pdk",
+    "branch": "main",
+    "sha": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
+    "data_version": "ics55-v2",
+    "asset_release": "v2-2026.10.28"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/e62cf9399ed5c3b8080e9f1df5002d8b2c2cc48a326973fc079fdae916e6c176/inputs.json",
+    "sha256": "e62cf9399ed5c3b8080e9f1df5002d8b2c2cc48a326973fc079fdae916e6c176",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/inputs.json"
+  },
+  "collector": {
+    "path": "build/ecc/evidence/66c907cd00f9b67671b9e042ba7f10199445546d7bd066a7bce9efde8508bf9a/freeze_plic_channel_implementation_20261210.py",
+    "sha256": "66c907cd00f9b67671b9e042ba7f10199445546d7bd066a7bce9efde8508bf9a",
+    "observed_path": "build/ecc/diagnostics/freeze_plic_channel_implementation_20261210.py"
+  },
+  "frontend_execution": {
+    "path": "build/ecc/evidence/ebe173571a49685917435bd85b4140bd4386331f15578f601846948ec4689422/record.json",
+    "sha256": "ebe173571a49685917435bd85b4140bd4386331f15578f601846948ec4689422",
+    "observed_path": "build/ecc/experiments/plic-local-channel-floorplan-20261209/record.json"
+  },
+  "flow": {
+    "path": "build/ecc/evidence/76271ad9bb40ec0151d9080b017bf07d133c71e53029216504f40e273d6f112d/flow.json",
+    "sha256": "76271ad9bb40ec0151d9080b017bf07d133c71e53029216504f40e273d6f112d",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/bonded/home/flow.json"
+  },
+  "native_stage_states": {
+    "synthesis": "Success",
+    "pre_floorplan": "Success",
+    "macro_placement": "Success",
+    "post_floorplan": "Success",
+    "preplace": "Unstart",
+    "placement": "Unstart",
+    "diff_opt": "Unstart",
+    "diff_sizing": "Unstart",
+    "cts": "Unstart",
+    "legalization": "Unstart",
+    "timing_optimization": "Unstart",
+    "routing": "Unstart",
+    "filler": "Unstart",
+    "lvs": "Unstart",
+    "drc": "Unstart",
+    "antenna_check": "Unstart",
+    "post_route_lec": "Unstart",
+    "rcx": "Unstart",
+    "sta": "Unstart",
+    "power_analysis": "Unstart",
+    "emir": "Unstart",
+    "harden": "Unstart"
+  },
+  "layout": {
+    "path": "build/ecc/evidence/fb32ce5ddd797db7f8f7f06e16baf190ddc872c7dcf586eb322be35c8373a28a/minidemo_plic_post_floorplan.def.gz",
+    "sha256": "fb32ce5ddd797db7f8f7f06e16baf190ddc872c7dcf586eb322be35c8373a28a",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/bonded/04_post_floorplan_ecc/output/minidemo_plic_post_floorplan.def.gz"
+  },
+  "netlist": {
+    "path": "build/ecc/evidence/33664e612427edb6c96ae93a241841787503e298dbd176fbbf90378d93549a66/minidemo_plic_post_floorplan.v.gz",
+    "sha256": "33664e612427edb6c96ae93a241841787503e298dbd176fbbf90378d93549a66",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/bonded/04_post_floorplan_ecc/output/minidemo_plic_post_floorplan.v.gz"
+  },
+  "original_golden": {
+    "path": "build/ecc/evidence/50ce2b8f019ee2faa32041e34330f679be369bd0e111f311105513379e346bd0/minidemo_plic_synthesis.v.gz",
+    "sha256": "50ce2b8f019ee2faa32041e34330f679be369bd0e111f311105513379e346bd0",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/bonded/01_synthesis_yosys/output/minidemo_plic_synthesis.v.gz"
+  },
+  "baseline_golden": {
+    "path": "build/ecc/evidence/50ce2b8f019ee2faa32041e34330f679be369bd0e111f311105513379e346bd0/minidemo_plic_synthesis.v.gz",
+    "sha256": "50ce2b8f019ee2faa32041e34330f679be369bd0e111f311105513379e346bd0",
+    "observed_path": "build/ecc/projects/plic/chip-bonded-sdc-compatible-100/bonded/01_synthesis_yosys/output/minidemo_plic_synthesis.v.gz"
+  },
+  "golden_uncompressed_sha256": "34c6d26918070f3c480bfa2c422a7f5776fbc90d28650e935c31c12ef709c26d",
+  "golden_exact_decompressed_parity": true,
+  "native_component_count": 51866,
+  "macro_count": 32,
+  "sram_capacity_bytes": 65536,
+  "macro_placement_checked": {
+    "proposal": {
+      "path": "build/ecc/evidence/89edc4b42d960f45e2c62c07395f54eff4a710360bdc6e5dd802b4df4578cd21/proposal.json",
+      "sha256": "89edc4b42d960f45e2c62c07395f54eff4a710360bdc6e5dd802b4df4578cd21",
+      "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/proposal.json"
+    },
+    "placements": {
+      "path": "build/ecc/evidence/c3f572171db1d58caf57960b3f1bd4f8d7699f3f054e4fa8ad76b7dbe9f91df8/placements.json",
+      "sha256": "c3f572171db1d58caf57960b3f1bd4f8d7699f3f054e4fa8ad76b7dbe9f91df8",
+      "observed_path": "build/ecc/experiments/plic-local-macro-channel-20261209/placements.json"
+    },
+    "native_coordinates": {
+      "u_soc.targets[0].ram.memory.banks[0].macro512.memory": [
+        1130120,
+        939400,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[10].macro512.memory": [
+        782120,
+        1229200,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[11].macro512.memory": [
+        1085320,
+        1322800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[12].macro512.memory": [
+        1080120,
+        197800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[13].macro512.memory": [
+        1250920,
+        199600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[14].macro512.memory": [
+        959320,
+        1150000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[15].macro512.memory": [
+        914120,
+        1333600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[1].macro512.memory": [
+        1250920,
+        1258000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[2].macro512.memory": [
+        1250920,
+        838600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[3].macro512.memory": [
+        1245720,
+        565000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[4].macro512.memory": [
+        1250920,
+        1042000,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[5].macro512.memory": [
+        1142520,
+        1151800,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[6].macro512.memory": [
+        1050720,
+        748600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[7].macro512.memory": [
+        1233720,
+        696400,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[8].macro512.memory": [
+        1104320,
+        469600,
+        "N"
+      ],
+      "u_soc.targets[0].ram.memory.banks[9].macro512.memory": [
+        1250920,
+        377800,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[0].macro512.memory": [
+        422520,
+        1105000,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[10].macro512.memory": [
+        221720,
+        835000,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[11].macro512.memory": [
+        223320,
+        1207600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[12].macro512.memory": [
+        413920,
+        1304800,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[13].macro512.memory": [
+        600920,
+        1184200,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[14].macro512.memory": [
+        205520,
+        1087000,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[15].macro512.memory": [
+        193520,
+        964600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[1].macro512.memory": [
+        615920,
+        1002400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[2].macro512.memory": [
+        169720,
+        698200,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[3].macro512.memory": [
+        191720,
+        185200,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[4].macro512.memory": [
+        497320,
+        806200,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[5].macro512.memory": [
+        434120,
+        946600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[6].macro512.memory": [
+        163720,
+        327400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[7].macro512.memory": [
+        166520,
+        532600,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[8].macro512.memory": [
+        190120,
+        1326400,
+        "N"
+      ],
+      "u_soc.targets[1].ram.memory.banks[9].macro512.memory": [
+        609920,
+        1317400,
+        "N"
+      ]
+    },
+    "changed_macro": "u_soc.targets[0].ram.memory.banks[10].macro512.memory",
+    "delta_dbu": [
+      -16400,
+      -12600
+    ],
+    "bank15_channel_dbu": 13345
+  },
+  "pad_ring": {
+    "audit": {
+      "path": "build/ecc/evidence/47052503968b7c515b88781d74f393b7686de2e367bc0986d3c55f5f1c04396e/pad_ring_interface.json",
+      "sha256": "47052503968b7c515b88781d74f393b7686de2e367bc0986d3c55f5f1c04396e",
+      "observed_path": "build/ecc/experiments/plic-local-channel-floorplan-20261209/pad_ring_interface.json"
+    },
+    "bonding_pad_count": 55,
+    "abstract_checks": "PASS"
+  },
+  "io_core_connect": {
+    "report": {
+      "path": "build/ecc/evidence/afefde278cac35ee41dc64ce05ec90163eb37c64b6b32e4258edc97b45a65dfd/io_core_connect.rpt",
+      "sha256": "afefde278cac35ee41dc64ce05ec90163eb37c64b6b32e4258edc97b45a65dfd",
+      "observed_path": "build/ecc/projects/plic/chip-bonded-local-channel-100/full/04_post_floorplan_ecc/data/fp/pdn_generator/io_core_connect.rpt"
+    },
+    "connected_ports": 22,
+    "unresolved_ports": 0
+  },
+  "signoff_inspection": {
+    "path": "build/ecc/evidence/de807d8a467ffba457d13feb177859b53923762a5bba4d2093d2d8ecc8344397/inspect.log",
+    "sha256": "de807d8a467ffba457d13feb177859b53923762a5bba4d2093d2d8ecc8344397",
+    "observed_path": "build/ecc/experiments/plic-local-channel-floorplan-20261209/inspect.log"
+  },
+  "actual_export_attempt": {
+    "log": {
+      "path": "build/ecc/evidence/83f7f74f4b440bd450ac2acbdd30cc574afe4bc9e7e502e757210fcf9777e47c/export.log",
+      "sha256": "83f7f74f4b440bd450ac2acbdd30cc574afe4bc9e7e502e757210fcf9777e47c",
+      "observed_path": "build/ecc/experiments/plic-local-channel-floorplan-20261209/export.log"
+    },
+    "exit_code": 1
+  },
+  "implementation": {
+    "preflight": {
+      "path": "build/ecc/evidence/6c976aaa67495d89828cc7d2f86b47090b1e9b984578e205a8945f6168d3bf6c/plic-local-channel-implementation-preflight-20261210.json",
+      "sha256": "6c976aaa67495d89828cc7d2f86b47090b1e9b984578e205a8945f6168d3bf6c",
+      "observed_path": "build/ecc/diagnostics/plic-local-channel-implementation-preflight-20261210.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/03a0a92ea33862e9756d011cf172ffebcd30efd9601ce14a68ec18fbc037b7b9/run_plic_channel_implementation_20261210.py",
+      "sha256": "03a0a92ea33862e9756d011cf172ffebcd30efd9601ce14a68ec18fbc037b7b9",
+      "observed_path": "build/ecc/diagnostics/run_plic_channel_implementation_20261210.py"
+    },
+    "input_count": 158,
+    "parameters": {
+      "one_heavy": true,
+      "job_limit_gib": 48,
+      "aggregate_limit_gib": 96,
+      "cpu_affinity_count": 16,
+      "stages": [
+        "preplace",
+        "placement",
+        "diff_opt",
+        "diff_sizing",
+        "cts",
+        "legalization",
+        "timing_optimization",
+        "original_macro_preroute_DRC"
+      ],
+      "target_workspace": "bonded-impl20261208-m1-serial-20261210",
+      "automatic_retry": false
+    }
+  },
+  "queue": {
+    "manifest": {
+      "path": "build/ecc/evidence/ef4b074e3f5547086d5e3530631222c917a7cab94f54c8d3f43f1913fc00d653/manifest.json",
+      "sha256": "ef4b074e3f5547086d5e3530631222c917a7cab94f54c8d3f43f1913fc00d653",
+      "observed_path": "build/ecc/experiments/bounded-plic-implementation-followup-20261210/manifest.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/558e0940979d065005f88341824976554c6392befeea75d719769660407374c7/run_plic_implementation_serial_followup_20261210.py",
+      "sha256": "558e0940979d065005f88341824976554c6392befeea75d719769660407374c7",
+      "observed_path": "build/ecc/diagnostics/run_plic_implementation_serial_followup_20261210.py"
+    },
+    "input_count": 162,
+    "wait_for": "minidemo-ecc-followup-pwm-via-20261210.service",
+    "status": "WAITING_INHERITED_SERIAL_TASK",
+    "launch": {
+      "path": "build/ecc/evidence/b0ffcb2deb7cf7a5d2d5f7a7e10576abc9b01b88960f5da5ad708f046b4537f3/launch.json",
+      "sha256": "b0ffcb2deb7cf7a5d2d5f7a7e10576abc9b01b88960f5da5ad708f046b4537f3",
+      "observed_path": "build/ecc/experiments/bounded-plic-implementation-followup-20261210/launch.json"
+    },
+    "execution": {
+      "path": "build/ecc/evidence/3a4e5824ff45b3c86ab4df1f6aeb1dac69d4faabf57c5c672d723a7597932b21/record.json",
+      "sha256": "3a4e5824ff45b3c86ab4df1f6aeb1dac69d4faabf57c5c672d723a7597932b21",
+      "observed_path": "build/ecc/experiments/bounded-plic-implementation-followup-20261210/record.json"
+    },
+    "live_observation": {
+      "path": "build/ecc/evidence/46ceb78fc9bec08ea44a062a6b54a18133d4e2c4bd9bdb47f0d6cfcac704adc1/plic-handoff-resource-observation-20261210.json",
+      "sha256": "46ceb78fc9bec08ea44a062a6b54a18133d4e2c4bd9bdb47f0d6cfcac704adc1",
+      "observed_path": "build/ecc/diagnostics/plic-handoff-resource-observation-20261210.json"
+    }
+  },
+  "acceptance": "Only exact floorplan/PAD/netlist handoff verified. The89DRC/6LVSshorts and17STA of the separate baseline cannot be inherited. Fresh placement,preroute review,routing,original-view physical checks,LEC,RCX,allSTA,reliability and manufacturing gates remain. Export was correctly rejected at this incomplete checkpoint.",
+  "latest_capture_utc": "2026-12-10T04:27:50.808793+00:00",
+  "preparation_resources": {
+    "log": {
+      "path": "build/ecc/evidence/17ce7de2ebc26ebbf4bdcaa216141577bd768527bfc2613f6ac3f8144c80ebbe/plic-implementation-freeze-20261210.log",
+      "sha256": "17ce7de2ebc26ebbf4bdcaa216141577bd768527bfc2613f6ac3f8144c80ebbe",
+      "observed_path": "build/ecc/diagnostics/plic-implementation-freeze-20261210.log"
+    },
+    "launch": {
+      "path": "build/ecc/evidence/ed1f888a14181d8a5532203d00bebe92f027d81f9e09f5a8d0b396fc7c125614/plic-implementation-freeze-launch-20261210.json",
+      "sha256": "ed1f888a14181d8a5532203d00bebe92f027d81f9e09f5a8d0b396fc7c125614",
+      "observed_path": "build/ecc/diagnostics/plic-implementation-freeze-launch-20261210.json"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 28220
+  }
+}
