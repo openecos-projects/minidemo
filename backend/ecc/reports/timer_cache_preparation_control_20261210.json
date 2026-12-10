@@ -83,32 +83,77 @@
     "limits": "One attempt only;48GiB job/96GiB aggregate. No globalcache drop, host-policy change or cap increase. Stop withoutSTA if headroom gate fails. No predicted peak or timing result."
   },
   "queue": {
+    "status": "WAITING_CONSOLIDATED_SERIAL_QUEUE",
     "manifest": {
-      "path": "build/ecc/evidence/63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7/manifest.json",
-      "sha256": "63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7",
-      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/manifest.json"
+      "path": "build/ecc/evidence/f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35/manifest.json",
+      "sha256": "f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/manifest.json"
     },
-    "driver": {
-      "path": "build/ecc/evidence/40e029e4355ba4e0bc13c852ed33af3f09928b081cb9ebae182ac3656f29399b/run_timer_threads8_cache_serial_followup_20261210.py",
-      "sha256": "40e029e4355ba4e0bc13c852ed33af3f09928b081cb9ebae182ac3656f29399b",
-      "observed_path": "build/ecc/diagnostics/run_timer_threads8_cache_serial_followup_20261210.py"
-    },
-    "input_count": 186,
-    "wait_for": "minidemo-ecc-followup-base-pg24-implementation-20261210.service",
-    "status": "WAITING_INHERITED_SERIAL_TASK",
     "launch": {
-      "path": "build/ecc/evidence/eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8/launch.json",
-      "sha256": "eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8",
-      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/launch.json"
+      "path": "build/ecc/evidence/8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b/launch.json",
+      "sha256": "8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98/record.json",
-      "sha256": "857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98",
-      "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/record.json"
+      "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
+      "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491/run_consolidated_serial_followup_20261210.py",
+      "sha256": "25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491",
+      "observed_path": "build/ecc/diagnostics/run_consolidated_serial_followup_20261210.py"
+    },
+    "transition": {
+      "path": "build/ecc/evidence/ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16/transition.json",
+      "sha256": "ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/transition.json"
+    },
+    "input_count": 1536,
+    "task_name": "timer-sta-threads8-cache-20261210",
+    "order_after_plic": 4,
+    "policy": {
+      "max_active_heavy": 1,
+      "per_job_gib": 48,
+      "aggregate_gib": 96,
+      "no_automatic_retry": true
+    },
+    "superseded_unadmitted_monitor": {
+      "previous_report": {
+        "path": "build/ecc/evidence/889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1/timer_cache_preparation_control_20261210.json",
+        "sha256": "889bc69d0d7682d2f1a1b647ac06832f690e67089806debc808737b21c0261d1",
+        "observed_path": "backend/ecc/reports/timer_cache_preparation_control_20261210.json"
+      },
+      "previous_queue": {
+        "manifest": {
+          "path": "build/ecc/evidence/63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7/manifest.json",
+          "sha256": "63eeebed2ae5cf930c9a458cf6c0bf3680d8d1fcb2e628b7cb6838faeef5b0e7",
+          "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/manifest.json"
+        },
+        "driver": {
+          "path": "build/ecc/evidence/40e029e4355ba4e0bc13c852ed33af3f09928b081cb9ebae182ac3656f29399b/run_timer_threads8_cache_serial_followup_20261210.py",
+          "sha256": "40e029e4355ba4e0bc13c852ed33af3f09928b081cb9ebae182ac3656f29399b",
+          "observed_path": "build/ecc/diagnostics/run_timer_threads8_cache_serial_followup_20261210.py"
+        },
+        "input_count": 186,
+        "wait_for": "minidemo-ecc-followup-base-pg24-implementation-20261210.service",
+        "status": "WAITING_INHERITED_SERIAL_TASK",
+        "launch": {
+          "path": "build/ecc/evidence/eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8/launch.json",
+          "sha256": "eb1b8ea37e51827c26b7e5d204f9b59219dd955d37141c85b3cfb47e0da5f8c8",
+          "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/launch.json"
+        },
+        "execution": {
+          "path": "build/ecc/evidence/857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98/record.json",
+          "sha256": "857009ec2f94fc286331252ecfe4c6d406389cbeb6bcd0a910b5c44561d7aa98",
+          "observed_path": "build/ecc/experiments/bounded-timer-threads8-cache-followup-20261210/record.json"
+        }
+      },
+      "disposition": "SUPERSEDED_BEFORE_NATIVE_ADMISSION"
     }
   },
   "acceptance": "No new native result. DRC406/LVS10short groups remain. Headroom is only a resource admission check; timing,coverage,reliability and manufacturing requirements remain unchanged.",
-  "latest_capture_utc": "2026-12-10T06:23:19.171998+00:00",
+  "latest_capture_utc": "2026-12-10T07:07:35.384230+00:00",
   "preparation_resources": {
     "cache_measurement_and_advice": {
       "launch": {

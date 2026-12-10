@@ -161,35 +161,80 @@
     ]
   },
   "queue": {
+    "status": "WAITING_CONSOLIDATED_SERIAL_QUEUE",
     "manifest": {
-      "path": "build/ecc/evidence/f630512d59f0184e2c2c8888cce9ffb98149b494eb0e55f1fe0ec803681bdc67/manifest.json",
-      "sha256": "f630512d59f0184e2c2c8888cce9ffb98149b494eb0e55f1fe0ec803681bdc67",
-      "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/manifest.json"
+      "path": "build/ecc/evidence/f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35/manifest.json",
+      "sha256": "f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/manifest.json"
     },
     "launch": {
-      "path": "build/ecc/evidence/d44686eddbfdea8239c604109910cb36ef7c95796c6a531cc70c5f18c942ab5c/launch.json",
-      "sha256": "d44686eddbfdea8239c604109910cb36ef7c95796c6a531cc70c5f18c942ab5c",
-      "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/launch.json"
+      "path": "build/ecc/evidence/8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b/launch.json",
+      "sha256": "8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/bf9fe66d4d543883e58d3c85a640fa4a117754624cd3c9894697417a2e91461b/record.json",
-      "sha256": "bf9fe66d4d543883e58d3c85a640fa4a117754624cd3c9894697417a2e91461b",
-      "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/record.json"
+      "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
+      "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
     },
-    "input_count": 1198,
-    "status": "WAITING_INHERITED_SERIAL_TASK",
-    "wait_for": [
-      "minidemo-ecc-followup-plic-implementation-20261210.service"
-    ],
+    "driver": {
+      "path": "build/ecc/evidence/25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491/run_consolidated_serial_followup_20261210.py",
+      "sha256": "25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491",
+      "observed_path": "build/ecc/diagnostics/run_consolidated_serial_followup_20261210.py"
+    },
+    "transition": {
+      "path": "build/ecc/evidence/ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16/transition.json",
+      "sha256": "ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/transition.json"
+    },
+    "input_count": 1536,
+    "task_name": "gpio-b-channel-hard-pg-20261210",
+    "order_after_plic": 1,
     "policy": {
       "max_active_heavy": 1,
       "per_job_gib": 48,
       "aggregate_gib": 96,
       "no_automatic_retry": true
+    },
+    "superseded_unadmitted_monitor": {
+      "previous_report": {
+        "path": "build/ecc/evidence/ce677d28b871ec0b2ef923c2a79fa4e9fcf121cb0243ad52694f6b6a036ba0f0/gpio_channel_b_physical_control_20261210.json",
+        "sha256": "ce677d28b871ec0b2ef923c2a79fa4e9fcf121cb0243ad52694f6b6a036ba0f0",
+        "observed_path": "backend/ecc/reports/gpio_channel_b_physical_control_20261210.json"
+      },
+      "previous_queue": {
+        "manifest": {
+          "path": "build/ecc/evidence/f630512d59f0184e2c2c8888cce9ffb98149b494eb0e55f1fe0ec803681bdc67/manifest.json",
+          "sha256": "f630512d59f0184e2c2c8888cce9ffb98149b494eb0e55f1fe0ec803681bdc67",
+          "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/manifest.json"
+        },
+        "launch": {
+          "path": "build/ecc/evidence/d44686eddbfdea8239c604109910cb36ef7c95796c6a531cc70c5f18c942ab5c/launch.json",
+          "sha256": "d44686eddbfdea8239c604109910cb36ef7c95796c6a531cc70c5f18c942ab5c",
+          "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/launch.json"
+        },
+        "execution": {
+          "path": "build/ecc/evidence/bf9fe66d4d543883e58d3c85a640fa4a117754624cd3c9894697417a2e91461b/record.json",
+          "sha256": "bf9fe66d4d543883e58d3c85a640fa4a117754624cd3c9894697417a2e91461b",
+          "observed_path": "build/ecc/experiments/bounded-gpio-b-hard-pg-followup-20261210/record.json"
+        },
+        "input_count": 1198,
+        "status": "WAITING_INHERITED_SERIAL_TASK",
+        "wait_for": [
+          "minidemo-ecc-followup-plic-implementation-20261210.service"
+        ],
+        "policy": {
+          "max_active_heavy": 1,
+          "per_job_gib": 48,
+          "aggregate_gib": 96,
+          "no_automatic_retry": true
+        }
+      },
+      "disposition": "SUPERSEDED_BEFORE_NATIVE_ADMISSION"
     }
   },
   "acceptance": "No hard-PG result yet. Geometry-only native component; original flow unchanged. A candidate must pass parity and original-view preroute DRC, then fresh routing/fill/LEC/RCX/all17STA/reliability/manufacturing gates before any acceptance.",
-  "latest_capture_utc": "2026-12-10T05:54:27.645708+00:00",
+  "latest_capture_utc": "2026-12-10T07:07:35.384230+00:00",
   "checkpoint_memory_observation": {
     "record": {
       "path": "build/ecc/evidence/0213989ac7f9c40bd474165d52fcb64783f2f23e9938ab3e5898ccea5f976bf4/record.json",

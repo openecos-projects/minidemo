@@ -332,32 +332,77 @@
     }
   },
   "queue": {
+    "status": "WAITING_CONSOLIDATED_SERIAL_QUEUE",
     "manifest": {
-      "path": "build/ecc/evidence/7718ce41139998bc5602caca55eeeed8fd60abb745a2e6c83b65ac28e24c29d9/manifest.json",
-      "sha256": "7718ce41139998bc5602caca55eeeed8fd60abb745a2e6c83b65ac28e24c29d9",
-      "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/manifest.json"
+      "path": "build/ecc/evidence/f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35/manifest.json",
+      "sha256": "f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/manifest.json"
     },
-    "driver": {
-      "path": "build/ecc/evidence/71d95c6c2d2b878e6000d0a517afd7ad1cfbcd8339a1b71c9c16f1c31aa8a234/run_base_pg24_implementation_serial_followup_20261210.py",
-      "sha256": "71d95c6c2d2b878e6000d0a517afd7ad1cfbcd8339a1b71c9c16f1c31aa8a234",
-      "observed_path": "build/ecc/diagnostics/run_base_pg24_implementation_serial_followup_20261210.py"
-    },
-    "input_count": 162,
-    "wait_for": "minidemo-ecc-followup-gpio-b-hard-pg-20261210.service",
-    "status": "WAITING_INHERITED_SERIAL_TASK",
     "launch": {
-      "path": "build/ecc/evidence/9f7df1a04196cbcdea916a8db2cf0f59ae175ca79d5053bd0a2de8ac787fbb3a/launch.json",
-      "sha256": "9f7df1a04196cbcdea916a8db2cf0f59ae175ca79d5053bd0a2de8ac787fbb3a",
-      "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/launch.json"
+      "path": "build/ecc/evidence/8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b/launch.json",
+      "sha256": "8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/b96d21a85660916c718c551019d71563fdf724b7173654989ede921697cf4b19/record.json",
-      "sha256": "b96d21a85660916c718c551019d71563fdf724b7173654989ede921697cf4b19",
-      "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/record.json"
+      "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
+      "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491/run_consolidated_serial_followup_20261210.py",
+      "sha256": "25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491",
+      "observed_path": "build/ecc/diagnostics/run_consolidated_serial_followup_20261210.py"
+    },
+    "transition": {
+      "path": "build/ecc/evidence/ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16/transition.json",
+      "sha256": "ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/transition.json"
+    },
+    "input_count": 1536,
+    "task_name": "base-pg24-implementation-20261210",
+    "order_after_plic": 5,
+    "policy": {
+      "max_active_heavy": 1,
+      "per_job_gib": 48,
+      "aggregate_gib": 96,
+      "no_automatic_retry": true
+    },
+    "superseded_unadmitted_monitor": {
+      "previous_report": {
+        "path": "build/ecc/evidence/230c9c361f5df0f1d61ed6ee006d8dd3a7e425c9c07947bfe3ffe291ac33459d/base_pg24_implementation_20261210.json",
+        "sha256": "230c9c361f5df0f1d61ed6ee006d8dd3a7e425c9c07947bfe3ffe291ac33459d",
+        "observed_path": "backend/ecc/reports/base_pg24_implementation_20261210.json"
+      },
+      "previous_queue": {
+        "manifest": {
+          "path": "build/ecc/evidence/7718ce41139998bc5602caca55eeeed8fd60abb745a2e6c83b65ac28e24c29d9/manifest.json",
+          "sha256": "7718ce41139998bc5602caca55eeeed8fd60abb745a2e6c83b65ac28e24c29d9",
+          "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/manifest.json"
+        },
+        "driver": {
+          "path": "build/ecc/evidence/71d95c6c2d2b878e6000d0a517afd7ad1cfbcd8339a1b71c9c16f1c31aa8a234/run_base_pg24_implementation_serial_followup_20261210.py",
+          "sha256": "71d95c6c2d2b878e6000d0a517afd7ad1cfbcd8339a1b71c9c16f1c31aa8a234",
+          "observed_path": "build/ecc/diagnostics/run_base_pg24_implementation_serial_followup_20261210.py"
+        },
+        "input_count": 162,
+        "wait_for": "minidemo-ecc-followup-gpio-b-hard-pg-20261210.service",
+        "status": "WAITING_INHERITED_SERIAL_TASK",
+        "launch": {
+          "path": "build/ecc/evidence/9f7df1a04196cbcdea916a8db2cf0f59ae175ca79d5053bd0a2de8ac787fbb3a/launch.json",
+          "sha256": "9f7df1a04196cbcdea916a8db2cf0f59ae175ca79d5053bd0a2de8ac787fbb3a",
+          "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/launch.json"
+        },
+        "execution": {
+          "path": "build/ecc/evidence/b96d21a85660916c718c551019d71563fdf724b7173654989ede921697cf4b19/record.json",
+          "sha256": "b96d21a85660916c718c551019d71563fdf724b7173654989ede921697cf4b19",
+          "observed_path": "build/ecc/experiments/bounded-base-pg24-implementation-followup-20261210/record.json"
+        }
+      },
+      "disposition": "SUPERSEDED_BEFORE_NATIVE_ADMISSION"
     }
   },
   "acceptance": "Only exact floorplan/PAD/netlist handoff verified. Previous base routed-component or timing results cannot be inherited. WiderPGpitch remains unqualified until reliable connectivity and supply-integrity checks pass. Fresh placement,preroute review,routing,original-view physical checks,LEC,RCX,allSTA,reliability and manufacturing gates remain. Export was correctly rejected at this incomplete checkpoint.",
-  "latest_capture_utc": "2026-12-10T06:07:12.756387+00:00",
+  "latest_capture_utc": "2026-12-10T07:07:35.384230+00:00",
   "preparation_resources": {
     "launch": {
       "path": "build/ecc/evidence/2f9fb9e617cd502561ebb45b8372599c38de20a68545af762e907cae1d42b0f3/base-pg24-implementation-freeze-20261210-launch.json",

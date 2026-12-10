@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "captured_utc": "2026-12-10T07:01:21.785093+00:00",
+  "captured_utc": "2026-12-10T07:07:36.170943+00:00",
   "scope": "Collect explicit current branch workspaces without mixing physical candidates.\n\nOnly completed stages provide quality metrics. Original-macro DRC is accepted\nas a row's evidence only when its input hash matches that exact filled DEF.\nPartial corner reports show progress, not whole-chip STA coverage or closure.\nDifferent physical experiments and tool phases are not a controlled PPA delta.\n",
   "selection": {
     "path": "build/ecc/evidence/30133f88ce430b5e11a42d56409b74ec110ce4b79a0c188476b3070854fa5bc0/current_report_cases.json",
@@ -32,8 +32,8 @@
   ],
   "tool_phase_scope": "Original synthesis/front-end20261207. Incremental recovery/control reports retain their exact implementation versions; I2C main full flow20261207 includes additional20261208 original-macro DRC. Per-control locks and artifacts are authoritative. No pure tool or PPA delta is inferred.",
   "resource_controls": {
-    "path": "build/ecc/evidence/82630e0c77c3c49232715c011ca66d57c5e6985efcc9606bbb49055ba28626a9/resource_management.json",
-    "sha256": "82630e0c77c3c49232715c011ca66d57c5e6985efcc9606bbb49055ba28626a9",
+    "path": "build/ecc/evidence/254701edcf3b07b2b18b0c5288b15f8de42c348adaa46ab2c91b1bc7e7fee47c/resource_management.json",
+    "sha256": "254701edcf3b07b2b18b0c5288b15f8de42c348adaa46ab2c91b1bc7e7fee47c",
     "observed_path": "backend/ecc/reports/resource_management.json"
   },
   "coverage": {

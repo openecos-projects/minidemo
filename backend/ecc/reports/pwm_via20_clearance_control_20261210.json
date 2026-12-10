@@ -110,31 +110,76 @@
     "limits": "Gap prediction ignores other neighboring metal. A positive contact witness is not whole-net connectivity. Native original-view DRC/LVS must validate all new/removed markers and opens; no signoff acceptance."
   },
   "queue": {
+    "status": "WAITING_CONSOLIDATED_SERIAL_QUEUE",
     "manifest": {
-      "path": "build/ecc/evidence/a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c/manifest.json",
-      "sha256": "a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c",
-      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/manifest.json"
+      "path": "build/ecc/evidence/f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35/manifest.json",
+      "sha256": "f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/manifest.json"
     },
-    "driver": {
-      "path": "build/ecc/evidence/e7d70694e8315afa99c91276f9a60e3656f7e471ca683d31b0cb6ba72f5aee99/run_pwm_via20_clearance_serial_followup_20261210.py",
-      "sha256": "e7d70694e8315afa99c91276f9a60e3656f7e471ca683d31b0cb6ba72f5aee99",
-      "observed_path": "build/ecc/diagnostics/run_pwm_via20_clearance_serial_followup_20261210.py"
-    },
-    "input_count": 151,
-    "wait_for": "minidemo-ecc-followup-timer-threads8-cache-20261210.service",
-    "status": "WAITING_INHERITED_SERIAL_TASK",
     "launch": {
-      "path": "build/ecc/evidence/586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6/launch.json",
-      "sha256": "586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6",
-      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/launch.json"
+      "path": "build/ecc/evidence/8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b/launch.json",
+      "sha256": "8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
     },
     "execution": {
-      "path": "build/ecc/evidence/02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626/record.json",
-      "sha256": "02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626",
-      "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/record.json"
+      "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
+      "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
+    },
+    "driver": {
+      "path": "build/ecc/evidence/25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491/run_consolidated_serial_followup_20261210.py",
+      "sha256": "25437bbae3eb6c09722c8b4b5ebaa13923eb77e1c3d7ab8a7d1262baea211491",
+      "observed_path": "build/ecc/diagnostics/run_consolidated_serial_followup_20261210.py"
+    },
+    "transition": {
+      "path": "build/ecc/evidence/ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16/transition.json",
+      "sha256": "ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16",
+      "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/transition.json"
+    },
+    "input_count": 1536,
+    "task_name": "pwm-via20-clearance-20261210",
+    "order_after_plic": 2,
+    "policy": {
+      "max_active_heavy": 1,
+      "per_job_gib": 48,
+      "aggregate_gib": 96,
+      "no_automatic_retry": true
+    },
+    "superseded_unadmitted_monitor": {
+      "previous_report": {
+        "path": "build/ecc/evidence/4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5/pwm_via20_clearance_control_20261210.json",
+        "sha256": "4f6b826195b2bbed7e132d4c73c6556c141f51cf8367418455e3149e6a86a1e5",
+        "observed_path": "backend/ecc/reports/pwm_via20_clearance_control_20261210.json"
+      },
+      "previous_queue": {
+        "manifest": {
+          "path": "build/ecc/evidence/a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c/manifest.json",
+          "sha256": "a96b1499e852ccd9f6ae0e7d01d3ccdce81bbad119c39a74e6cdc873227b5f3c",
+          "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/manifest.json"
+        },
+        "driver": {
+          "path": "build/ecc/evidence/e7d70694e8315afa99c91276f9a60e3656f7e471ca683d31b0cb6ba72f5aee99/run_pwm_via20_clearance_serial_followup_20261210.py",
+          "sha256": "e7d70694e8315afa99c91276f9a60e3656f7e471ca683d31b0cb6ba72f5aee99",
+          "observed_path": "build/ecc/diagnostics/run_pwm_via20_clearance_serial_followup_20261210.py"
+        },
+        "input_count": 151,
+        "wait_for": "minidemo-ecc-followup-timer-threads8-cache-20261210.service",
+        "status": "WAITING_INHERITED_SERIAL_TASK",
+        "launch": {
+          "path": "build/ecc/evidence/586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6/launch.json",
+          "sha256": "586ba5f2b124dee574d527beffd6aa4db338e686e69c0dea3317a4327b5529b6",
+          "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/launch.json"
+        },
+        "execution": {
+          "path": "build/ecc/evidence/02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626/record.json",
+          "sha256": "02363abd5f66bb4ba522f667450a67b51f2c56c3820c84da1cbe449f9c5a2626",
+          "observed_path": "build/ecc/experiments/bounded-pwm-via20-clearance-followup-20261210/record.json"
+        }
+      },
+      "disposition": "SUPERSEDED_BEFORE_NATIVE_ADMISSION"
     }
   },
-  "latest_capture_utc": "2026-12-10T06:42:03.709178+00:00",
+  "latest_capture_utc": "2026-12-10T07:07:35.384230+00:00",
   "preparation_resources": {
     "localization": {
       "launch": {

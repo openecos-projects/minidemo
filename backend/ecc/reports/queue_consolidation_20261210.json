@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "captured_utc": "2026-12-10T07:07:35.384230+00:00",
+  "scope": "Record one serial monitor replacing five unadmitted monitors, preserving tasks.",
+  "status": "CONSOLIDATED_MONITOR_ACTIVE_WAITING_FOR_PLIC",
+  "collector": {
+    "path": "build/ecc/evidence/2aaba4139a671dcdf57530d3d2d8709646e0dea253b44c87c6f7fe65ebb820a4/finalize_consolidated_queue_20261210.py",
+    "sha256": "2aaba4139a671dcdf57530d3d2d8709646e0dea253b44c87c6f7fe65ebb820a4",
+    "observed_path": "build/ecc/diagnostics/finalize_consolidated_queue_20261210.py"
+  },
+  "manifest": {
+    "path": "build/ecc/evidence/f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35/manifest.json",
+    "sha256": "f12c3db81d661cb2d033dc172e99dddc390530f421316b2c456249123713dc35",
+    "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/manifest.json"
+  },
+  "launch": {
+    "path": "build/ecc/evidence/8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b/launch.json",
+    "sha256": "8688dd30b9345f7616ac02b64abea39056f334b53f7a0184f12d1114fecb519b",
+    "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/launch.json"
+  },
+  "execution": {
+    "path": "build/ecc/evidence/a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88/record.json",
+    "sha256": "a817ac9cd792474fb17b3e38507d88addfda6fc8af6ece8afdac6af658484f88",
+    "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/record.json"
+  },
+  "transition": {
+    "path": "build/ecc/evidence/ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16/transition.json",
+    "sha256": "ea575cccf1d6d0f497a627c295840dc95a9844d3937ea432ed246e494b86fc16",
+    "observed_path": "build/ecc/experiments/bounded-consolidated-followup-20261210/transition.json"
+  },
+  "input_count": 1536,
+  "original_order": [
+    "gpio-b-hard-pg",
+    "base-pg24-implementation",
+    "timer-threads8-cache",
+    "pwm-via20-clearance",
+    "pwm-access-pg"
+  ],
+  "new_order": [
+    "gpio-b-hard-pg",
+    "pwm-via20-clearance",
+    "pwm-access-pg",
+    "timer-threads8-cache",
+    "base-pg24-implementation"
+  ],
+  "unchanged_native_task_count": 5,
+  "previous_pending_monitors": 5,
+  "current_pending_monitors": 1,
+  "source_designs_and_parameters_preserved": true,
+  "active_native_plic_uninterrupted": true,
+  "monitor": {
+    "unit": "minidemo-ecc-followup-consolidated-20261210.service",
+    "state": {
+      "MainPID": "618195",
+      "Result": "success",
+      "MemoryMax": "134217728",
+      "MemorySwapMax": "0",
+      "LoadState": "loaded",
+      "ActiveState": "active"
+    },
+    "hard_limit_mib": 128,
+    "swap_limit_bytes": 0,
+    "scope": "Queue monitor only, distinct from48GiB native jobs."
+  },
+  "policy": {
+    "max_active_heavy": 1,
+    "per_job_gib": 48,
+    "aggregate_gib": 96,
+    "no_automatic_retry": true
+  },
+  "per_task_reports": {
+    "gpio-b-hard-pg": {
+      "path": "build/ecc/evidence/3ee1473cdce0ef02dea0f533138da8d63214f178d81ba3d96fb7e743d0c2aff0/gpio_channel_b_physical_control_20261210.json",
+      "sha256": "3ee1473cdce0ef02dea0f533138da8d63214f178d81ba3d96fb7e743d0c2aff0",
+      "observed_path": "backend/ecc/reports/gpio_channel_b_physical_control_20261210.json"
+    },
+    "pwm-via20-clearance": {
+      "path": "build/ecc/evidence/d51faade03d7a4ebc03f591f38056c02b821219a9b5a50e0c220731f96bb0d2d/pwm_via20_clearance_control_20261210.json",
+      "sha256": "d51faade03d7a4ebc03f591f38056c02b821219a9b5a50e0c220731f96bb0d2d",
+      "observed_path": "backend/ecc/reports/pwm_via20_clearance_control_20261210.json"
+    },
+    "pwm-access-pg": {
+      "path": "build/ecc/evidence/9912cfe3052a0f94e61a5a909ce1896a2bd6df88e29a9a261f384e16623432ee/pwm_access_pg_control_20261210.json",
+      "sha256": "9912cfe3052a0f94e61a5a909ce1896a2bd6df88e29a9a261f384e16623432ee",
+      "observed_path": "backend/ecc/reports/pwm_access_pg_control_20261210.json"
+    },
+    "timer-threads8-cache": {
+      "path": "build/ecc/evidence/ba5d0fa869d1091e6e659bdd689e555a68444307afb54a4e223b85649daf818a/timer_cache_preparation_control_20261210.json",
+      "sha256": "ba5d0fa869d1091e6e659bdd689e555a68444307afb54a4e223b85649daf818a",
+      "observed_path": "backend/ecc/reports/timer_cache_preparation_control_20261210.json"
+    },
+    "base-pg24-implementation": {
+      "path": "build/ecc/evidence/1b1516e9fc943199f37e2219d5f78d7ae9421ce5f1f492bb12c50e05c7ecb6d8/base_pg24_implementation_20261210.json",
+      "sha256": "1b1516e9fc943199f37e2219d5f78d7ae9421ce5f1f492bb12c50e05c7ecb6d8",
+      "observed_path": "backend/ecc/reports/base_pg24_implementation_20261210.json"
+    }
+  },
+  "transition_resources": {
+    "launch": {
+      "path": "build/ecc/evidence/1fa6d9eca49563c04fd1e35f1fe69c07df309a1c176fc549591c14ebc281ef18/consolidate-pending-queue-20261210-launch.json",
+      "sha256": "1fa6d9eca49563c04fd1e35f1fe69c07df309a1c176fc549591c14ebc281ef18",
+      "observed_path": "build/ecc/diagnostics/consolidate-pending-queue-20261210-launch.json"
+    },
+    "log": {
+      "path": "build/ecc/evidence/a8e52a68dbd20f5aae2ba464514597335f6926df03f209bc9bf7ea8bc6a42964/consolidate-pending-queue-20261210.log",
+      "sha256": "a8e52a68dbd20f5aae2ba464514597335f6926df03f209bc9bf7ea8bc6a42964",
+      "observed_path": "build/ecc/diagnostics/consolidate-pending-queue-20261210.log"
+    },
+    "hard_limit_mib": 64,
+    "maximum_rss_kib": 23872
+  },
+  "acceptance": "Scheduling change only. No native task restarted or admitted during transition. No physical,timing or signoff result is inferred."
+}
