@@ -50,7 +50,7 @@ def main():
             if line.startswith('-f '):filelist(ROOT/line[3:])
             elif line and not line.startswith(('+','#')):inputs.append(ROOT/line)
     filelist(ROOT/'rtl/rv32_chip.f')
-    inputs += [ROOT/'ip/sram/sim/cx55_sram_model.sv',ROOT/'sim/asic/pbmux_functional.v',ROOT/'rtl/include/soc_define.sv',ROOT/'ip/uart/rtl/uart_defines.v',
+    inputs += [ROOT/'ip/sram/sim/cx55_sram_model.sv',ROOT/'sim/asic/cdg_functional.v',ROOT/'rtl/include/soc_define.sv',ROOT/'ip/uart/rtl/uart_defines.v',
         ROOT/'lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports.v']
     inputs += list((ROOT/'sim').glob('*.vlt'))+list((ROOT/'sim/rv32').glob('*.vlt'))+[ROOT/'sim/asic/lint.vlt']
     binaries={'rtl':BASE/'obj/Vrv32_soc','vendor':BASE/'vendor/Vrv32_soc','chip':BASE/'chip/Vrv32_asic_test','gate':BASE/'gate/obj/Vrv32_soc'}

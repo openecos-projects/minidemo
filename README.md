@@ -2,7 +2,7 @@
 
 可综合的 RISC-V SoC：RV32IMC + Zicsr + Zifencei、M 模式、五级顺序流水、64 KiB CX55 SRAM、
 UART、SPI Flash 启动、机器定时器和软件中断。外设包括 I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理。
-芯片信号顶层采用 N55 IO，包含 19 个信号 pad。功能、时序和物理检查分别验收。
+芯片信号顶层采用 CDG IO，包含 19 个信号 pad。功能、时序和物理检查分别验收。
 
 ## 快速开始
 
@@ -15,7 +15,7 @@ make rv32-vendor-test rv32-chip-test
 ```
 
 默认 SYS 100 MHz / SPI 50 MHz；改变主频须同步设置 UART 除数并重新运行对应配置验证。
-仿真流程见 [SoC 验证](sim/rv32/README.md)，实现配置见 [后端说明](backend/rv32/README.md)。
+仿真流程见 [SoC 验证](sim/rv32/README.md)，实现配置见 [实现约束](backend/rv32/README.md)。
 
 ## 设计与接口
 
@@ -53,5 +53,6 @@ SoC 使用 `ip/spi_fast` 的连续映射读；`ip/spi_flash` 提供独立命令�
 - [交接说明](docs/RV32_HANDOFF.md)：设计输入、时钟、复位及实现要求。
 - [IP 开发流程](docs/IP_WORKFLOW.md)：独立验证和性能评估、系统接入与验收。
 - [Git 开发流程](docs/GIT_WORKFLOW.md)：增量分支、提交边界和发布。
+- [工艺配置](docs/PDK.md)：9TSVT、CDG IO 和匹配的后端入口。
 
 第三方源码及模型遵循其各自许可证和来源记录。工艺视图的使用与分发遵循相应授权。

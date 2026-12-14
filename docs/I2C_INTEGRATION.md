@@ -8,7 +8,7 @@ SCL/SDA 使用开漏线路，输入接回实际引脚，板级上拉必需。控
 I²C 中断使用 PLIC ID 2，UART 使用 ID 1。
 固件 PSCR=124，在 SYS 100 MHz 下名义位频为 160 kHz；实际吞吐还受同步、滤波、软件和延展影响。
 
-芯片使用 N55 IO，电气配置见 [IO 说明](../lib/README.md)。
+芯片使用 CDG IO，电气配置见 [IO 说明](../lib/README.md)。
 
 ## 验证
 
@@ -20,6 +20,6 @@ python3 ip/i2c/sim/mmio.py
 make rv32-lint rv32-test rv32-vendor-test rv32-chip-test
 ```
 
-完整系统验收入口为 `python3 sim/rv32/ip_acceptance.py --ip wdg`；运行顺序及依赖见 [后端说明](../backend/rv32/README.md)。
+系统门级、STA 和物理检查使用 [实现约束](../backend/rv32/README.md)。
 
 证据须匹配实际 RTL、固件、模型、约束和库。数字模型不覆盖模拟亚稳态、电压阈值或板级负载；物理签核单独进行。

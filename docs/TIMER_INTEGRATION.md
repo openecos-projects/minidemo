@@ -6,7 +6,7 @@
 GPIO6 备用输入作为外部计数源，GPIO7 作为捕获源；设置 IOFCFG 并释放输出。输入经过 Timer 两级同步。
 
 
-芯片使用 N55 IO，电气配置见 [IO 说明](../lib/README.md)。
+芯片使用 CDG IO，电气配置见 [IO 说明](../lib/README.md)。
 
 ## 验证
 
@@ -18,6 +18,6 @@ python3 ip/timer/sim/mmio.py
 make rv32-lint rv32-test rv32-vendor-test rv32-chip-test
 ```
 
-完整系统验收入口为 `python3 sim/rv32/ip_acceptance.py --ip wdg`；运行顺序及依赖见 [后端说明](../backend/rv32/README.md)。
+系统门级、STA 和物理检查使用 [实现约束](../backend/rv32/README.md)。
 
 证据须匹配实际 RTL、固件、模型、约束和库。数字模型不覆盖模拟亚稳态、电压阈值或板级负载；物理签核单独进行。

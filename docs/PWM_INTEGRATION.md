@@ -6,7 +6,7 @@
 IOFCFG 与 PINMUX 对应位均置 1，方向由备用输出使能提供。GPIO1 可通过外部连接回到 GPIO7 的 Timer 捕获输入。
 
 
-芯片使用 N55 IO，电气配置见 [IO 说明](../lib/README.md)。
+芯片使用 CDG IO，电气配置见 [IO 说明](../lib/README.md)。
 
 ## 验证
 
@@ -18,6 +18,6 @@ python3 ip/pwm/sim/mmio.py
 make rv32-lint rv32-test rv32-vendor-test rv32-chip-test
 ```
 
-完整系统验收入口为 `python3 sim/rv32/ip_acceptance.py --ip wdg`；运行顺序及依赖见 [后端说明](../backend/rv32/README.md)。
+系统门级、STA 和物理检查使用 [实现约束](../backend/rv32/README.md)。
 
 证据须匹配实际 RTL、固件、模型、约束和库。数字模型不覆盖模拟亚稳态、电压阈值或板级负载；物理签核单独进行。

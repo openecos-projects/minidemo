@@ -32,7 +32,7 @@ make -C ip/wdg acceptance
 
 ## 时序与物理验证
 
-使用 [当前实现入口](../backend/rv32/README.md) 的工具、库、SDC 和运行顺序。
+使用 [实现约束](../backend/rv32/README.md) 的工具、库、SDC 和运行顺序。
 
 门级功能模型不等于 SDF 时序仿真；标准单元、SRAM 和 IO 各自声明模型精度。
 预布局 STA 不替代实际 CTS、布线寄生和 OCV。路由 DRC 只覆盖工具及规则输入支持的范围，

@@ -1,5 +1,8 @@
 # CX55 OpenROAD 物理实现试跑
 
+本目录提供 H7CR 内部 SoC 的 OpenROAD 实现流程。
+该流程评估内部 SoC 的 H7CR 配置，不包含信号 pad；9T/CDG 使用 [实现约束](../rv32/README.md)。
+
 顶层为 `rv32_soc`，包含当前分支的 CPU、外设和 32 个真实 CX55 SRAM 宏。
 使用综合原始映射网表，OpenROAD 根据实际位置重新插入缓冲和时钟树，
 不沿用预布局 STA 修复网表里的缓冲数量作为物理实现结果。
@@ -53,7 +56,7 @@ setup/hold 余量和报告中的电气违例，生成 `acceptance.json`；未闭
 - LEF 未提供线电容，脚本从工艺典型角 captbl 的 BASIC_CAP_TABLE 按线宽和间距插值
   Ctot，从 LEF 方阻计算单位长度电阻。用全局布线拓扑与长度估算 RC，耦合折入总电容。
   这不等于受工艺认证的提取规则、耦合时序或 OCV 签核。
-- 当前试跑针对内部 SoC；N55 IO 的 TT 预布局检查仍单独保留。该流程尚未建立完整
+- 实现边界为内部 SoC。该流程尚未建立完整
   IO/电源环、宏 PG 网格、tap/endcap/filler 完整策略、DFT/MBIST、IR/EM 和 DRC/LVS 签核。
 
 OpenROAD 安装参考 [官方构建说明](https://github.com/The-OpenROAD-Project/OpenROAD/blob/master/docs/user/Build.md)。
