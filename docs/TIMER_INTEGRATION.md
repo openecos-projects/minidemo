@@ -18,6 +18,6 @@ python3 ip/timer/sim/mmio.py
 make rv32-lint rv32-test rv32-vendor-test rv32-chip-test
 ```
 
-系统门级、STA 和物理检查使用 [实现约束](../backend/rv32/README.md)。
+系统门级、STA 和物理检查使用 [9T/CDG 流程](../backend/ics55_main/README.md)。
 
 证据须匹配实际 RTL、固件、模型、约束和库。数字模型不覆盖模拟亚稳态、电压阈值或板级负载；物理签核单独进行。

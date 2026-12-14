@@ -41,6 +41,7 @@ int main(int argc,char**argv) {
         if(half_period<1000 || half_period>100000 || bit_cycles<16 || bit_cycles>100000)
             throw std::runtime_error("clock/UART configuration out of supported simulation range");
         VerilatedContext context;
+        // These models use one simulation thread; avoid a host-wide thread pool.
         context.threads(1);
         context.commandArgs(argc,argv);
         Dut dut{&context};

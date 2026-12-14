@@ -1,7 +1,7 @@
 # CX55 OpenROAD 物理实现试跑
 
 本目录提供 H7CR 内部 SoC 的 OpenROAD 实现流程。
-该流程评估内部 SoC 的 H7CR 配置，不包含信号 pad；9T/CDG 使用 [实现约束](../rv32/README.md)。
+该流程评估内部 SoC 的 H7CR 配置，不包含信号 pad；9T/CDG 使用 [对应入口](../ics55_main/README.md)。
 
 顶层为 `rv32_soc`，包含当前分支的 CPU、外设和 32 个真实 CX55 SRAM 宏。
 使用综合原始映射网表，OpenROAD 根据实际位置重新插入缓冲和时钟树，

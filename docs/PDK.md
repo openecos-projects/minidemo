@@ -15,4 +15,7 @@ python3 sim/asic/fixed_output_check.py
 make rv32-chip-test
 ```
 
-后续建立匹配 9TSVT/CDG 的综合、STA、门级验证和物理实现流程；约束输入见 [实现约束](../backend/rv32/README.md)。
+后端运行顺序、库和约束见 [9T/CDG 流程](../backend/ics55_main/README.md)，
+固定配置结果见 [评估报告](../backend/ics55_main/RESULTS.md)。
+内部 SoC 执行布局、CTS、信号布线及估算 RC 时序检查；带 IO 顶层执行综合、五角预布局 STA 和数字功能回归。
+未完成完整 IO/PG/ESD 环、foundry DRC/LVS、寄生提取及多角物理签核。

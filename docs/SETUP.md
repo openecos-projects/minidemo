@@ -36,10 +36,23 @@ make rv32-test rv32-lint
 
 ## 综合、STA 与形式验证
 
-RV32 后端目标为固定 main 提交的 9TSVT/CDG，综合、STA 和物理流程待建立。
-独立 IP 使用 H7CR，多角库通过 `CX55_STD_LIB_DIR` 指定；各 IP 的预布局结果仅适用于该配置。
-形式验证工具通过 `OSS_CAD_SUITE_BIN` 或 PATH 配置，运行 `python3 tools/check_environment.py --formal` 检查。
-参考模型、证明和测试入口见 [核说明](../ip/rv32_core/README.md) 与 [RVFI](../ip/rv32_core/rvfi/README.md)。
+RV32 后端通过 `ICS55_PDK_ROOT` 直接读取固定 main 提交的标准单元、IO 和物理视图。
+按 [9T/CDG 流程](../backend/ics55_main/README.md) 配置工具、资源限制并串行执行。
+该流程对内部 SoC 和带 CDG 信号顶层分别进行五角预布局 STA，对内部 SoC 做物理实现。
+
+独立 IP 的 H7CR 评估通过 `CX55_STD_LIB_DIR` 或 `CX55_STD_LIB` 指定匹配的库；
+不能把该配置的频率与面积用作 9T/CDG 的结论。具体约束和输入见各 IP 文档。
+
+形式验证使用配套的 Yosys、SBY、求解器及见证回放工具：
+
+```sh
+python3 tools/check_environment.py --formal
+```
+
+`OSS_CAD_SUITE_BIN` 未设置时从 PATH 中的 sby 定位工具。
+固定参考模型及架构测试入口见 [核说明](../ip/rv32_core/README.md)、
+[RVFI 说明](../ip/rv32_core/rvfi/README.md) 与 `tools/bootstrap_*.py`。
+首次下载需要网络；缓存放在忽略的 `build/`。
 
 ## SRAM
 

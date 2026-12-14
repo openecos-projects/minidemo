@@ -15,7 +15,7 @@ make rv32-vendor-test rv32-chip-test
 ```
 
 默认 SYS 100 MHz / SPI 50 MHz；改变主频须同步设置 UART 除数并重新运行对应配置验证。
-仿真流程见 [SoC 验证](sim/rv32/README.md)，实现配置见 [实现约束](backend/rv32/README.md)。
+仿真流程见 [SoC 验证](sim/rv32/README.md)，实现配置见 [后端说明](backend/ics55_main/README.md)。
 
 ## 设计与接口
 

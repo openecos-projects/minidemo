@@ -5,9 +5,10 @@
 import sys as _project_sys
 from pathlib import Path as _ProjectPath
 _project_sys.path.insert(0, str(_ProjectPath(__file__).resolve().parents[2] / "tools"))
-from project_env import std_lib_dir
+from project_env import std_lib_dir, tool
 
 import hashlib
+import argparse
 import json
 from pathlib import Path
 from build import source_files, sha
@@ -31,6 +32,14 @@ def execute(args,path):
 
 
 def main():
+    global OUT, TT
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out',type=Path,default=OUT)
+    parser.add_argument('--std-lib',type=Path,default=TT)
+    parser.add_argument('--abc-driver',default='BUFX2H7R')
+    args=parser.parse_args()
+    OUT=args.out.resolve();TT=args.std_lib.resolve()
+    assert re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*',args.abc_driver)
     OUT.mkdir(parents=True,exist_ok=True)
     sources=[]
     def read_list(path):
@@ -48,7 +57,7 @@ def main():
             if path.is_file():tool_inputs.append(path)
     tracked=[*graph,TT,MTT,Path(__file__),ROOT/'sim/rv32/build.py',ROOT/'tools/project_env.py',*tool_inputs]
     inputs={str(p.resolve()):sha(p) for p in tracked}
-    (OUT/'abc.constr').write_text('set_driving_cell BUFX2H7R\nset_load 15\n')
+    (OUT/'abc.constr').write_text(f'set_driving_cell {args.abc_driver}\nset_load 15\n')
     (OUT/'synth.ys').write_text('\n'.join([
         f'read_liberty -lib -ignore_miss_func {MTT}',
         'read_verilog -sv -Irtl/include -Iip/uart/rtl -Iip/i2c/rtl '+' '.join(map(str,sources)),
@@ -58,7 +67,7 @@ def main():
         'clean',f'read_liberty -lib -ignore_miss_func {TT}','check -assert',
         f'write_verilog -noattr -simple-lhs {OUT/"raw.v"}',f'write_json {OUT/"raw.json"}',
         f'tee -o {OUT/"stats.json"} stat -json -liberty {TT} -liberty {MTT}'])+'\n')
-    execute(['yosys','-Q','-T','-s',OUT/'synth.ys'],OUT/'synth.log')
+    execute([tool('yosys'),'-Q','-T','-s',OUT/'synth.ys'],OUT/'synth.log')
     d=json.loads((OUT/'raw.json').read_text());m=d['modules']['rv32_soc'];cells=m['cells']
     assert sum(c['type']==NAME for c in cells.values())==32
     # Stable endpoints for the genuinely asynchronous IO boundary.
@@ -108,7 +117,7 @@ def main():
         stable='wdg_rtc_'+stage;cells[stable]=cells.pop(owners[0]);bindings[stable]=fragment
     (OUT/'bound.json').write_text(json.dumps(d))
     (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
-    execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')
+    execute([tool('yosys'),'-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')
     assert inputs=={str(p.resolve()):sha(p) for p in tracked}, 'synthesis input changed during run'
     manifest={'sources':source_hashes,'inputs':inputs,
               'artifacts':{name:sha(OUT/name) for name in ['soc.v','raw.v','raw.json','bound.json','stats.json','synth.ys','synth.log','bind.ys','bind.log','abc.constr']},

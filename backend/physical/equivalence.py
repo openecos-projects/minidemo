@@ -47,7 +47,7 @@ def same(a,b):
 def prove(gold,gate,lib,stub):
  def ports(c):return (stub if c['type']==stub['name'] else lib[c['type']])['ports']
  def model(c,signals):
-  m=lib[c['type']];values={'0':0,'1':1};drivers={}
+  m=lib[c['type']];values={'0':0,'1':1};drivers={};states=[]
   for p,d in m['ports'].items():
    if d['direction']=='input':
     assert len(d['bits'])==1
@@ -61,7 +61,11 @@ def prove(gold,gate,lib,stub):
    cell,pin=drivers[bit];kind=cell['type'];co=cell['connections']
    if kind=='$_NOT_':r=inv(val(co['A'][0]))
    elif kind in ['$_AND_','$_OR_']:r=op('and' if kind=='$_AND_' else 'or',val(co['A'][0]),val(co['B'][0]))
-   elif kind.startswith(('$_DFF','$_DLATCH')):r=(kind,*[(p,val(co[p][0])) for p,d in sorted(cell['port_directions'].items()) if d=='input'])
+   elif kind.startswith(('$_DFF','$_DLATCH')):
+    # Enabled flops express D as E?D:Q in Liberty. Treat the previous Q as
+    # a symbolic state while comparing the complete next-state function.
+    values[bit]='STATE:'+str(len(states));states.append(bit)
+    r=(kind,*[(p,val(co[p][0])) for p,d in sorted(cell['port_directions'].items()) if d=='input'])
    else:raise AssertionError(('unsupported primitive',kind))
    values[bit]=r;return r
   return {p:val(d['bits'][0]) for p,d in m['ports'].items() if d['direction']=='output'}
@@ -124,7 +128,9 @@ def prove(gold,gate,lib,stub):
  return dict(cutpoint_cells=checked,original_cells=len(gold['cells']),physical_cells=len(gate['cells']),extra_unary_cells=len(set(gate['cells'])-set(gold['cells'])))
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--gold',type=Path,required=True);p.add_argument('--netlist',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--gold',type=Path,required=True);p.add_argument('--netlist',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--tie-high',default='TIEHIH7R');p.add_argument('--tie-low',default='TIELOH7R')
+ a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  gold=a.gold;stub=ROOT/'lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports_stub.v'
  inputs=[Path(__file__).resolve(),gold,a.netlist,stub,std_lib(),Path(tool('yosys'))];hashes={str(p.resolve()):sha(p) for p in inputs}
  def yosys(script,name):
@@ -135,17 +141,23 @@ def main():
  g=yosys(f'read_verilog {gold}; write_json {a.out}/gold.json','gold')['rv32_soc'];h=yosys(f'read_verilog {a.netlist}; write_json {a.out}/gate.json','gate')['rv32_soc']
  result=prove(g,h,lib,st)
  negatives=[]
- for fault in ['ff_data','ff_clock','sram_config','tie_polarity','top_output']:
+ faults=['ff_data','ff_clock','sram_config','tie_polarity','top_output']
+ if any(c['type'].startswith('EDFF') for c in h['cells'].values()):faults.append('ff_enable')
+ for fault in faults:
   bad=copy.deepcopy(h)
-  if fault.startswith('ff_'):
+  if fault=='ff_enable':
+   enabled=next(n for n,c in g['cells'].items() if c['type'].startswith('EDFF') and isinstance(c['connections']['E'][0],int))
+   bad['cells'][enabled]['connections']['E']=['0']
+  elif fault.startswith('ff_'):
    target=next(c for c in bad['cells'].values() if c['type'].startswith('DFF') and c['connections']['D'][0] not in ['0','1'])
-   target['connections']['D' if fault=='ff_data' else 'CK']=['0']
+   clock=next(p for p in ['CK','CKN'] if p in target['connections'])
+   target['connections']['D' if fault=='ff_data' else clock]=['0']
   elif fault=='sram_config':
    target=next(c for c in bad['cells'].values() if c['type']==name)
    target['connections']['MAR'][3]='0'
   elif fault=='tie_polarity':
-   target=next(c for c in bad['cells'].values() if c['type']=='TIEHIH7R')
-   target['type']='TIELOH7R'
+   target=next(c for c in bad['cells'].values() if c['type']==a.tie_high)
+   target['type']=a.tie_low
   else:bad['ports']['spi_sck']['bits']=['0']
   try:prove(g,bad,lib,st)
   except AssertionError:negatives.append(fault)

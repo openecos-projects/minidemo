@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Functional and mapped/physical netlist validation for the migration run."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
+from common import ROOT, MEM, MEM_NAME, dump, libraries, manifest, run, sha, tool, verify
+
+
+def gate(base):
+    out=base/'verification';out.mkdir()
+    sim=out/'simulation';sim.mkdir()
+    std,_,_=libraries()
+    source=base/'synthesis/soc.v'
+    files=[source,std,MEM/(MEM_NAME+'.v'),ROOT/'sim/rv32/main.cpp',ROOT/'sim/spi_flash_model.h',
+           ROOT/'ip/i2c/sim/i2c_bus.h',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/main.c',ROOT/'sw/rv32/link.ld',
+           ROOT/'sim/rv32/muldiv_vectors.py',ROOT/'sim/rv32/Makefile',Path(__file__),ROOT/'backend/ics55_main/common.py']
+    def filelist(path):
+        files.append(path)
+        for line in path.read_text().splitlines():
+            line=line.strip()
+            if line.startswith('-f '):filelist(ROOT/line[3:])
+            elif line and not line.startswith(('+','#','//')):files.append(ROOT/line)
+    filelist(ROOT/'rtl/rv32_chip.f')
+    for directory in ['rtl/include','ip/uart/rtl','ip/i2c/rtl']:
+        files.extend(p for p in (ROOT/directory).iterdir() if p.suffix in ['.vh','.svh'])
+    files.extend(ROOT/name for name in ['Makefile','sim/rv32/chip_test_top.sv','sim/asic/cdg_functional.v',
+        'ip/sram/sim/cx55_sram_model.sv','sim/asic/lint.vlt','sim/rv32/sram_vendor.vlt',
+        'sim/asic/cdg_check.py','sim/asic/cdg_pad_tb.sv','sim/asic/fixed_output_check.py',
+        'sim/asic/fixed_output_tb.sv','lib/vendor/icsIOA_N55_3P3.v','lib/vendor/IC055L_GPIO3P3V_CDG.v'])
+    files.extend(Path(tool(name)) for name in ['yosys','verilator','iverilog','vvp'])
+    files.append(Path(os.environ['CROSS_COMPILE']+'gcc'))
+    inputs=manifest(out,files)
+    for check,directory in [('cdg_check','cdg_io'),('fixed_output_check','cdg_fixed_output')]:
+        code=(f'import runpy; from pathlib import Path; n=runpy.run_path({str(ROOT/"sim/asic"/(check+".py"))!r}); '
+              f'n["main"].__globals__["OUT"]=Path({str(out/directory)!r}); n["main"]()')
+        run([sys.executable,'-c',code],out/(check+'.log'))
+    run(['make',f'RV32_OUT={sim}',f'VERILATOR={tool("verilator")}',f'CROSS_COMPILE={os.environ["CROSS_COMPILE"]}',
+         'JOBS=4','rv32-chip-test'],out/'rtl_chip.log')
+    assert 'SOC_RV32_PASS' in (out/'rtl_chip.log').read_text()
+    run([tool('yosys'),'-Q','-T','-p',f'read_liberty -ignore_miss_func {std}; write_verilog -noattr {out}/cells.v'],out/'models.log')
+    run([tool('yosys'),'-Q','-T','-p',f'read_verilog {source}; splitnets rv32_soc; clean -purge; write_verilog -noattr {out}/soc.v'],out/'split.log')
+    run([tool('verilator'),'--cc','--exe','--build','-j','4','--top-module','rv32_soc',
+         '--timing','--timescale','1ns/1ps','-DTX_TIMING_UNIT','--assert','-Wall',
+         '-Wno-DECLFILENAME','-Wno-UNUSEDSIGNAL','-Wno-UNUSEDPARAM','-Wno-PINMISSING',
+         ROOT/'sim/rv32/sram_vendor.vlt','-MAKEFLAGS','CXX=/usr/bin/g++ LINK=/usr/bin/g++',
+         '--Mdir',out/'gate','-CFLAGS','-std=c++20 -DECOS_TIMED_SRAM',
+         out/'soc.v',out/'cells.v',MEM/(MEM_NAME+'.v'),ROOT/'sim/rv32/main.cpp'],out/'gate_build.log')
+    results=[]
+    for delay in [6000,7000]:
+        text=run([out/'gate/Vrv32_soc',sim/'firmware.bin',str(delay)],out/f'gate_{delay}.log')
+        assert 'SOC_RV32_PASS' in text and 'Error_Message' not in text and 'Warning_Message' not in text
+        results.append(text.strip());print(text.strip(),flush=True)
+    verify(inputs)
+    dump(out/'results.json',{'status':'PASS_FUNCTIONAL_MAPPING','rtl_chip':True,'cdg_four_state_checks':True,'gate_runs':results,
+        'firmware_sha256':sha(sim/'firmware.bin'),'gate_binary_sha256':sha(out/'gate/Vrv32_soc'),
+        'scope':'WDG restart and peripheral program regression. Library-derived zero-delay standard cells, original SRAM timed model; no SDF.'})
+
+
+def equivalence(base):
+    out=base/'equivalence';out.mkdir()
+    env=dict(os.environ,CX55_STD_LIB=str(libraries()[0]))
+    text=run([sys.executable,ROOT/'backend/physical/equivalence.py',
+        '--gold',base/'physical/input.v','--netlist',base/'physical/routed.v','--out',out,
+        '--tie-high','TIEHIX1_9TSVT','--tie-low','TIELOX1_9TSVT'],out/'driver.log',env=env)
+    print(text[-2000:],flush=True)
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--stage',choices=['gate','equivalence'],required=True)
+    a=p.parse_args();assert re.fullmatch(r'[A-Za-z0-9_-]+',a.run)
+    base=ROOT/'build/pdk_ics55_main'/a.run
+    (gate if a.stage=='gate' else equivalence)(base)
+
+
+if __name__=='__main__':main()
