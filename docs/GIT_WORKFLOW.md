@@ -1,51 +1,60 @@
-# Git 维护
+# Git 开发流程
 
-使用 master 维护开发主线，以标签保存版本。早期 old_ip 工程为 v0.0.0-oldip，
-不维护平行发布目录。版本定位见 [版本说明](VERSIONS.md)。
+每个新 IP 从完成验收的分支建立增量分支。分支包含对应的 RTL、验证、固件、约束和文档，
+后续分支继承这些内容。本地完成开发与验收后，按明确的同步请求推送。
 
 ## 日常开发
 
+在选定的验收分支上执行：
+
 ```sh
-git switch master
-git pull --ff-only
-git switch -c feat/next-core
-# 修改并执行对应回归
+git switch -c feat/next-ip
+# 修改实现并执行对应验证
 python3 tools/check_repository.py
 git diff --check
 git add <本次修改的文件>
-git commit -m "Describe the change and its purpose"
-git push -u origin feat/next-core
+git commit -m "feat(soc): integrate the verified peripheral"
 ```
 
-把功能、验证和必要文档一起提交。不提交 build、out、.local、波形、工具缓存、凭证
-或机器路径。原厂模型保留来源和 SHA-256；修改实现放在独立 IP 源中。审查回归后合入主线。
+生成文件放在 `build/` 或 `out/`，机器配置放在忽略的 `.local/`。
+工具和工艺路径通过环境变量配置，不提交服务器地址、凭证或工具缓存。
 
-## 发布
+## 提交规范
 
-1. 固定 RTL、固件、约束、模型、工具版本及测试输入。
-2. 从干净检出执行声明的回归和严格验收，保留源与产物摘要。
-3. 更新验证与交接文档；没有重跑的检查不能写成当前版本通过。
-4. 创建带说明的标签并推送对应提交和该标签。
+标题和正文使用英文 Conventional Commits：
+
+```text
+type(scope): describe the change
+
+Explain the behavior, purpose and relevant validation.
+```
+
+`feat` 用于功能，`fix` 用于修复，`perf` 用于性能，`test` 用于验证，
+`build` 用于工具和后端，`docs` 用于文档。范围使用 `core`、`soc`、IP 名称或 `backend`。
+需要调用方调整接口时使用 `!` 和 `BREAKING CHANGE:`，明确新的接口要求。
+
+一个 IP 分支通常包含以下提交，直接相关的测试随实现提交：
+
+1. `build(i2c): import upstream RTL and reference dependencies`：第三方源码、模型、许可和来源。
+2. `feat(i2c): add optimized controller and standalone verification`：独立实现、契约、验证和评估。
+3. `feat(soc): integrate I2C and system regressions`：总线、IRQ、PAD、固件、约束和整机回归。
+
+独立的性能优化、IO 配置和后端工作分别提交。实现和测试须在提交边界具备完整依赖。
+文档说明当前接口、配置、使用方法、验证范围和后续工作。
+
+## 分支维护与发布
+
+IP 的修复提交到所属分支，再按依赖顺序传播到后续分支；传播后检查源文件、配置和验证输入。
+独立 IP 验收通过后接入 SoC，流程见 [IP 开发流程](IP_WORKFLOW.md)。
+
+发布前固定 RTL、固件、模型、约束、库和工具版本，从干净检出运行声明的验收。
+报告必须绑定准确输入及产物摘要，失败或超时保持其实际状态。
+完成审核后创建说明发布范围的标签，并按明确请求推送对应分支及标签。
 
 ```sh
 git tag -a vX.Y.Z -m "Release scope and verification boundary"
-git push origin master
-git push origin vX.Y.Z
-```
-
-## 历史整理后的同步
-
-此次整理改变了提交 ID。维护者核对新历史和备份后，再统一替换远端主线及受影响标签；
-使用明确旧远端 ID 的 --force-with-lease，避免覆盖协作者的新提交。不要把旧主线 merge 回来。
-协作者先保存未提交修改与个人分支，然后重新 clone；需要保留个人提交时，按
-[历史映射](history-map.json) cherry-pick 到新主线并重新回归。
-旧 clone、备份 bundle 和工作树不会因远端整理自动改变。
-
-## 本地备份
-
-```sh
-git bundle create ../minidemo-backup.bundle master --tags
+git bundle create ../minidemo-backup.bundle --branches --tags
 git bundle verify ../minidemo-backup.bundle
 ```
 
-bundle 保存 Git 对象与引用，不包括忽略的工具、机器配置和验证产物；后者按需单独备份。
+bundle 保存 Git 对象和引用；本地工具、机器配置及生成结果单独备份。

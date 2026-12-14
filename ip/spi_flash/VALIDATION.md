@@ -1,7 +1,6 @@
 # SPI Flash IP 验证与实现参数
 
-> 验证结果须绑定对应输入摘要；路径配置整理后的复测范围见
-> [验证说明](../../docs/VERIFICATION.md)。
+> 验证结论须匹配源、模型、工具和产物摘要；范围见 [验证说明](../../docs/VERIFICATION.md)。
 
 
 接口、ABI v2及软件使用规则见 [README.md](README.md)，结构见 [DESIGN.md](DESIGN.md)。

@@ -1,7 +1,7 @@
 # minidemo 全 SoC 约束评估
 
 > 本文适用于简单核演示/外设评估配置，数值属于对应硬件版本的参考结果。
-> RV32 主线的配置和复测边界见 [验证说明](../docs/VERIFICATION.md)。
+> RV32 主线的配置和验证边界见 [验证说明](../docs/VERIFICATION.md)。
 
 
 交付目录 constraints/ 只包含 synthesis.sdc 和 sta.sdc。每个文件独立可用；按 ECOS_SoC2609 的主时钟、派生时钟、IO、例外分段组织。

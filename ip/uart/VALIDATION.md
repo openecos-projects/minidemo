@@ -1,7 +1,6 @@
 # UART 验证与实现参数
 
-> 验证结果须绑定对应输入摘要；路径配置整理后的复测范围见
-> [验证说明](../../docs/VERIFICATION.md)。
+> 验证结论须匹配源、模型、工具和产物摘要；范围见 [验证说明](../../docs/VERIFICATION.md)。
 
 
 集成规则见 [README.md](README.md)。`build/manifest.json` 绑定RTL、约束、库、

@@ -229,11 +229,11 @@ python3 ip/rv32_core/formal/m_extension_close.py
    零访存掩码及无访存故障。M 的取指故障包经真实适配器输出 insn=0，不混入正常退休。
 5. `m_contract_bind.py` 从实际规格 SMT 展开纯函数定义并按八种 opcode 实例化，
    核对输入叶子及位宽，将上述具体乘除结果与 `m_isa_contract.sv` 对齐。
-   该规格不进入生产 filelist。`m_isa_boundary.py` 对照固定版本的八个原 RVFI
+   该规格不进入生产 filelist。`m_isa_boundary.py` 对照固定版本的八个上游 RVFI
    指令模型，无输入假设通过；只使用已审计的 DIV/REM signed 表达式修正，无 ALTOPS。
 6. `m_stock_boundary.py` 直接编译原 `rvfi_insn_check.sv` 及同一指令模型，保留所有断言。
    精确 SMT 查询确认规格与结果契约使用相同的 x0 处理后操作数，再检查已证明的规格
-   元组和退休元组满足原 checker 的全部断言。所有正向前提要求可满足，错误结果必须拒收。
+   元组和退休元组满足上游 checker 的全部断言。所有正向前提要求可满足，错误结果必须拒收。
 
 `m_extension_close.py` 按上述依赖重新验收，绑定源、配置、实际模型及报告摘要。
 各层包括原始 BTOR 覆盖/反例回放、算术系数/周期/结果错误对照；`m_retirement.py`
@@ -243,10 +243,10 @@ python3 ip/rv32_core/formal/m_extension_close.py
 核外只要求合法的单笔未完成事务握手；响应数据、错误、等待、中断及后续复位任意。
 没有总线公平性假设，因此不承诺无限等待的外部存储器最终响应。
 
-八项原整核直接 BMC 的 TIMEOUT 记录保持原状态；RVFI 审计另添加
-`COMPOSITIONAL_UNBOUNDED_PASS` 证据。当前基础 RVFI 指令义务为 70/70，
+八项整核直接 BMC 的状态为 TIMEOUT；对应的 M 指令义务由 RVFI 审计的
+`COMPOSITIONAL_UNBOUNDED_PASS` 证据判定。当前基础 RVFI 指令义务为 70/70，
 其中 62 项直接 BMC、8 项完整组合证明；覆盖 70/70、一致性 9/9。
-逐 CSR 退休形式任务、完整特权认证、全指令整核归纳及物理签核不属于本次 M 闭合。
+逐 CSR 退休形式任务、完整特权认证、全指令整核归纳及物理签核不属于 M 扩展组合证明的范围。
 
 ## 寄存器数据流与 RVFI 寄存器一致性
 
@@ -261,9 +261,9 @@ python3 ip/rv32_core/formal/register_audit.py
 零寄存器、预计算比较位以及流水级关系，全部和目标性质一起证明，没有作为假设输入。
 独立任务允许初始复位后的任意复位、IRQ、指令/数据、错误和总线等待，无界归纳通过。
 
-另一个任务保留原版 `rvfi_reg_check` 的两条断言、原有假设和第 24 周期检查点。
+另一个任务保留上游 `rvfi_reg_check` 的两条断言、原有假设和第 24 周期检查点。
 将观察索引接到原检查器的任意寄存器索引，用断言连接其 shadow 与退休参考状态，
-通过基例和归纳步骤。它证明原来的 `reg_ch0` 义务；不会将原 BMC 超时日志改成 PASS。
+通过基例和归纳步骤。它证明原来的 `reg_ch0` 义务；不会将直接 BMC 超时日志改成 PASS。
 这里的归纳证明仍针对原定检查点，不意味着所有 RVFI 项目已获无限深证明。
 
 两项任务将唯一的 32 位 `x_result` 驱动放宽为每周期任意值。结构审计逐个核对
@@ -288,7 +288,7 @@ python3 ip/rv32_core/formal/imem_flow.py
 python3 ip/rv32_core/formal/imem_audit.py
 ```
 
-两个任务保留原版 `rvfi_bus_imem_check`、`rvfi_bus_imem_fault_check` 的全部断言、
+两个任务保留上游 `rvfi_bus_imem_check`、`rvfi_bus_imem_fault_check` 的全部断言、
 符号地址/数据/故障假设、复位设置及第 24 周期检查点，通过基例与归纳步骤。
 辅助性质在每个周期验证：接受请求和保留响应的地址对应关系，取指队列的顺序与
 有效槽，拼接队列的字地址、半字选择及跨字错误，EX/MEM/WB 的原始指令和取指异常
@@ -314,7 +314,7 @@ SBY 的错误覆盖任务因此保留 `FAIL` 汇总，验收按逐项证据记�
 BTOR 回放方法处理，不修改或丢弃合法见证。
 
 验收报告为 `build/rv32_core/imem_flow_acceptance.json`。两项原 stock 义务在 RVFI
-报告中记录为 `INDUCTIVE_ABSTRACTION_PASS`，原 BMC 超时记录保留。整个核的指令
+报告中记录为 `INDUCTIVE_ABSTRACTION_PASS`，直接 BMC 超时记录保留。整个核的指令
 语义、活性和完整机器特权级认证仍是独立范围。
 
 完整 CPU 的其余 RVFI 指令检查位于 `../rvfi/`。这些局部证明不构成全核

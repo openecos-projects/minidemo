@@ -1,7 +1,7 @@
 # spi_fast 配置与验收
 
 > 本文适用于简单核演示/外设评估配置，数值属于对应硬件版本的参考结果。
-> RV32 主线的配置和复测边界见 [验证说明](../../docs/VERIFICATION.md)。
+> RV32 主线的配置和验证边界见 [验证说明](../../docs/VERIFICATION.md)。
 
 
 RTL为 `rtl/spi_fast/spi_flash.v`。这是APB映射只读控制器，最多一个事务在途，

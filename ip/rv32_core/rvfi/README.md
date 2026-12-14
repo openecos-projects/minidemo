@@ -96,7 +96,7 @@ python3 ip/rv32_core/rvfi/machine_audit.py
 ## 复现
 
 从项目根目录执行。以下为首次生成流程；重建已有形式任务时，先归档整个
-`build/rv32_core/rvfi_formal`，避免将旧报告和新配置混合。
+`build/rv32_core/rvfi_formal`，避免将不同输入的报告混用。
 
 ```sh
 python3 tools/bootstrap_rvfi.py
@@ -118,7 +118,7 @@ Spike/ACT4 的工具与测试镜像先按上级核 README 构建。形式引擎�
 `formal_run.py` 默认四个并发进程，支持按 glob 选择检查、`--jobs` 和 `--report`。
 对超时的 BMC 任务可用 `--engine 'btor btormc --checkall' --tag retry_combined`
 或 `--engine 'abc bmc3' --tag retry_abc` 写入单独的配置和结果目录，并指定新的
-`--report`。它们保持检查深度、性质与环境假设不变，保留原超时证据。
+`--report`。它们保持检查深度、性质与环境假设不变，保留超时证据。
 cover 禁止使用 `--checkall`：SBY 会将四项覆盖合成“任一项满足”，不能视为
 四项全部覆盖；验收脚本也会拒绝这类缺少见证的 PASS。
 生成器会重建其专属 `build/rv32_core/rvfi_formal/cores/ecos/checks`，不要在检查运行时重新生成。
@@ -130,7 +130,7 @@ cover 禁止使用 `--checkall`：SBY 会将四项覆盖合成“任一项满足
 在此监视器中新增的 CSR 指令数学模型。
 
 `core_rvfi` 的 100 项 Spike 和 `arch_rvfi` 的 160 次 ACT4 均通过；周期/退休数
-与没有 RVFI 包装的原版本逐项一致。结果与输入哈希在各 profile 的 `results.json`。
+与不带 RVFI 监视器的配置逐项一致。结果与输入哈希在各 profile 的 `results.json`。
 
 ## 固定参考及修正范围
 
@@ -141,7 +141,7 @@ riscv-formal 固定提交 `c992aa61fdfe0846c5ed90324c596202a1c69b76`。
 例如原模型 `1 / -1` 返回 0，`-1 % 2` 返回 1；正确结果均为 `0xffffffff`。
 
 `model_test.py` 对八条 M 指令模型核对 1,010,832 项 C++ 64 位整数预期值，包含
-8 位符号扩展输入域穷举、32 位边界、随机数、除零及溢出；同时确认原版能复现错误。
+8 位符号扩展输入域穷举、32 位边界、随机数、除零及溢出；未修正模型作为必须失败的负向控制。
 修正不修改待测 CPU、不屏蔽检查，也不启用 `RISCV_FORMAL_ALTOPS`。
 
 ## 形式边界与判定
@@ -152,12 +152,12 @@ riscv-formal 固定提交 `c992aa61fdfe0846c5ed90324c596202a1c69b76`。
 每条指令另有 cover 任务，必须产生目标指令及检查周期的成功退休见证，防止不可达导致空通过。
 原有 BMC 模型保留完整 Booth-Wallace/SRT 运算 RTL。
 
-`reg_ch0` 另由 `formal/register_flow.py` 保留原版检查器及第 24 周期检查点、
+`reg_ch0` 另由 `formal/register_flow.py` 保留上游检查器及第 24 周期检查点、
 增加已证明的状态不变量后归纳通过。唯一的 `x_result` 驱动放宽为每周期任意值；
 逐单元结构审计确认原状态、消费者和约束都保留，因此证明覆盖真实实现。
 独立寄存器数据流任务允许任意后续复位并无界通过。12 项覆盖、四种 RTL 错误
 反例以及两种结构审计错误对照均通过核验；该证据不证明乘除结果的数学正确性。
-`audit.py` 每次调用独立审计器重新校验，并在保留原超时记录的同时记入
+`audit.py` 每次调用独立审计器重新校验，并在保留超时记录的同时记入
 `INDUCTIVE_ABSTRACTION_PASS`。详细性质、假设及复现见 `../formal/README.md`。
 
 `bus_imem_ch0`、`bus_imem_fault_ch0` 同样保留原检查器、原假设和第 24 周期检查点，
@@ -180,7 +180,7 @@ CPU 状态转移，也不新增模型假设。这些见证证明第 44 周期存
 证书为 `direct_cover_results.json`，审计核对模型、配置、初值、脚本和见证摘要。
 
 环境仅建模合法的一笔未完成请求握手，指令/数据内容、地址、操作数、总线等待、
-动态错误和中断均不做固定限制；总线一致性检查另使用原版 checker 自身的符号地址/数据约束。
+动态错误和中断均不做固定限制；总线一致性检查另使用上游 checker 自身的符号地址/数据约束。
 不对等待施加公平性上限，所以这里没有“每个请求必然完成”的活性承诺。
 
 `run_results.json` 等报告逐项记录 PASS/FAIL/TIMEOUT、配置摘要与源摘要。
@@ -194,7 +194,7 @@ CPU 状态转移，也不新增模型假设。这些见证证明第 44 周期存
 （6 项 BMC、3 项带结构审计的归纳证明）。
 70 项指令覆盖各有四个原始模型回放见证。
 八项 M 组合证明由 `../formal/m_extension_close.py` 重新验收实际 Booth/SRT 结果、
-实际核退休归纳、规格实例化及原 checker 消费关系，详情见 `../formal/README.md`。
-`audit.py` 保留原 BMC 的 TIMEOUT 证据，另添加 `COMPOSITIONAL_UNBOUNDED_PASS`；
+实际核退休归纳、规格实例化及上游 checker 消费关系，详情见 `../formal/README.md`。
+`audit.py` 保留直接 BMC 的 TIMEOUT 证据，另添加 `COMPOSITIONAL_UNBOUNDED_PASS`；
 `stock_m_bmc` 字段列出原始状态。本基础接口的指令/一致性义务全部通过，
 逐 CSR 接口的整核退休义务由上述独立归纳证明闭合。

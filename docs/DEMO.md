@@ -23,7 +23,6 @@ make console UART_DIV=864 CONSOLE_HALF_PS=5000
 make console-demo
 make console-test
 make hello
-make hello SPI_VARIANT=legacy
 make lint
 make test
 make soc-test
@@ -34,10 +33,9 @@ make trace
 DLL=27、DLM=0，约115741 baud。第二条命令使用推荐的SYS100MHz/SPI50MHz，DLL=54。
 控制台命令、输入节奏及固件说明见 [控制台说明](../sw/CONSOLE.md)。
 `UART_DIV` 表示每位系统周期数，必须是16的正整数倍，最大1048560。
-`SPI_VARIANT=legacy` 选择原old_ip SPI/Flash，UART仍为优化版；保守推荐SYS50MHz/SPI25MHz。
 
 控制台镜像为 `build/console.bin`，仿真器为 `build/console_obj_fast/Vminidemo`。
-hello仿真器位于 `build/obj_dir_fast/Vminidemo` 或 `build/obj_dir_legacy/Vminidemo`。
+hello仿真器位于 `build/obj_dir_fast/Vminidemo`。
 `--flash` 指定镜像，`--trace` 指定VCD，`--expect` 指定不含换行的期望字符串，
 `--max-cycles` 设置超时。成功返回0，协议、数据、停止位、总线或超时错误返回非零。
 完整输出后继续观察12个位周期，以检测额外字符。
@@ -58,7 +56,7 @@ CPU使用单周期请求脉冲。顶层锁存地址和数据，执行APB SETUP/A
 `spi_fast` 使用Mode0、MSB first、0x0B、24位地址、8个dummy clocks，SCK=PCLK/2。
 连续+4地址保持CS，每个字仍实际接收32个串行数据位。Flash必须已上电可读，
 器件dummy配置须匹配，HOLD/WP保持非激活；控制器不执行Flash配置初始化。
-`legacy` 使用0x03逐字读取。两个集成配置均不开放通用SPI命令CSR。
+此顶层不开放通用 SPI 命令 CSR。
 
 UART寄存器按字节偏移0..7访问。DLAB选择DLL/DLM；其余为RBR/THR、IER、IIR/FCR、
 LCR、MCR、LSR、MSR、SCR。MCR读回为0。TX/RX FIFO各16字节；控制台轮询状态发送。
