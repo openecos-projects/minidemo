@@ -15,6 +15,20 @@ def main():
     names = sorted(set(raw.decode().split('\0')) - {''})
     errors = []
     checked = 0
+    # Lists included with -f inherit the caller's working directory. Discover
+    # root-relative nested lists before checking standalone IP-relative lists.
+    root_lists = {name for name in names if name.endswith('.f') and not name.startswith('ip/')}
+    pending = list(root_lists)
+    while pending:
+        source = ROOT / pending.pop()
+        if not source.is_file():
+            continue
+        for line in source.read_text().splitlines():
+            tokens = shlex.split(line.split('//', 1)[0].split('#', 1)[0])
+            for index, token in enumerate(tokens[:-1]):
+                if token == '-f' and tokens[index+1] not in root_lists:
+                    root_lists.add(tokens[index+1])
+                    pending.append(tokens[index+1])
     # Do not record user home, NFS, or temporary install paths in source.
     local_path = re.compile(r'/(?:nfs|home|tmp)/[A-Za-z0-9_./-]+')
     private_url = re.compile(r'https?://(?:10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)')
@@ -49,8 +63,7 @@ def main():
                 if destination and not (path.parent / destination).exists():
                     errors.append(f'{name}: broken link {destination}')
         if path.suffix == '.f':
-            # Standalone IP lists are IP-relative; SoC lists are root-relative.
-            base = path.parent if name.startswith('ip/') else ROOT
+            base = ROOT if name in root_lists else path.parent
             for line in content.splitlines():
                 line = line.split('//', 1)[0].split('#', 1)[0].strip()
                 if not line:

@@ -7,7 +7,8 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,default=ROOT/'build/rv32_soc/fabric')
-    parser.add_argument('--mutation',choices=['owner','backpressure']);args=parser.parse_args()
+    parser.add_argument('--mutation',choices=['owner','backpressure'])
+    parser.add_argument('--rom-image',type=Path,default=ROOT/'build/bootrom/firmware/boot.bin');args=parser.parse_args()
     out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     core=(ROOT/'ip/rv32_core/rtl/rv32_core.sv').read_text().split(');',1)[0]+');\n'
     ports=[]
@@ -44,11 +45,12 @@ output wire [2:0] reset_cause'''
     (out/'reset_flash.h').write_text(model)
     image=out/'flash.bin';image.write_bytes(bytes((i*29+11)&255 for i in range(65536)))
     command=[os.environ.get('VERILATOR','verilator'),'--cc','--exe','--build','-j','2','--top-module','fabric_test','--assert','--no-timing','--timescale-override','1ns/1ps','-Wno-fatal','-Irtl/include','-Iip/uart/rtl','-Iip/i2c/rtl','--Mdir',str(out/'obj'),'-CFLAGS','-std=c++17 -I'+str(out),*map(str,files),str(out/'driver.sv'),str(out/'top.sv'),str(ROOT/'ip/sram/sim/cx55_sram_model.sv'),str(ROOT/'sim/rv32/fabric_test.cpp')]
-    hashes={str(p.relative_to(ROOT)):sha(p) for p in [*inputs,Path(__file__),ROOT/'sim/rv32/fabric_test.cpp',ROOT/'sim/spi_flash_model.h',ROOT/'ip/i2c/sim/i2c_bus.h']}
+    rom_image=args.rom_image.resolve()
+    hashes={str(p.relative_to(ROOT)):sha(p) for p in [*inputs,Path(__file__),ROOT/'sim/rv32/fabric_test.cpp',ROOT/'sim/spi_flash_model.h',ROOT/'ip/i2c/sim/i2c_bus.h',rom_image]}
     binary=out/'obj/Vfabric_test';record=build(binary,command,'rtl')
     rows=[]
     for seed in ([1] if args.mutation else [1,73,2026]):
-        result=subprocess.run([str(binary),str(image),str(seed)],cwd=ROOT,capture_output=True,text=True,timeout=120)
+        result=subprocess.run([str(binary),str(image),str(seed),str(rom_image)],cwd=ROOT,capture_output=True,text=True,timeout=120)
         log=out/f'seed_{seed}.log';log.write_text(result.stdout+result.stderr)
         if args.mutation:
             assert result.returncode and 'FABRIC_FAIL' in log.read_text(),log.read_text()

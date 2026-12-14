@@ -46,14 +46,14 @@ def main():
  subprocess.run(command,cwd=ROOT,stdout=(out/'build.log').open('w'),stderr=subprocess.STDOUT,check=True)
  binary=out/'obj/Vrv32_soc'
  snapshot={'sources':{str(x):sha(x) for x in input_list+files}}
- inputs=[Path(__file__).resolve(),firmware,model,host,ROOT/'ip/i2c/sim/i2c_bus.h',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/link.ld',ROOT/'build/rv32_soc/muldiv_vectors.h',out/'main.c',out/'host.cpp',out/'flash.h',binary]
+ inputs=[ROOT/'ip/bootrom/tools/image.py',Path(__file__).resolve(),firmware,model,host,ROOT/'ip/i2c/sim/i2c_bus.h',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/link.ld',ROOT/'build/rv32_soc/muldiv_vectors.h',out/'main.c',out/'host.cpp',out/'flash.h',binary]
  hashes={str(p):sha(p) for p in inputs};rows=[]
  for half in ([5000,3333] if a.profile=='rtl' else [3333]):
   divisor=round(1e12/(2*half*16*115200));bits=round(1e12/(2*half*115200));elf=out/f'firmware_{half}.elf';image=elf.with_suffix('.bin')
   cmd=[cross_prefix()+'gcc','-march=rv32imc','-mabi=ilp32','-O2','-ffreestanding','-fno-builtin','-I'+str(ROOT/'build/rv32_soc'),f'-DUART_DLL={divisor}',
    '-msmall-data-limit=0','-nostdlib','-nostartfiles','-Wl,--no-relax,-T,sw/rv32/link.ld',ROOT/'sw/rv32/start.S',out/'main.c','-lgcc','-o',elf]
   subprocess.run(list(map(str,cmd)),cwd=ROOT,check=True)
-  subprocess.run([cross_prefix()+'objcopy','-O','binary',str(elf),str(image)],check=True)
+  subprocess.run([sys.executable,str(ROOT/'ip/bootrom/tools/image.py'),'pack-elf',str(elf),'--out',str(image)],check=True)
   r=subprocess.run([str(binary),str(image),'8100',str(half),str(bits)],cwd=ROOT,capture_output=True,text=True,timeout=3600)
   text=r.stdout+r.stderr;log=out/f'{half}.log';log.write_text(text)
   assert r.returncode==0 and all(s in text for s in ['WDG reboot PASS','Software reboot PASS','SOC_RV32_PASS','FLASH_ABORT_COVERED count=1']),text[-2000:]

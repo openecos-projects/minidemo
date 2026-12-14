@@ -35,8 +35,9 @@ $(RV32_OUT)/firmware.elf: FORCE sw/rv32/start.S sw/rv32/main.c sw/rv32/link.ld $
 	    sw/rv32/start.S sw/rv32/main.c -lgcc -o $@
 	$(CROSS_COMPILE)objdump -d -M no-aliases $@ > $(RV32_OUT)/firmware.dis
 
-$(RV32_OUT)/firmware.bin: $(RV32_OUT)/firmware.elf
-	$(CROSS_COMPILE)objcopy -O binary $< $@
+$(RV32_OUT)/firmware.bin: FORCE $(RV32_OUT)/firmware.elf ip/bootrom/tools/image.py
+	rm -f "$@.manifest.json"
+	python3 ip/bootrom/tools/image.py pack-elf $(RV32_OUT)/firmware.elf --out $@ || { rm -f "$@.manifest.json"; exit 1; }
 
 $(RV32_OUT)/obj/Vrv32_soc: FORCE $(RV32_RTL) sim/rv32/main.cpp ip/i2c/sim/i2c_bus.h sim/rv32/local.vlt \
         rtl/rv32_soc.f rtl/rv32_core.f ip/sram/sim/cx55_sram_model.sv sim/spi_flash_model.h | $(RV32_OUT)

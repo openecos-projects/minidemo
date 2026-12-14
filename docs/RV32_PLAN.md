@@ -1,14 +1,15 @@
 # RV32 架构与后续开发
 
 当前实现为 RV32IMC_Zicsr_Zifencei、M 模式、五级顺序流水，配套 SRAM、UART、I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理、
-SPI Flash 启动、机器定时器及中断。ISA 和接口契约见 [SPEC](../ip/rv32_core/SPEC.md)，
+ROM 校验 Flash 镜像启动、机器定时器及中断。ISA 和接口契约见 [SPEC](../ip/rv32_core/SPEC.md)，
 验证方法见 [验证说明](VERIFICATION.md)，交付边界见 [开发交接](RV32_HANDOFF.md)。
 
 ## 地址空间
 
 | 地址 | 功能 |
 |---|---|
-| 0x30000000..0x30ffffff | SPI Flash 只读映射，复位启动入口 |
+| 0x00010000..0x00010fff | Boot ROM，SoC 复位入口，镜像校验和 UART 恢复 |
+| 0x30000000..0x30ffffff | SPI Flash 只读映射，偏移零放置带 CRC 的应用镜像 |
 | 0x80000000..0x8000ffff | 64 KiB SRAM，低/高 32 KiB 分别安排程序/数据 |
 | 0x10000000..0x10000007 | UART 字节寄存器 |
 | 0x10001000..0x1000103f | I²C 寄存器，仅支持对齐完整 32 位访问 |

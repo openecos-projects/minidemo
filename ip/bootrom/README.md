@@ -87,3 +87,8 @@ Standalone standard-cell PPA remains available to compare the behavioral RTL
 table. The integrated SoC timing flow loads the macro Liberty view at each of
 the five required corners and places its LEF macro. The ROM's VDD/VSS terminals
 remain for the project's later power-network integration.
+
+System recovery verification additionally covers blank/corrupt Flash, the GPIO
+strap, layout bounds, CRC failures, truncated packets, serial framing errors,
+queued tails with partial magic or a valid nested frame, retry, initialized data and BSS with randomized SRAM initial state. It includes
+a negative control that omits BSS initialization.

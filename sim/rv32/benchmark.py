@@ -6,6 +6,8 @@ from build import build,sha,validate_binary
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 from project_env import cross_prefix
+sys.path.insert(0,str(ROOT/'ip/bootrom/tools'))
+from image import pack_elf
 
 def expected():
     mask=0xffffffff;x=1
@@ -32,7 +34,7 @@ def main():
     cc=cross_prefix();elf=out/'firmware.elf'
     compile=[cc+'gcc','-march=rv32imc','-mabi=ilp32','-O2','-ffreestanding','-fno-builtin','-msmall-data-limit=0','-nostdlib','-nostartfiles',f'-Wl,--no-relax,-T,{out}/link.ld,-Map,{out}/firmware.map','sw/rv32/start.S','sw/bench/main.c','-lgcc','-o',str(elf)]
     build(elf,compile,'firmware')
-    image=out/'flash.bin';subprocess.run([cc+'objcopy','-O','binary',str(elf),str(image)],check=True)
+    image=out/'flash.bin';image.write_bytes(pack_elf(elf))
     raw=bytearray(image.read_bytes());assert len(raw)<0x30000
     if len(raw)<0x10400:raw.extend(b'\xff'*(0x10400-len(raw)))
     for i in range(256):raw[0x10000+4*i:0x10004+4*i]=(((i*0x01010101)^0x12345678)&0xffffffff).to_bytes(4,'little')
@@ -55,7 +57,7 @@ def main():
         row['time_us_at_100mhz']=row['cycles']/100
         row['ipc']=row['retired']/row['cycles']
     validate_binary(binary);validate_binary(elf)
-    evidence=[Path(__file__),ROOT/'sw/rv32/link.ld',out/'link.ld',elf,image,out/'run.log',binary.with_name(binary.name+'.manifest.json'),elf.with_name(elf.name+'.manifest.json')]
+    evidence=[ROOT/'ip/bootrom/tools/image.py',Path(__file__),ROOT/'sw/rv32/link.ld',out/'link.ld',elf,image,out/'run.log',binary.with_name(binary.name+'.manifest.json'),elf.with_name(elf.name+'.manifest.json')]
     report={'status':'PASS_REFERENCE_RESULTS','sys_mhz':100,'spi_mhz':50,'workloads':rows,'host':counters,'evidence':{str(p):sha(p) for p in evidence},'scope':'Behavioral SRAM, strict Flash pin timing, cycle/instret measured inside firmware. UART reporting lies outside workload timing; call and counter-read overhead is included. Software IRQ latency includes trap entry software.'}
     (out/'results.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['workloads'],indent=2));print(counters)
 if __name__=='__main__':main()

@@ -126,6 +126,24 @@ UART、Flash、I²C、PLIC、GPIO、Timer、PWM 和 WDG 的实例及引脚连接
 运行顺序及依赖见 [后端说明](../../backend/ics55_main/README.md)。原始违例计入状态，
 脚本完成、功能通过及物理签核分别判断。
 
-WDG 程序在外设自检前执行喂狗、超时重启和软件复位；每次从 Flash 启动，
+WDG 程序在外设自检前执行喂狗、超时重启和软件复位；每次由 ROM 校验并加载 Flash 镜像，
 核对冷复位、WDG、软件原因及 W1C。Flash 在途复位检查见 [复位管理](../../docs/WDG_INTEGRATION.md)。
 数字回归不覆盖模拟电气、OCV、完整 IO/PG 或 foundry DRC/LVS。
+
+## ROM 与恢复验证
+
+应用入口在 SRAM。`make rv32-test` 使用 `ip/bootrom/tools/image.py pack-elf`
+生成包含布局边界和双 CRC 的 Flash 镜像；ROM 固件位于 `ip/bootrom/sw/`。
+SYS 100 MHz 下执行恢复矩阵和 BSS 错误注入：
+
+```sh
+python3 ip/bootrom/sim/recovery_test.py
+python3 ip/bootrom/sim/negative_bss.py
+python3 sim/rv32/fabric_test.py
+python3 sim/rv32/benchmark.py
+```
+
+恢复测试使用随机 SRAM 初态，检查有效/无效 Flash、GPIO 绑带、布局边界、
+截断、超时、串口帧错误及整包排队重传。错误后等待 50 ms 接收静默再提示重传。`--gate <backend-run>/verification`
+对 Liberty 单元和原厂定时 SRAM 运行同一协议；可用 `--cases` 选择场景，`--jobs 1..8` 设置独立仿真并发数。
+恢复 UART 的 ROM 除数固定于编译时；正常 Flash 启动的频率矩阵由应用单独配置 UART。

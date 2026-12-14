@@ -69,9 +69,9 @@ def main():
         inputs.append(binaries[profile])
     snapshots={str(p):sha(p) for p in inputs}
     compiler=cross_prefix() + 'gcc'
-    objcopy=compiler.removesuffix('gcc')+'objcopy';firmware={}
+    packer=ROOT/'ip/bootrom/tools/image.py';firmware={}
     compiler_version=subprocess.check_output([compiler,'--version'],text=True).splitlines()[0]
-    firmware_inputs={str(p):sha(p) for p in [Path(__file__).resolve(),ROOT/'sw/rv32/main.c',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/link.ld',ROOT/'sim/rv32/muldiv_vectors.py',Path(compiler)]}
+    firmware_inputs={str(p):sha(p) for p in [Path(__file__).resolve(),ROOT/'sw/rv32/main.c',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/link.ld',ROOT/'sim/rv32/muldiv_vectors.py',Path(compiler),packer]}
     for half in args.half_periods:
         directory=OUT/f'firmware_{half}';directory.mkdir(exist_ok=True)
         cache=directory/'manifest.json'
@@ -89,7 +89,7 @@ def main():
         run([compiler,'-march=rv32imc','-mabi=ilp32','-O2','-ffreestanding','-fno-builtin','-I'+str(directory),f'-DUART_DLL={uart_divisor}',
              '-msmall-data-limit=0','-nostdlib','-nostartfiles','-Wl,--no-relax,-T,sw/rv32/link.ld',
              ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/main.c','-lgcc','-o',directory/'firmware.elf'],directory/'compile.log')
-        run([objcopy,'-O','binary',directory/'firmware.elf',directory/'firmware.bin'],directory/'objcopy.log')
+        run([sys.executable,packer,'pack-elf',directory/'firmware.elf','--out',directory/'firmware.bin'],directory/'image.log')
         firmware[half]={'half_period_ps':half,'sys_mhz':500000/half,'spi_mhz':250000/half,'uart_divisor':uart_divisor,
                         'host_uart_bit_cycles':host_bit_cycles,'actual_uart_baud':1e12/(2*half*16*uart_divisor),
                         'image':str(directory/'firmware.bin'),'image_sha256':sha(directory/'firmware.bin'),

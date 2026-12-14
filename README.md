@@ -1,7 +1,7 @@
 # minidemo
 
-可综合的 RISC-V SoC：RV32IMC + Zicsr + Zifencei、M 模式、五级顺序流水、64 KiB CX55 SRAM、
-UART、SPI Flash 启动、机器定时器和软件中断。外设包括 I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理。
+可综合的 RISC-V SoC：RV32IMC + Zicsr + Zifencei、M 模式、五级顺序流水、64 KiB CX55 SRAM、4 KiB 生成器 ROM 宏、
+UART、ROM 校验 Flash 镜像启动、机器定时器和软件中断。外设包括 I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理。
 芯片信号顶层采用 CDG IO，包含 19 个信号 pad。功能、时序和物理检查分别验收。
 
 ## 快速开始
@@ -14,6 +14,8 @@ make rv32-lint
 make rv32-vendor-test rv32-chip-test
 ```
 
+冷复位和暖复位释放前设置 GPIO0。正常启动保持低电平到 Flash 首次片选，UART 恢复保持高电平到 ROM 打印启动提示。
+Flash 使用带 CRC 的镜像，`make rv32-test` 自动生成。
 默认 SYS 100 MHz / SPI 50 MHz；改变主频须同步设置 UART 除数并重新运行对应配置验证。
 仿真流程见 [SoC 验证](sim/rv32/README.md)，实现配置见 [后端说明](backend/ics55_main/README.md)。
 
@@ -30,6 +32,7 @@ filelist 路径相对仓库根目录。综合链接真实 SRAM/IO 库，功能�
 
 - [处理器](ip/rv32_core/README.md)
 - [SRAM](ip/sram/README.md)
+- [Boot ROM 与 UART 恢复](ip/bootrom/README.md)
 - [UART](ip/uart/README.md)
 - [Flash 启动](ip/spi_fast/README.md)
 - [通用 Flash IP](ip/spi_flash/README.md)

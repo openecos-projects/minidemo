@@ -27,7 +27,7 @@ module rv32_soc #(
     wire uart_irq,timer_irq,software_irq,i2c_irq,external_irq;
     wire trace_valid,trace_trap,trace_interrupt;
     wire [31:0] trace_cause;
-    rv32_core cpu (
+    rv32_core #(.RESET_PC(32'h00010000)) cpu (
         .clk(clk),.reset(system_reset),.irq_external(external_irq),.irq_timer(timer_irq),.irq_software(software_irq),
         .i_req_valid(i_req_valid),.i_req_ready(i_req_ready),.i_req_addr(i_req_addr),
         .i_rsp_valid(i_rsp_valid),.i_rsp_ready(i_rsp_ready),.i_rsp_data(i_rsp_data),.i_rsp_error(i_rsp_error),
@@ -43,13 +43,13 @@ module rv32_soc #(
         if(system_reset)fault<=0;
         else if(trace_valid && trace_trap && !trace_interrupt && trace_cause!=11 && trace_cause!=3)fault<=1;
 
-    wire [1:0] i_target=i_req_addr[31:15]==17'h10000 ? 2'd0 :
+    wire [1:0] i_target=i_req_addr[31:12]==20'h00010 ? 2'd3 : i_req_addr[31:15]==17'h10000 ? 2'd0 :
                         i_req_addr[31:15]==17'h10001 ? 2'd1 : 2'd2;
-    wire [1:0] d_target=d_req_addr[31:15]==17'h10000 ? 2'd0 :
+    wire [1:0] d_target=d_req_addr[31:12]==20'h00010 ? 2'd3 : d_req_addr[31:15]==17'h10000 ? 2'd0 :
                         d_req_addr[31:15]==17'h10001 ? 2'd1 : 2'd2;
     logic [1:0] i_response_target,d_response_target;
-    wire [2:0] i_ready,d_ready,i_valid,d_valid,i_error,d_error;
-    wire [31:0] i_data[3],d_data[3];
+    wire [3:0] i_ready,d_ready,i_valid,d_valid,i_error,d_error;
+    wire [31:0] i_data[4],d_data[4];
     assign i_req_ready=i_ready[i_target];
     assign d_req_ready=d_ready[d_target];
     assign i_rsp_valid=i_valid[i_response_target];
@@ -65,7 +65,7 @@ module rv32_soc #(
             if(d_req_valid && d_req_ready)d_response_target<=d_target;
         end
     end
-    for(genvar target=0;target<3;target=target+1)begin: targets
+    for(genvar target=0;target<4;target=target+1)begin: targets
         wire request,ready,write_access,fetch_access,response,response_ready,error;
         wire [31:0] address,write_data,read_data;
         wire [3:0] write_strobes,read_mask;
@@ -89,6 +89,11 @@ module rv32_soc #(
                 .rsp_valid(response),.rsp_ready(response_ready),.rsp_rdata(read_data),.rsp_error(error)
             );
             wire unused_ram=&{1'b0,fetch_access,read_mask};
+        end else if(target==3)begin: rom
+            ecos_bootrom memory(.clk(clk),.reset(system_reset),.req_valid(request),.req_ready(ready),
+                .req_addr(address),.req_write(write_access),.rsp_valid(response),.rsp_ready(response_ready),
+                .rsp_rdata(read_data),.rsp_error(error));
+            wire unused_rom=&{1'b0,fetch_access,read_mask,write_strobes,write_data};
         end else begin: apb
             rv32_peripherals peripherals (
                 .reset_cause(reset_cause),.reset_cause_clear(reset_cause_clear),

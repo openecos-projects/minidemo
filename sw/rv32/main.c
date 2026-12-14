@@ -177,7 +177,7 @@ int main(void) {
     check_muldiv();
     puts_uart("RV32IMC PASS\n");
     // Flash remains available as data after the executable image was copied.
-    if(*(volatile uint32_t *)0x30000000u!=0x00000297u)fail();
+    if(*(volatile uint32_t *)0x30000000u!=0x534f4345u)fail();
     puts_uart("Flash PASS\n");
     __asm__ volatile("csrw mie,%0\ncsrs mstatus,%1"::"r"(0x888),"r"(8):"memory");
     TIMER[4]=1;

@@ -5,6 +5,9 @@
 #include <array>
 #include <cstdio>
 #include <deque>
+#include <fstream>
+#include <vector>
+#include <iterator>
 #include <random>
 #include <stdexcept>
 
@@ -15,11 +18,16 @@ struct SingleThreadContext : VerilatedContext {SingleThreadContext(){threads(1);
 struct Bench {
     SingleThreadContext context;Vfabric_test dut{&context};SpiFlash flash;I2cBus i2c;
     std::array<uint32_t,16384> memory{};
+    std::array<uint32_t,1024> rom{};
     std::deque<Expected> response[2];Request request[2]{};bool valid[2]{};
     bool ready[2]{true,true};uint32_t result[2]{};
     uint64_t cycles=0,accepted[2]{},completed[2]{},blocked=0,simultaneous=0,resets=0;
     bool previous_reset=false;
-    Bench(const char* image):flash(image){
+    Bench(const char* image,const char* rom_image):flash(image){
+        rom.fill(0x13);std::ifstream file(rom_image,std::ios::binary);require(bool(file),"ROM image missing");
+        std::vector<unsigned char> raw{std::istreambuf_iterator<char>(file),{}};
+        require(raw.size()<=4096&&raw.size()%4==0,"ROM reference size invalid");
+        for(unsigned n=0;n<raw.size();n+=4)rom[n/4]=uint32_t(raw[n])|(uint32_t(raw[n+1])<<8)|(uint32_t(raw[n+2])<<16)|(uint32_t(raw[n+3])<<24);
         dut.clk=0;dut.reset=0;dut.uart_rx=1;dut.spi_miso=1;
         dut.i2c_scl_i=dut.i2c_sda_i=1;dut.gpio_i=0;dut.eval();
         dut.reset=1;dut.eval();for(int n=0;n<20;n++)step();
@@ -61,6 +69,9 @@ struct Bench {
                             else e.data=memory[index];
                         }
                     }
+                    if(r.address>=0x10000&&r.address<0x11000){
+                        e.error=(r.address&3)||r.write;e.check=true;e.data=e.error?0:rom[(r.address-0x10000)/4];
+                    }
                     response[p].push_back(e);++accepted[p];
                 }
             }
@@ -100,17 +111,19 @@ struct Bench {
 };
 int main(int argc,char**argv){
     try{
-        require(argc==3,"expected image and seed");
-        Bench b(argv[1]);std::mt19937 random(std::stoul(argv[2]));
+        require(argc==4,"expected Flash image, seed and ROM binary");
+        Bench b(argv[1],argv[3]);std::mt19937 random(std::stoul(argv[2]));
         for(unsigned n=0;n<16384;n++)b.access(0x80000000u+4*n,true,random());
         for(unsigned n=0;n<6000;n++){
-            unsigned mode=n%8;
+            unsigned mode=n%10;
             uint32_t ia=0x80000000u+4*(random()%16384),da=0x80000000u+4*(random()%16384);
             if(mode==0)da=ia;
             if(mode==1)da=ia^0x8000;
             if(mode==2)ia|=1;
             if(mode==3)da|=2;
             if(mode==4)ia=0x10000000; // Fetching peripheral registers must fault.
+            if(mode==8){ia=0x10000+4*(random()%1024);da=ia;}
+            if(mode==9){ia=0x10000+4*(random()%1024);if(random()&1)ia|=1;}
             b.start(0,ia,false,0,15,mode==4,0,mode==4);
             b.start(1,da,random()&1,random(),1+(random()%15));
             unsigned limit=200;
@@ -120,6 +133,8 @@ int main(int argc,char**argv){
             require(limit,"arbitration progress failure");
         }
         b.ready[0]=b.ready[1]=true;
+        b.start(0,0x10000);b.ready[0]=false;b.wait(5);
+        require(b.dut.i_rsp_valid,"missing held ROM response");b.warm();b.ready[0]=true;
         // Reset with an instruction response held and a completed byte-masked SRAM write.
         b.access(0x80001234,true,0xa5c3f00d,5);b.start(0,0x80001234);b.ready[0]=false;b.wait(5);
         require(b.dut.i_rsp_valid,"missing held SRAM response");b.warm();b.ready[0]=true;

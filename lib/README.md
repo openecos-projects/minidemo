@@ -25,3 +25,8 @@ GPIO 的 CDG 包装保持 IE=1，因此输出时仍读回 pad。OE=enable，A=da
 四态用例同时直接检查实际 `ecos_gpio_pad` 的读回及驱动行为。
 
 固定输出专项检查：`python3 sim/asic/fixed_output_check.py`，覆盖两种模型各 512 次四态检查和两个必须失败的负向控制。
+
+存储宏位于 `sram/` 和 `rom/`。4 KiB 同步 Boot ROM 为 ICS55 编译器生成的
+`ics55_ecos_rom_1024x32_m8_b1_vt1_ports`，包含 GDS、LEF、库、模型与内容校验记录。
+物理综合直接实例化该宏；普通 RTL 仿真使用同内容的行为表。
+配置、生成内容检查与模型验证见 [Boot ROM](../ip/bootrom/README.md)。

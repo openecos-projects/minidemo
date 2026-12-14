@@ -25,3 +25,4 @@ ip/timer/rtl/ecos_timer.sv
 ip/pwm/rtl/ecos_pwm.sv
 ip/wdg/rtl/ecos_wdg.sv
 ip/wdg/rtl/ecos_reset_ctrl.sv
+-f ip/bootrom/files.f

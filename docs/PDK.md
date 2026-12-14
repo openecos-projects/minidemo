@@ -5,7 +5,8 @@
 构建使用固定输入，不自动跟随 main 更新。模型来源见
 [记录](../lib/vendor/IC055L_GPIO3P3V_CDG.provenance.json)。
 
-`rv32_asic_top` 包含 19 个 CDG 信号 pad 和 32 个 SRAM 宏。I²C 以 A=0、OE=~release_line
+`rv32_asic_top` 包含 19 个 CDG 信号 pad、32 个 SRAM 宏及 1 个 1024×32 ROM 宏。ROM 的 GDS、LEF、五角库和初始化内容见
+[Boot ROM](../ip/bootrom/README.md)。I²C 以 A=0、OE=~release_line
 实现开漏；GPIO 接收器常开以支持读回。固定输出的接收器关闭，C 端悬空。
 实际宏配置见 [IO 说明](../lib/README.md)。
 

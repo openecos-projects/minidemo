@@ -1,37 +1,7 @@
-.section .boot,"ax",@progbits
-.global _start
-_start:
-    la t0,__text_load
-    la t1,__text_start
-    la t2,__text_end
-1:  bgeu t1,t2,2f
-    lw t3,0(t0)
-    sw t3,0(t1)
-    addi t0,t0,4
-    addi t1,t1,4
-    j 1b
-2:  la t0,__data_load
-    la t1,__data_start
-    la t2,__data_end
-3:  bgeu t1,t2,4f
-    lw t3,0(t0)
-    sw t3,0(t1)
-    addi t0,t0,4
-    addi t1,t1,4
-    j 3b
-4:  la t0,__bss_start
-    la t1,__bss_end
-5:  bgeu t0,t1,6f
-    sw zero,0(t0)
-    addi t0,t0,4
-    j 5b
-6:  la sp,__stack_top
-    fence.i
-    la t0,ram_start
-    jr t0
-
 .section .text.start,"ax",@progbits
+ .global ram_start
 ram_start:
+    la sp,__stack_top
     la t0,trap_entry
     csrw mtvec,t0
     call main
