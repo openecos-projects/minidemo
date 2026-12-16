@@ -6,6 +6,7 @@
 从项目根目录执行：
 
 ```sh
+make rv32-build-test
 make rv32-test rv32-lint rv32-vendor-test rv32-chip-test
 make rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal
 make rv32-peripheral-audit
@@ -20,6 +21,14 @@ python3 sim/rv32/frequency.py
 python3 sim/rv32/frequency.py --profiles gate --half-periods 4000 3333 --delays 8100 --jobs 2
 python3 sim/rv32/frequency_audit.py
 ```
+
+RTL、原厂 SRAM 和芯片仿真器通过 `build.py` 核对递归 filelist、引用头文件、
+模型、构建文件、命令参数及工具可执行文件摘要。匹配时复用二进制；不匹配时在新目录
+完整编译，编译成功且输入未变化后才更新二进制及其 `.manifest.json`。
+Verilator 子 Make 显式使用清单中的 CXX 和 LINK。命令行 -MAKEFLAGS 优先，其次是环境变量，
+默认用 g++ 编译并用同一驱动链接。失败构建会撤销清单，频率回归拒绝未绑定当前输入的仿真器。
+`rv32-build-test` 检查依赖、参数、工具、产物篡改、新增引用和失败后恢复。
+清单记录本机工具路径，因此应在目标机器重建，不能复制二进制后沿用验收。
 
 SoC 回归检查真实 Flash 引脚事务、SRAM 字节数据、八条 M 指令、定时器/软件中断、
 UART 接收中断和退出。Flash 模型分别使用 6/7 ns 响应时间。`rv32-vendor-test`

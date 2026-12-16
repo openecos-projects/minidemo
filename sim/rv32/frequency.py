@@ -14,6 +14,7 @@ from project_env import cross_prefix
 
 import argparse,concurrent.futures,hashlib,json,re,shutil,subprocess,sys
 from pathlib import Path
+from build import validate_binary
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/'build/rv32_soc';OUT=BASE/'frequency'
 
@@ -55,7 +56,10 @@ def main():
     binaries={'rtl':BASE/'obj/Vrv32_soc','vendor':BASE/'vendor/Vrv32_soc','chip':BASE/'chip/Vrv32_asic_top','gate':BASE/'gate/obj/Vrv32_soc'}
     for profile in args.profiles:
         (OUT/profile).mkdir(exist_ok=True)
-        if profile!='gate':run(['make',binaries[profile]],OUT/profile/'build.log')
+        if profile!='gate':
+            run(['make',binaries[profile]],OUT/profile/'build.log')
+            validate_binary(binaries[profile])
+            inputs.append(binaries[profile].with_name(binaries[profile].name+'.manifest.json'))
         else:
             prior=json.loads((BASE/'gate/results.json').read_text())
             for name,digest in prior['sources'].items():assert sha(ROOT/name)==digest,name

@@ -6,7 +6,9 @@ RV32_RTL := $(wildcard ip/rv32_core/rtl/*.sv) ip/sram/rtl/cx55_sram.sv \
     $(wildcard ip/uart/rtl/*.v) ip/spi_fast/rtl/spi_flash.v \
     rtl/rv32_bus_arb.sv rtl/rv32_mtime.sv rtl/rv32_peripherals.sv rtl/rv32_soc.sv
 
-.PHONY: rv32-test rv32-lint
+.PHONY: rv32-test rv32-lint rv32-build-test
+rv32-build-test:
+	python3 sim/rv32/build_test.py
 .PHONY: rv32-timer-test rv32-timer-gate-test rv32-peripheral-formal rv32-peripheral-audit
 rv32-timer-test:
 	python3 sim/rv32/timer_test.py
@@ -27,8 +29,8 @@ $(RV32_OUT):
 $(RV32_OUT)/muldiv_vectors.h: sim/rv32/muldiv_vectors.py | $(RV32_OUT)
 	python3 $< $@
 
-$(RV32_OUT)/firmware.elf: sw/rv32/start.S sw/rv32/main.c sw/rv32/link.ld $(RV32_OUT)/muldiv_vectors.h sim/rv32/Makefile | $(RV32_OUT)
-	$(CROSS_COMPILE)gcc -march=rv32imc -mabi=ilp32 -O2 -ffreestanding -fno-builtin -I$(RV32_OUT) \
+$(RV32_OUT)/firmware.elf: FORCE sw/rv32/start.S sw/rv32/main.c sw/rv32/link.ld $(RV32_OUT)/muldiv_vectors.h sim/rv32/Makefile | $(RV32_OUT)
+	python3 sim/rv32/build.py --profile firmware --binary "$@" -- $(CROSS_COMPILE)gcc -march=rv32imc -mabi=ilp32 -O2 -ffreestanding -fno-builtin -I$(RV32_OUT) \
 	    -msmall-data-limit=0 -nostdlib -nostartfiles -Wl,--no-relax,-T,sw/rv32/link.ld,-Map,$(RV32_OUT)/firmware.map \
 	    sw/rv32/start.S sw/rv32/main.c -lgcc -o $@
 	$(CROSS_COMPILE)objdump -d -M no-aliases $@ > $(RV32_OUT)/firmware.dis
@@ -36,11 +38,11 @@ $(RV32_OUT)/firmware.elf: sw/rv32/start.S sw/rv32/main.c sw/rv32/link.ld $(RV32_
 $(RV32_OUT)/firmware.bin: $(RV32_OUT)/firmware.elf
 	$(CROSS_COMPILE)objcopy -O binary $< $@
 
-$(RV32_OUT)/obj/Vrv32_soc: $(RV32_RTL) sim/rv32/main.cpp sim/rv32/local.vlt \
+$(RV32_OUT)/obj/Vrv32_soc: FORCE $(RV32_RTL) sim/rv32/main.cpp sim/rv32/local.vlt \
         rtl/rv32_soc.f rtl/rv32_core.f ip/sram/sim/cx55_sram_model.sv sim/spi_flash_model.h | $(RV32_OUT)
-	$(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) "-GSRAM_SIM_MODEL=1'b1" \
+	python3 sim/rv32/build.py --profile rtl --binary "$@" -- $(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) "-GSRAM_SIM_MODEL=1'b1" \
 	    --Mdir $(RV32_OUT)/obj -CFLAGS '-std=c++17' -f rtl/rv32_soc.f \
-	    ip/sram/sim/cx55_sram_model.sv $(abspath sim/rv32/main.cpp) > $(RV32_OUT)/build.log 2>&1
+	    ip/sram/sim/cx55_sram_model.sv $(abspath sim/rv32/main.cpp)
 
 rv32-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/obj/Vrv32_soc
 	$(RV32_OUT)/obj/Vrv32_soc $(RV32_OUT)/firmware.bin 6000
@@ -50,25 +52,25 @@ rv32-lint:
 	$(VERILATOR) --lint-only $(RV32_FLAGS) "-GSRAM_SIM_MODEL=1'b1" -f rtl/rv32_soc.f ip/sram/sim/cx55_sram_model.sv
 
 RV32_VENDOR_SRAM := lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports.v
-$(RV32_OUT)/vendor/Vrv32_soc: $(RV32_RTL) $(RV32_VENDOR_SRAM) sim/rv32/main.cpp sim/rv32/sram_vendor.vlt | $(RV32_OUT)
-	$(VERILATOR) --cc --exe --build -j $(JOBS) \
+$(RV32_OUT)/vendor/Vrv32_soc: FORCE $(RV32_RTL) $(RV32_VENDOR_SRAM) sim/rv32/main.cpp sim/rv32/sram_vendor.vlt | $(RV32_OUT)
+	python3 sim/rv32/build.py --profile vendor --binary "$@" -- $(VERILATOR) --cc --exe --build -j $(JOBS) \
 	    $(filter-out --no-timing --timescale-override 1ns/1ps,$(RV32_FLAGS)) \
 	    --timing --timescale 1ns/1ps -DTX_TIMING_UNIT sim/rv32/sram_vendor.vlt \
 	    -MAKEFLAGS 'CXX=/usr/bin/g++ LINK=/usr/bin/g++' \
 	    --Mdir $(RV32_OUT)/vendor -CFLAGS '-std=c++20 -DECOS_TIMED_SRAM' \
-	    -f rtl/rv32_soc.f $(RV32_VENDOR_SRAM) $(abspath sim/rv32/main.cpp) > $(RV32_OUT)/vendor_build.log 2>&1
+	    -f rtl/rv32_soc.f $(RV32_VENDOR_SRAM) $(abspath sim/rv32/main.cpp)
 
 rv32-vendor-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/vendor/Vrv32_soc
 	$(RV32_OUT)/vendor/Vrv32_soc $(RV32_OUT)/firmware.bin 6000 > $(RV32_OUT)/vendor_test.log 2>&1
 	python3 -c "from pathlib import Path; s=Path('$(RV32_OUT)/vendor_test.log').read_text(); assert 'SOC_RV32_PASS' in s and 'Error_Message' not in s and 'Warning_Message' not in s; print(s)"
 
-$(RV32_OUT)/chip/Vrv32_asic_top: $(RV32_RTL) rtl/rv32_asic_top.sv rtl/rv32_chip.f lib/tc_io.sv \
+$(RV32_OUT)/chip/Vrv32_asic_top: FORCE $(RV32_RTL) rtl/rv32_asic_top.sv rtl/rv32_chip.f lib/tc_io.sv \
         sim/asic/pbmux_functional.v sim/asic/lint.vlt sim/rv32/main.cpp | $(RV32_OUT)
-	$(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) --top-module rv32_asic_top \
+	python3 sim/rv32/build.py --profile chip --binary "$@" -- $(VERILATOR) --cc --exe --build -j $(JOBS) $(RV32_FLAGS) --top-module rv32_asic_top \
 	    "-GSRAM_SIM_MODEL=1'b1" sim/asic/lint.vlt \
 	    --Mdir $(RV32_OUT)/chip -CFLAGS '-std=c++17 -DECOS_CHIP' \
 	    -f rtl/rv32_chip.f sim/asic/pbmux_functional.v ip/sram/sim/cx55_sram_model.sv \
-	    $(abspath sim/rv32/main.cpp) > $(RV32_OUT)/chip_build.log 2>&1
+	    $(abspath sim/rv32/main.cpp)
 
 rv32-chip-test: $(RV32_OUT)/firmware.bin $(RV32_OUT)/chip/Vrv32_asic_top
 	$(RV32_OUT)/chip/Vrv32_asic_top $(RV32_OUT)/firmware.bin 7000

@@ -10,6 +10,7 @@ from project_env import std_lib_dir
 import hashlib
 import json
 from pathlib import Path
+from build import source_files, sha
 import re
 import subprocess
 
@@ -38,7 +39,15 @@ def main():
             if line.startswith('-f '):read_list(ROOT/line[3:])
             elif line and not line.startswith(('+','#')):sources.append(ROOT/line)
     read_list(ROOT/'rtl/rv32_soc.f')
-    source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
+    graph=source_files(['yosys','-Irtl/include','-Iip/uart/rtl','-Iip/i2c/rtl','-f','rtl/rv32_soc.f'],include_build_files=False)
+    source_hashes={str(p.relative_to(ROOT)):sha(p) for p in graph}
+    executable=Path(tool('yosys')).resolve()
+    tool_inputs=[executable]
+    for name in ['yosys','yosys-abc']:
+        for path in [executable.with_name(name),executable.parent.parent/'libexec'/name]:
+            if path.is_file():tool_inputs.append(path)
+    tracked=[*graph,TT,MTT,Path(__file__),ROOT/'sim/rv32/build.py',ROOT/'tools/project_env.py',*tool_inputs]
+    inputs={str(p.resolve()):sha(p) for p in tracked}
     (OUT/'abc.constr').write_text('set_driving_cell BUFX2H7R\nset_load 15\n')
     (OUT/'synth.ys').write_text('\n'.join([
         f'read_liberty -lib -ignore_miss_func {MTT}',
@@ -66,8 +75,9 @@ def main():
     (OUT/'bound.json').write_text(json.dumps(d))
     (OUT/'bind.ys').write_text(f'read_json {OUT/"bound.json"}\nhierarchy -check -top rv32_soc\ncheck -assert\nwrite_verilog -noattr -simple-lhs {OUT/"soc.v"}\n')
     execute(['yosys','-Q','-T','-s',OUT/'bind.ys'],OUT/'bind.log')
-    assert source_hashes=={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}, 'source changed during synthesis'
-    manifest={'sources':source_hashes,
+    assert inputs=={str(p.resolve()):sha(p) for p in tracked}, 'synthesis input changed during run'
+    manifest={'sources':source_hashes,'inputs':inputs,
+              'artifacts':{name:sha(OUT/name) for name in ['soc.v','raw.v','raw.json','bound.json','stats.json','synth.ys','synth.log','bind.ys','bind.log','abc.constr']},
               'macro_count':32,'bindings':bindings,'standard_cell_library':str(TT),'macro_library':str(MTT)}
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print('SOC_SYNTH_PASS real_sram_macros=32',flush=True)
