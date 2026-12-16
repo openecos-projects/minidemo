@@ -330,15 +330,9 @@ wire       rts_pad_o, dtr_pad_o;           // modem control outputs
 
 // LSR bits wires and regs
 wire [7:0] lsr;
-wire       lsr0, lsr1, lsr2, lsr3, lsr4, lsr5, lsr6, lsr7;
-reg        lsr0r, lsr1r, lsr2r, lsr3r, lsr4r, lsr5r, lsr6r, lsr7r;
+wire       lsr0, lsr5, lsr6;
+reg        lsr0r, lsr5r, lsr6r;
 wire       lsr_mask; // lsr_mask
-
-//
-// ASSINGS
-//
-
-assign     lsr[7:0] = { lsr7r, lsr6r, lsr5r, lsr4r, lsr3r, lsr2r, lsr1r, lsr0r };
 
 assign     {cts_pad_i, dsr_pad_i, ri_pad_i, dcd_pad_i} = modem_inputs;
 assign     {cts, dsr, ri, dcd} = ~{cts_pad_i,dsr_pad_i,ri_pad_i,dcd_pad_i};
@@ -600,13 +594,8 @@ end
 
 // activation conditions
 assign lsr0 = (rf_count==0 && rf_push_pulse);  // data in receiver fifo available set condition
-assign lsr1 = rf_overrun;     // Receiver overrun error
-assign lsr2 = rf_data_out[1]; // parity error bit
-assign lsr3 = rf_data_out[0]; // framing error bit
-assign lsr4 = rf_data_out[2]; // break error in the character
 assign lsr5 = (tf_count==5'b0 && thre_set_en);  // transmitter fifo is empty
 assign lsr6 = (tf_count==5'b0 && thre_set_en && (tstate == /*`S_IDLE */ 0)); // transmitter empty
-assign lsr7 = rf_error_bit | rf_overrun;
 
 // lsr bit0 (receiver data available)
 reg      lsr0_d;
@@ -620,49 +609,31 @@ always @(posedge clk or posedge wb_rst_i)
     else lsr0r <= (rf_count==1 && rf_pop && !rf_push_pulse || rx_reset) ? 0 : // deassert condition
                       lsr0r || (lsr0 && ~lsr0_d); // set on rise of lsr0 and keep asserted until deasserted 
 
-// lsr bit 1 (receiver overrun)
-reg lsr1_d; // delayed
+// Report PE/FE/BI with the first readable cycle of each FIFO head.
+// A pop selects a fresh head even when two bytes have identical flags.
+// Keep unread errors sticky if software reads RBR before LSR.
+reg head_seen, fifo_error_seen;
+reg [2:0] saved_errors;
+reg saved_summary;
+wire [2:0] head_errors = {rf_data_out[2], rf_data_out[0], rf_data_out[1]};
+wire [2:0] rx_errors = saved_errors | (head_seen ? 3'b0 : head_errors);
+wire rx_summary = saved_summary || rf_overrun || (|rx_errors) ||
+                  (rf_error_bit && !fifo_error_seen);
+assign lsr = {rx_summary, lsr6r, lsr5r, rx_errors, rf_overrun, lsr0r};
 
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr1_d <= 0;
-    else lsr1_d <= lsr1;
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr1r <= 0;
-    else    lsr1r <=    lsr_mask ? 0 : lsr1r || (lsr1 && ~lsr1_d); // set on rise
-
-// lsr bit 2 (parity error)
-reg lsr2_d; // delayed
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr2_d <= 0;
-    else lsr2_d <= lsr2;
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr2r <= 0;
-    else lsr2r <= lsr_mask ? 0 : lsr2r || (lsr2 && ~lsr2_d); // set on rise
-
-// lsr bit 3 (framing error)
-reg lsr3_d; // delayed
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr3_d <= 0;
-    else lsr3_d <= lsr3;
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr3r <= 0;
-    else lsr3r <= lsr_mask ? 0 : lsr3r || (lsr3 && ~lsr3_d); // set on rise
-
-// lsr bit 4 (break indicator)
-reg lsr4_d; // delayed
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr4_d <= 0;
-    else lsr4_d <= lsr4;
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr4r <= 0;
-    else lsr4r <= lsr_mask ? 0 : lsr4r || (lsr4 && ~lsr4_d);
+always @(posedge clk or posedge wb_rst_i) begin
+    if (wb_rst_i) begin
+        head_seen <= 0;
+        fifo_error_seen <= 0;
+        saved_errors <= 0;
+        saved_summary <= 0;
+    end else begin
+        head_seen <= !rx_reset && (rf_count != 0) && !rf_pop;
+        fifo_error_seen <= !rx_reset && rf_error_bit;
+        saved_errors <= (rx_reset || lsr_mask) ? 3'b0 : rx_errors;
+        saved_summary <= !rx_reset && !lsr_mask && rx_summary;
+    end
+end
 
 // lsr bit 5 (transmitter fifo is empty)
 reg lsr5_d;
@@ -685,17 +656,6 @@ always @(posedge clk or posedge wb_rst_i)
 always @(posedge clk or posedge wb_rst_i)
     if (wb_rst_i) lsr6r <= 1;
     else lsr6r <= (fifo_write) ? 0 : lsr6r || (lsr6 && ~lsr6_d);
-
-// lsr bit 7 (error in fifo)
-reg lsr7_d;
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr7_d <= 0;
-    else lsr7_d <= lsr7;
-
-always @(posedge clk or posedge wb_rst_i)
-    if (wb_rst_i) lsr7r <= 0;
-    else lsr7r <= lsr_mask ? 0 : lsr7r || (lsr7 && ~lsr7_d);
 
 // Frequency divider. Registered borrow lookahead preserves the exact old
 // reload/decrement sequence, while keeping each recurring subtract at 4 bits.

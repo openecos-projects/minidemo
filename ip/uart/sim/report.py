@@ -14,6 +14,8 @@ for name in names:
 sta='\n'.join(f"| {1000/p:.2f} | {min(r['setup_ns'] for r in timing if r['period_ns']==p):+.4f} |" for p in sorted({r['period_ns'] for r in timing},reverse=True))
 text=f'''# UART 验证与实现参数
 
+> 验证结论须匹配源、模型、工具和产物摘要，范围见 [验证说明](../../docs/VERIFICATION.md)。
+
 集成规则见 [README.md](README.md)。`build/manifest.json` 绑定RTL、约束、库、
 测试模型及结果；`make acceptance` 执行完整流程。本文记录当前版本的确定行为。
 
@@ -36,6 +38,7 @@ RX出队清对应错误标志，同地址入队优先；TX满时有效同时出�
   随机数据及±2%速率差，逐位内容、起始位和停止位时长。
 - APB字节lane、SCR全256值、DLAB/DLL/DLM、大小端、地址别名、PSTRB语义及背靠背写。
 - FIFO队列模型5039次操作，1245次同时出入队，含满替换、空同时读写、回绕、溢出和清空。
+- LSR 轮询覆盖首个可读周期和连续相同帧错误，FIFO 计分板检查读清同拍溢出。
 - RX触发1/4/8/14、超时、奇偶/帧/break错误、读清、false-start、回环、modem状态、
   中断优先级和IER屏蔽。
 - 每组142次复位，包含TX与RX途中各20次亚周期短复位；DIV=0禁用和重启，
@@ -47,7 +50,7 @@ RX出队清对应错误标志，同地址入队优先；TX满时有效同时出�
 |---|---|
 {chr(10).join(table)}
 
-EXPECTED_FAILURE表示检查器检出预期故障。顺序等价参考包含上述明确的FIFO/THR语义，
+EXPECTED_FAILURE表示检查器检出预期故障。顺序等价参考包含上述明确的FIFO/THR 和 LSR 读清语义，
 对应证明{eq['points']}点通过；通用综合结果到最终CX55网表的映射等价为
 {mapped['points']}点通过，均无未证明点。范围限于记录的参考、综合前端和单元功能模型，
 不等同于完整16550认证或模拟电气行为证明。
@@ -71,8 +74,7 @@ CX55 TT映射、七角STA，输出负载50fF，最大IO预算0.5ns，setup/hold�
 {sta}
 
 面积为库单元面积之和；频率边界只适用于此预布局网表和约束。
-可用300MHz作为独立IP后端评估目标，该点setup约0.70ns。约25ps的hold余量
-须在CTS/布线后复核。核心关键路径为APB地址到读数据，SoC频率应由整机约束决定。
+setup 和 hold 余量须在 CTS 和布线后复核，SoC 频率应由整机约束决定。
 
 `baud=PCLK/(16*DIV)`，连续8N1发送每字节160*DIV个PCLK。
 100MHz、DIV=54约115741 baud；300MHz、DIV=1为18.75Mbaud。

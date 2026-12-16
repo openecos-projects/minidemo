@@ -199,6 +199,20 @@ module uart_tb #(parameter GATE=0, parameter FAULT=0);
         send_rx(8'h5a,8'h1b,2,1,0,1);tick(12);read_check(2,15,6);check_rx(8'h5a,8'h1f,5);errors_checked++;
         tick(12);read_check(5,8'h1e,0);read_check(2,15,1);
         send_rx(8'hc3,8'h1b,2,0,1,1);tick(12);check_rx(8'hc3,8'h1f,9);errors_checked++;
+        // Sweep the three APB polling phases across the first readable byte.
+        for(int phase=0;phase<3;phase++)begin
+            configure(3,1);
+            fork
+                send_rx(8'h45,3,1,0,1,1);
+                begin tick(phase+1);check_rx(8'h45,8'h9f,8'h89);end
+            join
+            read_check(5,8'h9f,0);
+        end
+        // Equal adjacent errors must each be reported exactly once.
+        send_rx(8'h45,3,1,0,1,1);send_rx(8'h43,3,1,0,1,1);
+        read_check(5,8'h9f,8'h89);read_check(5,8'h9f,1);read_check(0,255,8'h45);
+        check_rx(8'h43,8'h9f,8'h89);read_check(5,8'h9f,0);
+        $display("RX_STATUS_PHASE_PASS");
         // Break receive, sustained low only one FIFO entry, then recovery.
         reset_uart();configure(3,1);rx=0;#(bit_time(1)*24);rx=1;tick(12);
         check_rx(0,8'h11,8'h11);tick(12);read_check(5,1,0);errors_checked++;

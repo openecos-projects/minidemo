@@ -322,11 +322,11 @@ begin
 				if (rcounter16_eq_0)
 				begin
 					rstate		<= sr_rec_bit;
-					rcounter16	<= 4'b1110;
 					rshift		<= 0;
 				end
 				else
 					rstate <= sr_rec_prepare;
+				// This decrement is unconditional; zero wraps to 15.
 				rcounter16 <= rcounter16_minus_1;
 			end
 	sr_rec_bit :	begin

@@ -284,11 +284,12 @@ begin
   if (wb_rst_i)
     overrun   <= 1'b0;
   else
-  if(fifo_reset | reset_status) 
-    overrun   <= 1'b0;
-  else
-  if(push && !valid_push)
-    overrun   <= 1'b1;
+  if (fifo_reset)
+    overrun <= 1'b0;
+  else if (push && !valid_push)
+    overrun <= 1'b1;  // A new dropped byte wins over a concurrent LSR read.
+  else if (reset_status)
+    overrun <= 1'b0;
 end   // always
 
 

@@ -4,6 +4,13 @@
 前缀，可与工程中的其他UART实例共存。接口、寄存器和集成规则如下，验证结果见
 [VALIDATION.md](VALIDATION.md)。
 
+接收器在准备状态的采样计数器采用一次无条件递减，零值回卷到 15。
+该状态每个寄存器每拍只有一次有效赋值，RTL 和映射网表必须保持相同接收周期。
+`sim/cycle_mapping.py --std-lib <liberty>` 以直接 RTL 仿真为参考，逐周期核对实际
+映射接收器的 FIFO push、计数、数据和状态；覆盖 64 种格式、break 和随机操作。
+加 `--negative --out build/uart_cycle_mapping_negative` 检查含重叠非阻塞赋值的
+错误映射是否被拒绝，避免只用同一综合前端产生的两个模型互相证明。
+
 ## 集成
 
 复制 `rtl/`，以SystemVerilog方式编译 `files.f` 中的文件，include路径指向
@@ -39,6 +46,10 @@ PSTRB/PPROT和地址高位被忽略。上层总线负责设备地址译码。
 | 5 | LSR，DLAB=0时读取触发错误状态清除 | 忽略 |
 | 6 | MSR，DLAB=0时读取触发变化状态清除 | 忽略 |
 | 7 | SCR | SCR |
+
+LSR[4:2] 与队首数据同时可读，依次表示 break、帧错误和奇偶校验错误。
+读取 LSR 清除已观察的错误，下一字节即使错误相同也会重新报告。
+先读 RBR 仍保留未读错误。RX FIFO 复位清除接收错误，溢出与 LSR 读取同拍时保留新溢出。
 
 支持16字节TX/RX FIFO、5/6/7/8数据位、无/奇/偶/mark/space校验、
 1停止位或5-bit下1.5停止位/其余2停止位、发送break、接收break/校验/帧错误、
