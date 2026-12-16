@@ -64,6 +64,7 @@ def main():
     base = f'''source {{{parent / 'config.tcl'}}}
 read_liberty $STD_LIB
 read_liberty $SRAM_LIB
+read_liberty $ROM_LIB
 read_db {{{parent / 'routed.odb'}}}
 '''
     negative_log, _ = run(base.replace(str(parent / 'routed.odb'), str(parent / 'pre_detail.odb')) + '''

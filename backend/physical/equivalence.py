@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compositional Boolean/sequential connectivity proof against synthesis mapping.
 
-All original cell outputs are cutpoints, SRAM ports are matched exactly, and
+All original cell outputs are cutpoints, memory-macro ports are matched exactly, and
 only proven unary Boolean cells/ties may be removed. This is zero-delay logic
 and sequential-control equivalence, not physical timing verification.
 """
@@ -44,8 +44,8 @@ def same(a,b):
   return x&y if e[0]=='and' else x|y
  return all(ev(a,dict(zip(names,bits)))==ev(b,dict(zip(names,bits))) for bits in itertools.product([0,1],repeat=len(names)))
 
-def prove(gold,gate,lib,stub):
- def ports(c):return (stub if c['type']==stub['name'] else lib[c['type']])['ports']
+def prove(gold,gate,lib,stubs):
+ def ports(c):return (stubs[c['type']] if c['type'] in stubs else lib[c['type']])['ports']
  def model(c,signals):
   m=lib[c['type']];values={'0':0,'1':1};drivers={};states=[]
   for p,d in m['ports'].items():
@@ -70,7 +70,7 @@ def prove(gold,gate,lib,stub):
    values[bit]=r;return r
   return {p:val(d['bits'][0]) for p,d in m['ports'].items() if d['direction']=='output'}
  def transparent(c):
-  if c['type']==stub['name']:return None
+  if c['type'] in stubs:return None
   ps=ports(c);ins=[p for p,d in ps.items() if d['direction']=='input'];outs=[p for p,d in ps.items() if d['direction']=='output']
   if len(ins)>1 or len(outs)!=1:return None
   expr=model(c,{p:p for p in ins})[outs[0]]
@@ -112,10 +112,10 @@ def prove(gold,gate,lib,stub):
    assert n in su
    continue
   assert ports(c).keys()==ports(d).keys(),n
-  if c['type']==stub['name']:
+  if c['type'] in stubs:
    assert d['type']==c['type']
    for p in ports(c):
-    assert [gs(b) for b in c['connections'][p]]==[ss(b) for b in d['connections'][p]],('SRAM',n,p)
+    assert [gs(b) for b in c['connections'][p]]==[ss(b) for b in d['connections'][p]],(c['type'],n,p)
   else:
    a=model(c,{p:gs(c['connections'][p][0]) for p,k in ports(c).items() if k['direction']=='input'})
    b=model(d,{p:ss(d['connections'][p][0]) for p,k in ports(d).items() if k['direction']=='input'})
@@ -131,17 +131,18 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--gold',type=Path,required=True);p.add_argument('--netlist',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--tie-high',default='TIEHIH7R');p.add_argument('--tie-low',default='TIELOH7R')
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- gold=a.gold;stub=ROOT/'lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports_stub.v'
- inputs=[Path(__file__).resolve(),gold,a.netlist,stub,std_lib(),Path(tool('yosys'))];hashes={str(p.resolve()):sha(p) for p in inputs}
+ gold=a.gold;stubs=[ROOT/'lib/sram/ics55_ecos_sram_512x32_m4_vt2_ports/ics55_ecos_sram_512x32_m4_vt2_ports_stub.v',ROOT/'lib/rom/ics55_ecos_rom_1024x32_m8_b1_vt1_ports/ics55_ecos_rom_1024x32_m8_b1_vt1_ports_stub.v']
+ inputs=[Path(__file__).resolve(),gold,a.netlist,*stubs,std_lib(),Path(tool('yosys'))];hashes={str(p.resolve()):sha(p) for p in inputs}
  def yosys(script,name):
   with (a.out/(name+'.log')).open('w') as log:subprocess.run([tool('yosys'),'-Q','-T','-p',script],stdout=log,stderr=subprocess.STDOUT,check=True)
   return json.loads((a.out/(name+'.json')).read_text())['modules']
  lib=yosys(f'read_liberty -ignore_miss_func {std_lib()}; proc; write_json {a.out}/library.json','library')
- st=yosys(f'read_verilog -lib {stub}; write_json {a.out}/stub.json','stub');name=next(iter(st));st=st[name];st['name']=name
+ st=yosys('read_verilog -lib '+' '.join(map(str,stubs))+f'; write_json {a.out}/stub.json','stub')
+ stubs_by_name={name:module for name,module in st.items()}
  g=yosys(f'read_verilog {gold}; write_json {a.out}/gold.json','gold')['rv32_soc'];h=yosys(f'read_verilog {a.netlist}; write_json {a.out}/gate.json','gate')['rv32_soc']
- result=prove(g,h,lib,st)
+ result=prove(g,h,lib,stubs_by_name)
  negatives=[]
- faults=['ff_data','ff_clock','sram_config','tie_polarity','top_output']
+ faults=['ff_data','ff_clock','sram_config','rom_address','tie_polarity','top_output']
  if any(c['type'].startswith('EDFF') for c in h['cells'].values()):faults.append('ff_enable')
  for fault in faults:
   bad=copy.deepcopy(h)
@@ -153,16 +154,19 @@ def main():
    clock=next(p for p in ['CK','CKN'] if p in target['connections'])
    target['connections']['D' if fault=='ff_data' else clock]=['0']
   elif fault=='sram_config':
-   target=next(c for c in bad['cells'].values() if c['type']==name)
+   target=next(c for c in bad['cells'].values() if c['type']=='ics55_ecos_sram_512x32_m4_vt2_ports')
    target['connections']['MAR'][3]='0'
+  elif fault=='rom_address':
+   target=next(c for c in bad['cells'].values() if c['type']=='ics55_ecos_rom_1024x32_m8_b1_vt1_ports')
+   target['connections']['A'][0]='0'
   elif fault=='tie_polarity':
    target=next(c for c in bad['cells'].values() if c['type']==a.tie_high)
    target['type']=a.tie_low
   else:bad['ports']['spi_sck']['bits']=['0']
-  try:prove(g,bad,lib,st)
+  try:prove(g,bad,lib,stubs_by_name)
   except AssertionError:negatives.append(fault)
   else:raise AssertionError(('negative control not detected',fault))
  assert hashes=={str(p.resolve()):sha(p) for p in inputs}
- result.update(status='PASS_COMPOSITIONAL_EQUIVALENCE',inputs=hashes,negative_controls_detected=negatives,scope='Zero-delay cell function/control and all interconnect cutpoints; SRAM internal logic assumed identical, all macro ports checked; not SDF/timing equivalence')
+ result.update(status='PASS_COMPOSITIONAL_EQUIVALENCE',inputs=hashes,negative_controls_detected=negatives,scope='Zero-delay cell function/control and all interconnect cutpoints; SRAM and generated ROM contents assumed identical, all macro ports checked; not SDF/timing equivalence')
  (a.out/'results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 if __name__=='__main__':main()

@@ -5,15 +5,29 @@ if {!$RESUME} {
  read_lef $TECH_LEF
  read_lef $STD_LEF
  read_lef $SRAM_LEF
+ read_lef $ROM_LEF
 }
 read_liberty $STD_LIB
 read_liberty $SRAM_LIB
+read_liberty $ROM_LIB
 if {$RESUME} {
  read_db $PLACED_DB
 } else {
  read_verilog $NETLIST
  link_design rv32_soc
 }
+set block [ord::get_db_block]
+set memories {}
+set roms {}
+foreach inst [$block getInsts] {
+ if {[[$inst getMaster] getName] eq "ics55_ecos_rom_1024x32_m8_b1_vt1_ports"} {lappend roms $inst}
+ if {[[$inst getMaster] getName] eq "ics55_ecos_sram_512x32_m4_vt2_ports"} {lappend memories [$inst getName]}
+}
+if {[llength $memories]!=32} {error "Expected 32 SRAM macros"}
+if {[llength $roms]!=1} {error "Expected one generated Boot ROM macro"}
+if {[llength [get_lib_cells */ics55_ecos_rom_1024x32_m8_b1_vt1_ports]]!=1} {error "Missing ROM timing model"}
+set rom [lindex $roms 0]
+puts "MEMORY_MACROS SRAM=[llength $memories] ROM=[llength $roms]"
 set SYS_PERIOD_NS $PERIOD
 source $SDC
 unset_propagated_clock [all_clocks]
@@ -21,12 +35,9 @@ source $RC_TCL
 if {!$RESUME} {
 initialize_floorplan -die_area {0 0 1200 1200} -core_area {20 20 1180 1180} -site core7
 make_tracks
-set block [ord::get_db_block]
-set memories {}
-foreach inst [$block getInsts] {
- if {[[$inst getMaster] getName] eq "ics55_ecos_sram_512x32_m4_vt2_ports"} {lappend memories [$inst getName]}
-}
-if {[llength $memories]!=32} {error "Expected 32 SRAM macros"}
+$rom setOrient R0
+$rom setLocation 40000 1100000
+$rom setPlacementStatus LOCKED
 set k 0
 foreach name [lsort -dictionary $memories] {
  set inst [$block findInst $name]
@@ -161,7 +172,7 @@ write_verilog $OUT/global.v
 write_sdc $OUT/global.sdc
 puts "PHYSICAL_GLOBAL_COMPLETE"
 if {$DETAIL} {
- detailed_route -output_drc $OUT/route_drc.rpt -output_maze $OUT/maze.log -droute_end_iter 20 -verbose 1
+ detailed_route -bottom_routing_layer MET1 -top_routing_layer T4M2 -output_drc $OUT/route_drc.rpt -output_maze $OUT/maze.log -droute_end_iter 20 -verbose 1
  write_db $OUT/routed.odb
  write_def $OUT/routed.def
  write_verilog $OUT/routed.v

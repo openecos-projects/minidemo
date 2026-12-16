@@ -42,6 +42,7 @@ def main():
         config.write_text(f'''source {{{parent / 'config.tcl'}}}
 read_liberty $STD_LIB
 read_liberty $SRAM_LIB
+read_liberty $ROM_LIB
 read_db $OUT/global.odb
 set SYS_PERIOD_NS {period}
 source $SDC

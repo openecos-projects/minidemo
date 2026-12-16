@@ -3,7 +3,7 @@
 本目录提供 H7CR 内部 SoC 的 OpenROAD 实现流程。
 该流程评估内部 SoC 的 H7CR 配置，不包含信号 pad；9T/CDG 使用 [对应入口](../ics55_main/README.md)。
 
-顶层为 `rv32_soc`，包含当前分支的 CPU、外设和 32 个真实 CX55 SRAM 宏。
+顶层为 `rv32_soc`，包含当前分支的 CPU、外设、32 个 CX55 SRAM 宏和 1 个生成的 Boot ROM 宏。
 使用综合原始映射网表，OpenROAD 根据实际位置重新插入缓冲和时钟树，
 不沿用预布局 STA 修复网表里的缓冲数量作为物理实现结果。
 
@@ -25,7 +25,10 @@ python3 backend/physical/audit_detail.py --tag current_detail
 ```
 
 所需环境变量：`OPENROAD`、`CX55_TECH_LEF`、`CX55_STD_LEF`、`CX55_CAP_TABLE`，
-以及已有的 `CX55_STD_LIB_DIR`。SRAM LEF/Liberty 从项目 `lib/sram` 获取。
+以及已有的 `CX55_STD_LIB_DIR`。SRAM 和 ROM 的 LEF、Liberty 从 `lib/sram` 和 `lib/rom` 获取。
+可用 `--synthesis <目录>` 选择独立的 H7CR 综合输出。链接及恢复均检查 32 个 SRAM 和 1 个 ROM，
+结构网表移除内部 wire 的 signed 修饰并由 Yosys 逐位核对连接。
+ROM 固定在 (40, 1100) µm。估算时序与布线重载使用相同的 ROM TT 库。
 本机路径仅保存在忽略的 `.local/env.sh`。工具、PDK、源、输入网表、脚本和 RC
 转换摘要保存在 `build/physical/<tag>/inputs.json`，日志与产物摘要在 `results.json`。
 `COMPLETE` 仅表示命令链完成。审计进一步核对源与产物摘要、零全局拥塞、
@@ -49,7 +52,7 @@ setup/hold 余量和报告中的电气违例，生成 `acceptance.json`；未闭
 
 ## 工艺输入与边界
 
-- 标准单元采用 H7CR，SRAM 与标准单元均使用 TT。信号使用 MET2..T4M2，时钟 MET3..T4M2。
+- 标准单元采用 H7CR，SRAM、ROM 与标准单元均使用 TT。信号使用 MET2..T4M2，时钟 MET3..T4M2。
 - 提供的 N551P6M 技术 LEF 含一个未定义 `MET1_POLY` via 引用；生成副本只移除
   未使用的模拟/poly `virtuosoDefaultTaper` NDR，保留全部信号层和 via 几何规则。
   原始库不修改，原始与适配文件均记录摘要。
@@ -74,13 +77,15 @@ SPEF 回读警告均导致失败。此固定 OpenROAD 版本的估计 SPEF 声�
 但实际导出 `instance/pin`；脚本仅在副本中修正 pin 分隔符，保持原 RC 数值和原始
 文件，记录转换计数及摘要。扫描结果位于该 tag 的 `sweep/results.json`。
 
-## 当前物理实现
+## WDG 配置的独立物理结果
+
+下列数据限于不含 Boot ROM 的 WDG 配置。含 ROM 设计须单独运行和审核。
 
 内部 `rv32_soc` 已完成布局、CTS、全局布线、详细布线、最终网表逻辑等价和
 估算 RC 时序检查。结果目录为 `build/physical/wdg_detail_checked/`。
 **独立 DRC 尚未闭合：总验收为 `NOT_CLOSED`，不能宣称 DRC clean。**
 
-| 检查项 | 当前结果 |
+| 检查项 | WDG 配置结果 |
 |---|---|
 | 详细布线器最终 DRC | 0 |
 | 重新加载 ODB 后全设计 DRC | 18 个 Metal Spacing：MET1 15 个、MET2 3 个 |
@@ -137,9 +142,9 @@ MET1 的长/短边 enclosure 为 0.04/0 µm，MET2 为 0.04/0.005 µm。
 
 `equivalence.py` 使用 Liberty 实际布尔函数，对原始映射网表和最终物理网表
 逐单元核对组合功能、寄存器/锁存器控制和连接。缓冲、反相器和常量按其实际
-函数消去，全部 SRAM 端口逐位检查。新增非透明逻辑、多驱动、未驱动网及不支持
-的模型直接失败。SRAM 内部作为相同宏假设，不证明宏内部实现。
-检查器必须检出寄存器数据、时钟、SRAM 配置、tie 极性和顶层输出五类错误注入。
+函数消去，全部 SRAM 和 ROM 端口逐位检查。新增非透明逻辑、多驱动、未驱动网及不支持
+的模型直接失败。SRAM 与 ROM 内部作为相同宏假设，不证明宏内部实现。
+检查器必须检出寄存器数据、时钟、SRAM 配置、ROM 地址、tie 极性和顶层输出六类错误注入。
 
 `post_route.py` 重新加载最终 ODB，检查连通性、详细线长和完整设计的路由 DRC。
 无走线网络必须至多一个端点，否则失败；不能把无用网线长警告与真实漏布线混淆。

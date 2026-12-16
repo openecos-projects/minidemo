@@ -33,6 +33,7 @@ def main():
                       ('tech.lef', 'adapted_tech_sha256'), ('config.tcl', 'config_sha256')]:
         assert sha(out / name) == inputs[key], name
     log = (out / 'flow.log').read_text()
+    assert 'MEMORY_MACROS SRAM=32 ROM=1' in log
     stages = {}
     for stage in ['PLACED', 'CTS', 'GLOBAL']:
         match = re.search(stage + r'_TIMING\n(.*?)(?=\n(?:PLACED|CTS|GLOBAL)_TIMING|\Z)', log, re.S)

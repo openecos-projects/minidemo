@@ -18,7 +18,7 @@ class AcceptanceTests(unittest.TestCase):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(path.name)
    def libs(corner):
-    return [root/f'{corner}_{name}.lib' for name in ('std','sram')]
+    return [root/f'{corner}_{name}.lib' for name in ('std','sram','rom')]
    with patch.object(a,'ROOT',root),patch.object(a,'tool',return_value=str(openroad)), \
         patch.object(timing,'ROOT',root),patch.object(timing,'timing_libraries',libs), \
         patch.object(a,'timing_libraries',libs):

@@ -1,9 +1,9 @@
 """Canonical post-route OpenROAD inputs for one library corner and period."""
-from common import ROOT, libraries
+from common import ROOT, libraries, rom_library
 
 
 def timing_libraries(corner):
-    return libraries(corner)[:2]
+    return libraries(corner)[:2] + [rom_library(corner)]
 
 
 def timing_script(base, corner, period):

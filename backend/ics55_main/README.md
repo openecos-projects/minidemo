@@ -8,8 +8,8 @@
 | 层级 | 本流程范围 |
 |---|---|
 | 内部 `rv32_soc` | 9T 综合、五角预布局 STA、布局、CTS、信号布线、独立路由检查和五角估算 RC 时序 |
-| 带 IO `rv32_asic_top` | 19 个 CDG pad、32 个 SRAM 宏的映射与连接检查、五角预布局 STA、RTL 功能回归 |
-| 验证 | Liberty 导出的门级模型＋原厂 SRAM 程序回归；布线网表逐单元功能与连接等价及负向控制 |
+| 带 IO `rv32_asic_top` | 19 个 CDG pad、32 个 SRAM 宏和 1 个 ROM 宏的映射与连接检查、五角预布局 STA、RTL 功能回归 |
+| 验证 | Liberty 导出的门级模型＋原厂 SRAM/ROM 模型程序回归；布线网表逐单元功能与连接等价及负向控制 |
 
 物理实现边界是内部 SoC，不包含完整 IO/PG/ESD 环；不做寄生参数提取。
 布线后 STA 使用布线前保存的全局路由 RC 估算，不是详细金属几何提取结果。
@@ -31,6 +31,8 @@ export CROSS_COMPILE=/path/to/riscv64-unknown-elf-
 已使用 Yosys `0.68+132 (13b43f8c8)`、OpenSTA `2.0.17`、OpenROAD
 `v2.0-17598-ga008522d8`。
 门级仿真使用支持定时事件的 Verilator 和 C++20 编译器。
+ROM 使用保留有效读事件延迟的仿真适配副本；原厂模型和副本均通过独立总线检查。
+副本对原模型中的未知地址取消操作直接报错，不覆盖四态时序签核；详见 [Boot ROM](../../ip/bootrom/README.md)。
 Verilator 为 `5.033 devel (v5.032-21-g87d856339)`；测试驱动显式设置
 `VerilatedContext::threads(1)`，避免默认按整机硬件线程数创建线程池。
 
@@ -65,7 +67,7 @@ python3 backend/ics55_main/summarize.py --run "$run_name"
 
 综合和 STA 使用 SYS 100 MHz / SPI 50 MHz；SYS 与 SPI 保持相关时钟。
 Flash/板级输入预算固定为 8.1 ns，GPIO 负载 0.5 pF，其余包外输出负载 5 pF。
-五角为 TT/25°C、SS/125°C、SS/−40°C、FF/125°C、FF/−40°C，标准单元、SRAM 和 IO 对应匹配。
+五角为 TT/25°C、SS/125°C、SS/−40°C、FF/125°C、FF/−40°C，标准单元、SRAM、ROM 和 IO 对应匹配。
 独立约束审计逐一核对未约束端点的常量连接、首级异步输入或 SPI 生成时钟身份。
 预布局复审要求两个边界各五个唯一库角，按原始网表和约束重建输入并核对执行脚本、
 库、命令、日志、最差余量和端点分类。预布局违例保留用于诊断，布线后单独验收。
@@ -76,7 +78,7 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 
 ## 物理配置与结果边界
 
-内部 SoC 使用 1200×1200 µm 边界、`SC9T_site` 行、四列八行 SRAM、初始目标密度 0.35。
+内部 SoC 使用 1200×1200 µm 边界、`SC9T_site` 行、四列八行 SRAM、位于 SRAM 阵列下方的 4 KiB ROM 宏、初始目标密度 0.35。
 缓冲器、时钟缓冲器和 tie cell 均选自 9TSVT。默认详细布线最多 20 轮。
 五角库共同参与 setup/hold 和电气修复；超载时钟节点分成 fanout≤16 的非反相分支。
 常规 resizer 无法处理的最大驱动逻辑输出使用非反相缓冲隔离负载。
@@ -95,8 +97,15 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 100 MHz 为必须通过的五角目标；TT 125/150 MHz 另外记录作为频率探索。
 流程输出位于 `build/pdk_ics55_main/<run>/`。
 
+详细路由显式限制为 MET1–T4M2。完成全局路由但在详细路由中止的运行，可以用
+`route_checkpoint.py --parent <run> --run <new_run>` 重新布线其 `pre_detail.odb`。
+详细布线开始前，流程将输入网表、ODB、五份估算 SPEF、RC 脚本、配置、执行脚本和规则报告
+的摘要写入 `pre_detail.json`，并将其哈希写入日志和结果。恢复时逐项核对父运行及副本，
+缺失原始摘要的运行须重新生成。入口同时核对原库、约束和工具。输出须重新执行
+`post-route`、门级回归、等价、RC 覆盖和最终审计。父运行与失败记录保留。
+
 汇总器核对输入、各阶段网表和报告哈希、等价负向控制及四态 IO 检查。
-单元统计排除 Yosys 的 `$scopeinfo` 元数据；面积包括 32 个 SRAM 宏。
+单元统计排除 Yosys 的 `$scopeinfo` 元数据；面积包括 32 个 SRAM 宏和 1 个 ROM 宏。
 审计以文件内容为依据，Git 提交号仅标识来源。默认核对当前工作树；
 `--source-tree <snapshot>` 可指定与运行记录逐项匹配的完整源码快照。
 布线后复审按角核对实际 Tcl 的库组合、周期、ODB、SDC 和 SPEF，检查执行命令及日志摘要。

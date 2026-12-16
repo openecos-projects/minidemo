@@ -45,6 +45,11 @@ def mapping_artifacts(base, record, source_root=ROOT):
     for name in ['soc.v','cells.v']:
         path=(out/name).resolve()
         assert str(path.relative_to(ROOT)) in manifest,f'Model absent from compile manifest: {name}'
+    for path in [out/'rom_model_verilator.v',ROOT/'ip/bootrom/sim/verilator_model.py']:
+        assert str(path.resolve().relative_to(ROOT)) in manifest,f'ROM adapter absent from compile manifest: {path.name}'
+    for path in [ROOT/'lib/rom/ics55_ecos_rom_1024x32_m8_b1_vt1_ports/ics55_ecos_rom_1024x32_m8_b1_vt1_ports.v',
+                 ROOT/'lib/rom/ics55_ecos_rom_1024x32_m8_b1_vt1_ports/ics55_ecos_rom_1024x32_m8_b1_vt1_ports.romcode']:
+        assert str(path.relative_to(ROOT)) in manifest,f'Generated ROM model/data absent from compile manifest: {path.name}'
     for delay in [6000,7000]:
         expected=record['rtl_reference'][str(delay)]
         for profile in ['obj','vendor','gate']:

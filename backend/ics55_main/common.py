@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PDK_SHA = 'daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e'
 MEM_NAME = 'ics55_ecos_sram_512x32_m4_vt2_ports'
 MEM = ROOT / 'lib/sram' / MEM_NAME
+ROM_NAME = 'ics55_ecos_rom_1024x32_m8_b1_vt1_ports'
+ROM = ROOT / 'lib/rom' / ROM_NAME
 
 
 def sha(path):
@@ -56,14 +58,27 @@ def libraries(corner='tt'):
     return files
 
 
-def run(command, log, timeout=1800, env=None):
+def rom_library(corner='tt'):
+    suffix = {
+        'tt': 'tt1p2v25cctyp',
+        'ss125': 'ss1p08v125ccmax',
+        'ssm40': 'ss1p08vm40ccmax',
+        'ff125': 'ff1p32v125ccmin',
+        'ffm40': 'ff1p32vm40ccmin',
+    }[corner]
+    path = ROM / f'{ROM_NAME}_{suffix}.lib'
+    assert path.is_file(), path
+    return path
+
+
+def run(command, log, timeout=1800, env=None, cwd=ROOT):
     command = list(map(str, command))
     log = Path(log)
     start = time.monotonic()
     with log.open('w') as stream:
         process = subprocess.run(['/usr/bin/time', '-v', '-o', str(log.with_suffix('.resources.txt')), *command],
-                                 cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
-    record = {'command': command, 'exit_code': process.returncode, 'elapsed_seconds': time.monotonic()-start,
+                                 cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
+    record = {'command': command,'cwd':str(Path(cwd).resolve()), 'exit_code': process.returncode, 'elapsed_seconds': time.monotonic()-start,
               'log_sha256': sha(log)}
     dump(log.with_suffix('.command.json'), record)
     text = log.read_text()

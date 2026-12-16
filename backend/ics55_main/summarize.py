@@ -5,7 +5,7 @@ import prelayout
 import json
 from pathlib import Path
 import re
-from common import ROOT, PDK_SHA, dump, sha
+from common import ROOT, PDK_SHA, ROM_NAME, ROM, dump, sha
 from acceptance import CORNERS, PERIOD_NS, mapping_artifacts, post_route
 
 
@@ -48,7 +48,7 @@ def summarize(base, output=None, source_root=ROOT, previous_audit=None):
     eq=read('equivalence/results.json')
     for path,digest in eq['inputs'].items():assert checked_sha(path)==digest,path
     assert eq['status']=='PASS_COMPOSITIONAL_EQUIVALENCE'
-    assert set(eq['negative_controls_detected'])=={'ff_data','ff_clock','ff_enable','sram_config','tie_polarity','top_output'}
+    assert set(eq['negative_controls_detected'])=={'ff_data','ff_clock','ff_enable','sram_config','rom_address','tie_polarity','top_output'}
     verification=read('verification/results.json')
     assert verification['status']=='PASS_FUNCTIONAL_MAPPING'
     mapping_artifacts(base,verification,source_root)
@@ -77,8 +77,11 @@ def summarize(base, output=None, source_root=ROOT, previous_audit=None):
         mod=read(stage+'/stats.json')['modules']['\\'+top]
         pseudo=sum(n for t,n in mod['num_cells_by_type'].items() if t.startswith('$'))
         assert all(t=='$scopeinfo' for t in mod['num_cells_by_type'] if t.startswith('$'))
+        cell_types=mod['num_cells_by_type']
+        rom_count=cell_types.get(ROM_NAME,cell_types.get('\\'+ROM_NAME,0))
+        assert rom_count==1,(top,cell_types)
         stats[top]={'instances':mod['num_cells']-pseudo,'area_um2':mod['area'],
-                    'excluded_scope_metadata':pseudo,'sram_macros':32}
+                    'excluded_scope_metadata':pseudo,'sram_macros':32,'rom_macros':rom_count}
     evidence=[]
     for stage in ['synthesis','chip','sta','physical','post_route','verification','equivalence','parasitic_audit']:
         for command in (base/stage).rglob('*.command.json'):

@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 import sys
-from common import ROOT, MEM, MEM_NAME, PDK_SHA, dump, libraries, manifest, pdk, run, sha, slacks, structural_netlist, tool, verify
+from common import ROOT, MEM, MEM_NAME, ROM, ROM_NAME, PDK_SHA, dump, libraries, manifest, pdk, rom_library, run, sha, slacks, structural_netlist, tool, verify
 
 
 def chip(base):
@@ -16,22 +16,23 @@ def chip(base):
     for name, digest in bound['sources'].items():
         assert sha(ROOT/name) == digest
     std, memory, io = libraries()
+    rom = rom_library('tt')
     sources = [ROOT/'rtl/rv32_asic_top.sv', ROOT/'lib/tc_io.sv', ROOT/'rtl/i2c_pad.sv', ROOT/'rtl/gpio_pad.sv']
-    inputs = manifest(out, [soc, std, memory, io, Path(tool('yosys')), Path(__file__), ROOT/'backend/ics55_main/common.py', *sources])
+    inputs = manifest(out, [soc, std, memory, rom, io, ROM/(ROM_NAME+'.lef'), ROM/(ROM_NAME+'.gds'), Path(tool('yosys')), Path(__file__), ROOT/'backend/ics55_main/common.py', *sources])
     wrapper = sources[0].read_text()
     old = 'rv32_soc #(.SRAM_SIM_MODEL(SRAM_SIM_MODEL)) u_soc'
     assert wrapper.count(old) == 1
     (out/'wrapper.sv').write_text(wrapper.replace(old, 'rv32_soc u_soc'))
     script = '\n'.join([
-        *(f'read_liberty -lib -ignore_miss_func {lib}' for lib in [std, memory, io]),
+        *(f'read_liberty -lib -ignore_miss_func {lib}' for lib in [std, memory, rom, io]),
         f'read_verilog {soc}',
         f'read_verilog -sv -DPDK_CX55_CDG {" ".join(map(str,sources[1:]))} {out}/wrapper.sv',
         'hierarchy -check -top rv32_asic_top', 'synth -top rv32_asic_top -flatten -noabc',
         f'dfflibmap -liberty {std}', f'abc -liberty {std}', 'clean', 'check -assert',
-        f'select -assert-count 32 t:{MEM_NAME}', 'select -assert-count 19 t:PDBSDU',
+        f'select -assert-count 32 t:{MEM_NAME}', f'select -assert-count 1 t:{ROM_NAME}', 'select -assert-count 19 t:PDBSDU',
         'select -assert-none t:P65_1233_PBMUX t:$dlatch t:$adlatch t:$_DLATCH_*',
         f'write_verilog -noattr -simple-lhs {out}/chip.v', f'write_json {out}/chip.json',
-        f'tee -o {out}/stats.json stat -json -liberty {std} -liberty {memory} -liberty {io}'])
+        f'tee -o {out}/stats.json stat -json -liberty {std} -liberty {memory} -liberty {rom} -liberty {io}'])
     (out/'synth.ys').write_text(script+'\n')
     run([tool('yosys'),'-Q','-T','-s',out/'synth.ys'],out/'synth.log')
     model = json.loads((out/'chip.json').read_text())['modules']['rv32_asic_top']
@@ -57,9 +58,9 @@ def chip(base):
                 if not is_input:
                     assert pins.get('C',[])==[], (name,pins.get('C'))
     verify(inputs)
-    dump(out/'results.json',{'status':'PASS_CDG_MAPPING','pads':19,'sram_macros':32,
+    dump(out/'results.json',{'status':'PASS_CDG_MAPPING','pads':19,'sram_macros':32,'rom_macros':1,
          'netlist_sha256':sha(out/'chip.v'),'source_manifest_sha256':sha(out/'inputs.json')})
-    print('CHIP_SYNTH_PASS 19 CDG pads, 32 SRAM macros',flush=True)
+    print('CHIP_SYNTH_PASS 19 CDG pads, 32 SRAM macros, 1 ROM macro',flush=True)
 
 
 def sta(base):

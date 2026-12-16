@@ -4,7 +4,9 @@ import json
 import os
 from pathlib import Path
 import re
-from common import ROOT, MEM, MEM_NAME, dump, libraries, manifest, pdk, run, sha, slacks, structural_netlist, tool, verify
+import sys
+import checkpoint
+from common import ROOT, MEM, MEM_NAME, ROM, ROM_NAME, dump, libraries, manifest, pdk, rom_library, run, sha, slacks, structural_netlist, tool, verify
 
 
 def estimated_rc(tech, captable, out):
@@ -45,12 +47,18 @@ def estimated_rc(tech, captable, out):
     (out/'rc.tcl').write_text('\n'.join(tcl)+'\n');dump(out/'rc.json',data)
 
 
+def checkpoint_digest(log):
+    matches=re.findall(r'^PRE_DETAIL_SHA256 ([0-9a-f]{64})$',log,re.M)
+    return matches[0] if len(matches)==1 else None
+
+
 def physical(base,resume_cts=None):
     out=base/'physical';out.mkdir()
     pd=pdk();std,memory,_=libraries()
     files={'TECH_LEF':pd/'prtech/techLEF/N551P6M.lef',
         'STD_LEF':pd/'IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/lef/ICsprout55_9TSVT_basic.lef',
         'SRAM_LEF':MEM/(MEM_NAME+'.lef'),'STD_LIB':std,'SRAM_LIB':memory,
+        'ROM_LEF':ROM/(ROM_NAME+'.lef'),'ROM_GDS':ROM/(ROM_NAME+'.gds'),'ROM_LIB':rom_library('tt'),
         'CAP_TABLE':pd/'techfile/ICsprout55_TYP.captab',
         'SDC':ROOT/'backend/rv32/sta.sdc','NETLIST':base/'synthesis/soc.v'}
     sources=json.loads((base/'synthesis/manifest.json').read_text())['sources']
@@ -71,10 +79,12 @@ def physical(base,resume_cts=None):
     corners=['tt','ss125','ssm40','ff125','ffm40']
     for corner in corners:
         std_corner,mem_corner,_=libraries(corner)
-        files['STD_LIB_'+corner]=std_corner;files['SRAM_LIB_'+corner]=mem_corner
+        files['STD_LIB_'+corner]=std_corner;files['SRAM_LIB_'+corner]=mem_corner;files['ROM_LIB_'+corner]=rom_library(corner)
     clock_repair=ROOT/'backend/ics55_main/clock_fanout.tcl'
     electrical_repair=ROOT/'backend/ics55_main/electrical_repair.tcl'
-    inputs=manifest(out,[*files.values(),flow,clock_repair,electrical_repair,Path(__file__),ROOT/'backend/ics55_main/common.py',Path(tool('openroad'))])
+    files.update(PYTHON=Path(sys.executable),CHECKPOINT_SCRIPT=Path(checkpoint.__file__))
+    tracked=[*files.values(),flow,clock_repair,electrical_repair,Path(__file__),
+             ROOT/'backend/ics55_main/common.py',Path(tool('openroad')),Path(tool('yosys'))]
     tech=files['TECH_LEF'].read_text()
     # This unused NDR references MET1_POLY, absent from the released tech LEF.
     tech,count=re.subn(r'NONDEFAULTRULE DefaultTaper\n.*?END DefaultTaper\n','',tech,flags=re.S)
@@ -87,18 +97,23 @@ def physical(base,resume_cts=None):
             'CORNERS':' '.join(corners),'CLOCK_FANOUT_TCL':clock_repair,'ELECTRICAL_REPAIR_TCL':electrical_repair}
     (out/'config.tcl').write_text(''.join(f'set {k} {{{v}}}\n' for k,v in config.items()))
     (out/'executed_flow.tcl').write_bytes(flow.read_bytes())
+    inputs=manifest(out,[*tracked,net,out/'config.tcl',out/'rc.tcl',out/'tech.lef',out/'executed_flow.tcl'])
     env=dict(os.environ,PHYSICAL_CONFIG=str(out/'config.tcl'),OMP_NUM_THREADS='8',OPENBLAS_NUM_THREADS='1')
     cpus=','.join(map(str,sorted(os.sched_getaffinity(0))[:8]))
     try:
         log=run(['taskset','-c',cpus,tool('openroad'),'-threads','8','-exit',out/'executed_flow.tcl'],out/'flow.log',timeout=3600,env=env)
         assert 'DETAIL_COMPLETE' in log
+        checkpoint.check(out,checkpoint_digest(log))
     except Exception:
-        dump(out/'results.json',{'status':'FLOW_FAILED','completed':False,'log':'flow.log'})
+        log=(out/'flow.log').read_text()
+        dump(out/'results.json',{'status':'FLOW_FAILED','completed':False,'log':'flow.log',
+             'log_sha256':sha(out/'flow.log'),'checkpoint_sha256':checkpoint_digest(log)})
         raise
     verify(inputs)
     for path,digest in sources.items():assert sha(ROOT/path)==digest
     drc=(out/'drc.rpt').read_text()
     result={'status':'ROUTED_REQUIRES_INDEPENDENT_CHECK','completed':True,
+            'checkpoint_sha256':checkpoint_digest(log),'log_sha256':sha(out/'flow.log'),
             'router_drc_count':drc.count('violation type:'),'pdk_inputs_sha256':sha(out/'inputs.json'),
             'scope':'Internal SoC signal route, five library corners, typical table-based estimated RC. No IO ring/PG/foundry signoff or parasitic extraction.',
             'artifacts':{f.name:sha(f) for f in out.iterdir() if f.suffix in ['.odb','.v','.def','.spef','.tcl','.json','.rpt'] and f.name!='results.json'}}
@@ -116,7 +131,7 @@ def post_route(base):
     raw=original.read_text();assert '*DELIMITER :' in raw
     raw,converted=re.subn(r'(?<=\S)/([A-Za-z_][\w]*(?:\[\d+\])?)(?=\s)',r':\1',raw)
     spef=out/'estimated.spef';spef.write_text(raw)
-    common=f'source {{{parent}/config.tcl}}\nread_liberty $STD_LIB\nread_liberty $SRAM_LIB\n'
+    common=f'source {{{parent}/config.tcl}}\nread_liberty $STD_LIB\nread_liberty $SRAM_LIB\nread_liberty $ROM_LIB\n'
     negative=out/'unrouted.tcl'
     negative.write_text(common+f'read_db {{{parent}/pre_detail.odb}}\nputs "UNROUTED [design_is_routed]"\nexit\n')
     log=run([tool('openroad'),'-exit',negative],out/'unrouted.log')

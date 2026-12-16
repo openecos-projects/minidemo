@@ -35,7 +35,7 @@ def main():
     assert proof['inputs'][str(out / 'routed.v')] == sha(out / 'routed.v')
     assert proof['status'] == 'PASS_COMPOSITIONAL_EQUIVALENCE'
     assert set(proof['negative_controls_detected']) == {
-        'ff_data', 'ff_clock', 'sram_config', 'tie_polarity', 'top_output'}
+        'ff_data', 'ff_clock', 'sram_config', 'rom_address', 'tie_polarity', 'top_output'}
     timing = json.loads((out / 'post_route/results.json').read_text())
     assert timing['unrouted_negative_rejected'] is True
     assert timing['missing_required_nets'] == 0

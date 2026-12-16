@@ -2,6 +2,7 @@
 source $::env(DETAIL_CONFIG)
 read_liberty $STD_LIB
 read_liberty $SRAM_LIB
+read_liberty $ROM_LIB
 read_db $PARENT/routed.odb
 if {$DRC_REPORT ne ""} {
  set input [open $DRC_REPORT r]
@@ -29,7 +30,7 @@ if {$DRC_REPORT ne ""} {
 set SYS_PERIOD_NS $PERIOD
 source $SDC
 set_propagated_clock [all_clocks]
-detailed_route -via_in_pin_bottom_layer MET1 -via_in_pin_top_layer MET1 \
+detailed_route -bottom_routing_layer MET1 -top_routing_layer T4M2 -via_in_pin_bottom_layer MET1 -via_in_pin_top_layer MET1 \
  -clean_patches -output_drc $OUT/drc.rpt -output_maze $OUT/maze.log \
  -drc_report_iter_step 1 -droute_end_iter $ITERATIONS -verbose 1
 write_db $OUT/routed.odb

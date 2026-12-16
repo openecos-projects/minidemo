@@ -6,6 +6,7 @@ define_corners {*}$CORNERS
 foreach corner $CORNERS {
  read_liberty -corner $corner [set STD_LIB_$corner]
  read_liberty -corner $corner [set SRAM_LIB_$corner]
+ read_liberty -corner $corner [set ROM_LIB_$corner]
 }
 if {[info exists RESUME_CTS]} {
  read_db $RESUME_CTS
@@ -18,6 +19,7 @@ if {[info exists RESUME_CTS]} {
 read_lef $TECH_LEF
 read_lef $STD_LEF
 read_lef $SRAM_LEF
+read_lef $ROM_LEF
 read_verilog $NETLIST
 link_design rv32_soc
 set SYS_PERIOD_NS $PERIOD
@@ -40,6 +42,15 @@ foreach name [lsort -dictionary $memories] {
  $inst setPlacementStatus LOCKED
  incr k
 }
+set roms {}
+foreach inst [$block getInsts] {
+ if {[[$inst getMaster] getName] eq "ics55_ecos_rom_1024x32_m8_b1_vt1_ports"} {lappend roms [$inst getName]}
+}
+if {[llength $roms]!=1} {error "Expected one generated Boot ROM macro"}
+set rom [$block findInst [lindex $roms 0]]
+$rom setOrient R0
+$rom setLocation 40000 1100000
+$rom setPlacementStatus LOCKED
 cut_rows -halo_width_x 5 -halo_width_y 5
 set_routing_layers -signal MET2-T4M2 -clock MET3-T4M2
 set_global_routing_layer_adjustment MET2-T4M2 0.3
@@ -140,7 +151,9 @@ foreach {name bottom top} {
 write_db $OUT/pre_detail.odb
 write_verilog $OUT/pre_detail.v
 estimate_parasitics -global_routing -spef_file $OUT/route_estimate.spef
-detailed_route -via_in_pin_bottom_layer MET1 -via_in_pin_top_layer MET1 -output_drc $OUT/drc.rpt -output_maze $OUT/maze.log -drc_report_iter_step 1 -droute_end_iter $ITERATIONS -verbose 1
+puts "PRE_DETAIL_SHA256 [exec $PYTHON $CHECKPOINT_SCRIPT $OUT]"
+flush stdout
+detailed_route -bottom_routing_layer MET1 -top_routing_layer T4M2 -via_in_pin_bottom_layer MET1 -via_in_pin_top_layer MET1 -output_drc $OUT/drc.rpt -output_maze $OUT/maze.log -drc_report_iter_step 1 -droute_end_iter $ITERATIONS -verbose 1
 write_db $OUT/routed.odb
 write_def $OUT/routed.def
 write_verilog $OUT/routed.v
