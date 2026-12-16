@@ -106,6 +106,7 @@ def physical(base,resume_cts=None):
 
 
 def post_route(base):
+    from timing import timing_libraries, timing_script
     parent=base/'physical';out=base/'post_route';out.mkdir()
     prior=json.loads((parent/'results.json').read_text());assert prior['completed']
     for f,digest in prior['artifacts'].items():assert sha(parent/f)==digest
@@ -153,29 +154,24 @@ exit
     corners=['tt','ss125','ssm40','ff125','ffm40']
     audit_files=[parent/'routed.odb',parent/'config.tcl',parent/'results.json',original,
                  ROOT/'backend/rv32/sta.sdc',Path(__file__),ROOT/'backend/ics55_main/common.py',Path(tool('openroad'))]
-    for corner in corners:audit_files.extend(libraries(corner)[:2])
-    inputs=manifest(out,audit_files)
-    result['required_corners']=corners
-    result['target_period_ns']=10.0
-    result['rc_model']='Typical global-route estimated RC at all library corners; no extraction or OCV.'
+    audit_files.extend([spef,negative,geometry,parent/'pre_detail.odb',ROOT/'backend/ics55_main/timing.py'])
+    for corner in corners:
+        audit_files.extend(timing_libraries(corner))
+    scripts = {}
     for corner,period in [(c,10.) for c in corners]+[('tt',8.),('tt',6.666667)]:
         suffix=f'{period:g}' if corner=='tt' else f'{corner}_{period:g}'
         tcl=out/f'sta_{suffix}.tcl'
-        std,memory,_=libraries(corner)
-        timing_common=f'source {{{parent}/config.tcl}}\nread_liberty {{{std}}}\nread_liberty {{{memory}}}\n'
-        tcl.write_text(timing_common+f'''read_db {{{parent}/routed.odb}}
-set SYS_PERIOD_NS {period}
-source $SDC
-set_propagated_clock [all_clocks]
-read_spef {{{spef}}}
-report_worst_slack -max -digits 4
-report_worst_slack -min -digits 4
-report_checks -path_delay min_max -group_count 5 -digits 4
-report_check_types -max_delay -min_delay -recovery -removal -max_fanout -max_slew -max_capacitance -min_pulse_width -min_period -violators -digits 4
-exit
-''')
-        text=run([tool('openroad'),'-threads','2','-exit',tcl],out/f'sta_{suffix}.log')
-        result['views'].append({'corner':corner,'period_ns':period,**slacks(text)})
+        tcl.write_text(timing_script(base,corner,period))
+        scripts[corner,period]=tcl
+    inputs=manifest(out,[*audit_files,*scripts.values()])
+    result['inputs_sha256']=sha(out/'inputs.json')
+    result['required_corners']=corners
+    result['target_period_ns']=10.0
+    result['rc_model']='Typical global-route estimated RC at all library corners; no extraction or OCV.'
+    for (corner,period),tcl in scripts.items():
+        text=run([tool('openroad'),'-threads','2','-exit',tcl],tcl.with_suffix('.log'))
+        result['views'].append({'corner':corner,'period_ns':period,**slacks(text),
+            'command_sha256':sha(tcl.with_suffix('.command.json'))})
     verify(inputs)
     result['status']='RECORDED_POST_ROUTE'
     dump(out/'results.json',result)

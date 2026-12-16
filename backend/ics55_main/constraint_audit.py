@@ -7,7 +7,7 @@ import re
 from common import ROOT, MEM_NAME, dump, sha
 
 
-def audit(base):
+def classify(base):
     result=[]
     for boundary,top in [('soc','rv32_soc'),('chip','rv32_asic_top')]:
         path=base/'sta'/f'{boundary}.after.json'
@@ -45,7 +45,11 @@ def audit(base):
                 approved[endpoint]='First asynchronous input synchronizer only'
             result.append({'boundary':boundary,'corner':corner,'log_sha256':sha(log),
                            'mapped_netlist_sha256':sha(path),'approved_endpoints':approved})
-    dump(base/'sta/constraint_audit.json',{'status':'PASS_EXPLICIT_ENDPOINT_AUDIT','views':result})
+    return {'status':'PASS_EXPLICIT_ENDPOINT_AUDIT','views':result}
+
+
+def audit(base):
+    dump(base/'sta/constraint_audit.json',classify(base))
     print('CONSTRAINT_AUDIT_PASS 10 views; all reported unconstrained endpoints classified')
 
 

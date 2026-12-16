@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Functional and mapped/physical netlist validation for the migration run."""
+"""Content-bound functional and mapped/physical netlist validation."""
 import argparse
 import json
 import os
@@ -16,7 +16,7 @@ def gate(base):
     source=base/'synthesis/soc.v'
     files=[source,std,MEM/(MEM_NAME+'.v'),ROOT/'sim/rv32/main.cpp',ROOT/'sim/spi_flash_model.h',
            ROOT/'ip/i2c/sim/i2c_bus.h',ROOT/'sw/rv32/start.S',ROOT/'sw/rv32/main.c',ROOT/'sw/rv32/link.ld',
-           ROOT/'sim/rv32/muldiv_vectors.py',ROOT/'sim/rv32/Makefile',Path(__file__),ROOT/'backend/ics55_main/common.py']
+           ROOT/'sim/rv32/muldiv_vectors.py',ROOT/'sim/rv32/build.py',ROOT/'tools/project_env.py',ROOT/'sim/rv32/Makefile',Path(__file__),ROOT/'backend/ics55_main/common.py']
     def filelist(path):
         files.append(path)
         for line in path.read_text().splitlines():
@@ -32,6 +32,8 @@ def gate(base):
         'sim/asic/fixed_output_tb.sv','lib/vendor/icsIOA_N55_3P3.v','lib/vendor/IC055L_GPIO3P3V_CDG.v'])
     files.extend(Path(tool(name)) for name in ['yosys','verilator','iverilog','vvp'])
     files.append(Path(os.environ['CROSS_COMPILE']+'gcc'))
+    packer=ROOT/'ip/bootrom/tools/image.py'
+    if packer.exists():files.append(packer)
     inputs=manifest(out,files)
     for check,directory in [('cdg_check','cdg_io'),('fixed_output_check','cdg_fixed_output')]:
         code=(f'import runpy; from pathlib import Path; n=runpy.run_path({str(ROOT/"sim/asic"/(check+".py"))!r}); '
@@ -42,19 +44,34 @@ def gate(base):
     assert 'SOC_RV32_PASS' in (out/'rtl_chip.log').read_text()
     run([tool('yosys'),'-Q','-T','-p',f'read_liberty -ignore_miss_func {std}; write_verilog -noattr {out}/cells.v'],out/'models.log')
     run([tool('yosys'),'-Q','-T','-p',f'read_verilog {source}; splitnets rv32_soc; clean -purge; write_verilog -noattr {out}/soc.v'],out/'split.log')
-    run([tool('verilator'),'--cc','--exe','--build','-j','4','--top-module','rv32_soc',
+    run([sys.executable,ROOT/'sim/rv32/build.py','--profile','vendor','--binary',out/'gate/Vrv32_soc','--',tool('verilator'),'--cc','--exe','--build','-j','4','--top-module','rv32_soc',
          '--timing','--timescale','1ns/1ps','-DTX_TIMING_UNIT','--assert','-Wall',
          '-Wno-DECLFILENAME','-Wno-UNUSEDSIGNAL','-Wno-UNUSEDPARAM','-Wno-PINMISSING',
          ROOT/'sim/rv32/sram_vendor.vlt','-MAKEFLAGS','CXX=/usr/bin/g++ LINK=/usr/bin/g++',
          '--Mdir',out/'gate','-CFLAGS','-std=c++20 -DECOS_TIMED_SRAM',
          out/'soc.v',out/'cells.v',MEM/(MEM_NAME+'.v'),ROOT/'sim/rv32/main.cpp'],out/'gate_build.log')
+    reference={}
+    run(['make',f'RV32_OUT={sim}',f'VERILATOR={tool("verilator")}',f'CROSS_COMPILE={os.environ["CROSS_COMPILE"]}',
+         'JOBS=2',sim/'obj/Vrv32_soc',sim/'vendor/Vrv32_soc'],out/'reference_build.log')
+    for profile in ['obj','vendor']:
+        for delay in [6000,7000]:
+            text=run([sim/profile/'Vrv32_soc',sim/'firmware.bin',str(delay)],out/f'{profile}_{delay}.log')
+            match=re.search(r'SOC_RV32_PASS [^\n]+',text)
+            assert match and 'Error_Message' not in text and 'Warning_Message' not in text
+            if profile=='obj':reference[delay]=match[0]
+            else:assert match[0]==reference[delay],('RTL/vendor cycle mismatch',delay,match[0],reference[delay])
+    version=run([tool('verilator'),'--version'],out/'verilator_version.log').strip()
     results=[]
     for delay in [6000,7000]:
         text=run([out/'gate/Vrv32_soc',sim/'firmware.bin',str(delay)],out/f'gate_{delay}.log')
         assert 'SOC_RV32_PASS' in text and 'Error_Message' not in text and 'Warning_Message' not in text
+        assert re.search(r'SOC_RV32_PASS [^\n]+',text)[0]==reference[delay],('RTL/gate cycle mismatch',delay)
         results.append(text.strip());print(text.strip(),flush=True)
+    sys.path.insert(0,str(ROOT/'sim/rv32'))
+    from build import validate_binary
+    for binary in [out/'gate/Vrv32_soc',sim/'obj/Vrv32_soc',sim/'vendor/Vrv32_soc',sim/'chip/Vrv32_asic_test',sim/'firmware.elf']:validate_binary(binary)
     verify(inputs)
-    dump(out/'results.json',{'status':'PASS_FUNCTIONAL_MAPPING','rtl_chip':True,'cdg_four_state_checks':True,'gate_runs':results,
+    dump(out/'results.json',{'status':'PASS_FUNCTIONAL_MAPPING','rtl_chip':True,'rtl_vendor_gate_cycle_match':True,'rtl_reference':reference,'verilator_version':version,'gate_manifest_sha256':sha(out/'gate/Vrv32_soc.manifest.json'),'cdg_four_state_checks':True,'gate_runs':results,
         'firmware_sha256':sha(sim/'firmware.bin'),'gate_binary_sha256':sha(out/'gate/Vrv32_soc'),
         'scope':'WDG restart and peripheral program regression. Library-derived zero-delay standard cells, original SRAM timed model; no SDF.'})
 

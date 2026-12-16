@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Bind the recorded evaluation to immutable evidence and current inputs."""
 import argparse
+import prelayout
 import json
 from pathlib import Path
 import re
 from common import ROOT, PDK_SHA, dump, sha
+from acceptance import CORNERS, PERIOD_NS, mapping_artifacts, post_route
 
 
 def input_path(path, source_root=ROOT):
@@ -21,16 +23,20 @@ def verify_input_record(record, source_root=ROOT):
         assert sha(input_path(path,source_root))==digest,f'Input changed: {path}'
 
 
-def summarize(base, output=None, source_root=ROOT):
+def check_previous_audit(base, prior, evidence):
+    previous=json.loads(Path(prior).read_text())
+    assert previous['run']==base.name,'Audit refers to another run'
+    assert previous['evidence_sha256']==evidence,'Evidence changed since the previous audit'
+
+
+def summarize(base, output=None, source_root=ROOT, previous_audit=None):
     def checked_sha(path):return sha(input_path(path,source_root))
     def verify(record):verify_input_record(record,source_root)
     def read(name):return json.loads((base/name).read_text())
     for name in ['chip','physical','verification','parasitic_audit']:
         verify(read(name+'/inputs.json'))
     sta=read('sta/results.json')
-    assert len(sta['views'])==10
-    for view in sta['views']:
-        verify(read(f"sta/{view['boundary']}_{view['corner']}/inputs.json"))
+    prelayout.audit(base,sta,source_root)
     synthesis_record=read('synthesis/manifest.json')
     for name,digest in synthesis_record['sources'].items():
         assert checked_sha(ROOT/name)==digest,name
@@ -45,7 +51,7 @@ def summarize(base, output=None, source_root=ROOT):
     assert set(eq['negative_controls_detected'])=={'ff_data','ff_clock','ff_enable','sram_config','tie_polarity','top_output'}
     verification=read('verification/results.json')
     assert verification['status']=='PASS_FUNCTIONAL_MAPPING'
-    assert read('sta/constraint_audit.json')['status']=='PASS_EXPLICIT_ENDPOINT_AUDIT'
+    mapping_artifacts(base,verification,source_root)
     assert read('parasitic_audit/results.json')['status']=='PASS_REQUIRED_CONNECTION_COVERAGE'
     for name in ['cdg_io','cdg_fixed_output']:
         record=read(f'verification/{name}/results.json')
@@ -57,11 +63,12 @@ def summarize(base, output=None, source_root=ROOT):
     if 'yosys_libexec_path' in original:
         assert sha(original['yosys_libexec_path'])==original['yosys_libexec_sha256']
     physical=read('post_route/results.json')
-    target_period=physical.get('target_period_ns',10.0)
-    required_corners=set(physical.get('required_corners',['tt']))
+    post_route(base,physical,source_root)
+    target_period=PERIOD_NS
+    required_corners=set(CORNERS)
     target_views=[v for v in physical['views'] if v['period_ns']==target_period]
     assert {v.get('corner','tt') for v in target_views}==required_corners,'Missing required library corner'
-    if (base/'post_route/inputs.json').exists():verify(read('post_route/inputs.json'))
+    verify(read('post_route/inputs.json'))
     clean=(physical['routed'] and physical['missing_nets']==0 and physical['drc_count']==0
            and all(v['setup_ns']>=0 and v['hold_ns']>=0 and v['violation_report_entries']==0
                    for v in target_views))
@@ -105,7 +112,7 @@ def summarize(base, output=None, source_root=ROOT):
             'yosys_actual_executable_sha256':original.get('yosys_libexec_sha256'),
             'openroad':(base/'physical/flow.log').read_text().splitlines()[0],
             'opensta':(base/'sta/soc_tt/sta.log').read_text().splitlines()[0],
-            'verilator':re.search(r'Verilator 5\.[^\n]+',(base/'verification/gate_build.log').read_text())[0]},
+            'verilator':verification.get('verilator_version') or re.search(r'Verilator 5\.[^\n]+',(base/'verification/gate_build.log').read_text())[0]},
         'stage_resource_measurements':resources,
         'prelayout_sta':[{k:v for k,v in view.items() if k!='warnings'} for view in sta['views']],
         'constraint_audit':'PASS_EXPLICIT_ENDPOINT_AUDIT',
@@ -115,6 +122,7 @@ def summarize(base, output=None, source_root=ROOT):
         'post_route_warning_counts':[len(view['warnings']) for view in physical['views']],
         'estimated_spef_coverage':read('parasitic_audit/results.json'),
         'functional_verification':verification['status'],
+        'rtl_vendor_gate_cycle_match':verification.get('rtl_vendor_gate_cycle_match',False),
         'gate_program_runs':[re.search(r'SOC_RV32_PASS [^\n]+',run)[0] for run in verification['gate_runs']],
         'firmware_sha256':verification['firmware_sha256'],
         'gate_binary_sha256':verification['gate_binary_sha256'],
@@ -126,6 +134,11 @@ def summarize(base, output=None, source_root=ROOT):
         'source_binding':'Content digests; Git identifiers are informational.',
         'evidence_sha256':{str(p.relative_to(base)):sha(p) for p in sorted(set(evidence))},
         'scope':'Internal SoC signal route with typical global-route estimated RC; required library corners are listed in physical results. Full chip CDG mapping and five-corner prelayout STA. No extracted parasitics, IO/PG ring, foundry DRC/LVS or signoff claim.'}
+    for prior in {base/'audit.json',base/'initial_audit.json',base/'documentation_audit.json'}:
+        if prior.exists():
+            check_previous_audit(base,prior,report['evidence_sha256'])
+    if previous_audit:
+        check_previous_audit(base,previous_audit,report['evidence_sha256'])
     output=output or base/'audit.json'
     assert not output.exists(),f'Preserve existing audit: {output}'
     dump(output,report)
@@ -136,9 +149,10 @@ def summarize(base, output=None, source_root=ROOT):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--run',required=True)
     parser.add_argument('--out',type=Path)
+    parser.add_argument('--previous-audit',type=Path)
     parser.add_argument('--source-tree',type=Path,default=ROOT,help='Exact source snapshot for an archived run; defaults to current sources')
     parser.add_argument('--require-clean',action='store_true')
     args=parser.parse_args()
     assert re.fullmatch(r'[A-Za-z0-9_-]+',args.run)
-    report=summarize(ROOT/'build/pdk_ics55_main'/args.run,args.out,args.source_tree.resolve())
+    report=summarize(ROOT/'build/pdk_ics55_main'/args.run,args.out,args.source_tree.resolve(),args.previous_audit)
     if args.require_clean and report['status']=='NOT_CLOSED':raise SystemExit('Required implementation checks remain open')

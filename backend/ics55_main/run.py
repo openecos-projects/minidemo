@@ -65,55 +65,19 @@ def chip(base):
 def sta(base):
     out=base/'sta';out.mkdir()
     results=[]
-    for boundary,top,net,source_sdc in [
-        ('soc','rv32_soc',base/'synthesis/soc.v',ROOT/'backend/rv32/sta.sdc'),
-        ('chip','rv32_asic_top',base/'chip/chip.v',ROOT/'backend/rv32/chip_sta.sdc')]:
-        sdc=out/(boundary+'.sdc')
-        net=structural_netlist(net,out/(boundary+'.v'))
-        # Preserve interface budgets and exceptions. Resolve the wrapper cell
-        # names from this mapping rather than relying on old reset FF names.
-        text=source_sdc.read_text().replace('H7CR','9TSVT').replace('N55','CDG')
-        extra_inputs=[]
-        if boundary=='chip':
-            # write_verilog assigns short names to internal $ cells. Inspect
-            # the re-read exported netlist, whose names STA actually sees.
-            mapped=out/'chip.after.json';extra_inputs.append(mapped)
-            model=json.loads(mapped.read_text())['modules'][top]
-            wrappers=[name for name,cell in model['cells'].items()
-                      if cell['type'] not in ('PDBSDU','$scopeinfo') and not name.startswith('u_soc.')]
-            assert wrappers and all(re.fullmatch(r'[A-Za-z0-9_]+',name) for name in wrappers)
-            old='{u_soc.*/* chip_buf_*/* reset_sync_*/*}'
-            assert text.count(old)==1
-            text=text.replace(old,'{u_soc.*/* '+' '.join(name+'/*' for name in wrappers)+'}')
-            text=text.replace('limits (5 ns),','limits,')
-            text=text.replace('Native open-drain I2C: data control stays timed;',
-                              'CDG open-drain I2C: output-enable control stays timed;')
-            text=text.replace('Dynamic output-enable characterization supports up to 0.5 pF external load.',
-                              'Board-level GPIO load assumption is 0.5 pF; use actual pad Liberty limits.')
-        sdc.write_text(text)
-        for corner in ['tt','ss125','ssm40','ff125','ffm40']:
-            libs=libraries(corner)[:3 if boundary=='chip' else 2]
+    import prelayout
+    for boundary in prelayout.TOPS:
+        source,source_sdc=prelayout.sources(base,boundary)
+        structural_netlist(source,out/f'{boundary}.v')
+        (out/f'{boundary}.sdc').write_text(prelayout.constraints(out,boundary,source_sdc))
+        for corner in prelayout.CORNERS:
             case=out/f'{boundary}_{corner}';case.mkdir()
-            inputs=manifest(case,[net,source_sdc,sdc,*extra_inputs,*libs,Path(tool('sta')),Path(__file__),ROOT/'backend/ics55_main/common.py'])
             tcl=case/'run.tcl'
-            tcl.write_text('\n'.join([*(f'read_liberty {{{lib}}}' for lib in libs),
-                f'read_verilog {{{net}}}',f'link_design {top}','set SYS_PERIOD_NS 10.0',f'source {{{sdc}}}',
-                'puts "CONSTRAINT_AUDIT"','check_setup -verbose',
-                'puts "SETUP_PATHS"','report_checks -path_delay max -group_count 5 -digits 4',
-                'puts "HOLD_PATHS"','report_checks -path_delay min -group_count 5 -digits 4',
-                'puts "ELECTRICAL_RULES"',
-                'report_check_types -all_violators -digits 4','exit'])+'\n')
-            log=run([tool('sta'),'-exit',tcl],case/'sta.log',timeout=300)
+            tcl.write_text(prelayout.script(out,boundary,corner))
+            inputs=manifest(case,prelayout.inputs(base,boundary,corner))
+            run([tool('sta'),'-exit',tcl],case/'sta.log',timeout=300)
             verify(inputs)
-            values={}
-            for key,start,end in [('setup_ns','SETUP_PATHS','HOLD_PATHS'),('hold_ns','HOLD_PATHS','ELECTRICAL_RULES')]:
-                block=log.split(start+'\n')[1].split(end+'\n')[0]
-                margins=[float(v) for v in re.findall(r'(-?\d+\.\d+)\s+slack \(',block)]
-                assert margins,'Missing paths'
-                values[key]=min(margins)
-            result={'boundary':boundary,'corner':corner,'period_ns':10.,**values,
-                    'violation_report_entries':log.count('(VIOLATED)'),
-                    'warnings':[s for s in log.splitlines() if 'Warning:' in s]}
+            result=prelayout.measure(case,boundary,corner)
             results.append(result);dump(case/'results.json',result)
             dump(out/'results.json',{'status':'RECORDED','views':results,'scope':'Mapped pre-placement timing, no wire RC or CTS; violations retained.'})
             print('STA',boundary,corner,result['setup_ns'],result['hold_ns'],result['violation_report_entries'],flush=True)

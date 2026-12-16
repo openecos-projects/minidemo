@@ -67,6 +67,8 @@ python3 backend/ics55_main/summarize.py --run "$run_name"
 Flash/板级输入预算固定为 8.1 ns，GPIO 负载 0.5 pF，其余包外输出负载 5 pF。
 五角为 TT/25°C、SS/125°C、SS/−40°C、FF/125°C、FF/−40°C，标准单元、SRAM 和 IO 对应匹配。
 独立约束审计逐一核对未约束端点的常量连接、首级异步输入或 SPI 生成时钟身份。
+预布局复审要求两个边界各五个唯一库角，按原始网表和约束重建输入并核对执行脚本、
+库、命令、日志、最差余量和端点分类。预布局违例保留用于诊断，布线后单独验收。
 
 OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去掉该声明修饰符，
 并用 Yosys 分别重读前后网表，核对所有端口、单元连接、常量和网络别名位完全相同。
@@ -97,6 +99,38 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 单元统计排除 Yosys 的 `$scopeinfo` 元数据；面积包括 32 个 SRAM 宏。
 审计以文件内容为依据，Git 提交号仅标识来源。默认核对当前工作树；
 `--source-tree <snapshot>` 可指定与运行记录逐项匹配的完整源码快照。
+布线后复审按角核对实际 Tcl 的库组合、周期、ODB、SDC 和 SPEF，检查执行命令及日志摘要。
+运行目录的 audit.json、initial_audit.json 和 documentation_audit.json 如存在，证据摘要必须一致。
+用 `--previous-audit <file>` 可同时复核指定的上次审计。测试入口为 `python3 backend/ics55_main/acceptance_test.py`。
 审计输出为独立 `audit.json`，或通过 `--out <file>` 指定新文件；已有文件不覆盖。
 `--require-clean` 在实现检查未闭合时返回非零状态。输入不匹配始终拒绝验收。
 负向检查入口为 `python3 backend/ics55_main/audit_test.py`。
+
+独立重载发现路由器报告未包含的局部违例时，可以只拆除报告涉及的信号网络并重布。
+输入运行保留，逻辑证据共享，物理数据库和后续检查写入新运行：
+
+```sh
+python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/repair_detail.py \
+  --parent example --run example_repaired
+python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/run.py --run example_repaired --stage post-route
+python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/verification.py --run example_repaired --stage equivalence
+python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/parasitic_audit.py --run example_repaired
+```
+
+修复不修改 RTL、单元连接、布局或规则。全局路由 RC 估算沿用同一逻辑与布局的输入运行；
+局部详细几何变化没有寄生提取。必须重新检查独立 DRC、漏布线、时序、等价及 RC 覆盖。
+
+对于定位到标准单元引脚内部的单个 MET1 间距标记，`pin_access.py` 可以在新运行中
+移动一个明确指定的过孔。它只接受 R0 信号引脚、制造网格上的单轴小位移，且原位置和新位置
+的 MET1 过孔矩形必须完整包含在同一引脚矩形中。参数坐标使用数据库单位：
+
+```sh
+python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/pin_access.py \
+  --parent example_repaired --run example_access \
+  --net NET_NAME --instance INSTANCE_NAME --pin PIN_NAME --via VIA_NAME \
+  --x X_DBU --y Y_DBU --dx DX_DBU --dy DY_DBU
+```
+
+该步骤核对 DEF 往返导入只改变选定过孔，拒绝超大位移、越出引脚和双轴移动，
+并把所有祖先输入清单展开到当前清单。其输出仍须重新运行 `post-route`、`equivalence`、
+`parasitic_audit.py` 和最终汇总。工具支持的零 DRC 不能替代工艺签核。
