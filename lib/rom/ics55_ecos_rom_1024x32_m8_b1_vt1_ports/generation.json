@@ -1,0 +1,235 @@
+{
+  "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports",
+  "tool": "rom",
+  "config": {
+    "words": 1024,
+    "bits": 32,
+    "mux": 8,
+    "bank": 1,
+    "vt": 1,
+    "lowPower": 0,
+    "busFormat": 1,
+    "ring": "port",
+    "corner": "TT1P2V25CCTYP"
+  },
+  "views": [
+    "gds",
+    "lef",
+    "siz",
+    "lib",
+    "ver",
+    "ds",
+    "cpf",
+    "bitmap",
+    "fscan",
+    "tmax",
+    "tessent",
+    "avm"
+  ],
+  "runtime": "sha256:930255dd3605ed5c46cd12cdf329a974700b12727edc1f75a00966653a5deb66",
+  "cacheSchema": "v1",
+  "cacheKey": "9802afa7d9ba52a6f77d7448a88b4b9162e3543d0e8bcc634c5423db65e73eae",
+  "versions": {
+    "sram": "TMHDSPZ055ABA 0.1.0 · 2026-06-09",
+    "rom": "TMVROMZ055AAA 0.1.0 · 2026-07-27",
+    "compiler": "Meminder 202202.1.1"
+  },
+  "romContentSha256": "242c654e1f338adf813138ca8794d29ba5ecd4c5ecff77dddd198f446e81529a",
+  "files": [
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.gds",
+      "bytes": 2911262,
+      "sha256": "fb1fa2ca927516bcd78e5cf2b414ce68215accd04b3dce29499167951c3c39de"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.lef",
+      "bytes": 278298,
+      "sha256": "ebd6bae888600cf199b1d3776f7ee472bbe7fed46e722899f9b3f872d743ffa9"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.siz",
+      "bytes": 2500854,
+      "sha256": "2898072f3dab7c4e241267c2eaf66e0694302825cd3270cd53084afdee201c88"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_tt1p2v25cctyp.lib",
+      "bytes": 21236,
+      "sha256": "525deb235578a779bce00d304e9d78e5c2b0af05bceb111ec02e58e86b000ff0"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_tt1p2v85cctyp.lib",
+      "bytes": 21237,
+      "sha256": "5725e72f227a2b9aec631d6680d7b36f57fe96bfb2054f3088216d2b1d7cd1dd"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32vm40ccmin.lib",
+      "bytes": 21257,
+      "sha256": "79094a8c2ddc3d48906b5826c29f5f0043429cb8d9aeb0b56046afe9b6a6ff8e"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32v0ccmin.lib",
+      "bytes": 21247,
+      "sha256": "6e837a05da2746bb857608b557ee562833e53af46ce4521f312acd9fbdec9442"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32v125ccmin.lib",
+      "bytes": 21248,
+      "sha256": "26e7e3da2576410a8a878be19724d4deb2b400cf593e73cb7d0d46dfb485b836"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08vm40ccmax.lib",
+      "bytes": 21238,
+      "sha256": "9391ff18517ee5a0fe064254f65584ad240992cd5151c2515a392a4f31c6508d"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08v0ccmax.lib",
+      "bytes": 21247,
+      "sha256": "e36b73df6b6d6230bbc3671f356cbfe7c0a18046b0f50d5e95f0ed6029ebbcc7"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08v125ccmax.lib",
+      "bytes": 21249,
+      "sha256": "ea867c75df7d5ac4e357364e2cfada46a0f6000b4c51731488822944bad19c74"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.v",
+      "bytes": 25899,
+      "sha256": "caf6510d06678250cfde17050b75ce1e162bd3303eb90798aa5a483e975d17b8"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_core.v",
+      "bytes": 2317,
+      "sha256": "575984a8a1fc25bebc4d994ad8ae6e85187e38a2456b36f633adcade72c01ddb"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_stub.v",
+      "bytes": 2071,
+      "sha256": "b289f2c0105be541a5e3b14dbf03c331b2629612b38923eab4961e6ee6994338"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.ds",
+      "bytes": 25265,
+      "sha256": "8f70a6322ab2dc688d303178d7ed9f277668425d64f621850fde6c85f88753ce"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.cpf",
+      "bytes": 2572,
+      "sha256": "21c4fbd340763fbefe3dc38523474595bb2ae61885243524c1ec62091c2bf5d0"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.bitmap",
+      "bytes": 3639048,
+      "sha256": "41813a34e05a9badc5f818dadf8fb566cf69e9728b602a7efb4acb44b64c7139"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.fastscan",
+      "bytes": 6570,
+      "sha256": "1b92417889b87a822f01761b730371badbf86f8f264a9d1cc1158265ccc9a4cc"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.romcode.fscan",
+      "bytes": 42736,
+      "sha256": "b9cdf019ba04c9deefe6e2e849f8f0058e50e972efeaf6391c8cc3aee12a3f46"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.tmax",
+      "bytes": 5419,
+      "sha256": "29f3d39dbaede015c682c73a22004c624f41543a1165d17de896e6bc36c85d2b"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.romcode.tmaxcode",
+      "bytes": 33792,
+      "sha256": "242c654e1f338adf813138ca8794d29ba5ecd4c5ecff77dddd198f446e81529a"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_tt1p2v25cctyp.memlib",
+      "bytes": 3844,
+      "sha256": "a1d38f2a6ed02ff8f3d16ed068ac1ed4701dd3b6e3e2c90ee15ea28167119b32"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_tt1p2v85cctyp.memlib",
+      "bytes": 3844,
+      "sha256": "a1d38f2a6ed02ff8f3d16ed068ac1ed4701dd3b6e3e2c90ee15ea28167119b32"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32vm40ccmin.memlib",
+      "bytes": 3844,
+      "sha256": "99e491a8f6fbd8d65522e0bc882aafcdb083d24a658c0163a0c342738fcee513"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32v0ccmin.memlib",
+      "bytes": 3844,
+      "sha256": "a0eb0a43cff9f5b559810a99c31fc07682f6faed3988397420b0d8e4c8526c72"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32v125ccmin.memlib",
+      "bytes": 3844,
+      "sha256": "6c1f540c295d22e2deeb9ac2d58ea39fb04689d1b50c73b1e2477641a025404e"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08vm40ccmax.memlib",
+      "bytes": 3844,
+      "sha256": "38e8b0b81983fe94969c0984926375493f77eed6e8411abe928c790f3f7011af"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08v0ccmax.memlib",
+      "bytes": 3844,
+      "sha256": "38e8b0b81983fe94969c0984926375493f77eed6e8411abe928c790f3f7011af"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08v125ccmax.memlib",
+      "bytes": 3844,
+      "sha256": "38e8b0b81983fe94969c0984926375493f77eed6e8411abe928c790f3f7011af"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_tt1p2v25cctyp.avm",
+      "bytes": 2641,
+      "sha256": "270c538b0d551d0547d0db3faca4367bb39993399d5eafe4b9a6356c8ec2f06e"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_tt1p2v85cctyp.avm",
+      "bytes": 2641,
+      "sha256": "c8f09f33ae4348c9c36c5c032d89c1d7dad21e113f80fef906efe35c29ef1e37"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32vm40ccmin.avm",
+      "bytes": 2644,
+      "sha256": "d175dedd15ea7acd4881c6801c2ecca3c831214b018aa061910126538da12f5e"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32v0ccmin.avm",
+      "bytes": 2642,
+      "sha256": "660f079f0482ecdc1c1d4c94cf0895b047fde49e8e3ea6f969acd546121b9ad3"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ff1p32v125ccmin.avm",
+      "bytes": 2645,
+      "sha256": "3601842a914ded81b0334033b6451d87c92d60be7042fb4b64e1009a32cd543e"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08vm40ccmax.avm",
+      "bytes": 2642,
+      "sha256": "e63c1f86a4449537a0b4c88402330d9afb5867ed8bf75bfbabd9f66fc7fe14d0"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08v0ccmax.avm",
+      "bytes": 2640,
+      "sha256": "779f56c1f22d179a08db4f5225cdd00d50950f7f499baf2c1c1145e72a3a57d1"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08v125ccmax.avm",
+      "bytes": 2642,
+      "sha256": "21027e8e1bb256a5a3a5843b970c6d3fd991bd027688495b1771c0db2c142480"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.romcode.membist",
+      "bytes": 9216,
+      "sha256": "2595b80c94576a51c94e2c0118625bae864fcaa17ac777029bbba46fb4849683"
+    },
+    {
+      "name": "ics55_ecos_rom_1024x32_m8_b1_vt1_ports.romcode",
+      "bytes": 33792,
+      "sha256": "242c654e1f338adf813138ca8794d29ba5ecd4c5ecff77dddd198f446e81529a"
+    }
+  ]
+}

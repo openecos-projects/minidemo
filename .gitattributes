@@ -2,3 +2,9 @@
 ip/i2c/vendor/** -text
 # The unmodified AT24 vendor model uses CRLF and inherited trailing spaces.
 ip/i2c/vendor/model/at24cxxx.sv -whitespace
+# Keep compiler views byte-identical, including padded date fields.
+lib/rom/*/*.lef -text -whitespace
+lib/rom/*/*.v -text -whitespace
+lib/rom/*/*.lib -text -whitespace
+lib/rom/*/*.romcode -text
+lib/rom/*/generation.json -text

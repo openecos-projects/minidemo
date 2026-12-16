@@ -1,0 +1,612 @@
+/*******************************************************************************
+====================================================
+
+
+            Synchronous VIA ROM Compiler
+
+            ZJCX 55nm Process 
+
+----------------------------------------------------
+
+----------------------------------------------------
+
+       Meminder Path       :  /opt/meminder-rom     
+       Meminder Version    :  202202.1.1            
+       Date                :  2026/12/16 03:54:21   
+       IP Status           :  active                
+       IP Name             :  TMVROMZ055AAA         
+       IP Version          :  0.1.0                 
+       PID                 :  AAAAAA                
+       Word                :  1024                  
+       Bits Number         :  32                    
+       Mux                 :  8                     
+       VT Type             :  HVT                   
+       Bank Number         :  1                     
+       Write Through Type  :  write through off     
+       Center Decode       :  center decoder on     
+       Power Gating        :  Without Power Gating  
+       ECC Option          :  ECC off               
+       Output Loading      :  0.005                 
+       Clock Input Slew    :  0.008                 
+       Data Input Slew     :  0.008                 
+       Power Ring Type     :  port                  
+       Bus Format          :  1                     
+       Width               :  162.68 um             
+       Height              :  50.985 um             
+       Area                :  8294.2398 um^2        
+====================================================
+
+********************************************************************************/
+library(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_ss1p08vm40ccmax) {
+
+
+    delay_model             : table_lookup ;
+    time_unit               : "1ns" ;
+    voltage_unit            : "1V" ;
+    current_unit            : "1mA" ;
+    leakage_power_unit      : "1pW" ;
+    pulling_resistance_unit : "1kohm" ;
+    capacitive_load_unit(1.0,pf) ;
+                 
+    
+    slew_derate_from_library      : 1.00 ;
+    slew_lower_threshold_pct_rise : 30.0 ;
+    slew_upper_threshold_pct_rise : 70.0 ;
+    slew_lower_threshold_pct_fall : 30.0 ;
+    slew_upper_threshold_pct_fall : 70.0 ;
+      
+
+    default_inout_pin_cap         : 0.005 ;
+    default_input_pin_cap         : 0.005 ;
+    default_output_pin_cap        : 0.0 ;
+    default_max_fanout            : 999.0 ;
+    default_max_transition        : 0.4 ;
+    default_fanout_load           : 1.0 ;
+    default_cell_leakage_power    : 0.0 ;
+    default_leakage_power_density : 0.0 ;
+
+    input_threshold_pct_fall      : 50.00 ;
+    output_threshold_pct_fall     : 50.00 ;
+    input_threshold_pct_rise      : 50.00 ;
+    output_threshold_pct_rise     : 50.00 ;
+
+    library_features(report_delay_calculation);
+
+    nom_process       : 1.0 ;
+    nom_temperature   : -40 ;
+    nom_voltage       : 1.08 ;
+    operating_conditions(ss1p08vm40ccmax) {
+      process : 1.0000 ;
+      temperature : -40 ;
+      voltage : 1.08 ;
+      tree_type : "balanced_tree" ; 
+    }
+    default_operating_conditions : ss1p08vm40ccmax ;
+
+          
+
+    voltage_map(VDD, 1.08);
+    voltage_map(VSS, 0.0);    
+
+
+
+lu_table_template(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+   variable_1 : input_net_transition;
+   variable_2 : total_output_net_capacitance;
+   index_1("0.008, 0.05, 0.1, 0.2, 0.4");
+   index_2("0.005, 0.02, 0.05, 0.1, 0.3");
+}
+lu_table_template(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+   variable_1 : constrained_pin_transition;
+   variable_2 : related_pin_transition;
+   index_1("0.008, 0.05, 0.1, 0.2, 0.4");
+   index_2("0.008, 0.05, 0.1, 0.2, 0.4");
+}
+lu_table_template(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+   variable_1 : constrained_pin_transition;
+   index_1("0.008, 0.05, 0.1, 0.2, 0.4");
+}
+power_lut_template(POWER){
+  variable_1 : input_transition_time;
+   index_1("0.008, 0.05, 0.1, 0.2, 0.4");
+}
+
+type (  ADDR_9_0  ) {
+        base_type : array;
+        data_type : bit;
+        bit_width : 10;
+        bit_from  : 9;
+        bit_to    : 0;
+        downto    : true;
+}
+type (  Data_31_0  ) {
+        base_type : array;
+        data_type : bit;
+        bit_width : 32;
+        bit_from  : 31;
+        bit_to    : 0;
+        downto    : true;
+}
+type (  MAR_3_0  ) {
+        base_type : array;
+        data_type : bit;
+        bit_width : 4;
+        bit_from  : 3;
+        bit_to    : 0;
+        downto    : true;
+}
+
+
+
+
+
+cell(ics55_ecos_rom_1024x32_m8_b1_vt1_ports) {
+
+  pg_pin(VDD) {
+    voltage_name : VDD; 
+    pg_type : primary_power;         
+  }
+  pg_pin(VSS) {
+    voltage_name : VSS; 
+    pg_type : primary_ground;         
+  }  
+
+  dont_touch : true ;
+  dont_use : true ;
+  interface_timing : true;
+  is_memory_cell : true;
+  is_macro_cell : true;
+  area : 8294.2398; /* Area unit is um^2 */
+
+
+  leakage_power() {
+     related_pg_pin : VDD;
+     when : "CEB";
+     value : 8285.598;
+  }
+  leakage_power() {
+     related_pg_pin : VDD;
+     when : "!CEB";
+     value : 8528.4252;
+  }
+  memory() {
+    type : rom;
+    address_width : 10 ;
+    word_width : 32 ;
+  }   
+  
+
+  bus(Q) {
+    bus_type : Data_31_0;
+    direction : output ;
+    max_capacitance : 0.3;
+    memory_read() {
+      address : A;
+    }
+    pin(Q[31:0]) {    
+      power_down_function : "!VDD + VSS";
+      related_power_pin : VDD;
+      related_ground_pin : VSS;
+    
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB & !MARE";
+        sdf_cond : "!CEB && !MARE";
+        timing_type : "rising_edge";
+        timing_sense : "non_unate";
+        cell_rise(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("2.0907,2.1305,2.2012,2.3162,2.7758",\
+               "2.1230,2.1627,2.2335,2.3485,2.8081",\
+               "2.1623,2.2021,2.2728,2.3878,2.8474",\
+               "2.2333,2.2730,2.3438,2.4588,2.9184",\
+               "2.3494,2.3892,2.4599,2.5749,3.0345");
+        }
+        rise_transition(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824");
+        }
+        cell_fall(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("2.8216,2.8661,2.9497,3.0874,3.6372",\
+               "2.8539,2.8984,2.9820,3.1197,3.6694",\
+               "2.8932,2.9377,3.0213,3.1590,3.7087",\
+               "2.9642,3.0087,3.0923,3.2300,3.7797",\
+               "3.0803,3.1248,3.2084,3.3461,3.8958");
+        }
+        fall_transition(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937");
+        }
+        retaining_rise(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("1.9039,1.9436,2.0143,2.1294,2.5890",\
+               "1.9361,1.9759,2.0466,2.1616,2.6212",\
+               "1.9754,2.0152,2.0859,2.2010,2.6605",\
+               "2.0464,2.0862,2.1569,2.2719,2.7315",\
+               "2.1625,2.2023,2.2730,2.3881,2.8476");
+        }
+        retain_rise_slew(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824");
+        }
+        retaining_fall(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("1.8877,1.9323,2.0158,2.1535,2.7033",\
+               "1.9200,1.9645,2.0481,2.1858,2.7356",\
+               "1.9593,2.0039,2.0874,2.2251,2.7749",\
+               "2.0303,2.0749,2.1584,2.2961,2.8459",\
+               "2.1464,2.1910,2.2745,2.4122,2.9620");
+        }
+        retain_fall_slew(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937");
+        }
+      }
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB & MARE & MAR[3] & !MAR[2] & MAR[1] & MAR[0]";
+        sdf_cond : "!CEB && MARE && MAR[3] && !MAR[2] && MAR[1] && MAR[0]";
+        timing_type : "rising_edge";
+        timing_sense : "non_unate";
+        cell_rise(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("2.0907,2.1305,2.2012,2.3162,2.7758",\
+               "2.1230,2.1627,2.2335,2.3485,2.8081",\
+               "2.1623,2.2021,2.2728,2.3878,2.8474",\
+               "2.2333,2.2730,2.3438,2.4588,2.9184",\
+               "2.3494,2.3892,2.4599,2.5749,3.0345");
+        }
+        rise_transition(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824");
+        }
+        cell_fall(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("2.8216,2.8661,2.9497,3.0874,3.6372",\
+               "2.8539,2.8984,2.9820,3.1197,3.6694",\
+               "2.8932,2.9377,3.0213,3.1590,3.7087",\
+               "2.9642,3.0087,3.0923,3.2300,3.7797",\
+               "3.0803,3.1248,3.2084,3.3461,3.8958");
+        }
+        fall_transition(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937");
+        }
+        retaining_rise(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("1.9039,1.9436,2.0143,2.1294,2.5890",\
+               "1.9361,1.9759,2.0466,2.1616,2.6212",\
+               "1.9754,2.0152,2.0859,2.2010,2.6605",\
+               "2.0464,2.0862,2.1569,2.2719,2.7315",\
+               "2.1625,2.2023,2.2730,2.3881,2.8476");
+        }
+        retain_rise_slew(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824",\
+               "0.0469,0.0747,0.1362,0.2443,0.6824");
+        }
+        retaining_fall(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("1.8877,1.9323,2.0158,2.1535,2.7033",\
+               "1.9200,1.9645,2.0481,2.1858,2.7356",\
+               "1.9593,2.0039,2.0874,2.2251,2.7749",\
+               "2.0303,2.0749,2.1584,2.2961,2.8459",\
+               "2.1464,2.1910,2.2745,2.4122,2.9620");
+        }
+        retain_fall_slew(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_0) {
+        values("0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937",\
+               "0.0429,0.0791,0.1545,0.2819,0.7937");
+        }
+      }
+
+
+  }
+  }
+
+  bus(A) {
+    bus_type : ADDR_9_0;
+    direction : input ;   
+    capacitance : 0.0072;
+    max_transition : 0.4;
+    pin(A[9:0]) {  
+      related_power_pin : VDD;
+      related_ground_pin : VSS;
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB";
+        sdf_cond : "sdfcond_A";
+        sdf_edges : both_edges;
+        timing_type : setup_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.0714,1.0392,0.9998,0.9288,0.8127",\
+               "1.1453,1.1130,1.0737,1.0027,0.8866",\
+               "1.2325,1.2003,1.1609,1.0900,0.9738",\
+               "1.4026,1.3704,1.3310,1.2601,1.1439",\
+               "1.7251,1.6928,1.6535,1.5825,1.4664");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.0714,1.0392,0.9998,0.9288,0.8127",\
+               "1.1453,1.1130,1.0737,1.0027,0.8866",\
+               "1.2325,1.2003,1.1609,1.0900,0.9738",\
+               "1.4026,1.3704,1.3310,1.2601,1.1439",\
+               "1.7251,1.6928,1.6535,1.5825,1.4664");
+        }
+      }
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB";
+        sdf_cond : "sdfcond_A";
+        sdf_edges : both_edges;
+        timing_type : hold_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2989,0.3311,0.3704,0.4414,0.5575",\
+               "0.2720,0.3042,0.3436,0.4145,0.5307",\
+               "0.2499,0.2822,0.3215,0.3925,0.5086",\
+               "0.2167,0.2490,0.2883,0.3593,0.4754",\
+               "0.1697,0.2020,0.2413,0.3123,0.4284");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2989,0.3311,0.3704,0.4414,0.5575",\
+               "0.2720,0.3042,0.3436,0.4145,0.5307",\
+               "0.2499,0.2822,0.3215,0.3925,0.5086",\
+               "0.2167,0.2490,0.2883,0.3593,0.4754",\
+               "0.1697,0.2020,0.2413,0.3123,0.4284");
+        }
+      }
+    }
+  }
+
+  pin(CEB) {
+    related_power_pin : VDD;
+    related_ground_pin : VSS;
+    direction : input ;   
+    capacitance : 0.0109;
+    max_transition : 0.4;
+      timing() {
+        related_pin : "CLK";
+        sdf_edges : both_edges;
+        timing_type : setup_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.3244,1.2922,1.2529,1.1819,1.0658",\
+               "1.3562,1.3239,1.2846,1.2136,1.0975",\
+               "1.3911,1.3589,1.3195,1.2485,1.1324",\
+               "1.4565,1.4242,1.3849,1.3139,1.1978",\
+               "1.5708,1.5385,1.4992,1.4282,1.3121");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.3244,1.2922,1.2529,1.1819,1.0658",\
+               "1.3562,1.3239,1.2846,1.2136,1.0975",\
+               "1.3911,1.3589,1.3195,1.2485,1.1324",\
+               "1.4565,1.4242,1.3849,1.3139,1.1978",\
+               "1.5708,1.5385,1.4992,1.4282,1.3121");
+        }
+      }
+      timing() {
+        related_pin : "CLK";
+        sdf_edges : both_edges;
+        timing_type : hold_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271");
+        }
+      }
+  }
+
+
+
+  bus(MAR) {
+    bus_type : MAR_3_0;
+    direction : input ;    
+    capacitance : 0.0034;
+    max_transition : 0.4;
+    pin(MAR[3:0]) { 
+      related_power_pin : VDD;
+      related_ground_pin : VSS;
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB";
+        sdf_cond : "sdfcond_MAR";
+        sdf_edges : both_edges;
+        timing_type : setup_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.3244,1.2922,1.2529,1.1819,1.0658",\
+               "1.3562,1.3239,1.2846,1.2136,1.0975",\
+               "1.3911,1.3589,1.3195,1.2485,1.1324",\
+               "1.4565,1.4242,1.3849,1.3139,1.1978",\
+               "1.5708,1.5385,1.4992,1.4282,1.3121");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.3244,1.2922,1.2529,1.1819,1.0658",\
+               "1.3562,1.3239,1.2846,1.2136,1.0975",\
+               "1.3911,1.3589,1.3195,1.2485,1.1324",\
+               "1.4565,1.4242,1.3849,1.3139,1.1978",\
+               "1.5708,1.5385,1.4992,1.4282,1.3121");
+        }
+      }
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB";
+        sdf_cond : "sdfcond_MAR";
+        sdf_edges : both_edges;
+        timing_type : hold_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271");
+        }
+      }
+    }
+  }
+
+  pin(MARE) {
+    related_power_pin : VDD;
+    related_ground_pin : VSS;
+    direction : input ;   
+    capacitance : 0.0025; 
+    max_transition : 0.4;  
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB";
+        sdf_cond : "sdfcond_MARE";
+        sdf_edges : both_edges;
+        timing_type : setup_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.3244,1.2922,1.2529,1.1819,1.0658",\
+               "1.3562,1.3239,1.2846,1.2136,1.0975",\
+               "1.3911,1.3589,1.3195,1.2485,1.1324",\
+               "1.4565,1.4242,1.3849,1.3139,1.1978",\
+               "1.5708,1.5385,1.4992,1.4282,1.3121");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("1.3244,1.2922,1.2529,1.1819,1.0658",\
+               "1.3562,1.3239,1.2846,1.2136,1.0975",\
+               "1.3911,1.3589,1.3195,1.2485,1.1324",\
+               "1.4565,1.4242,1.3849,1.3139,1.1978",\
+               "1.5708,1.5385,1.4992,1.4282,1.3121");
+        }
+      }
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB";
+        sdf_cond : "sdfcond_MARE";
+        sdf_edges : both_edges;
+        timing_type : hold_rising;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_1) {
+        values("0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271",\
+               "0.2684,0.3006,0.3400,0.4109,0.5271");
+        }
+      }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  pin(CLK) {
+    related_power_pin : VDD;
+    related_ground_pin : VSS;
+    direction : input ;    
+    capacitance : 0.0068;
+    max_transition : 0.4;
+    clock : true;
+    timing() {
+      related_pin : "CLK";
+      when : "!CEB";
+      sdf_cond : "sdfcond_CLK";
+      timing_type : min_pulse_width;
+      rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+        values("0.3794,0.4117,0.4509,0.5225,0.6409");
+      }
+      fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+        values("1.3592,1.3884,1.4227,1.4881,1.6009");
+      }
+    }
+      timing() {
+        related_pin : "CLK";
+        when : "!MARE & !CEB";
+        sdf_cond : "sdfcond_CLK";
+        timing_type : minimum_period;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+        values("4.2539,4.2539,4.2539,4.2539,4.2539");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+        values("4.2539,4.2539,4.2539,4.2539,4.2539");
+        }
+      }
+      timing() {
+        related_pin : "CLK";
+        when : "!CEB & MARE & MAR[3] & !MAR[2] & MAR[1] & MAR[0]";
+        sdf_cond : "sdfcond_CLK11";
+        timing_type : minimum_period;
+        rise_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+        values("4.2539,4.2539,4.2539,4.2539,4.2539");
+        }
+        fall_constraint(ics55_ecos_rom_1024x32_m8_b1_vt1_ports_2) {
+        values("4.2539,4.2539,4.2539,4.2539,4.2539");
+        }
+      }
+
+
+       internal_power () {
+         related_pg_pin : "VDD";
+         when : "!MARE & !CEB";
+         rise_power(POWER) {
+            values("3.483372600000, 3.483372600000, 3.483372600000, 3.483372600000, 3.483372600000");
+         }
+         fall_power(POWER) {
+            values("0.0, 0.0, 0.0, 0.0, 0.0");
+         }
+       }
+       internal_power () {
+         related_pg_pin : "VDD";
+         when : "!CEB & MARE & MAR[3] & !MAR[2] & MAR[1] & MAR[0]";
+         rise_power(POWER) {
+            values("3.483372600000, 3.483372600000, 3.483372600000, 3.483372600000, 3.483372600000");
+         }
+         fall_power(POWER) {
+            values("0.0, 0.0, 0.0, 0.0, 0.0");
+         }
+       }
+  } 
+
+
+
+
+
+}
+}
+
