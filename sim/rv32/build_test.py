@@ -37,8 +37,8 @@ class BuildInputs(unittest.TestCase):
         self.override.stop()
         self.directory.cleanup()
 
-    def compile(self):
-        return build.build(self.binary, self.command, 'firmware')
+    def compile(self,runtime_inputs=()):
+        return build.build(self.binary, self.command, 'firmware',runtime_inputs)
 
     def test_verilator_drivers(self):
         drivers = [self.root / name for name in ['compiler', 'linker']]
@@ -115,6 +115,14 @@ class BuildInputs(unittest.TestCase):
             build.validate_binary(self.binary)
         self.compile()
         self.assertIn('rtl/new.vh', build.validate_binary(self.binary)['inputs']['sources'])
+
+    def test_runtime_model_data_is_bound(self):
+        image=self.root/'rtl/romcode';image.write_text('rom contents\n')
+        self.compile([image])
+        record=build.validate_binary(self.binary)
+        self.assertIn('rtl/romcode',record['inputs']['sources'])
+        image.write_text('changed ROM contents\n')
+        with self.assertRaises(AssertionError):build.validate_binary(self.binary)
 
 
 if __name__ == '__main__':
