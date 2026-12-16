@@ -59,7 +59,7 @@ IO 数字适配器不包含 pad 传播延迟，外部响应预算与芯片 IO �
 三项负向测试要求过快 SCK、UART 时钟配置不匹配和超过采样窗口的 Flash 延迟
 均被检测。矩阵输出位于 `build/rv32_soc/frequency`，逐配置保存输入、镜像、日志、周期及事务统计。
 芯片包装的复位释放增加两个 SYS 周期。9T/CDG 时序输出位于对应后端运行目录。
-125 MHz 是开发目标，150 MHz 是探索配置；两者均须在物理实现后重新签核。
+五个库角的主线验收频率为 100 MHz。125 MHz 和 150 MHz 仅有 TT 布线后探索结果。
 默认仿真为 100 MHz；实际运行其他主频时，必须同时选择相应固件 UART 除数。
 超过采样窗口的负向 Flash 延迟为 25 ns（100 MHz 下有效窗口为 20 ns）。
 
@@ -122,9 +122,11 @@ UART、Flash、I²C、PLIC、GPIO、Timer、PWM 和 WDG 的实例及引脚连接
 [RVFI](../../ip/rv32_core/rvfi/README.md) 和 [分层证明](../../ip/rv32_core/formal/README.md) 的审计入口。
 外设按各 IP 契约完成独立模型、MMIO、等价和时序检查。完整性要求包括失败种子、负向控制和输入摘要。
 
-9T/CDG 实现结果使用 `backend/ics55_main/summarize.py --run <name>` 汇总；
-运行顺序及依赖见 [后端说明](../../backend/ics55_main/README.md)。原始违例计入状态，
-脚本完成、功能通过及物理签核分别判断。
+9T/CDG 实现结果使用 `backend/ics55_main/summarize.py --run <name> --require-clean` 汇总，
+运行顺序及依赖见 [后端说明](../../backend/ics55_main/README.md)。
+[主线验收](../../docs/MAINLINE_VALIDATION.md)还要求 29 个 RTL 恢复场景、9 个指定
+门级场景、五角 SPI 时钟路径重载和全程序逐半拍端口对比。物理签核边界见
+[验收报告](../../backend/ics55_main/RESULTS.md)。
 
 WDG 程序在外设自检前执行喂狗、超时重启和软件复位；每次由 ROM 校验并加载 Flash 镜像，
 核对冷复位、WDG、软件原因及 W1C。Flash 在途复位检查见 [复位管理](../../docs/WDG_INTEGRATION.md)。

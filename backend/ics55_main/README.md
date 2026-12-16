@@ -28,7 +28,7 @@ export VERILATOR=/path/to/verilator
 export CROSS_COMPILE=/path/to/riscv64-unknown-elf-
 ```
 
-已使用 Yosys `0.68+132 (13b43f8c8)`、OpenSTA `2.0.17`、OpenROAD
+已使用 Yosys `0.68+132 (13b43f8c8-dirty)`、OpenSTA `2.0.17`、OpenROAD
 `v2.0-17598-ga008522d8`。
 门级仿真使用支持定时事件的 Verilator 和 C++20 编译器。
 ROM 使用保留有效读事件延迟的仿真适配副本；原厂模型和副本均通过独立总线检查。
@@ -62,8 +62,21 @@ python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/run.py --run
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/verification.py --run "$run_name" --stage gate
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/verification.py --run "$run_name" --stage equivalence
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/parasitic_audit.py --run "$run_name"
-python3 backend/ics55_main/summarize.py --run "$run_name"
+python3 backend/ics55_main/summarize.py --run "$run_name" --require-clean
 ```
+
+以上命令完成独立后端评估。以相同物理结果执行[主线验收](../../docs/MAINLINE_VALIDATION.md)
+时，使用同一环境和运行名，主线各阶段目录须尚未创建。
+
+```sh
+for stage in functional backend audit; do
+    python3 backend/ics55_main/limited.py -- python3 sim/rv32/mainline.py \
+        --run "$run_name" --reuse-backend --stage "$stage" || exit 1
+done
+```
+
+主线追加恢复场景对比、五角 SPI 生成时钟路径复核，以及两种 Flash 延迟下
+RTL、原厂 SRAM 和综合门级模型的整机程序逐半拍端口对比。
 
 综合和 STA 使用 SYS 100 MHz / SPI 50 MHz；SYS 与 SPI 保持相关时钟。
 Flash/板级输入预算固定为 8.1 ns，GPIO 负载 0.5 pF，其余包外输出负载 5 pF。

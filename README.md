@@ -4,6 +4,10 @@
 UART、ROM 校验 Flash 镜像启动、机器定时器和软件中断。外设包括 I²C、PLIC、GPIO/PINMUX、通用 Timer、四路 PWM、WDG/复位管理。
 芯片信号顶层采用 CDG IO，包含 19 个信号 pad。功能、时序和物理检查分别验收。
 
+固定配置为 ICS55 9TSVT/CDG、SYS 100 MHz、SPI 50 MHz。
+[主线验收报告](backend/ics55_main/RESULTS.md)列出设计与工具输入、功能覆盖、内部信号布线、
+五角时序及未完成的全芯片签核项。[应用基准](sw/bench/README.md)给出八项工作负载和启动代价。
+
 ## 快速开始
 
 按 [环境配置](docs/SETUP.md) 设置工具和库路径，从仓库根目录执行：
@@ -16,7 +20,7 @@ make rv32-vendor-test rv32-chip-test
 
 冷复位和暖复位释放前设置 GPIO0。正常启动保持低电平到 Flash 首次片选，UART 恢复保持高电平到 ROM 打印启动提示。
 Flash 使用带 CRC 的镜像，`make rv32-test` 自动生成。
-默认 SYS 100 MHz / SPI 50 MHz；改变主频须同步设置 UART 除数并重新运行对应配置验证。
+改变主频须同步设置 UART 除数并重新运行对应配置验证。ROM 恢复固件按 100 MHz 编译。
 仿真流程见 [SoC 验证](sim/rv32/README.md)，实现配置见 [后端说明](backend/ics55_main/README.md)。
 
 ## 设计与接口
@@ -27,7 +31,7 @@ Flash 使用带 CRC 的镜像，`make rv32-test` 自动生成。
 | 内部 SoC | `rv32_soc` | `rtl/rv32_soc.f` |
 | 芯片信号顶层 | `rv32_asic_top` | `rtl/rv32_chip.f` |
 
-filelist 路径相对仓库根目录。综合链接真实 SRAM/IO 库，功能模型只用于仿真。
+filelist 路径相对仓库根目录。综合链接真实 ROM、SRAM 和 IO 库，功能模型只用于仿真。
 地址空间见 [架构说明](docs/RV32_PLAN.md)，接口与配置见各模块文档：
 
 - [处理器](ip/rv32_core/README.md)
