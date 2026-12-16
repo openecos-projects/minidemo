@@ -53,6 +53,7 @@ SoC 使用 `ip/spi_fast` 的连续映射读；`ip/spi_flash` 提供独立命令�
 生成结果与机器配置位于忽略的 `build/`、`out/`、`.local/`。
 
 - [验证范围](docs/VERIFICATION.md)：检查方法、输入摘要和验收边界。
+- [主线统一验收](docs/MAINLINE_VALIDATION.md)：功能、网表和五角布线检查入口。
 - [交接说明](docs/RV32_HANDOFF.md)：设计输入、时钟、复位及实现要求。
 - [IP 开发流程](docs/IP_WORKFLOW.md)：独立验证和性能评估、系统接入与验收。
 - [Git 开发流程](docs/GIT_WORKFLOW.md)：增量分支、提交边界和发布。

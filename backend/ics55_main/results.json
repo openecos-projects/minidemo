@@ -1,15 +1,296 @@
 {
-  "status": "REQUIRES_CURRENT_INPUT_RUN",
-  "target_sys_mhz": 100,
-  "target_spi_mhz": 50,
-  "required_library_corners": [
-    "tt",
-    "ss125",
-    "ssm40",
-    "ff125",
-    "ffm40"
-  ],
+  "status": "INTERNAL_MULTICORNER_ROUTE_CHECKS_CLEAN",
+  "run": "rom_macro_route_20261215",
+  "source_base_commit": "8864f8745054e689c29a68db7560e4b6240c01bc",
   "pdk_commit": "daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e",
-  "source_binding": "Accept only a completed run whose source, library, tool and artifact digests match the current inputs.",
-  "scope": "Internal SoC signal implementation with typical estimated RC. No current-content complete implementation acceptance is claimed here."
+  "synthesis": {
+    "rv32_soc": {
+      "instances": 38518,
+      "area_um2": 610530.0126,
+      "excluded_scope_metadata": 55,
+      "sram_macros": 32,
+      "rom_macros": 1
+    },
+    "rv32_asic_top": {
+      "instances": 38202,
+      "area_um2": 678068.6526,
+      "excluded_scope_metadata": 20,
+      "sram_macros": 32,
+      "rom_macros": 1
+    }
+  },
+  "tool_identification": {
+    "yosys": "Yosys 0.68+132 (git sha1 13b43f8c8-dirty, Release, Clang /usr/bin/clang++ 21.1.8)",
+    "yosys_actual_executable_sha256": null,
+    "openroad": "OpenROAD v2.0-17598-ga008522d8 ",
+    "opensta": "OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.",
+    "verilator": "Verilator 5.033 devel rev v5.032-21-g87d856339"
+  },
+  "physical": {
+    "routed": true,
+    "unrouted_negative_rejected": true,
+    "wired_nets": 41903,
+    "unused_nets": 721,
+    "missing_nets": 0,
+    "instances": 41526,
+    "area_um2": 673176.0,
+    "drc_count": 0,
+    "drc_types": {},
+    "converted_spef_pin_delimiters": 289412,
+    "scope": "Reloaded final internal SoC database. Pre-detail global-route RC estimate, no extraction; no IO/PG/OCV/foundry signoff.",
+    "required_corners": [
+      "tt",
+      "ss125",
+      "ssm40",
+      "ff125",
+      "ffm40"
+    ],
+    "target_period_ns": 10.0,
+    "rc_model": "Typical global-route estimated RC at all library corners; no extraction or OCV.",
+    "status": "RECORDED_POST_ROUTE"
+  },
+  "physical_rule_warnings": [
+    "[WARNING ORD-2001] LEF macro BENCX0P5_9TSVT pin MET1 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX0P5_9TSVT pin MET2 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX1_9TSVT pin MET1 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX1_9TSVT pin MET2 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX2_9TSVT pin MET1 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX2_9TSVT pin MET2 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX4_9TSVT pin MET1 missing from liberty cell.",
+    "[WARNING ORD-2001] LEF macro BENCX4_9TSVT pin MET2 missing from liberty cell.",
+    "[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer CT",
+    "[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer VIA4",
+    "[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer T4V2",
+    "[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer RV",
+    "[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer RV",
+    "[WARNING DRT-0131] cutLayer cannot have overhangs in viarule RDL_T4M2, skipping enclosure.",
+    "[WARNING DRT-0133] topLayer cannot have rect in viarule RDL_T4M2, skipping rect.",
+    "[WARNING DRT-0135] botLayer cannot have spacing in viarule RDL_T4M2, skipping spacing."
+  ],
+  "rtl_vendor_gate_cycle_match": true,
+  "firmware_sha256": "ce93dd25b5375c711e7f7ffb9a39008aeb7836a854d5ab3c1a93b7dd95b3c2bc",
+  "gate_binary_sha256": "0a9b01ecc88a5e435866118b61fc17a3529fbaca9ca586fa8425d32f10848c31",
+  "source_fingerprints": {
+    "backend/ics55_main/acceptance.py": "07f3335bdcc64e76d21a6cfe8f1131607a9e58fa63f1cf4e4f1fdacbbc42cc77",
+    "backend/ics55_main/acceptance_test.py": "488d53b80f1e421be532a0d7c44a03be848f2275ef152b06d5cfca18ab733108",
+    "backend/ics55_main/audit_test.py": "89421510a2be6530883b51bce48fcb4719e7dac3802bf17df6eb6869c84c212c",
+    "backend/ics55_main/clock_fanout.tcl": "88aaa1a3a0b9fce7833bbd1578c8d5dd6c0ed7f1f218e45989f9266b9115d52f",
+    "backend/ics55_main/common.py": "3ba72a0ef163f45f73f9a370777d6955d4968edee998326b422424fa4b3ddd0f",
+    "backend/ics55_main/constraint_audit.py": "459a406204366310d575872ef1210c547e03587db364d62838661435d5bc4efc",
+    "backend/ics55_main/electrical_repair.tcl": "6394f4b4b91bfa2d52f5d0579b97c86e69410636ea289a70be5068127451c2f5",
+    "backend/ics55_main/limited.py": "28706b6f5a7b4d5ecc3f0b7998dc0be27ea60973ed41783b5be369119a1ba887",
+    "backend/ics55_main/parasitic_audit.py": "c5dc9d6c40f1401d7f94f60a830398719a8a850bec28870ba62371781b68e9f1",
+    "backend/ics55_main/physical.py": "496d4a0cb01599839cdd6d58e2c6d60e1daf31dd1859cf538e488a5ef185caf5",
+    "backend/ics55_main/physical.tcl": "32eee95b0d1e230a73f486967568f31bf2b4a3903025417a9d74222366382592",
+    "backend/ics55_main/pin_access.py": "6c20f98b9bace7fb4e1863392da44c5b02baaf2971162865a07b1c4247d9bfc9",
+    "backend/ics55_main/repair_detail.py": "2e721513219510833aaf75630391648470d6af7c99925fb5732721d8fd753484",
+    "backend/ics55_main/route_checkpoint.py": "c2d5134129d86f3a51f23a387a44303f14419e96eccdcd00ec1360a4e7e3a73d",
+    "backend/ics55_main/route_checkpoint.tcl": "307840ff01ef809ec8f5a49f8ac37354455971461c17a0164de8d63ebf9867d6",
+    "backend/ics55_main/run.py": "903fb25107d857b065e310762450a6153812f356e5a03f081b9eee5ffa142a8e",
+    "backend/ics55_main/summarize.py": "f19b68decb2ef89d7f9655565a59932357fd7078d86e7d51fa0cb3f3c57d229c",
+    "backend/ics55_main/verification.py": "f961ebe144f46d92e8fa8bda9fb00516ca0171aef0aa1ede2d9af2e052c42238",
+    "sim/rv32/soc_synth.py": "e2554d149e0ae406f4e88ede5d73aced7ae553e0cd824f1938c4b52ef7dadf87",
+    "sim/rv32/main.cpp": "71ca89d6c97f7a8de96c8fa92f77ea99e7fcb5b95ce90cda8396e3de0002ee34",
+    "backend/physical/equivalence.py": "b5027cf2dd9f2f70d20eb0a8376628555c71d0f278854ef11ecc27d0d405b011"
+  },
+  "source_binding": "Content digests; Git identifiers are informational.",
+  "scope": "Internal SoC signal route with typical global-route estimated RC; required library corners are listed in physical results. Full chip CDG mapping and five-corner prelayout STA. No extracted parasitics, IO/PG ring, foundry DRC/LVS or signoff claim.",
+  "limits": {
+    "memory_max_gib": 32,
+    "swap_max_gib": 0,
+    "cpu_quota_cores": 8,
+    "tasks_max": 128
+  },
+  "post_route_sta": [
+    {
+      "corner": "tt",
+      "period_ns": 10.0,
+      "setup_ns": 4.2732,
+      "hold_ns": 0.117,
+      "violation_report_entries": 0
+    },
+    {
+      "corner": "ss125",
+      "period_ns": 10.0,
+      "setup_ns": 3.0373,
+      "hold_ns": 0.2363,
+      "violation_report_entries": 0
+    },
+    {
+      "corner": "ssm40",
+      "period_ns": 10.0,
+      "setup_ns": 3.7398,
+      "hold_ns": 0.2027,
+      "violation_report_entries": 0
+    },
+    {
+      "corner": "ff125",
+      "period_ns": 10.0,
+      "setup_ns": 4.4227,
+      "hold_ns": 0.0685,
+      "violation_report_entries": 0
+    },
+    {
+      "corner": "ffm40",
+      "period_ns": 10.0,
+      "setup_ns": 4.4751,
+      "hold_ns": 0.0481,
+      "violation_report_entries": 0
+    },
+    {
+      "corner": "tt",
+      "period_ns": 8.0,
+      "setup_ns": 2.4183,
+      "hold_ns": 0.117,
+      "violation_report_entries": 0
+    },
+    {
+      "corner": "tt",
+      "period_ns": 6.666667,
+      "setup_ns": 1.085,
+      "hold_ns": 0.117,
+      "violation_report_entries": 0
+    }
+  ],
+  "prelayout_sta": [
+    {
+      "boundary": "soc",
+      "corner": "tt",
+      "period_ns": 10.0,
+      "setup_ns": 2.146,
+      "hold_ns": -0.0732,
+      "violation_report_entries": 3726
+    },
+    {
+      "boundary": "soc",
+      "corner": "ss125",
+      "period_ns": 10.0,
+      "setup_ns": -2.9104,
+      "hold_ns": -0.0682,
+      "violation_report_entries": 4031
+    },
+    {
+      "boundary": "soc",
+      "corner": "ssm40",
+      "period_ns": 10.0,
+      "setup_ns": -1.9663,
+      "hold_ns": -0.0808,
+      "violation_report_entries": 3999
+    },
+    {
+      "boundary": "soc",
+      "corner": "ff125",
+      "period_ns": 10.0,
+      "setup_ns": 3.3602,
+      "hold_ns": -0.0665,
+      "violation_report_entries": 3759
+    },
+    {
+      "boundary": "soc",
+      "corner": "ffm40",
+      "period_ns": 10.0,
+      "setup_ns": 4.2092,
+      "hold_ns": -0.0713,
+      "violation_report_entries": 2536
+    },
+    {
+      "boundary": "chip",
+      "corner": "tt",
+      "period_ns": 10.0,
+      "setup_ns": 2.5973,
+      "hold_ns": -0.0424,
+      "violation_report_entries": 3758
+    },
+    {
+      "boundary": "chip",
+      "corner": "ss125",
+      "period_ns": 10.0,
+      "setup_ns": -2.3406,
+      "hold_ns": -0.019,
+      "violation_report_entries": 9474
+    },
+    {
+      "boundary": "chip",
+      "corner": "ssm40",
+      "period_ns": 10.0,
+      "setup_ns": -1.5097,
+      "hold_ns": -0.0035,
+      "violation_report_entries": 4000
+    },
+    {
+      "boundary": "chip",
+      "corner": "ff125",
+      "period_ns": 10.0,
+      "setup_ns": 3.7278,
+      "hold_ns": -0.0538,
+      "violation_report_entries": 3796
+    },
+    {
+      "boundary": "chip",
+      "corner": "ffm40",
+      "period_ns": 10.0,
+      "setup_ns": 4.3994,
+      "hold_ns": -0.0554,
+      "violation_report_entries": 2540
+    }
+  ],
+  "physical_equivalence": {
+    "cutpoint_cells": 30817,
+    "original_cells": 38518,
+    "physical_cells": 41526,
+    "extra_unary_cells": 3008,
+    "status": "PASS_COMPOSITIONAL_EQUIVALENCE",
+    "negative_controls_detected": [
+      "ff_data",
+      "ff_clock",
+      "sram_config",
+      "rom_address",
+      "tie_polarity",
+      "top_output",
+      "ff_enable"
+    ],
+    "scope": "Zero-delay cell function/control and all interconnect cutpoints; SRAM and generated ROM contents assumed identical, all macro ports checked; not SDF/timing equivalence"
+  },
+  "constraint_audit": "PASS_EXPLICIT_ENDPOINT_AUDIT",
+  "source_evidence": {
+    "file": "build/mainline/rom_macro_accept_20261215/audit/backend_audit.json",
+    "sha256": "7e5d8b3c61facc14acf37d2b5f8576300639e93ba63f5394a751f1ddf74c0bed"
+  },
+  "stage_records": {
+    "functional": {
+      "status": "PASS",
+      "checks": 18,
+      "file": "build/mainline/rom_macro_accept_20261215/functional/results.json",
+      "sha256": "6c2af1acae31b44035e6c48b9f829004181ebb3ca1cc5a7f0f7cde7c6112199e"
+    },
+    "backend": {
+      "status": "PASS",
+      "checks": 2,
+      "file": "build/mainline/rom_macro_accept_20261215/backend/results.json",
+      "sha256": "19cffdd2366b72de506a96727bf6ccbb9dc96fc67ff7af3181559125de45be69"
+    },
+    "audit": {
+      "status": "PASS",
+      "checks": 2,
+      "file": "build/mainline/rom_macro_accept_20261215/audit/results.json",
+      "sha256": "7dd2116a07b86230754c833e59983d5204562a7b4de7bd83d7dcd904bfb3868e"
+    }
+  },
+  "program_regression": [
+    "SOC_RV32_PASS cycles=4485562 flash_words=3127 commands=4 tclqv_ps=6000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=248649",
+    "SOC_RV32_PASS cycles=4485562 flash_words=3127 commands=4 tclqv_ps=7000 half_period_ps=5000 uart_bit_cycles=864 first_uart_cycle=248649"
+  ],
+  "gate_recovery": [
+    "BOOT_RECOVERY_PASS scenario=framing_magic_0 cycles=2735041 first_uart=1403 attempts=2 errors=1",
+    "BOOT_RECOVERY_PASS scenario=payload_crc cycles=5005411 first_uart=1403 attempts=2 errors=1",
+    "BOOT_RECOVERY_PASS scenario=strap cycles=2636159 first_uart=263 attempts=1 errors=0",
+    "BOOT_RECOVERY_PASS scenario=truncated_magic_2 cycles=7743375 first_uart=1403 attempts=2 errors=1",
+    "BOOT_RECOVERY_PASS scenario=valid_flash cycles=165633 first_uart=10545 attempts=0 errors=0"
+  ],
+  "rom_macro": {
+    "configuration": "1024x32 HVT, 8:1 mux, one bank, no ECC or power gating",
+    "artifact_manifest": "lib/rom/ics55_ecos_rom_1024x32_m8_b1_vt1_ports/artifact_manifest.json",
+    "artifact_manifest_sha256": "9896310f999b8e402281060b65225c8dab1f5607e4cf97db484344cbe4fe8deb",
+    "romcode_sha256": "b5f201e8bac5a4281526425bc3b9671182fefe7e963c5353bd8c1da67a4308e2"
+  }
 }
