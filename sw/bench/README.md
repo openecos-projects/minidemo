@@ -16,7 +16,7 @@
 结果保存在指定目录的 `results.json` 和 `run.log`。SRAM 使用行为模型，
 Flash 保持严格引脚时序检查；实际可用频率由对应工艺的 STA 单独验证。
 
-固定配置的结果见 `build/mainline/recovery9t_01/functional/benchmark/results.json`。
+固定配置的结果见 `build/runs/recovery9t_01/functional/benchmark/results.json`。
 镜像、工具、对照输入及工作负载摘要见[版本化验收记录](../../backend/ics55_main/results.json)。
 
 | 工作负载 | 周期 | 退休指令 | 时间（µs） |

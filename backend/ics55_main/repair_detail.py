@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """Repair independently reported nets in an isolated 9T run."""
-import argparse,json,os,re,shutil
+import argparse,json,os,shutil
 from pathlib import Path
+from run_layout import backend_inputs, output_dir
 from common import ROOT,dump,manifest,run,sha,tool,verify
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--parent',required=True);p.add_argument('--run',required=True)
     p.add_argument('--iterations',type=int,default=20);a=p.parse_args()
-    assert all(re.fullmatch(r'[A-Za-z0-9_-]+',s) for s in [a.parent,a.run])
     assert 1<=a.iterations<=64 and a.parent!=a.run
-    parent=ROOT/'build/pdk_ics55_main'/a.parent;base=parent.parent/a.run
+    parent=backend_inputs(a.parent);base=output_dir(a.run)
     stage=parent/'physical';prior=json.loads((stage/'results.json').read_text())
     assert prior['completed'];verify(json.loads((stage/'inputs.json').read_text()))
     for name,digest in prior['artifacts'].items():assert sha(stage/name)==digest,name
     drc=parent/'post_route/drc.rpt';assert 'violation type:' in drc.read_text()
-    base.mkdir();out=base/'physical';out.mkdir()
+    base.mkdir(parents=True);out=base/'physical';out.mkdir()
     # Shared logical evidence is immutable. The physical implementation and all
     # checks after repair are new outputs under this run.
     for name in ['synthesis','chip','sta','verification']:(base/name).symlink_to(parent/name,target_is_directory=True)

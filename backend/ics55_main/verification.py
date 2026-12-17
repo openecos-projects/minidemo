@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from run_layout import output_dir
 from common import ROOT, MEM, MEM_NAME, ROM, ROM_NAME, dump, libraries, manifest, rom_library, run, sha, tool, verify
 
 
@@ -91,8 +92,8 @@ def equivalence(base):
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);p.add_argument('--stage',choices=['gate','equivalence'],required=True)
-    a=p.parse_args();assert re.fullmatch(r'[A-Za-z0-9_-]+',a.run)
-    base=ROOT/'build/pdk_ics55_main'/a.run
+    a=p.parse_args()
+    base=output_dir(a.run)
     (gate if a.stage=='gate' else equivalence)(base)
 
 

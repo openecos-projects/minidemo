@@ -5,6 +5,7 @@ import prelayout
 import json
 from pathlib import Path
 import re
+from run_layout import backend_inputs, run_dir
 from common import ROOT, PDK_SHA, ROM_NAME, ROM, dump, sha
 from acceptance import CORNERS, PERIOD_NS, mapping_artifacts, post_route
 
@@ -156,6 +157,6 @@ if __name__=='__main__':
     parser.add_argument('--source-tree',type=Path,default=ROOT,help='Exact source snapshot for an archived run; defaults to current sources')
     parser.add_argument('--require-clean',action='store_true')
     args=parser.parse_args()
-    assert re.fullmatch(r'[A-Za-z0-9_-]+',args.run)
-    report=summarize(ROOT/'build/pdk_ics55_main'/args.run,args.out,args.source_tree.resolve(),args.previous_audit)
+    output = args.out or run_dir(args.run)/'audit.json'
+    report=summarize(backend_inputs(args.run),output,args.source_tree.resolve(),args.previous_audit)
     if args.require_clean and report['status']=='NOT_CLOSED':raise SystemExit('Required implementation checks remain open')

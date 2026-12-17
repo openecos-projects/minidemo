@@ -2,9 +2,9 @@
 """Classify every pre-layout unconstrained endpoint against the mapped nets."""
 import argparse
 import json
-from pathlib import Path
 import re
-from common import ROOT, MEM_NAME, dump, sha
+from run_layout import output_dir
+from common import MEM_NAME, dump, sha
 
 
 def classify(base):
@@ -49,11 +49,13 @@ def classify(base):
 
 
 def audit(base):
-    dump(base/'sta/constraint_audit.json',classify(base))
+    output = base/'sta/constraint_audit.json'
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    dump(output, classify(base))
     print('CONSTRAINT_AUDIT_PASS 10 views; all reported unconstrained endpoints classified')
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args()
-    assert re.fullmatch(r'[A-Za-z0-9_-]+',a.run)
-    audit(ROOT/'build/pdk_ics55_main'/a.run)
+    audit(output_dir(a.run))

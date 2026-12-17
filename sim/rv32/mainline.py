@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'backend/ics55_main'))
 from common import libraries
 from acceptance import compiled
+from run_layout import backend_inputs, backend_links, link_files, output_dir
 
 if not __debug__:
     raise SystemExit('Mainline validation requires Python assertions')
@@ -391,32 +392,50 @@ def check_commands(stage, directory, backend, record):
         assert row['exit_code'] == 0 and sha(log) == row['log_sha256'], log
 
 
+def prepare_stage(base, backend, stage, reuse):
+    out = base / stage
+    if stage == 'backend':
+        for link in backend_links(base, backend):
+            if link.exists() or link.is_symlink():
+                raise FileExistsError(f'Conflicting backend output: {link}')
+        if reuse:
+            if not (backend / 'verification/results.json').is_file():
+                raise FileNotFoundError(f'Missing completed backend: {backend}')
+        elif backend.exists():
+            # The functional stage may have created the shared run directory.
+            if base != backend or any(p.name != 'functional' for p in backend.iterdir()):
+                raise FileExistsError(f'Preserve backend outputs: {backend}. Use a fresh run or --reuse-backend.')
+    out.mkdir(parents=True)
+    if stage == 'backend' and not reuse and backend != base:
+        backend.mkdir(parents=True)
+    return out
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run',required=True)
     p.add_argument('--backend-run',help='Separately recorded physical run using the same logical design')
     p.add_argument('--stage',choices=['functional','backend','audit','all'],default='all')
     p.add_argument('--reuse-backend',action='store_true',help='Audit a completed, content-matching backend run and run gate recovery');a=p.parse_args()
-    assert re.fullmatch(r'[A-Za-z0-9_-]+',a.run)
     backend_name=a.backend_run or a.run
-    assert re.fullmatch(r'[A-Za-z0-9_-]+',backend_name)
-    base=ROOT/'build/mainline'/a.run;backend=ROOT/'build/pdk_ics55_main'/backend_name
+    base=output_dir(a.run)
+    backend=backend_inputs(backend_name) if a.reuse_backend or a.stage=='audit' else output_dir(backend_name)
     python=sys.executable
     def py(name,*args):return [python,ROOT/name,*args]
     for stage in (['functional','backend','audit'] if a.stage=='all' else [a.stage]):
-        if stage=='backend' and not a.reuse_backend and backend.exists():
-            raise SystemExit(f'Backend directory already exists: {backend}. Select a fresh name or audit a completed run with --reuse-backend.')
-        out=base/stage;out.mkdir(parents=True) # Preserve failed and completed runs.
+        out=prepare_stage(base,backend,stage,a.reuse_backend)
         record={'status':'RUNNING','sources':snapshot(),'backend_run':backend_name,'orchestrator_sha256':sha(Path(__file__)),'commands':[]}
         def run(command,label):execute(command,out,label,record)
         if stage in ('functional','backend'):
-            if stage=='backend' and not a.reuse_backend:
-                backend.mkdir(parents=True)
             for label, command in stage_commands(stage, out, backend, a.reuse_backend):
                 run(command, label)
+            if stage=='backend':
+                link_files(backend_links(base,backend))
         else:
             record['prior_sha256'] = {name: sha(base/name/'results.json') for name in ('functional','backend')}
             record['audit_test_sha256'] = sha(ROOT/'sim/rv32/mainline_test.py')
             run(py('sim/rv32/mainline_test.py'),'input_classification')
+            for link, source in backend_links(base, backend).items():
+                assert link.is_symlink() and link.samefile(source), f'Wrong backend link: {link}'
             for name in ['functional','backend']:
                 prior=json.loads((base/name/'results.json').read_text())
                 if name=='backend':assert prior.get('backend_run',a.run)==backend_name,'Backend run selection mismatch'

@@ -12,7 +12,7 @@
 | ICS55 PDK | `daa0e7a246a81aac8c7cdc4eeb2bd4eacac7452e`，9TSVT / CDG |
 | 时钟与接口 | SYS 10 ns，SPI 20 ns，setup / hold 不确定度 0.20 / 0.10 ns，Flash 最大输入预算 8.1 ns |
 | 主工具 | Yosys 0.68+132（13b43f8c8-dirty），OpenSTA 2.0.17，OpenROAD v2.0-17598-ga008522d8，Verilator 5.033 devel |
-| 原始数据 | `build/mainline/recovery9t_01/` 和 `build/pdk_ics55_main/recovery9t_01/` |
+| 结果入口 | `build/runs/recovery9t_01/` |
 
 [版本化结果](results.json)记录阶段清单、工具和库、约束、网表、ODB、估算 SPEF、
 日志及对照镜像的 SHA-256。设计输入按内容核验，报告与 Markdown 不参与硬件身份判定。

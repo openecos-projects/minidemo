@@ -31,11 +31,30 @@ backend and audit stages. The physical-stage manifest binds the repair driver,
 parent database, independent DRC report and router; it is not a functional-model
 input. Instructions are in the [backend flow](../backend/ics55_main/README.md).
 
-Functional evidence is under `build/mainline/<run>/functional/`; synthesis,
-placement, routing and STA evidence is under `build/pdk_ics55_main/<run>/`.
-Backend stage logs and final combined audits are under
-`build/mainline/<run>/{backend,audit}/`. Each stage binds its source snapshot,
-commands, exit codes, log digests and a complete child-artifact inventory; individual build manifests bind compiler
+## Run directory
+
+Each run uses `build/runs/<run>/`. A standalone backend and the functional
+stage can share the same name. Use `--reuse-backend` to consume an existing
+implementation. When `--backend-run` selects another run, the backend stage
+adds relative links to its implementation directories after the checks pass.
+
+| Path within the run | Contents |
+|---|---|
+| `functional/` | RTL regression, firmware, recovery and application benchmarks |
+| `synthesis/`, `chip/`, `sta/` | Mapped SoC and chip, prelayout timing and constraints |
+| `physical/`, `post_route/` | Floorplan, placement, CTS, routed ODB/DEF/netlist, independent checks and timing |
+| `equivalence/`, `verification/`, `parasitic_audit/` | Netlist comparison, mapped simulation and estimated RC coverage |
+| `backend/`, `audit/` | Backend review, gate recovery, SPI and program replay, combined stage records |
+| `drc/`, `gds/` | Optional layout screen and GDS candidates, outside mainline acceptance |
+
+The three stage records are `functional/results.json`, `backend/results.json`
+and `audit/results.json`. Preserve link targets when archiving a run. Recorded
+commands, manifests and timing scripts can require their original absolute paths.
+
+## Evidence and checks
+
+Each stage binds its source snapshot, commands, exit codes, log digests and a
+complete child-artifact inventory. Individual build manifests bind compiler
 inputs, models, flags, tool executables and compiled binaries.
 Markdown and the versioned backend summary are report outputs. The orchestration
 entry's digest is recorded as provenance; the invoked test/build drivers remain

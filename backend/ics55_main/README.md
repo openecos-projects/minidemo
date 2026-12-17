@@ -45,11 +45,12 @@ Verilator 为 `5.033 devel (v5.032-21-g87d856339)`；测试驱动显式设置
 从仓库根目录执行，选择从未使用的新运行名称。每阶段保留输出目录，不覆盖旧报告。
 
 ```sh
+set -e
 . .local/pdk-main.env
 run_name=example
-run_dir="$PWD/build/pdk_ics55_main/$run_name"
-test ! -e "$run_dir"
-mkdir -p "$run_dir"
+run_dir="$PWD/build/runs/$run_name"
+mkdir -p "$PWD/build/runs"
+mkdir "$run_dir"
 python3 backend/ics55_main/limited.py -- python3 sim/rv32/soc_synth.py \
   --out "$run_dir/synthesis" \
   --std-lib "$ICS55_PDK_ROOT/IP/STD_cell/ICsprout55_SC9T_BASIC_SVT/liberty/ICsprout55_9TSVT_tt_v1p2_25c_basic_nldm.lib" \
@@ -108,7 +109,7 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 `ROUTED_REQUIRES_INDEPENDENT_CHECK` 只表示布线流程完成，均不代表时序或 DRC 通过。
 最终判断须结合独立 DRC、漏布线、所有时序余量、等价和功能验证。
 100 MHz 为必须通过的五角目标；TT 125/150 MHz 另外记录作为频率探索。
-流程输出位于 `build/pdk_ics55_main/<run>/`。
+流程输出位于 `build/runs/<run>/`，目录说明见[主线验收](../../docs/MAINLINE_VALIDATION.md#run-directory)。
 
 详细路由显式限制为 MET1–T4M2。完成全局路由但在详细路由中止的运行，可以用
 `route_checkpoint.py --parent <run> --run <new_run>` 重新布线其 `pre_detail.odb`。
@@ -156,3 +157,22 @@ python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/pin_access.p
 该步骤核对 DEF 往返导入只改变选定过孔，拒绝超大位移、越出引脚和双轴移动，
 并把所有祖先输入清单展开到当前清单。其输出仍须重新运行 `post-route`、`equivalence`、
 `parasitic_audit.py` 和最终汇总。工具支持的零 DRC 不能替代工艺签核。
+
+## 归档与版图预筛
+
+从仓库根目录运行 `python3 backend/ics55_main/run_layout.py --run <run>`，
+可为已有的分阶段归档建立相对链接。原始文件、命令和散列保留在原位。
+同名链接指向不同结果时命令会停止。备份时需同时保留链接目标。
+
+已有独立 ICS55 版图预筛结果时，可将它关联到对应运行。
+预筛目录应含 `inputs.sha256`、`summary.json`、`route/` 和 `metal/`。
+
+```sh
+python3 backend/ics55_main/run_layout.py --run "$run_name" --drc "$screen_dir"
+```
+
+其中 `screen_dir` 指向实际预筛目录。命令核对原布线检查点、配置、DEF、网表、
+估算 SPEF 和候选 GDS 的摘要。通过后可从 `drc/summary.json` 查看预筛结论，
+从 `drc/route/routed.odb` 查看重布线数据库，从 `gds/unfilled.gds` 和
+`gds/rv32_soc.gds` 读取金属填充前后的版图。关联操作保留预筛的 OPEN 状态，
+不触发新的硬件验收。

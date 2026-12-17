@@ -4,6 +4,7 @@ import argparse
 import collections
 import json
 import re
+from run_layout import output_dir
 from common import ROOT, dump, manifest, run, sha, tool, verify
 
 
@@ -52,5 +53,4 @@ def audit(base):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--run',required=True);a=p.parse_args()
-    assert re.fullmatch(r'[A-Za-z0-9_-]+',a.run)
-    audit(ROOT/'build/pdk_ics55_main'/a.run)
+    audit(output_dir(a.run))

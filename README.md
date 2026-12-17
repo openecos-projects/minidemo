@@ -54,6 +54,8 @@ SoC 使用 `ip/spi_fast` 的连续映射读；`ip/spi_flash` 提供独立命令�
 
 `ip/` 放置独立模块及验证，`rtl/` 放置总线和顶层，`sw/rv32/` 与 `sim/rv32/` 放置固件和系统回归。
 `lib/` 提供宏视图与模型来源，`backend/` 提供实现流程，`tools/` 提供环境和检查工具。
+主线运行统一放在 `build/runs/<run>/`。从 `audit/results.json` 查看验收结果，
+从 `physical/routed.odb` 查看主线布线。可选的版图预筛使用独立的 `drc/` 和 `gds/`。
 生成结果与机器配置位于忽略的 `build/`、`out/`、`.local/`。
 
 - [验证范围](docs/VERIFICATION.md)：检查方法、输入摘要和验收边界。

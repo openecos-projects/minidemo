@@ -2,7 +2,107 @@
 """Check input classification against actual Git-tracked file changes."""
 import json,subprocess,tempfile,unittest
 from pathlib import Path
+from unittest.mock import patch
 import mainline
+import run_layout as layout
+
+
+class RunLayoutTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        override = patch.object(layout, 'ROOT', self.root)
+        override.start()
+        self.addCleanup(override.stop)
+
+    def test_shared_run_and_partial_backend(self):
+        base = layout.output_dir('block_01')
+        self.assertEqual(base, self.root/'build/runs/block_01')
+        for name in ('', '..', 'a/b', '/outside'):
+            with self.assertRaises(ValueError):
+                layout.output_dir(name)
+        for stage in ('functional', 'backend', 'audit'):
+            path = mainline.prepare_stage(base, base, stage, False)
+            self.assertEqual(path, base/stage)
+            with self.assertRaises(FileExistsError):
+                mainline.prepare_stage(base, base, stage, False)
+        interrupted = layout.output_dir('partial')
+        (interrupted/'physical').mkdir(parents=True)
+        with self.assertRaises(FileExistsError):
+            mainline.prepare_stage(interrupted, interrupted, 'backend', False)
+        self.assertFalse((interrupted/'backend').exists())
+
+    def test_backend_reuse_and_collisions(self):
+        backend = layout.output_dir('repair')
+        for name in layout.BACKEND_STAGES:
+            (backend/name).mkdir(parents=True)
+        (backend/'verification/results.json').write_text('{}')
+        mainline.prepare_stage(backend, backend, 'backend', True)
+        base = layout.output_dir('selected')
+        mainline.prepare_stage(base, backend, 'backend', True)
+        links = layout.backend_links(base, backend)
+        (base/'parasitic_audit').symlink_to('missing')
+        with self.assertRaises(FileExistsError):
+            layout.link_files(links)
+        self.assertFalse((base/'physical').exists())
+        (base/'parasitic_audit').unlink()
+        layout.link_files(links)
+        for link, source in links.items():
+            self.assertFalse(link.readlink().is_absolute())
+            self.assertTrue(link.samefile(source))
+        record = base/'backend/results.json'
+        record.write_text(json.dumps({'backend_run': 'repair'}))
+        self.assertEqual(layout.backend_inputs('selected'), backend)
+        record.write_text(json.dumps({'backend_run': 'another'}))
+        with self.assertRaises(ValueError):
+            layout.backend_inputs('selected')
+
+    def test_archive_preserves_recorded_paths(self):
+        main = self.root/'build/mainline/old/functional'
+        backend = self.root/'build/pdk_ics55_main/old'
+        main.mkdir(parents=True)
+        (backend/'physical').mkdir(parents=True)
+        base = layout.index_run('old')
+        self.assertEqual(layout.index_run('old'), base)
+        self.assertTrue((base/'functional').samefile(main))
+        self.assertTrue((base/'physical').samefile(backend/'physical'))
+        self.assertEqual(layout.backend_inputs('old'), backend)
+        with self.assertRaises(FileExistsError):
+            layout.output_dir('old')
+        (base/'physical').unlink()
+        (base/'physical').mkdir()
+        with self.assertRaises(ValueError):
+            layout.backend_inputs('old')
+
+    def test_drc_binds_the_route_and_gds(self):
+        base = layout.output_dir('block')
+        drc = self.root/'screen'
+        (drc/'metal').mkdir(parents=True)
+        (drc/'route').mkdir()
+        (drc/'route/rv32_soc.gds').write_text('unfilled')
+        gds = drc/'metal/rv32_soc.gds'
+        gds.write_text('candidate')
+        summary = {'gds_sha256': mainline.sha(gds), 'gradient_status': 'OPEN'}
+        (drc/'summary.json').write_text(json.dumps(summary))
+        paths = ['physical/pre_detail.odb', 'physical/config.tcl', 'physical/routed.def',
+                 'physical/routed.v', 'post_route/estimated.spef']
+        with (drc/'inputs.sha256').open('w') as manifest:
+            for name in paths:
+                path = base/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(name)
+                print(mainline.sha(path), path, sep='  ', file=manifest)
+        layout.index_run('block', drc)
+        self.assertTrue((base/'gds/rv32_soc.gds').samefile(gds))
+        self.assertEqual(json.loads((base/'drc/summary.json').read_text()), summary)
+        for path in (gds, base/'physical/routed.def', base/'post_route/estimated.spef'):
+            original = path.read_bytes()
+            path.write_bytes(b'changed')
+            with self.assertRaises(ValueError):
+                layout.index_run('block', drc)
+            path.write_bytes(original)
+
 
 class InputTests(unittest.TestCase):
     def test_package_requires_connected_pads_and_negative_controls(self):
@@ -42,7 +142,6 @@ class InputTests(unittest.TestCase):
             with self.assertRaises(AssertionError):mainline.check_package(base)
 
     def test_stage_command_replay(self):
-        from unittest.mock import patch
         with tempfile.TemporaryDirectory() as directory, patch.object(mainline,'libraries',return_value=['std.lib']):
             root=Path(directory)
             for stage,reuse,count in [('functional',False,18),('backend',False,11),('backend',True,2)]:

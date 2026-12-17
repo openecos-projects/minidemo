@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+from run_layout import backend_inputs, output_dir
 from common import ROOT, dump, manifest, run, sha, tool, verify
 
 
@@ -107,10 +108,10 @@ def main():
     for name in ['x', 'y', 'dx', 'dy']:
         p.add_argument('--' + name, type=int, required=True, help='Database units')
     a = p.parse_args()
-    assert all(re.fullmatch(r'[A-Za-z0-9_-]+', getattr(a, k)) for k in ['parent','run','net','instance','pin','via'])
+    assert all(re.fullmatch(r'[A-Za-z0-9_-]+', getattr(a, k)) for k in ['net','instance','pin','via'])
     assert a.parent != a.run
-    parent = ROOT/'build/pdk_ics55_main'/a.parent
-    base = parent.parent/a.run
+    parent = backend_inputs(a.parent)
+    base = output_dir(a.run)
     stage = parent/'physical'
     prior = json.loads((stage/'results.json').read_text())
     assert prior['completed']
@@ -128,7 +129,7 @@ def main():
     after = f'NEW MET1 ( {a.x+a.dx} {a.y+a.dy} ) {a.via}'
     assert net[0].count(before) == 1 and original.count(before) == 1
     modified = original[:net.start()] + net[0].replace(before, after) + original[net.end():]
-    base.mkdir(); out = base/'physical'; out.mkdir()
+    base.mkdir(parents=True); out = base/'physical'; out.mkdir()
     for name in ['synthesis','chip','sta','verification']:
         (base/name).symlink_to(parent/name, target_is_directory=True)
     copied = [stage/'input.v', stage/'pre_detail.odb', *sorted(stage.glob('route_estimate*.spef'))]

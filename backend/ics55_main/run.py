@@ -4,8 +4,8 @@ import argparse
 import json
 import os
 from pathlib import Path
-import re
 import sys
+from run_layout import output_dir
 from common import ROOT, MEM, MEM_NAME, ROM, ROM_NAME, PDK_SHA, dump, libraries, manifest, pdk, rom_library, run, sha, slacks, structural_netlist, tool, verify
 
 
@@ -90,8 +90,7 @@ def main():
     parser.add_argument('--stage',required=True,choices=['chip','sta','physical','post-route'])
     parser.add_argument('--resume-cts',help='Completed physical stage with a content-matched cts.odb checkpoint')
     args=parser.parse_args()
-    assert re.fullmatch(r'[A-Za-z0-9_-]+',args.run)
-    base=ROOT/'build/pdk_ics55_main'/args.run
+    base=output_dir(args.run)
     assert base.is_dir()
     if args.stage=='chip':chip(base)
     elif args.stage=='sta':sta(base)

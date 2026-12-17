@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Route a preserved pre-detail database with explicit process routing limits."""
-import argparse,json,os,re,shutil
+import argparse,json,os,shutil
 from pathlib import Path
 import checkpoint
 from physical import checkpoint_digest
+from run_layout import backend_inputs, output_dir
 from common import ROOT,dump,manifest,run,sha,tool,verify
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--parent',required=True);p.add_argument('--run',required=True);a=p.parse_args()
-    assert a.parent!=a.run and all(re.fullmatch(r'[A-Za-z0-9_-]+',s) for s in [a.parent,a.run])
-    parent=ROOT/'build/pdk_ics55_main'/a.parent;stage=parent/'physical'
+    assert a.parent!=a.run
+    parent=backend_inputs(a.parent);stage=parent/'physical'
     result=json.loads((stage/'results.json').read_text())
     assert result.get('checkpoint_sha256'),'Parent has no pre-detail digest'
     assert result['log_sha256']==sha(stage/'flow.log'),'Changed parent log'
@@ -27,7 +28,7 @@ def main():
         assert sha(path)==digest,f'Changed checkpoint input: {name}'
         bound.append(path)
     assert 'VIOLATED' not in (stage/'global_final_rules.rpt').read_text()
-    base=parent.parent/a.run;base.mkdir();out=base/'physical';out.mkdir()
+    base=output_dir(a.run);base.mkdir(parents=True);out=base/'physical';out.mkdir()
     for name in ['synthesis','chip','sta']:(base/name).symlink_to(parent/name,target_is_directory=True)
     copied=[]
     for name in checkpoint.COPIED:
