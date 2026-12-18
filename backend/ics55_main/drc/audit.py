@@ -98,6 +98,24 @@ def verify_fill(routed, final, scripts, stream):
         if (scripts / "fill_boundary.py").is_file():
             assert record["def_sha256"] == digest(routed / "routed.def"), name
     assert checks["status"] == "SCREEN_PASS" and checks["counts"] == fill["tiles"]
+    if (scripts / "balance_fill.py").is_file() or "solver" in fill:
+        assert fill["modules"] == {
+            name: digest(scripts / name)
+            for name in ("balance_fill.py", "pack_m4.py", "fill_boundary.py")
+        }
+        solver = fill["solver"]
+        assert solver["version"].startswith("Z3 version ") and solver["inputs"]
+        for tool, value in solver["inputs"].items():
+            assert digest(tool) == value, tool
+        records = final / "rv32_soc.solver"
+        assert records.is_dir()
+        assert solver["outputs"] == {
+            str(p.relative_to(records)): digest(p) for p in records.glob("*/*")
+        }
+        assert set(fill["selection"]) == set(fill["tiles"])
+        for layer, result in fill["selection"].items():
+            if result["status"] == "BALANCED":
+                assert result["retained_tiles"] == checks["counts"][layer]
     return h, fill
 
 

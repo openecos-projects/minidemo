@@ -7,7 +7,8 @@
 
 从仓库根目录执行，先按[主线验收](../../../docs/MAINLINE_VALIDATION.md)完成
 `functional`、`backend` 和 `audit`。Python 需能导入 `klayout==0.30.14`，
-并启用断言和用户 systemd。原配置、Liberty、SDC 和 SPEF 引用需仍然有效。
+并启用断言和用户 systemd。使用 `$YOSYS` 同目录的 Z3 命令行工具（测试版本 4.15.5）。
+原配置、Liberty、SDC 和 SPEF 引用需仍然有效。
 
 ```bash
 source .local/pdk-main.env
@@ -33,6 +34,13 @@ bash backend/ics55_main/drc/run.sh "$run_name"
   内部填充边界取自同一份布线 DEF 的矩形 DIEAREA，回读检查距边界至少 2.5 µm。
   层次中的 CHIPBLK 图形保留原样。实际芯片边界需随 IO 和封装方案确定。
   移除新增填充后用 LayoutDiff 比对原层次。金属填充仅存在于 GDS。
+- 在 50 µm 方格中统计可移除的完整填充块，跨格填充块固定。若仅删减现有填充
+  无法满足梯度预算，在 M4 的低密度内部窗口按 5 nm 网格尝试重排。重排范围包括
+  与该窗口及其 300 nm 间距带相交或接触的整块填充。重新测量全层后，跨格填充
+  保持固定。Z3 同时约束密度上下限和两套梯度网格，预留 0.1 个百分点的取整
+  余量，按整块选取后重新测量。求解文件保存在 `metal/rv32_soc.solver/`。
+  求解状态描述给定铺法的面积模型，最终判定使用回读的 GDS。密度范围超限时也
+  保留梯度报告。M1 仅检查原有几何，不自动填充。
 - 依据固定 PDK 的公开 Calibre DRC 规则选取基本宽度、间距、面积、孔洞、过孔尺寸、
   覆盖及矩形包围条件。仅在相应检查中使用 SRAMALL 标记例外，记录例外前数量。
   过孔异网判断依赖 DEF 网络名。Python 脚本没有执行 TVF。

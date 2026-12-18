@@ -14,6 +14,12 @@ src="$base/physical"
 route="$run/route"
 final="$run/metal"
 : "${OPENROAD:?}" "${ICS55_PDK_ROOT:?}"
+solver="$(dirname "${YOSYS:?}")/z3"
+test -x "$solver"
+solver_inputs=("$solver")
+if [[ -f $(dirname "$solver")/../libexec/z3 ]]; then
+    solver_inputs+=("$(dirname "$solver")/../libexec/z3")
+fi
 python3 -B -c 'import klayout.db as k, sys; sys.exit(not (__debug__ and k.__version__ == "0.30.14"))'
 mkdir "$run"
 exec > >(tee "$run/commands.log") 2>&1
@@ -21,7 +27,7 @@ set -x
 checkpoint_inputs=$(python3 -B "$scripts/prepare.py" "$name")
 mapfile -t checkpoint_files <<< "$checkpoint_inputs"
 sha256sum "$scripts"/*.{py,sh,tcl} "$scripts/../run_layout.py" "$scripts/../limited.py" \
-  "$(command -v python3)" "$OPENROAD" \
+  "$(command -v python3)" "$OPENROAD" "${solver_inputs[@]}" \
   "$ICS55_PDK_ROOT/pv/DRC/ICsprout_CalDRC_55LLULP1233_REV1_0_OS.drc" \
   "$run_root"/{functional,backend,audit}/results.json "$run_root/audit/backend_audit.json" \
   "${checkpoint_files[@]}" \
@@ -72,9 +78,16 @@ run_screen check_fill "$route/rv32_soc.gds" "$gds" "$route/routed.def" "$final/c
 run_screen spacing "$route/routed.def" "$gds" "$final"
 run_screen geometry "$gds" "$final/geometry"
 run_screen enclosure "$gds" "$final/enclosure"
-run_screen density "$gds" "$final/density.json"
+density_status=0
+run_screen density "$gds" "$final/density.json" || density_status=$?
+test -s "$final/density.json"
 status=0
 run_screen gradient "$final/density.json" "$final/gradient.json" || status=$?
+test -s "$final/gradient.json"
+if ((density_status)); then
+    echo "Density range violation. Gradient results retained alongside the failing density report."
+    exit "$density_status"
+fi
 python3 "$scripts/audit.py" "$base" "$run/placements.txt" "$route" "$final" | tee "$run/summary.json"
 sha256sum "$run/placements.txt" "$route"/{routed.odb,routed.def,routed.v,rv32_soc.gds,rv32_soc.stream.json} \
   "$route"/recheck/{log,drc.rpt} "$route"/sta/* "$final"/{rv32_soc.gds,rv32_soc.fill.json,check.json,density.json,gradient.json,spacing.json} \
