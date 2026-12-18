@@ -34,13 +34,14 @@ foreach inst [$block getInsts] {
  if {[[$inst getMaster] getName] eq "ics55_ecos_sram_512x32_m4_vt2_ports"} {lappend memories [$inst getName]}
 }
 if {[llength $memories]!=32} {error "Expected 32 SRAM macros"}
-set k 0
-foreach name [lsort -dictionary $memories] {
+# Fixed SRAM placement in database units. Match sorted bank names to locations.
+set memory_locations {{35000 32000} {259000 32000} {483000 32000} {707000 32000} {249000 183000} {473000 183000} {697000 183000} {921000 183000} {35000 334000} {259000 334000} {483000 334000} {707000 334000} {931000 334000} {25000 485000} {249000 485000} {473000 485000} {697000 485000} {921000 485000} {35000 636000} {259000 636000} {483000 636000} {707000 636000} {931000 636000} {25000 787000} {249000 787000} {473000 787000} {697000 787000} {921000 787000} {35000 938000} {259000 938000} {707000 938000} {931000 938000}}
+if {[llength $memory_locations] != [llength $memories]} {error "SRAM floorplan count mismatch"}
+foreach name [lsort -dictionary $memories] location $memory_locations {
  set inst [$block findInst $name]
  $inst setOrient R0
- $inst setLocation [expr {int((40+285*($k%4))*1000)}] [expr {int((50+135*($k/4))*1000)}]
+ $inst setLocation {*}$location
  $inst setPlacementStatus LOCKED
- incr k
 }
 set roms {}
 foreach inst [$block getInsts] {
@@ -97,6 +98,10 @@ write_db $OUT/cts.odb
 set SYS_PERIOD_NS $PERIOD
 source $SDC
 set_propagated_clock [all_clocks]
+# Keep a full TAPX1 site clear in the dense row above the SRAM array.
+# The layout screen fills this slot when checking horizontal well coverage.
+set tap_reserve [odb::dbBlockage_create [ord::get_db_block] 316200 887400 317200 889200]
+if {$tap_reserve eq "NULL"} {error "Could not reserve the well tap site"}
 source $CLOCK_FANOUT_TCL
 estimate_parasitics -placement
 repair_timing -setup -max_passes 3
@@ -107,7 +112,8 @@ estimate_parasitics -placement
 write_db $OUT/cts.odb
 report_check_types -max_delay -min_delay -recovery -removal -max_fanout -max_slew -max_capacitance -min_pulse_width -min_period -violators -digits 4 > $OUT/cts_rules.rpt
 global_route -guide_file $OUT/route.guide -congestion_report_file $OUT/congestion.rpt -congestion_iterations 50 -verbose
-for {set pass 0} {$pass<3} {incr pass} {
+# Two extra passes let the resizer revisit slew changes introduced by rerouting.
+for {set pass 0} {$pass<5} {incr pass} {
  estimate_parasitics -global_routing
  report_check_types -max_fanout -max_slew -max_capacitance -violators -digits 6 > $OUT/routed_rules_$pass.rpt
  set f [open $OUT/routed_rules_$pass.rpt r]; set rules [read $f]; close $f
@@ -131,6 +137,8 @@ estimate_parasitics -global_routing
 report_check_types -max_delay -min_delay -recovery -removal -max_fanout -max_slew -max_capacitance -min_pulse_width -min_period -violators -digits 6 > $OUT/global_final_rules.rpt
 set rules_file [open $OUT/global_final_rules.rpt r];set final_rules [read $rules_file];close $rules_file
 if {[string first "VIOLATED" $final_rules]>=0} {error "Global-route timing/electrical checks remain open; preserve this checkpoint before detail routing"}
+# Signal placement is final. Allow physical-only row cells in the reserved slot.
+$tap_reserve setSoft
 write_db $OUT/global.odb
 write_verilog $OUT/global.v
 puts "GLOBAL_COMPLETE"
