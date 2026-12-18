@@ -64,6 +64,7 @@ SoC 使用 `ip/spi_fast` 的连续映射读；`ip/spi_flash` 提供独立命令�
 - [主线统一验收](docs/MAINLINE_VALIDATION.md)：功能、网表和五角布线检查入口。
 - [交接说明](docs/RV32_HANDOFF.md)：设计输入、时钟、复位及实现要求。
 - [IP 开发流程](docs/IP_WORKFLOW.md)：独立验证和性能评估、系统接入与验收。
+- [外设接入与回归](docs/IP_INTEGRATION.md)覆盖寄存器分配、中断、引脚和性能对比。
 - [Git 开发流程](docs/GIT_WORKFLOW.md)：增量分支、提交边界和发布。
 - [工艺配置](docs/PDK.md)：9TSVT、CDG IO 和匹配的后端入口。
 

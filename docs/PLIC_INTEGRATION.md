@@ -2,7 +2,7 @@
 
 寄存器基址 `0x0c000000`。完整寄存器及参数见 [IP 契约](../ip/plic/README.md)。
 
-31 路、单 M 上下文；UART/I²C 分别为 ID 1/2。未连接源绑零。
+31 路、单 M 上下文；UART、I²C、GPIO、通用 Timer、PWM 依次使用 ID 1..5。ID 6..31 未连接，绑零。
 外部中断通知在 SoC 入口寄存一拍，claim 使用当前 pending，因此允许返回 0；先清设备条件，再 complete。
 
 

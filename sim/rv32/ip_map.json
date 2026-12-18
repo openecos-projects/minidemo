@@ -1,0 +1,64 @@
+{
+  "memory": {
+    "BOOTROM": ["0x00010000", 4096],
+    "SRAM": ["0x80000000", 65536]
+  },
+  "ports": {
+    "timer": {
+      "base": "0x02000000", "size": 20, "firmware": "TIMER", "holes": "error",
+      "registers": ["MTIME_LO:rw", "MTIME_HI:rw", "MTIMECMP_LO:rw", "MTIMECMP_HI:rw", "MSIP:rw"]
+    },
+    "plic": {
+      "base": "0x0c000000", "size": 67108864, "firmware": "PLIC", "holes": "error",
+      "registers": ["RESERVED:ignore"],
+      "priority_ids": 31,
+      "sparse": {
+        "0x1000": "PENDING:ro", "0x2000": "ENABLE:rw", "0x200000": "THRESHOLD:rw",
+        "0x200004": "CLAIM_COMPLETE:claim", "0x300000": "EDGE:rw", "0x300004": "QUEUE_LIMIT:rw"
+      }
+    },
+    "uart": {
+      "base": "0x10000000", "size": 8, "firmware": "UART", "width": 8, "irq": 1, "holes": "ignore",
+      "registers": ["RBR_THR_DLL:banked", "IER_DLM:banked", "IIR_FCR:rw", "LCR:rw",
+                    "MCR:wo", "LSR:rc", "MSR:rc", "SCR:rw"]
+    },
+    "i2c": {
+      "base": "0x10001000", "size": 64, "firmware": "I2C", "irq": 2, "holes": "ignore",
+      "registers": ["CTRL:rw", "PSCR:rw", "TXR:rw", "RXR:ro", "CMD:wo", "SR:ro"]
+    },
+    "gpio": {
+      "base": "0x10002000", "size": 64, "firmware": "GPIO", "irq": 3, "holes": "ignore",
+      "registers": ["PADDIR:rw", "PADIN:ro", "PADOUT:rw", "INTEN:rw", "INTTYPE0:rw", "INTTYPE1:rw",
+                    "INTSTAT:rc", "IOFCFG:rw", "PINMUX:rw", "INTPENDING:w1c", "OUTSET:wo", "OUTCLEAR:wo", "OUTTOGGLE:wo"]
+    },
+    "gptimer": {
+      "base": "0x10003000", "size": 64, "firmware": "GPTIMER", "irq": 4, "holes": "ignore",
+      "registers": ["CTRL:rw", "PSCR:rw", "CNT:ro", "CMP:rw", "STAT:rc", "CURRENT:ro", "PENDING:w1c",
+                    "PERIOD:ro", "HIGH:ro", "CAPCTRL:rw", "CAPSTAT:w1c"]
+    },
+    "pwm": {
+      "base": "0x10004000", "size": 64, "firmware": "PWM", "irq": 5, "holes": "ignore",
+      "registers": ["CTRL:rw", "PSCR:rw", "CNT:ro", "CMP:rw", "CR0:rw", "CR1:rw", "CR2:rw", "CR3:rw",
+                    "STAT:rc", "PENDING:w1c"]
+    },
+    "wdg": {
+      "base": "0x10005000", "size": 64, "firmware": "WDG", "holes": "error",
+      "registers": ["CTRL:keyed", "PSCR:keyed", "CNT:ro", "CMP:keyed", "STAT:rc", "KEY:rw", "FEED:keyed"]
+    },
+    "reset": {
+      "base": "0x10006000", "size": 64, "firmware": "RESET_CTRL", "holes": "error",
+      "registers": ["CAUSE:w1c", "COMMAND:reset_key", "ID:ro"]
+    },
+    "flash": {"base": "0x30000000", "size": 16777216, "firmware": "FLASH", "access": "read_fetch"}
+  },
+  "pins": [
+    {"strap": "uart_recovery", "alt0": "uart_tx", "alt1": "timer_irq"},
+    {"alt1": "pwm_out[0]"},
+    {"alt1": "pwm_out[1]"},
+    {"alt1": "pwm_out[2]"},
+    {"alt1": "pwm_out[3]"},
+    {"input": "wdg.rtc_i"},
+    {"input": "gptimer.exclk_i"},
+    {"input": "gptimer.cap_i"}
+  ]
+}
