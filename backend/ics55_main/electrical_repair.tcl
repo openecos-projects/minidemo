@@ -4,14 +4,32 @@ set pdk_signal_buffers 0
 proc repair_residual_electrical {report} {
  global pdk_signal_buffers
  set stream [open $report r];set text [read $stream];close $stream
+ set block [ord::get_db_block]
  set candidates {}
  foreach line [split $text "\n"] {
   if {[string first "VIOLATED" $line]<0} {continue}
   if {[regexp {^([^ ]+)/([^ /]+) +} $line -> instance terminal]} {
-   dict set candidates [list $instance $terminal] 1
+   set inst [$block findInst $instance]
+   if {$inst eq "NULL"} {error "Unknown reported instance $instance"}
+   set pin [$inst findITerm $terminal]
+   if {$pin eq "NULL"} {error "Unknown reported terminal $instance/$terminal"}
+   # Max slew can fail only at the receivers. Collect drivers before
+   # rewiring any nets so multiple failing pins share a single repair.
+   if {[$pin getIoType] eq "INPUT"} {
+    set net [$pin getNet]
+    if {$net eq "NULL" || [$net getSigType] ne "SIGNAL" || [$net isSpecial]} {continue}
+    set sources {}
+    foreach term [$net getITerms] {
+     if {[$term getIoType] eq "OUTPUT"} {lappend sources $term}
+    }
+    if {[llength $sources] != 1} {continue}
+    set pin [lindex $sources 0]
+   }
+   if {[$pin getIoType] eq "OUTPUT"} {
+    dict set candidates [list [[$pin getInst] getName] [[$pin getMTerm] getName]] 1
+   }
   }
  }
- set block [ord::get_db_block]
  set master [[ord::get_db] findMaster BUFX12_9TSVT]
  if {$master eq "NULL"} {error "Electrical repair buffer is missing"}
  foreach candidate [dict keys $candidates] {
