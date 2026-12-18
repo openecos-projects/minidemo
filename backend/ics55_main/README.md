@@ -92,10 +92,13 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 
 ## 物理配置与结果边界
 
-内部 SoC 使用 1200×1200 µm 边界、`SC9T_site` 行、四列八行 SRAM、位于 SRAM 阵列下方的 4 KiB ROM 宏、初始目标密度 0.35。
+内部 SoC 使用 1200×1200 µm 边界、`SC9T_site` 行和 0.35 初始目标密度。
+32 个 SRAM 分七排交错放置，每排四个或五个。4 KiB ROM 位于阵列上方。
+电气修复期间在密集行预留一个 TAPX1 位置，完成信号放置后允许插入物理单元。
 缓冲器、时钟缓冲器和 tie cell 均选自 9TSVT。默认详细布线最多 20 轮。
 五角库共同参与 setup/hold 和电气修复；超载时钟节点分成 fanout≤16 的非反相分支。
 常规 resizer 无法处理的最大驱动逻辑输出使用非反相缓冲隔离负载。
+仅接收端报告转换时间超限时，沿信号网回溯到唯一驱动端，并合并同一驱动端的请求。
 全局布线的时序和电气检查须无违例才进入详细布线；所有插入单元须通过布线网表等价检查。
 原技术 LEF 的未使用 `DefaultTaper` NDR 引用不存在的 `MET1_POLY`，仅在副本中移除该 NDR；
 信号布线间距与 via enclosure 规则保持不变。MET1 引脚逃逸 via 依据原 `MET2_MET1` 规则生成。
@@ -130,14 +133,23 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 负向检查入口为 `python3 backend/ics55_main/audit_test.py`。
 
 独立重载发现路由器报告未包含的局部违例时，可以只拆除报告涉及的信号网络并重布。
-输入运行保留，逻辑证据共享，物理数据库和后续检查写入新运行：
+下例针对 MET1 间距标记与 `PDK_VIA1_HV` 的下层矩形相接的情况。
+`--avoid-marked-access` 在这些过孔中心添加临时 MET2 障碍，重布后移除，
+检查放置并逐字节比对信号网表。无匹配点时该选项会报错。
+其他几何违例可省略此选项运行普通重布。保留输入运行及其原始失败报告，
+确认门级回归已经完成。物理数据库和后续检查写入新运行。
 
 ```sh
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/repair_detail.py \
-  --parent example --run example_repaired
+  --parent example --run example_repaired --avoid-marked-access
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/run.py --run example_repaired --stage post-route
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/verification.py --run example_repaired --stage equivalence
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/parasitic_audit.py --run example_repaired
+for stage in functional backend audit; do
+    python3 backend/ics55_main/limited.py -- python3 sim/rv32/mainline.py \
+        --run example_checked --backend-run example_repaired --reuse-backend --stage "$stage" || exit 1
+done
+bash backend/ics55_main/drc/run.sh example_checked
 ```
 
 修复不修改 RTL、单元连接、布局或规则。全局路由 RC 估算沿用同一逻辑与布局的输入运行；

@@ -6,9 +6,11 @@ import sys
 from pathlib import Path
 
 if __package__:
+    from .access import marked_access
     from .gradient import differences
     from .spacing import digest
 else:
+    from access import marked_access
     from gradient import differences
     from spacing import digest
 
@@ -47,16 +49,40 @@ def verify_logic(base, routed, plan):
     return len(original), len(physical)
 
 
-def verify_reload(folder, wired, instances):
+def verify_reload(folder, wired, instances, *, rows=True):
     log = (folder / "log").read_text()
     assert re.search(r"^ROUTED 1$", log, re.M)
     assert re.search(r"^RELOAD_COMPLETE$", log, re.M)
     counts = re.findall(r"^NET_COUNTS (\d+) (\d+) (\d+)$", log, re.M)
     assert len(counts) == 1 and int(counts[0][0]) == wired and counts[0][2] == "0"
     assert re.findall(r"^INSTANCES (\d+)$", log, re.M) == [str(instances)]
-    for name in ("VDD", "VSS"):
-        assert re.search(rf"^SPECIAL {name} [1-9]\d*$", log, re.M), name
+    if rows:
+        for name in ("VDD", "VSS"):
+            assert re.search(rf"^SPECIAL {name} [1-9]\d*$", log, re.M), name
     assert (folder / "drc.rpt").read_bytes() == b""
+
+
+def verify_strict(folder, base, wired, instances):
+    initial = folder / "strict"
+    repair = folder / "strict_repair"
+    report = (initial / "recheck/drc.rpt").read_text()
+    netlist = digest(base / "physical/routed.v")
+    assert digest(initial / "routed.v") == netlist
+    assert repair.exists() == bool(report), "Missing or unexpected strict reroute"
+    if report:
+        points = marked_access(report, (initial / "routed.def").read_text())
+        assert points
+        expected = [f"{x} {y}" for x, y in points]
+        assert (folder / "access.txt").read_text().splitlines() == expected
+        signals = sorted(set(re.findall(r"net:(\S+)", report)) - {"VDD", "VSS", "one_", "zero_"})
+        assert signals == (folder / "repair_nets.txt").read_text().splitlines()
+        log = (repair / "log").read_text()
+        assert re.findall(r"^AVOID_ACCESS (.+)$", log, re.M) == expected
+        assert re.findall(r"^RIPUP_COUNT (\d+)$", log, re.M) == [str(len(signals))]
+        assert re.findall(r"^REMOVED_ACCESS_GUARDS (\d+)$", log, re.M) == [str(len(points))]
+        assert digest(repair / "routed.v") == netlist
+    chosen = repair if report else initial
+    verify_reload(chosen / "recheck", wired, instances, rows=False)
 
 
 def sta_script(base, routed, tag):
@@ -155,6 +181,8 @@ def audit(base, plan, routed, final, scripts=None):
 
     original, cells = verify_logic(base / "physical", routed, plan)
     post_route = get(base / "post_route/results.json")
+    if (scripts / "access.py").is_file():
+        verify_strict(routed.parent, base, post_route["wired_nets"], original)
     verify_reload(routed / "recheck", post_route["wired_nets"], original + cells)
     sta = verify_sta(base, routed)
     stream = get(routed / "rv32_soc.stream.json")

@@ -45,10 +45,16 @@ source $SDC
 set_propagated_clock [all_clocks]
 set_routing_layers -signal MET2-T4M2 -clock MET3-T4M2
 write_db $run_dir/strict.odb
+if {[info exists ::env(DRC_ACCESS)]} {
+ if {![info exists ::env(DRC_RIPUP)]} {error "Missing access repair net list"}
+ source $::env(DRC_SCRIPTS)/access.tcl
+ set access_state [avoid_marked_access $::env(DRC_ACCESS)]
+}
 detailed_route -bottom_routing_layer MET1 -top_routing_layer T4M2 \
  -via_in_pin_bottom_layer MET1 -via_in_pin_top_layer MET1 \
  -output_drc $run_dir/drc.rpt -output_maze $run_dir/maze.log \
  -drc_report_iter_step 1 -droute_end_iter 12 -verbose 1
+if {[info exists ::env(DRC_ACCESS)]} {restore_access $access_state}
 write_db $run_dir/routed.odb
 write_def $run_dir/routed.def
 write_verilog $run_dir/routed.v

@@ -7,6 +7,8 @@ from common import ROOT,dump,manifest,run,sha,tool,verify
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--parent',required=True);p.add_argument('--run',required=True)
+    p.add_argument('--avoid-marked-access',action='store_true',
+                   help='Temporarily block the MET2 access of vias touching MET1 spacing markers')
     p.add_argument('--iterations',type=int,default=20);a=p.parse_args()
     assert 1<=a.iterations<=64 and a.parent!=a.run
     parent=backend_inputs(a.parent);base=output_dir(a.run)
@@ -23,11 +25,25 @@ def main():
     flow=ROOT/'backend/physical/repair_detail.tcl'
     files=[Path(__file__),flow,ROOT/'backend/ics55_main/common.py',Path(tool('openroad')),
            stage/'routed.odb',stage/'routed.v',stage/'config.tcl',stage/'inputs.json',stage/'results.json',drc,*copied]
-    inputs=manifest(out,files)
-    config=out/'config.tcl';config.write_text(f'source {{{stage}/config.tcl}}\nset PARENT {{{stage}}}\nset OUT {{{out}}}\nset ITERATIONS {a.iterations}\nset DRC_REPORT {{{drc}}}\n')
+    config=out/'config.tcl'
+    commands=f'source {{{stage}/config.tcl}}\nset PARENT {{{stage}}}\nset OUT {{{out}}}\nset ITERATIONS {a.iterations}\nset DRC_REPORT {{{drc}}}\n'
+    if a.avoid_marked_access:
+        from drc import access
+        script=Path(access.__file__).with_suffix('.tcl')
+        plan=out/'access.txt'
+        points=access.write_plan(drc,stage/'routed.def',plan)
+        if not points:
+            raise ValueError('No matching MET1 pin access. Preserve this attempt and inspect the markers.')
+        files.extend([Path(access.__file__),script,stage/'routed.def',plan])
+        commands+=f'set ACCESS_SCRIPT {{{script}}}\nset ACCESS_PLAN {{{plan}}}\n'
+    config.write_text(commands)
     shutil.copy2(flow,out/'executed_flow.tcl')
+    inputs=manifest(out,[*files,config,out/'executed_flow.tcl'])
     text=run([tool('openroad'),'-threads','8','-exit',flow],out/'flow.log',env=dict(os.environ,DETAIL_CONFIG=str(config)))
     assert 'DETAIL_COMPLETE' in text
+    assert sha(out/'routed.v')==sha(stage/'routed.v'), 'Signal netlist changed during geometry repair'
+    if a.avoid_marked_access:
+        assert f'REMOVED_ACCESS_GUARDS {len(points)}' in text.splitlines()
     verify(inputs);verify(json.loads((stage/'inputs.json').read_text()))
     for name,digest in prior['artifacts'].items():assert sha(stage/name)==digest,name
     count=(out/'drc.rpt').read_text().count('violation type:')

@@ -8,7 +8,8 @@ import unittest
 from unittest.mock import patch
 
 import klayout.db as k
-from audit import sta_script, verify_gradient
+from access import marked_access
+from audit import sta_script, verify_gradient, verify_strict
 from balance_fill import cold_windows, run_solver, stats
 from check_fill import compare
 from prepare import verified_checkpoint
@@ -63,6 +64,82 @@ class Screens(unittest.TestCase):
         expected.insert(k.Box(220, 50000, 440, 50890))
         expected.insert(k.Box(890, 50000, 1780, 50220))
         self.assertTrue((remaining ^ expected).is_empty())
+
+    def test_strict_repair_preserves_markers_and_requires_clean_reload(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            first, fixed = root / "strict", root / "strict_repair"
+            (root / "physical").mkdir()
+            (first / "recheck").mkdir(parents=True)
+            for path in (root / "physical", first):
+                (path / "routed.v").write_text("module demo; endmodule\n")
+            clean = "ROUTED 1\nNET_COUNTS 3 1 0\nINSTANCES 2\nRELOAD_COMPLETE\n"
+            (first / "recheck/log").write_text(clean)
+            marker = first / "recheck/drc.rpt"
+            marker.touch()
+            verify_strict(root, root, 3, 2)
+            marker.write_text(
+                "violation type: Metal Spacing\n  srcs: net:N\n"
+                "  bbox = (0.4100, 0.7000) - (0.4150, 0.7100) on Layer MET1\n"
+            )
+            with self.assertRaises(AssertionError):
+                verify_strict(root, root, 3, 2)
+            (first / "routed.def").write_text(
+                "UNITS DISTANCE MICRONS 1000 ;\nNETS 1 ;\n"
+                "    - N + ROUTED MET1 ( 500 700 ) PDK_VIA1_HV ;\nEND NETS\n"
+            )
+            (fixed / "recheck").mkdir(parents=True)
+            (fixed / "routed.v").write_bytes((first / "routed.v").read_bytes())
+            (fixed / "recheck/log").write_text(clean)
+            (fixed / "recheck/drc.rpt").touch()
+            (root / "access.txt").write_text("500 700\n")
+            (root / "repair_nets.txt").write_text("N\n")
+            (fixed / "log").write_text(
+                "RIPUP_COUNT 1\nAVOID_ACCESS 500 700\nREMOVED_ACCESS_GUARDS 1\n"
+            )
+            verify_strict(root, root, 3, 2)
+            for path in (
+                root / "access.txt",
+                root / "repair_nets.txt",
+                fixed / "log",
+                fixed / "routed.v",
+                fixed / "recheck/log",
+                fixed / "recheck/drc.rpt",
+            ):
+                content = path.read_text()
+                path.write_text("modified\n")
+                with self.assertRaises(AssertionError, msg=str(path)):
+                    verify_strict(root, root, 3, 2)
+                path.write_text(content)
+
+    def test_access_follows_named_signal_and_marker_geometry(self):
+        report = (
+            "violation type: Metal Spacing\n"
+            "  srcs: net:_19865_\n"
+            "  bbox = (464.9000, 590.0100) - (464.9150, 590.1000) on Layer MET1\n"
+        )
+        design = (
+            "UNITS DISTANCE MICRONS 1000 ;\nNETS 2 ;\n"
+            "    - _19865_ ( pin S ) + USE SIGNAL\n"
+            "      + ROUTED MET2 ( 465000 590055 ) ( * 590200 )\n"
+            "      NEW MET1 ( 465000 590055 ) PDK_VIA1_HV\n"
+            "      NEW MET1 ( 465000 500000 ) PDK_VIA1_HV ;\n"
+            "    - _123_ + ROUTED MET1 ( 464900 590055 ) PDK_VIA1_HV ;\n"
+            "END NETS\n"
+        )
+        self.assertEqual(marked_access(report * 3, design), [(465000, 590055)])
+        for other in (
+            report.replace("MET1", "MET2"),
+            report.replace("Metal Spacing", "Short"),
+            report.replace("_19865_", "_1986_"),
+            report.replace("464.9150", "464.9140"),
+        ):
+            self.assertFalse(marked_access(other, design))
+        self.assertFalse(marked_access(report, design.replace("VIA1_HV", "VIA1_VH")))
+        with self.assertRaises(ValueError):
+            marked_access(report, design.replace("MICRONS 1000", "MICRONS 2000"))
+        with self.assertRaises(ValueError):
+            marked_access(report.replace("464.9150", "464.9149"), design)
 
     def test_repack_cancels_shared_bins(self):
         draw = [[0] * N for _ in range(N)]

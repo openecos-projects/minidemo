@@ -47,11 +47,28 @@ run_screen() {
 run_openroad "$run/lef" "$src/pre_detail.odb" dump
 run_openroad "$run/strict" "$src/pre_detail.odb" rows_route
 run_openroad "$run/strict/recheck" "$run/strict/routed.odb" recheck
-test -f "$run/strict/recheck/drc.rpt"
-test ! -s "$run/strict/recheck/drc.rpt"
-cmp "$src/routed.v" "$run/strict/routed.v"
+strict="$run/strict"
+report="$strict/recheck/drc.rpt"
+test -f "$report"
+cmp "$src/routed.v" "$strict/routed.v"
+if [[ -s $report ]]; then
+    python3 -B "$scripts/ripup.py" "$report" "$run/repair_nets.txt"
+    python3 -B "$scripts/access.py" "$report" "$strict/routed.def" "$run/access.txt"
+    test -s "$run/access.txt"
+    run_openroad "$run/strict_repair" "$strict/routed.odb" rows_route \
+        DRC_RIPUP="$run/repair_nets.txt" DRC_ACCESS="$run/access.txt"
+    strict="$run/strict_repair"
+    cmp "$src/routed.v" "$strict/routed.v"
+    run_openroad "$strict/recheck" "$strict/routed.odb" recheck
+    test -f "$strict/recheck/drc.rpt"
+    test ! -s "$strict/recheck/drc.rpt"
+fi
+strict_evidence=("$run/strict"/{log,routed.odb,routed.def,routed.v,recheck/log,recheck/drc.rpt})
+if [[ $strict == "$run/strict_repair" ]]; then
+    strict_evidence+=("$run"/{access.txt,repair_nets.txt} "$strict"/{log,routed.odb,routed.def,routed.v,recheck/log,recheck/drc.rpt})
+fi
 python3 "$scripts/rows.py" "$src/routed.def" "$run/lef/from_db_1.lef" "$run"
-run_openroad "$run/rows" "$run/strict/routed.odb" add_rows DRC_PLAN="$run/placements.txt"
+run_openroad "$run/rows" "$strict/routed.odb" add_rows DRC_PLAN="$run/placements.txt"
 run_openroad "$run/rows/recheck" "$run/rows/routed.odb" recheck
 python3 "$scripts/ripup.py" "$run/rows/recheck/drc.rpt" "$run/ripup.txt"
 run_openroad "$route" "$run/rows/routed.odb" rows_route DRC_RIPUP="$run/ripup.txt"
@@ -89,7 +106,8 @@ if ((density_status)); then
     exit "$density_status"
 fi
 python3 "$scripts/audit.py" "$base" "$run/placements.txt" "$route" "$final" | tee "$run/summary.json"
-sha256sum "$run/placements.txt" "$route"/{routed.odb,routed.def,routed.v,rv32_soc.gds,rv32_soc.stream.json} \
+sha256sum "${strict_evidence[@]}" "$run"/{placements.txt,rows.json,ripup.txt,rows/log,rows/recheck/drc.rpt,rows/recheck/log} \
+  "$route"/{log,routed.odb,routed.def,routed.v,rv32_soc.gds,rv32_soc.stream.json} \
   "$route"/recheck/{log,drc.rpt} "$route"/sta/* "$final"/{rv32_soc.gds,rv32_soc.fill.json,check.json,density.json,gradient.json,spacing.json} \
   "$final"/{geometry,enclosure}/results.json "$run/summary.json" > "$run/evidence.sha256"
 sha256sum -c "$run/inputs.sha256"
