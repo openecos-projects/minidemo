@@ -105,6 +105,13 @@ physical flow repairs the integrated design with CTS and load buffering; it
 must pass its own post-route checks. TT frequency exploration is reported
 separately from the required five-corner 100 MHz target.
 
+After all three stages pass, the [optional ICS55 layout screen](../backend/ics55_main/drc/README.md)
+can check a separate candidate with tighter via spacing, row taps and fillers,
+and GDS metal fill. It stores results in the same run directory under `drc/`.
+An open density-gradient finding remains visible and causes the screen to return
+a nonzero exit code. The mainline audit covers the internal signal route and
+estimated timing. Foundry physical verification remains a separate step.
+
 The supplied ROM is compiled for 100 MHz UART recovery. Normal Flash-boot
 application frequency sweeps configure the application's UART independently.
 The Flash image format and GPIO0 startup requirement are specified in the

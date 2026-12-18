@@ -93,15 +93,35 @@ class RunLayoutTests(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(name)
                 print(mainline.sha(path), path, sep='  ', file=manifest)
-        layout.index_run('block', drc)
-        self.assertTrue((base/'gds/rv32_soc.gds').samefile(gds))
-        self.assertEqual(json.loads((base/'drc/summary.json').read_text()), summary)
-        for path in (gds, base/'physical/routed.def', base/'post_route/estimated.spef'):
-            original = path.read_bytes()
-            path.write_bytes(b'changed')
-            with self.assertRaises(ValueError):
+        evidence_paths = ['placements.txt', 'route/routed.odb', 'route/routed.def',
+                          'route/routed.v', 'route/rv32_soc.gds', 'route/rv32_soc.stream.json',
+                          'route/recheck/log', 'route/recheck/drc.rpt', 'metal/rv32_soc.gds',
+                          'metal/rv32_soc.fill.json', 'metal/check.json', 'metal/density.json',
+                          'metal/gradient.json', 'metal/spacing.json', 'metal/geometry/results.json',
+                          'metal/enclosure/results.json', 'summary.json']
+        with (drc/'evidence.sha256').open('w') as manifest:
+            for name in evidence_paths:
+                path = drc/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch(exist_ok=True)
+                print(mainline.sha(path), path, sep='  ', file=manifest)
+        with patch.object(layout, 'audit', return_value=dict(summary, gradient_status='SCREEN_PASS')):
+            with self.assertRaisesRegex(ValueError, 'disagrees'):
                 layout.index_run('block', drc)
-            path.write_bytes(original)
+        self.assertFalse((base/'gds').exists())
+        with patch.object(layout, 'audit', return_value=summary) as check:
+            layout.index_run('block', drc)
+            check.assert_called_once_with(base, drc/'placements.txt', drc/'route', drc/'metal', None)
+            self.assertTrue((base/'gds/rv32_soc.gds').samefile(gds))
+            self.assertEqual(json.loads((base/'drc/summary.json').read_text()), summary)
+            for path in (gds, drc/'route/rv32_soc.gds', drc/'route/routed.odb',
+                         drc/'metal/gradient.json', base/'physical/routed.def',
+                         base/'post_route/estimated.spef'):
+                original = path.read_bytes()
+                path.write_bytes(b'changed')
+                with self.assertRaises(ValueError):
+                    layout.index_run('block', drc)
+                path.write_bytes(original)
 
 
 class InputTests(unittest.TestCase):

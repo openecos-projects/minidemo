@@ -164,7 +164,8 @@ python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/pin_access.p
 可为已有的分阶段归档建立相对链接。原始文件、命令和散列保留在原位。
 同名链接指向不同结果时命令会停止。备份时需同时保留链接目标。
 
-已有独立 ICS55 版图预筛结果时，可将它关联到对应运行。
+完成主线审计后，可用[预筛流程](drc/README.md)在同一运行下检查内部版图。
+已有独立 ICS55 版图预筛结果时，也可将它关联到对应运行。
 预筛目录应含 `inputs.sha256`、`summary.json`、`route/` 和 `metal/`。
 
 ```sh

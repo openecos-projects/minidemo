@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from common import ROOT, sha
+from drc.audit import audit
 
 
 BACKEND_STAGES = ('synthesis', 'chip', 'sta', 'physical', 'post_route',
@@ -71,21 +72,51 @@ def backend_links(base, backend):
     return {base / stage: backend / stage for stage in BACKEND_STAGES}
 
 
+def digest_manifest(manifest):
+    inputs = {}
+    for line in manifest.read_text().splitlines():
+        digest, name = line.split('  ', 1)
+        path = (ROOT / name).resolve(strict=True)
+        if not re.fullmatch(r'[0-9a-f]{64}', digest) or (
+            path in inputs and inputs[path] != digest
+        ):
+            raise ValueError(f'Invalid digest entry: {path}')
+        inputs[path] = digest
+    return inputs
+
+
 def drc_links(base, backend, drc):
     drc = drc.resolve(strict=True)
     summary = json.loads((drc / 'summary.json').read_text())
     layout = drc / 'metal/rv32_soc.gds'
     if sha(layout) != summary['gds_sha256']:
         raise ValueError('GDS does not match the DRC summary')
-    inputs = {}
-    for line in (drc / 'inputs.sha256').read_text().splitlines():
-        digest, name = line.split('  ', 1)
-        inputs[(ROOT / name).resolve()] = digest
+    inputs = digest_manifest(drc / 'inputs.sha256')
     for item in ('physical/pre_detail.odb', 'physical/config.tcl', 'physical/routed.def',
                  'physical/routed.v', 'post_route/estimated.spef'):
         path = (backend / item).resolve(strict=True)
         if inputs.get(path) != sha(path):
             raise ValueError(f'DRC input mismatch: {path}')
+    evidence_manifest = drc / 'evidence.sha256'
+    evidence = digest_manifest(evidence_manifest)
+    for item in ('placements.txt', 'route/routed.odb', 'route/routed.def',
+                 'route/routed.v', 'route/rv32_soc.gds', 'route/rv32_soc.stream.json',
+                 'route/recheck/log', 'route/recheck/drc.rpt', 'metal/rv32_soc.gds',
+                 'metal/rv32_soc.fill.json', 'metal/check.json', 'metal/density.json',
+                 'metal/gradient.json', 'metal/spacing.json', 'metal/geometry/results.json',
+                 'metal/enclosure/results.json', 'summary.json'):
+        path = (drc / item).resolve(strict=True)
+        if evidence.get(path) != sha(path):
+            raise ValueError(f'DRC evidence mismatch: {path}')
+    for path in (drc / 'route/sta').glob('*'):
+        if path.suffix in ('.log', '.tcl') and evidence.get(path.resolve()) != sha(path):
+            raise ValueError(f'DRC timing evidence mismatch: {path}')
+    scripts = drc / 'evidence/work/backend/ics55_main/drc'
+    candidate = audit(backend, drc / 'placements.txt', (drc / 'route').resolve(),
+                      (drc / 'metal').resolve(),
+                      scripts.resolve() if scripts.is_dir() else None)
+    if candidate != summary:
+        raise ValueError('DRC summary disagrees with audited reports')
     entries = {base / 'gds/rv32_soc.gds': layout,
                base / 'gds/unfilled.gds': drc / 'route/rv32_soc.gds'}
     if drc != base / 'drc':
