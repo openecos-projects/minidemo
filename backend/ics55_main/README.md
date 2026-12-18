@@ -138,8 +138,12 @@ OpenSTA 2.0.17 不接受结构网表内部 `wire signed` 声明。转换只去�
 检查放置并逐字节比对信号网表。无匹配点时该选项会报错。
 其他几何违例可省略此选项运行普通重布。保留输入运行及其原始失败报告，
 确认门级回归已经完成。物理数据库和后续检查写入新运行。
+以下命令以原始运行名 `example` 为例。最后一步还需按[版图预筛](drc/README.md)
+配置 KLayout 和 Z3。
 
 ```sh
+set -e
+. .local/pdk-main.env
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/repair_detail.py \
   --parent example --run example_repaired --avoid-marked-access
 python3 backend/ics55_main/limited.py -- python3 backend/ics55_main/run.py --run example_repaired --stage post-route

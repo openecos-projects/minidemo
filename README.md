@@ -6,7 +6,9 @@ UART、ROM 校验 Flash 镜像启动、机器定时器和软件中断。外设�
 
 固定配置为 ICS55 9TSVT/CDG、SYS 100 MHz、SPI 50 MHz。
 [主线验收报告](backend/ics55_main/RESULTS.md)列出设计与工具输入、功能覆盖、内部信号布线、
-五角时序及未完成的全芯片签核项。[应用基准](sw/bench/README.md)给出八项工作负载和启动代价。
+五角估算时序及未完成的全芯片签核项。[内部版图预筛](backend/ics55_main/drc/README.md)
+说明如何复现严格重布、金属填充和两套密度梯度检查。
+[应用基准](sw/bench/README.md)给出八项工作负载和启动代价。
 
 ## 快速开始
 

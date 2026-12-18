@@ -26,10 +26,20 @@ completed backend run only after its content audit passes, and additionally
 runs mapped UART recovery scenarios. No result is accepted merely from its
 Git revision or directory name.
 Use `--backend-run <name>` when the selected physical result is an isolated
-geometry repair of the same logical design. Supply the same selection for the
-backend and audit stages. The physical-stage manifest binds the repair driver,
+geometry repair of the same logical design. Supply the same selection for all
+three stages. The physical-stage manifest binds the repair driver,
 parent database, independent DRC report and router; it is not a functional-model
 input. Instructions are in the [backend flow](../backend/ics55_main/README.md).
+
+The accepted five-column placement used a local reroute. If the initial
+`backend_audit` stops on MET1 spacing after gate simulation, inspect
+`post_route/drc.rpt` and `backend/backend_audit.json`. For matching access
+markers, follow the `--avoid-marked-access` example in the backend flow.
+Keep the original run and select fresh repair and acceptance names.
+Check that every required timing view, gate simulation and input audit
+passes before accepting the repaired run. The recorded runs are
+`density_floorplan_05` (parent), `pre_ip9t_02_access` (repair) and
+`pre_ip9t_02_checked` (acceptance and layout screen).
 
 ## Run directory
 

@@ -16,7 +16,7 @@
 结果保存在指定目录的 `results.json` 和 `run.log`。SRAM 使用行为模型，
 Flash 保持严格引脚时序检查；实际可用频率由对应工艺的 STA 单独验证。
 
-固定配置的结果见 `build/runs/recovery9t_01/functional/benchmark/results.json`。
+固定配置的结果见 `build/runs/pre_ip9t_02_checked/functional/benchmark/results.json`。
 镜像、工具、对照输入及工作负载摘要见[版本化验收记录](../../backend/ics55_main/results.json)。
 
 | 工作负载 | 周期 | 退休指令 | 时间（µs） |
@@ -36,7 +36,7 @@ Flash 保持严格引脚时序检查；实际可用频率由对应工艺的 STA 
 
 ## 启动代价
 
-对照运行 `uart_fix_20261216` 与选定运行 `recovery9t_01` 使用相同的应用 Flash 镜像、
+对照运行 `uart_fix_20261216` 与选定运行 `pre_ip9t_02_checked` 使用相同的应用 Flash 镜像、
 工具和仿真参数。两套 RTL 仿真器的编译源仅 ROM 内容表不同。八项负载的结果值、周期和
 退休计数均一致。表内为 SYS 100 MHz 下的周期数，整机程序还包含看门狗重启及软件复位。
 
